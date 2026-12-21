@@ -140,8 +140,8 @@
       <a class="btn ghost" href="#saas">Produtos próprios</a>
     </div>
     <div class="stat-row">
-      <div class="stat"><div class="n" data-count="25">0</div><div class="l">sites entregues</div></div>
-      <div class="stat"><div class="n" data-count="3">0</div><div class="l">SaaS em produção</div></div>
+      <div class="stat"><div class="n" data-count="30">0</div><div class="l">sites entregues</div></div>
+      <div class="stat"><div class="n" data-count="12">0</div><div class="l">produtos próprios</div></div>
       <div class="stat"><div class="n" data-count="1">0</div><div class="l">base — Mogi das Cruzes, SP</div></div>
     </div>
   </div>
@@ -153,6 +153,7 @@
     <button class="chip" data-filter="cliente">Clientes</button>
     <button class="chip" data-filter="saas">Produtos próprios</button>
     <button class="chip" data-filter="demo">Demos de prospecção</button>
+    <button class="chip" data-filter="plano">Em planejamento</button>
   </div>
 </div>
 
@@ -197,6 +198,18 @@
         <p>Demos com ilustração SVG animada por scroll — personagens com penteados que se transformam conforme a rolagem.</p>
         <div class="card-tags"><span>Salão de beleza</span><span>Ilustração animada</span></div>
       </div>
+      <div class="card no-link" data-tag="cliente">
+        <div class="card-top"><span class="card-badge">Entregue</span></div>
+        <h3>Dra. Anna Ursulino — Odontopediatria</h3>
+        <p>Site one-page vibrante e lúdico para consultório de odontopediatria, transformando a visita ao dentista numa aventura mágica para crianças.</p>
+        <div class="card-tags"><span>Odontopediatria</span><span>Infantil</span></div>
+      </div>
+      <div class="card no-link" data-tag="cliente">
+        <div class="card-top"><span class="card-badge">Entregue</span></div>
+        <h3>Sistema de Agendamento — Salão de Beleza</h3>
+        <p>Sistema de agendamento sofisticado para salões e clínicas de estética, com visões separadas para clientes e administração e bloqueio de horários.</p>
+        <div class="card-tags"><span>Beleza &amp; estética</span><span>Agendamento</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -210,19 +223,100 @@
         <div class="card-top"><span class="card-badge live">Em produção</span></div>
         <h3>PigmaCore</h3>
         <p>"Studio Operating System" para estúdios de tatuagem: clientes, agenda, financeiro, funil de vendas, galeria de mídia, termo de responsabilidade digital e estoque — tudo num só painel.</p>
-        <div class="card-tags"><span>React · Supabase</span><span>WhatsApp integrado</span></div>
+        <div class="card-tags"><span>TanStack · Supabase</span><span>WhatsApp integrado</span></div>
       </div>
       <div class="card featured no-link" data-tag="saas">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
-        <h3>Sniper</h3>
-        <p>Plataforma de automação de marketing de afiliados: rastreamento de cliques com antifraude, busca de ofertas em 13+ fontes, verificação de confiança e disparo automático via WhatsApp.</p>
-        <div class="card-tags"><span>Node · PostgreSQL</span><span>Multi-engine</span></div>
+        <div class="card-top"><span class="card-badge live">Em produção</span></div>
+        <h3>Sniper — Arbitragem</h3>
+        <p>Sistema full-stack que monitora portais de classificados em segundo plano e notifica oportunidades de arbitragem, com dashboard próprio e automação via WhatsApp.</p>
+        <div class="card-tags"><span>Node · PostgreSQL</span><span>Playwright · Scraping</span></div>
       </div>
       <div class="card featured no-link" data-tag="saas">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
         <h3>Abissal Studio</h3>
         <p>Gerador de carrosséis para Instagram: extrator de identidade de marca, 6 formatos de saída e exportação em alta qualidade.</p>
         <div class="card-tags"><span>Geração de conteúdo</span><span>Integração com Sniper</span></div>
+      </div>
+      <div class="card featured no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
+        <h3>Trust Security Engine</h3>
+        <p>Camada de confiança para compras online: analisa domínios, reputação de lojas e detecta padrões de golpe com IA, com score de 0 a 10 e extensão de navegador.</p>
+        <div class="card-tags"><span>Anti-fraude</span><span>Extensão de browser</span></div>
+      </div>
+      <div class="card featured no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
+        <h3>Click Guard</h3>
+        <p>Rastreamento de cliques e detecção de fraude para campanhas de Google Ads, com bloqueio automático de IPs suspeitos e dashboard administrativo.</p>
+        <div class="card-tags"><span>Ad-tech</span><span>Anti-fraude</span></div>
+      </div>
+      <div class="card featured no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Vitrine de afiliados</span></div>
+        <h3>Admin Vendas &amp; Vitrine</h3>
+        <p>Painel administrativo para gestão de vendas e produtos de afiliados, com vitrine pública de materiais e autenticação própria.</p>
+        <div class="card-tags"><span>Afiliados</span><span>Painel admin</span></div>
+      </div>
+      <div class="card featured no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
+        <h3>Lifetrans</h3>
+        <p>Aplicativo completo para homens trans — treinos personalizados, nutrição estratégica, hidratação, suplementação e acompanhamento da jornada transmasculina.</p>
+        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
+      </div>
+      <div class="card no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span></div>
+        <h3>Gerador de Recibos</h3>
+        <p>Aplicação simples para gerar recibos em PDF a partir de formulário, com download automático após o preenchimento.</p>
+        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
+      </div>
+      <div class="card no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span></div>
+        <h3>Gerador de Currículo</h3>
+        <p>Plataforma para gerar currículos profissionais focados no mercado brasileiro, com modelos para primeiro emprego, TI, saúde e home office, e exportação em PDF.</p>
+        <div class="card-tags"><span>Carreira</span><span>Monetização integrada</span></div>
+      </div>
+      <div class="card no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span></div>
+        <h3>Simulador de Amortização</h3>
+        <p>Simulador de financiamento imobiliário, veicular e pessoal com tabelas SAC e PRICE, comparador de bancos e calculadora de antecipação.</p>
+        <div class="card-tags"><span>Finanças</span><span>SAC · PRICE</span></div>
+      </div>
+      <div class="card no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
+        <h3>Sistema de Notas &amp; Controle Fiscal</h3>
+        <p>Controle de notas fiscais, agentes, produtos e pagamentos, com upload de PDFs e dashboard financeiro.</p>
+        <div class="card-tags"><span>Gestão fiscal</span><span>Dashboard</span></div>
+      </div>
+      <div class="card no-link" data-tag="saas">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span></div>
+        <h3>Lead Compass AI</h3>
+        <p>Ferramenta de qualificação e direcionamento de leads com apoio de IA.</p>
+        <div class="card-tags"><span>IA</span><span>Leads</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cat" id="plano" data-cat="plano">
+  <div class="wrap">
+    <div class="cat-head"><h2>Em planejamento</h2></div>
+    <p class="cat-sub">Ideias e protótipos iniciais, ainda em fase de concepção.</p>
+    <div class="grid">
+      <div class="card no-link" data-tag="plano">
+        <div class="card-top"><span class="card-badge">Planejamento</span></div>
+        <h3>Fechador</h3>
+        <p>Ecossistema de ferramentas para afiliados e infoprodutores — gerador de páginas de pré-venda, recuperador de carrinho e quebrador de barreira.</p>
+        <div class="card-tags"><span>Afiliados</span><span>Pré-venda</span></div>
+      </div>
+      <div class="card no-link" data-tag="plano">
+        <div class="card-top"><span class="card-badge">Planejamento</span></div>
+        <h3>Impacto Tributário SaaS</h3>
+        <p>Simulador da Reforma Tributária Brasileira (IBS/CBS 2026–2033) para apoiar decisões financeiras de empresas e pessoas físicas.</p>
+        <div class="card-tags"><span>Reforma tributária</span><span>Simulador</span></div>
+      </div>
+      <div class="card no-link" data-tag="plano">
+        <div class="card-top"><span class="card-badge">Planejamento</span></div>
+        <h3>HomeHealth Connect</h3>
+        <p>Ideia inicial para plataforma de conexão com serviços de saúde domiciliar.</p>
+        <div class="card-tags"><span>Saúde</span><span>Conceito inicial</span></div>
       </div>
     </div>
   </div>
