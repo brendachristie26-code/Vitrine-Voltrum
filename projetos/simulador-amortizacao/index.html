@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
   <head>
-    <script data-voltrum-route-fix="1">(function(){try{var b=location.pathname.replace(/[^\/]*$/,"");if(location.pathname!==b){history.replaceState(null,"",b+location.search+location.hash);}}catch(e){}})();</script>
+    <script data-voltrum-route-fix="2">(function(){try{if(location.pathname!=="/"){history.replaceState(null,"",location.search+location.hash||"/");}}catch(e){}})();</script>
     
     <meta charset="UTF-8" />
     <meta
