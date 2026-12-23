@@ -746,7 +746,8 @@
   if(window.matchMedia('(max-width:980px)').matches) return;
 
   var THREE;
-  try{ THREE = await import('three'); } catch(e){ host.setAttribute('data-err', 'import:' + (e && e.message || e)); host.style.cssText='position:absolute;top:4px;right:0;z-index:50;background:red;color:#fff;font:10px monospace;padding:4px;opacity:1;max-width:260px;'; host.textContent='IMPORT FAIL: ' + (e && e.message || e); return; }
+  try{
+  THREE = await import('three');
 
   var w = host.clientWidth || 180, h = host.clientHeight || 180;
   var scene = new THREE.Scene();
@@ -801,6 +802,10 @@
     camera.aspect = w2/h2; camera.updateProjectionMatrix();
     renderer.setSize(w2, h2);
   });
+  } catch(e){
+    host.style.cssText='position:absolute;top:4px;right:0;z-index:50;background:red;color:#fff;font:10px monospace;padding:4px;opacity:1;max-width:260px;';
+    host.textContent='MARK3D FAIL: ' + (e && (e.message || e.toString()) || e);
+  }
 })();
 </script>
 <script>
