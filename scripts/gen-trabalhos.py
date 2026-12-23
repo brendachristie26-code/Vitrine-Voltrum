@@ -22,18 +22,21 @@ CATEGORY_ORDER = ["entregue", "produto", "experimento"]
 
 def card_html(p):
     href = p.get("href") or ""
+    tags = p.get("tags") or ""
+    status = p.get("status") or "Em planejamento"
     clickable = bool(href)
     tag = "a" if clickable else "div"
     href_attr = f' href="{href}" target="_blank" rel="noopener"' if clickable else ""
     live_badge = '<span class="badge-live">● ao vivo</span>' if p.get("live") else ""
     arrow = '<span class="arrow">↗</span>' if clickable else '<span class="arrow soon">em breve</span>'
+    tags_line = f'<span class="card-tags">{tags}</span>' if tags else ""
     return f"""
         <{tag} class="card{'' if clickable else ' card-disabled'}"{href_attr}>
           <span class="card-num">{p['num']}</span>
           <span class="card-body">
             <span class="card-name">{p['name']}</span>
-            <span class="card-tags">{p.get('tags', '')}</span>
-            <span class="card-status">{p.get('status', '')} {live_badge}</span>
+            {tags_line}
+            <span class="card-status">{status} {live_badge}</span>
           </span>
           {arrow}
         </{tag}>"""
