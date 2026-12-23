@@ -6,7 +6,8 @@
     "status": "Demo validada",
     "href": "https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html",
     "category": "entregue",
-    "live": true
+    "live": true,
+    "hook": "Agenda lotada sem gastar com ads"
   },
   {
     "num": "02",
@@ -15,7 +16,8 @@
     "status": "Entregue",
     "href": "./projetos/ivanov-barbearia/index.html",
     "category": "entregue",
-    "live": false
+    "live": false,
+    "hook": "Cliente marca sem trocar mensagem"
   },
   {
     "num": "03",
@@ -24,7 +26,8 @@
     "status": "Entregue",
     "href": "./projetos/dra-ursinho/index.html",
     "category": "entregue",
-    "live": false
+    "live": false,
+    "hook": "Pais confiam antes de ligar"
   },
   {
     "num": "04",
@@ -33,7 +36,8 @@
     "status": "Entregue",
     "href": "./projetos/sistema-agendamento/index.html",
     "category": "entregue",
-    "live": false
+    "live": false,
+    "hook": "Zero horário batendo de frente"
   },
   {
     "num": "05",
@@ -42,7 +46,8 @@
     "status": "Demo validada",
     "href": "./projetos/studio-belissima/index.html",
     "category": "entregue",
-    "live": true
+    "live": true,
+    "hook": "Portfólio que vende sozinho"
   },
   {
     "num": "06",
@@ -51,7 +56,8 @@
     "status": null,
     "href": null,
     "category": "entregue",
-    "live": false
+    "live": false,
+    "hook": "Marca que parece clínica grande"
   },
   {
     "num": "07",
@@ -60,7 +66,8 @@
     "status": null,
     "href": null,
     "category": "entregue",
-    "live": false
+    "live": false,
+    "hook": "Primeira impressão que fecha consulta"
   },
   {
     "num": "08",
@@ -69,7 +76,8 @@
     "status": "Em produção real",
     "href": "./projetos/pigmacore/index.html",
     "category": "entregue",
-    "live": true
+    "live": true,
+    "hook": "Estúdio rodando sem planilha"
   },
   {
     "num": "01",
@@ -78,7 +86,8 @@
     "status": "Em produção",
     "href": "./projetos/sniper-dashboard/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Acha oferta mal precificada sozinho"
   },
   {
     "num": "02",
@@ -87,7 +96,8 @@
     "status": "Em produção",
     "href": "./projetos/pigmacore/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "O estúdio de tattoo no automático"
   },
   {
     "num": "03",
@@ -96,7 +106,8 @@
     "status": "App pessoal",
     "href": "./projetos/voltrum/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Minha vida inteira, um painel só"
   },
   {
     "num": "04",
@@ -105,7 +116,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/trust-security-engine/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Pega o clique falso antes do prejuízo"
   },
   {
     "num": "05",
@@ -114,7 +126,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/click-guard/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Verba de ads sem vazar pra bot"
   },
   {
     "num": "06",
@@ -123,7 +136,8 @@
     "status": "Demo de interface",
     "href": "./projetos/abissal-studio/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Carrossel pronto em minutos"
   },
   {
     "num": "07",
@@ -132,7 +146,8 @@
     "status": "Vitrine de afiliados",
     "href": "./projetos/admin-vendas-vitrine/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Painel que mostra onde o dinheiro entra"
   },
   {
     "num": "08",
@@ -141,7 +156,8 @@
     "status": "Demo de interface",
     "href": "./projetos/gestao-mei/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Nota fiscal sem dor de cabeça"
   },
   {
     "num": "09",
@@ -150,7 +166,8 @@
     "status": "Demo de interface",
     "href": "./projetos/fechador/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Oferta certa, no grupo certo, na hora certa"
   },
   {
     "num": "10",
@@ -159,7 +176,8 @@
     "status": "Demo de interface",
     "href": "./projetos/impacto-tributario/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Mostra o prejuízo antes da reforma chegar"
   },
   {
     "num": "11",
@@ -168,7 +186,8 @@
     "status": "Demo de interface",
     "href": "./projetos/homehealth-connect/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Cuidador perto de casa, sem app de corretora"
   },
   {
     "num": "12",
@@ -177,7 +196,8 @@
     "status": "Demo de interface",
     "href": "./projetos/cade-o-dinheiro/index.html",
     "category": "produto",
-    "live": true
+    "live": true,
+    "hook": "Dado público que ninguém lê, eu traduzo"
   },
   {
     "num": "13",
@@ -186,7 +206,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/lifetrans/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Transição acompanhada de verdade"
   },
   {
     "num": "14",
@@ -195,7 +216,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/sistema-notas-fiscal/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Fiscal sem planilha quebrada"
   },
   {
     "num": "15",
@@ -204,7 +226,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/fluencyflow/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Estudo que respeita como sua cabeça funciona"
   },
   {
     "num": "16",
@@ -213,7 +236,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/anamnese-estetica/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Anamnese sem papel perdido"
   },
   {
     "num": "17",
@@ -222,7 +246,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/pos-tattoo-auto/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Cicatrização acompanhada sem cobrar o cliente"
   },
   {
     "num": "18",
@@ -231,7 +256,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/pautas-jornalisticas/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Redação sem pauta se perdendo no grupo"
   },
   {
     "num": "19",
@@ -240,7 +266,8 @@
     "status": "Em desenvolvimento",
     "href": "./projetos/escritor-profissional/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Texto final sem trinta abas abertas"
   },
   {
     "num": "20",
@@ -249,7 +276,8 @@
     "status": "Micro-SaaS",
     "href": "./projetos/gerador-recibos/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Recibo profissional em segundos"
   },
   {
     "num": "21",
@@ -258,7 +286,8 @@
     "status": "Micro-SaaS",
     "href": "./projetos/gerador-curriculo/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Currículo que passa da triagem"
   },
   {
     "num": "22",
@@ -267,7 +296,8 @@
     "status": "Micro-SaaS",
     "href": "./projetos/gerador-contratos/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Contrato pronto sem advogado de plantão"
   },
   {
     "num": "23",
@@ -276,7 +306,8 @@
     "status": "Micro-SaaS",
     "href": "./projetos/simulador-amortizacao/index.html",
     "category": "produto",
-    "live": false
+    "live": false,
+    "hook": "Mostra quanto o banco cobra a mais"
   },
   {
     "num": "01",
@@ -285,6 +316,7 @@
     "status": "Demo de interface",
     "href": "./projetos/lead-compass-ai/index.html",
     "category": "experimento",
-    "live": false
+    "live": false,
+    "hook": "Lead qualificado sem gastar hora filtrando"
   }
 ]

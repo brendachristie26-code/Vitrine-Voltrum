@@ -14,7 +14,9 @@ function seeded(i) {
 export default function Monument() {
   const blocks = useMemo(() => {
     const arr = []
-    const count = 46
+    // densidade proporcional à profundidade total, para manter o mesmo ritmo visual
+    // mesmo com a profundidade maior (zonas de projeto agora bem mais espaçadas)
+    const count = Math.round(TOTAL_DEPTH * 0.44)
     for (let i = 0; i < count; i++) {
       const t = i / count
       const z = -t * TOTAL_DEPTH - seeded(i * 3.1) * 4
@@ -36,7 +38,7 @@ export default function Monument() {
   // além do campo de visão, para cima e para baixo)
   const columns = useMemo(() => {
     const arr = []
-    const count = 14
+    const count = Math.round(TOTAL_DEPTH * 0.13)
     for (let i = 0; i < count; i++) {
       const t = i / count
       const z = -t * TOTAL_DEPTH - 6

@@ -9,11 +9,11 @@ const ZONE_BY_CATEGORY = {
   experimento: SECTIONS.find((s) => s.id === 'experimentos').z,
 }
 
-const ZONE_SPAN = {
-  entregue: 42, // 8 projetos
-  produto: 70,  // 23 projetos — zona mais longa
-  experimento: 10, // 1 projeto
-}
+// Espaçamento fixo entre instalações consecutivas, em unidades Z — cada projeto ocupa
+// sua PRÓPRIA profundidade exclusiva (nunca compartilha Z com outro, mesmo alternando
+// lado), senão duas instalações de lados opostos ficam visíveis e legíveis ao mesmo
+// tempo e o texto 3D de ambas se mistura (era exatamente o bug visto no teste real).
+const STEP = 9
 
 export default function ProjectField() {
   const placed = useMemo(() => {
@@ -23,10 +23,8 @@ export default function ProjectField() {
     const result = []
     Object.entries(byCategory).forEach(([cat, list]) => {
       const zoneStart = ZONE_BY_CATEGORY[cat]
-      const span = ZONE_SPAN[cat]
       list.forEach((p, idx) => {
-        const t = list.length > 1 ? idx / (list.length - 1) : 0
-        const z = zoneStart - t * span
+        const z = zoneStart - idx * STEP
         const side = idx % 2 === 0 ? 1 : -1
         const x = side * 4.5
         const y = -1 + Math.sin(idx * 1.3) * 0.6

@@ -50,23 +50,25 @@ export default function ProjectInstallation({ project, position, rotationY = 0 }
         </mesh>
 
         <Billboard position={[0, 1.3, 0]}>
-          <Text fontSize={0.16} color="#5C564C" anchorX="left" position={[-2.3, 0.62, 0]} font={undefined}>
+          <Text fontSize={0.14} color="#5C564C" anchorX="left" position={[-2.3, 0.72, 0]}>
             {project.num}
           </Text>
+          {/* o gancho — o que o sistema resolve — é o elemento dominante, não o nome técnico */}
           <Text
-            fontSize={0.42}
+            fontSize={0.34}
             color={hovered ? accent : '#EDEAE3'}
             anchorX="left"
-            maxWidth={4.6}
-            position={[-2.3, 0.2, 0]}
+            maxWidth={4.4}
+            lineHeight={1.08}
+            position={[-2.3, 0.36, 0]}
             fontWeight="bold"
           >
+            {project.hook || project.name}
+          </Text>
+          <Text fontSize={0.14} color="#9C968A" anchorX="left" position={[-2.3, -0.26, 0]} maxWidth={4.4}>
             {project.name}
           </Text>
-          <Text fontSize={0.15} color="#9C968A" anchorX="left" position={[-2.3, -0.28, 0]} maxWidth={4.6}>
-            {(project.tags || '').toUpperCase()}
-          </Text>
-          <Text fontSize={0.13} color={accent} anchorX="left" position={[-2.3, -0.58, 0]}>
+          <Text fontSize={0.12} color={accent} anchorX="left" position={[-2.3, -0.52, 0]}>
             {(project.status || '').toUpperCase()}{project.href ? '  ↗' : ''}
           </Text>
         </Billboard>
