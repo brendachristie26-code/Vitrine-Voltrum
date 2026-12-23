@@ -1,0 +1,80 @@
+.overlay {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  width: 100%;
+}
+
+.ov-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  pointer-events: auto;
+}
+.ov-brand { font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; gap: 9px; letter-spacing: -0.01em; }
+.ov-mark { width: 8px; height: 8px; background: #D4291C; transform: rotate(45deg); display: inline-block; }
+.ov-nav-links { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #5C564C; text-transform: uppercase; letter-spacing: 0.06em; }
+.ov-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #D4291C; color: #fff; text-decoration: none;
+  padding: 11px 20px; border-radius: 3px; font-size: 0.84rem; font-weight: 700;
+  transition: transform .2s, background .2s;
+}
+.ov-btn:hover { background: #FF4631; transform: translateY(-1px); }
+.ov-btn-lg { padding: 16px 30px; font-size: 1rem; margin-top: 20px; }
+
+.ov-block {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 7vw;
+  max-width: 720px;
+}
+.ov-left { align-items: flex-start; text-align: left; margin-right: auto; }
+.ov-right { align-items: flex-start; text-align: left; margin-left: auto; }
+.ov-center { align-items: center; text-align: center; margin: 0 auto; }
+
+.ov-eyebrow, .ov-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #D4291C;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 22px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ov-line { width: 24px; height: 1px; background: #D4291C; display: inline-block; }
+
+.ov-hero h1 {
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: 0.94; font-weight: 800; margin: 0;
+  color: #EDEAE3;
+}
+.ov-hero h1 .l1 { display: block; color: #9C968A; font-weight: 500; font-size: 0.42em; margin-bottom: 4px; }
+.ov-hero h1 .l2 { display: block; }
+.ov-hero h1 .l3 { display: block; font-family: 'Fraunces', serif; font-style: italic; font-weight: 500; color: #D4291C; font-size: 1.08em; }
+.ov-hero h1 em { font-family: 'Fraunces', serif; font-style: italic; color: #D4291C; }
+
+.ov-block h2 {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.05; font-weight: 800; color: #EDEAE3; margin: 0 0 18px;
+  max-width: 600px;
+}
+.ov-block p { font-size: 1.02rem; color: #9C968A; max-width: 460px; line-height: 1.6; }
+.ov-lede { margin-top: 28px; font-size: 1.05rem; color: #9C968A; max-width: 460px; }
+.ov-lede strong { color: #EDEAE3; font-weight: 600; }
+
+.ov-scrolldown {
+  margin-top: 50px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+  color: #5C564C; letter-spacing: 0.05em; animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(8px);} }
+
+.ov-sig { margin-top: 26px; font-weight: 700; color: #EDEAE3; }
+.ov-sig span { display: block; font-weight: 400; color: #5C564C; font-size: 0.85rem; margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .ov-block { padding: 0 6vw; }
+  .ov-left, .ov-right { margin: 0; }
+}

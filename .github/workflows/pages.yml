@@ -23,12 +23,32 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: app/package-lock.json
+      - name: Install dependencies
+        working-directory: app
+        run: npm ci
+      - name: Build
+        working-directory: app
+        run: npm run build
+      - name: Assemble publish folder
+        run: |
+          mkdir -p public_site
+          cp -r app/dist/. public_site/
+          # as demos reais de cada projeto continuam servidas nos mesmos paths relativos
+          # (./projetos/<slug>/index.html) que a cena 3D referencia ao abrir cada instalação
+          cp -r projetos public_site/projetos
+          cp -r assets public_site/assets
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: '.'
+          path: 'public_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

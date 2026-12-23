@@ -1,0 +1,290 @@
+[
+  {
+    "num": "01",
+    "name": "Clínica Piú Bella",
+    "tags": "Estética · Mogi das Cruzes",
+    "status": "Demo validada",
+    "href": "https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html",
+    "category": "entregue",
+    "live": true
+  },
+  {
+    "num": "02",
+    "name": "Ivanov Barbearia",
+    "tags": "Barbearia · Brás Cubas",
+    "status": "Entregue",
+    "href": "./projetos/ivanov-barbearia/index.html",
+    "category": "entregue",
+    "live": false
+  },
+  {
+    "num": "03",
+    "name": "Dra. Anna Ursulino",
+    "tags": "Odontopediatria · Infantil",
+    "status": "Entregue",
+    "href": "./projetos/dra-ursinho/index.html",
+    "category": "entregue",
+    "live": false
+  },
+  {
+    "num": "04",
+    "name": "Sistema de Agendamento",
+    "tags": "Beleza & estética · Agendamento",
+    "status": "Entregue",
+    "href": "./projetos/sistema-agendamento/index.html",
+    "category": "entregue",
+    "live": false
+  },
+  {
+    "num": "05",
+    "name": "Studio Belíssima",
+    "tags": "Salão de beleza · Editorial",
+    "status": "Demo validada",
+    "href": "./projetos/studio-belissima/index.html",
+    "category": "entregue",
+    "live": true
+  },
+  {
+    "num": "06",
+    "name": "Kelli Karina Estética",
+    "tags": null,
+    "status": null,
+    "href": null,
+    "category": "entregue",
+    "live": false
+  },
+  {
+    "num": "07",
+    "name": "Centro Odontológico Ipiranga",
+    "tags": null,
+    "status": null,
+    "href": null,
+    "category": "entregue",
+    "live": false
+  },
+  {
+    "num": "08",
+    "name": "Encantaria Lay Art",
+    "tags": "Tatuagem · Sistema de gestão",
+    "status": "Em produção real",
+    "href": "./projetos/pigmacore/index.html",
+    "category": "entregue",
+    "live": true
+  },
+  {
+    "num": "01",
+    "name": "Sniper — Arbitragem",
+    "tags": "Node · PostgreSQL · Scraping",
+    "status": "Em produção",
+    "href": "./projetos/sniper-dashboard/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "02",
+    "name": "PigmaCore",
+    "tags": "TanStack · Supabase · WhatsApp",
+    "status": "Em produção",
+    "href": "./projetos/pigmacore/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "03",
+    "name": "Voltrum (app pessoal)",
+    "tags": "PWA · Supabase",
+    "status": "App pessoal",
+    "href": "./projetos/voltrum/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "04",
+    "name": "Trust Security Engine",
+    "tags": "Anti-fraude · Extensão browser",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/trust-security-engine/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "05",
+    "name": "Click Guard",
+    "tags": "Ad-tech · Anti-fraude",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/click-guard/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "06",
+    "name": "Abissal Studio",
+    "tags": "Geração de conteúdo",
+    "status": "Demo de interface",
+    "href": "./projetos/abissal-studio/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "07",
+    "name": "Admin Vendas & Vitrine",
+    "tags": "Afiliados · Painel admin",
+    "status": "Vitrine de afiliados",
+    "href": "./projetos/admin-vendas-vitrine/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "08",
+    "name": "Gestão MEI",
+    "tags": "ERP-lite · Financeiro",
+    "status": "Demo de interface",
+    "href": "./projetos/gestao-mei/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "09",
+    "name": "Fechador",
+    "tags": "Afiliados · Pré-venda",
+    "status": "Demo de interface",
+    "href": "./projetos/fechador/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "10",
+    "name": "Impacto Tributário",
+    "tags": "Reforma tributária",
+    "status": "Demo de interface",
+    "href": "./projetos/impacto-tributario/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "11",
+    "name": "HomeHealth Connect",
+    "tags": "Saúde · Marketplace",
+    "status": "Demo de interface",
+    "href": "./projetos/homehealth-connect/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "12",
+    "name": "Cadê o Dinheiro",
+    "tags": "Dados públicos",
+    "status": "Demo de interface",
+    "href": "./projetos/cade-o-dinheiro/index.html",
+    "category": "produto",
+    "live": true
+  },
+  {
+    "num": "13",
+    "name": "Lifetrans",
+    "tags": "Saúde & bem-estar · React",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/lifetrans/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "14",
+    "name": "Notas & Controle Fiscal",
+    "tags": "Gestão fiscal",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/sistema-notas-fiscal/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "15",
+    "name": "FluencyFlow",
+    "tags": "Educação · Neurodivergência",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/fluencyflow/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "16",
+    "name": "FichaFácil",
+    "tags": "Estética · Formulário clínico",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/anamnese-estetica/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "17",
+    "name": "Pós-Tattoo Auto",
+    "tags": "Tatuagem · Automação",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/pos-tattoo-auto/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "18",
+    "name": "Pautas Jornalísticas",
+    "tags": "Jornalismo · Painel editorial",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/pautas-jornalisticas/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "19",
+    "name": "Escritor Profissional",
+    "tags": "Documentos · Produtividade",
+    "status": "Em desenvolvimento",
+    "href": "./projetos/escritor-profissional/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "20",
+    "name": "Gerador de Recibos",
+    "tags": "PDF · Lead magnet",
+    "status": "Micro-SaaS",
+    "href": "./projetos/gerador-recibos/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "21",
+    "name": "Gerador de Currículo",
+    "tags": "Carreira · Monetização",
+    "status": "Micro-SaaS",
+    "href": "./projetos/gerador-curriculo/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "22",
+    "name": "Gerador de Contratos Pro",
+    "tags": "PDF · Lead magnet",
+    "status": "Micro-SaaS",
+    "href": "./projetos/gerador-contratos/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "23",
+    "name": "Simulador de Amortização",
+    "tags": "SAC · PRICE",
+    "status": "Micro-SaaS",
+    "href": "./projetos/simulador-amortizacao/index.html",
+    "category": "produto",
+    "live": false
+  },
+  {
+    "num": "01",
+    "name": "Lead Compass AI",
+    "tags": "IA · Leads",
+    "status": "Demo de interface",
+    "href": "./projetos/lead-compass-ai/index.html",
+    "category": "experimento",
+    "live": false
+  }
+]
