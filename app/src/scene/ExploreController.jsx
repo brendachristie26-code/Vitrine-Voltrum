@@ -15,8 +15,15 @@ export default function ExploreController({ joystickRef }) {
   const { camera } = useThree()
   const avatarGroup = useRef()
   const pos = useRef(new THREE.Vector3(0, GROUND_Y, 6))
-  const heading = useRef(Math.PI) // olhando pra dentro do santuário (-Z)
-  const camCurrent = useRef(new THREE.Vector3(0, GROUND_Y + 3.2, 11))
+  // heading é o ângulo de "pra onde o personagem anda/olha": com a fórmula de
+  // movimento abaixo (x += sin(h), z += cos(h)), heading=Math.PI move em -Z — ou
+  // seja, pra dentro do santuário, que se estende em profundidade negativa. A câmera
+  // (fórmula logo abaixo) fica em pos - (sin(h), cos(h))*dist, isto é, do lado
+  // oposto de pra onde o personagem olha: com heading=Math.PI isso dá pos.z + dist,
+  // Z MAIOR que o personagem — portanto atrás dele (mais perto da entrada/+Z),
+  // consistente com a câmera nascer em z=11.2 > pos.z inicial de 6.
+  const heading = useRef(Math.PI)
+  const camCurrent = useRef(new THREE.Vector3(0, GROUND_Y + 3.4, 11.2))
   const keys = useRef({ forward: false, back: false, left: false, right: false })
   const moveState = useRef({ moving: false })
 
