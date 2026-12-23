@@ -189,6 +189,24 @@
   .mid-cta a:hover{border-color:var(--red); background:rgba(230,53,43,0.08);}
   .mid-cta a span{color:var(--red);}
 
+  .testimonials{padding:70px 0; border-bottom:1px solid var(--line);}
+  .testimonials .wrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .t-card{background:var(--ink); padding:30px 26px; display:flex; flex-direction:column; gap:16px;}
+  .t-quote{font-size:1.02rem; line-height:1.55; color:var(--txt); position:relative; padding-left:22px;}
+  .t-quote::before{content:'"'; position:absolute; left:-2px; top:-6px; font-family:'Space Grotesk',sans-serif; font-size:2rem; color:var(--red); line-height:1;}
+  .t-author{font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; color:var(--dim); text-transform:uppercase;}
+
+  .comments{padding:100px 0; border-bottom:1px solid var(--line);}
+  .comments-head{max-width:640px; margin-bottom:40px;}
+  .comments-head h2{font-size:clamp(1.7rem,3.8vw,2.4rem); margin:0 0 12px; font-weight:700;}
+  .comments-head p{color:var(--dim); font-size:1rem; margin:0;}
+  .comment-form{background:var(--ink2); border:1px solid var(--line2); padding:32px; max-width:620px; display:flex; flex-direction:column; gap:16px;}
+  .comment-form .form-row{display:flex; flex-direction:column; gap:7px;}
+  .comment-form label{font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; color:var(--dim); text-transform:uppercase;}
+  .comment-form input, .comment-form textarea{background:var(--ink); border:1px solid var(--line2); color:var(--txt); padding:12px 14px; font-family:inherit; font-size:.95rem; resize:vertical;}
+  .comment-form input:focus, .comment-form textarea:focus{outline:none; border-color:var(--red);}
+  .comment-note{color:var(--dim); font-size:.8rem; margin:0;}
+
   .cta-section{padding:90px 0; text-align:center; border-top:1px solid var(--line);}
   .cta-section h2{font-size:clamp(1.6rem, 4vw, 2.4rem); margin:0 0 16px;}
   .cta-section p{color:var(--dim); font-size:1rem; max-width:480px; margin:0 auto 32px;}
@@ -348,6 +366,23 @@
         <p>Estúdio de tatuagem — primeira implantação em produção do PigmaCore, o sistema de gestão da Voltrum para estúdios.</p>
         <div class="card-tags"><span>Tatuagem</span><span>Sistema de gestão</span></div>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="wrap">
+    <div class="t-card">
+      <p class="t-quote">Ta incrível esse app/site que mandou pra agendamento/automação.</p>
+      <div class="t-author">Lay — Encantaria Lay Art</div>
+    </div>
+    <div class="t-card">
+      <p class="t-quote">É perfeito esse app. Não vi ninguém que fez um assim pra tatuadores.</p>
+      <div class="t-author">Lay — Encantaria Lay Art</div>
+    </div>
+    <div class="t-card">
+      <p class="t-quote">Acho que nunca fui tão organizada quanto agora.</p>
+      <div class="t-author">Lay — Encantaria Lay Art</div>
     </div>
   </div>
 </section>
@@ -598,6 +633,32 @@
   </div>
 </section>
 
+<section class="comments">
+  <div class="wrap">
+    <div class="comments-head">
+      <div class="eyebrow-mono" style="margin-bottom:14px;"><span class="bar"></span>COMENTÁRIOS</div>
+      <h2>Trabalhou com a Voltrum? Deixa seu comentário.</h2>
+      <p>Seu comentário vai direto pro WhatsApp da Voltrum — se topar, a gente publica aqui na vitrine com seu nome.</p>
+    </div>
+    <form class="comment-form" id="commentForm">
+      <div class="form-row">
+        <label for="c-nome">Nome</label>
+        <input type="text" id="c-nome" name="nome" required>
+      </div>
+      <div class="form-row">
+        <label for="c-negocio">Negócio ou projeto (opcional)</label>
+        <input type="text" id="c-negocio" name="negocio">
+      </div>
+      <div class="form-row">
+        <label for="c-comentario">Seu comentário</label>
+        <textarea id="c-comentario" name="comentario" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn" style="width:100%; justify-content:center;">Enviar comentário pelo WhatsApp</button>
+      <p class="comment-note">Ao enviar, você será direcionado ao WhatsApp da Voltrum com seu comentário pré-preenchido.</p>
+    </form>
+  </div>
+</section>
+
 <section class="manifesto" id="sobre">
   <div class="manifesto-glow"></div>
   <div class="wrap">
@@ -795,6 +856,21 @@ if(hasGsap){
       if(empresa){ msg += '\nEmpresa: ' + empresa; }
       msg += '\nContato: ' + contato;
       if(descricao){ msg += '\n\n' + descricao; }
+      var url = 'https://wa.me/5511927390383?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+
+  var commentForm = document.getElementById('commentForm');
+  if(commentForm){
+    commentForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nome = document.getElementById('c-nome').value.trim();
+      var negocio = document.getElementById('c-negocio').value.trim();
+      var comentario = document.getElementById('c-comentario').value.trim();
+      var msg = 'Olá! Quero deixar um comentário sobre o trabalho da Voltrum.\n\nNome: ' + nome;
+      if(negocio){ msg += '\nNegócio/projeto: ' + negocio; }
+      msg += '\n\nComentário: ' + comentario;
       var url = 'https://wa.me/5511927390383?text=' + encodeURIComponent(msg);
       window.open(url, '_blank', 'noopener');
     });
