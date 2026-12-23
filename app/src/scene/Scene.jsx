@@ -8,12 +8,15 @@ import Guardian from './Guardian'
 import Atmosphere from './Atmosphere'
 import ExploreController from './ExploreController'
 import Portal from './Portal'
+import RuneStones from './RuneStone'
 import { TOTAL_DEPTH } from '../data/sections'
 
 // Scene: a experiência é só o modo Explorar agora — o personagem anda livremente
 // pelo santuário desde o carregamento da página (sem scroll-trilho nem botão pra
-// "ativar" exploração). O HUD de texto (Overlay) reage à posição do avatar via
-// posRef; ao chegar na antecâmara final, App.jsx navega pra trabalhos.html.
+// "ativar" exploração). A copy institucional vive em RuneStones — placas de pedra
+// gravadas espalhadas pelo percurso (Christie rejeitou o texto HTML flutuante sobre
+// a cena: pediu algo "mágico", escritura na pedra). Ao chegar na antecâmara final,
+// App.jsx navega pra trabalhos.html.
 export default function Scene({ joystickRef, posRef, onEnterPortal }) {
   return (
     <Canvas
@@ -49,6 +52,7 @@ export default function Scene({ joystickRef, posRef, onEnterPortal }) {
         <StatsField />
         <Guardian />
         <Portal />
+        <RuneStones />
         {/* Suspense próprio: o avatar (.glb de ~3.6MB) não pode derrubar a cena
             inteira pro fallback enquanto carrega — isso deixava a tela toda preta
             (sem ruínas, sem luzes aparentes) até o modelo terminar de baixar. Com

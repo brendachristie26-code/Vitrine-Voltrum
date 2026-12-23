@@ -1,0 +1,137 @@
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import * as THREE from 'three'
+import { Text } from '@react-three/drei'
+import { SECTIONS } from '../data/sections'
+import { RUNES } from '../data/runes'
+
+// RuneStone: substitui os painéis de texto HTML flutuando sobre a cena (Overlay.jsx
+// antigo) por placas de pedra gravadas, espalhadas fisicamente pelo percurso —
+// pedido direto da Christie ("tinha que ser mágico, tipo escritura na pedra... em
+// várias pedras durante o percurso"). O texto some do HTML e passa a existir dentro
+// do mundo 3D: cada runa é uma laje de pedra inclinada, com o texto gravado
+// (emissivo fraco, cor âmbar/dourada — como brasa, não holofote branco) e um brilho
+// pulsante sutil, como se a escrita "acordasse" perto de quem passa.
+
+const FONT_BOLD = `${import.meta.env.BASE_URL}fonts/archivo-800.woff`
+const FONT_MEDIUM = `${import.meta.env.BASE_URL}fonts/archivo-500.woff`
+
+function seeded(i) {
+  const x = Math.sin(i * 17.233) * 12398.233
+  return x - Math.floor(x)
+}
+
+// perfil de laje de pedra: retângulo irregular com cantos levemente quebrados —
+// lê como fragmento de rocha entalhada, não uma placa de sinalização perfeita.
+function slabShape() {
+  const s = new THREE.Shape()
+  s.moveTo(-1.55, -1)
+  s.lineTo(1.5, -1.08)
+  s.lineTo(1.62, 0.55)
+  s.lineTo(1.3, 1.05)
+  s.lineTo(-1.2, 1.1)
+  s.lineTo(-1.6, 0.4)
+  s.closePath()
+  return s
+}
+const SLAB_GEOMETRY = new THREE.ExtrudeGeometry(slabShape(), {
+  depth: 0.22,
+  bevelEnabled: true,
+  bevelThickness: 0.03,
+  bevelSize: 0.03,
+  bevelSegments: 1,
+  curveSegments: 1,
+})
+SLAB_GEOMETRY.center()
+SLAB_GEOMETRY.computeVertexNormals()
+
+const Z = Object.fromEntries(SECTIONS.map((s) => [s.id, s.z]))
+
+function Rune({ index, zoneZ, offset, side, kicker, lines }) {
+  const glowRef = useRef()
+  const seed = seeded(index * 3.7)
+  const x = side === 0 ? 0 : side * (3.4 + seeded(index * 5.1) * 1.4)
+  const z = zoneZ + offset
+  const rotY = side === 0 ? 0 : -side * (0.28 + seeded(index * 2.3) * 0.18)
+  const tilt = (seeded(index * 7.9) - 0.5) * 0.08
+  const phase = seed * Math.PI * 2
+
+  useFrame(({ clock }) => {
+    // o ref de um <Text> do drei/troika aponta pro mesh de texto — o material
+    // emissivo (setado via "material-emissiveIntensity" abaixo) fica em .material
+    if (glowRef.current?.material) {
+      const t = clock.getElapsedTime()
+      glowRef.current.material.emissiveIntensity = 0.45 + Math.sin(t * 0.9 + phase) * 0.22
+    }
+  })
+
+  return (
+    <group position={[x, -7.3, z]} rotation={[tilt, rotY, 0]}>
+      <mesh castShadow receiveShadow geometry={SLAB_GEOMETRY} scale={1.35}>
+        <meshStandardMaterial color="#1b1611" roughness={0.88} metalness={0.12} />
+      </mesh>
+      {kicker && (
+        <Text
+          font={FONT_MEDIUM}
+          fontSize={0.15}
+          color="#C9A227"
+          anchorX="center"
+          anchorY="middle"
+          position={[0, 0.78, 0.13]}
+          letterSpacing={0.08}
+        >
+          {kicker}
+        </Text>
+      )}
+      <Text
+        ref={glowRef}
+        font={FONT_BOLD}
+        fontSize={0.32}
+        maxWidth={2.7}
+        lineHeight={1.25}
+        color="#D4291C"
+        anchorX="center"
+        anchorY="middle"
+        textAlign="center"
+        position={[0, kicker ? 0.28 : 0.45, 0.13]}
+        material-emissive="#D4291C"
+        material-emissiveIntensity={0.5}
+      >
+        {lines[0]}
+      </Text>
+      <Text
+        font={FONT_BOLD}
+        fontSize={0.32}
+        maxWidth={2.7}
+        lineHeight={1.25}
+        color="#D4291C"
+        anchorX="center"
+        anchorY="middle"
+        textAlign="center"
+        position={[0, kicker ? -0.18 : -0.05, 0.13]}
+      >
+        {lines[1]}
+      </Text>
+    </group>
+  )
+}
+
+export default function RuneStones() {
+  const runes = useMemo(
+    () =>
+      RUNES.map((r, i) => ({
+        ...r,
+        key: i,
+        zoneZ: Z[r.zone] ?? 0,
+      })),
+    []
+  )
+
+  return (
+    <group>
+      {runes.map((r) => (
+        <Rune key={r.key} index={r.key} zoneZ={r.zoneZ} offset={r.offset} side={r.side} kicker={r.kicker} lines={r.lines} />
+      ))}
+    </group>
+  )
+}

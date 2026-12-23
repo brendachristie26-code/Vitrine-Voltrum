@@ -41,7 +41,7 @@ function App() {
           <Scene joystickRef={joystickRef} posRef={posRef} onEnterPortal={handleEnterPortal} />
         </SceneBoundary>
       </div>
-      <Overlay posRef={posRef} />
+      <Overlay />
       <ExploreUI joystickRef={joystickRef} />
     </div>
   )
