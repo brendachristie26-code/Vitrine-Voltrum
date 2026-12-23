@@ -1,9 +1,17 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Text } from '@react-three/drei'
 import { SECTIONS } from '../data/sections'
 import { RUNES } from '../data/runes'
+
+// Mobile não aguenta ~54 instâncias de <Text> (SDF, caro) + sombras simultâneas —
+// ficava pesadíssimo e derrubava o frame rate a ponto do personagem "não andar"
+// (o useFrame do controlador seguia rodando, só que a poucos FPS). Só a runa mais
+// próxima do avatar (dentro de VISIBLE_RANGE) realmente desenha texto; as demais
+// ficam só como pedra muda até o personagem chegar perto — nada é desmontado,
+// então não há re-carregamento ao entrar/sair do alcance.
+const VISIBLE_RANGE = 14
 
 // RuneStone: substitui os painéis de texto HTML flutuando sobre a cena (Overlay.jsx
 // antigo) por placas de pedra gravadas, espalhadas fisicamente pelo percurso —
@@ -47,7 +55,7 @@ SLAB_GEOMETRY.computeVertexNormals()
 
 const Z = Object.fromEntries(SECTIONS.map((s) => [s.id, s.z]))
 
-function Rune({ index, zoneZ, offset, side, kicker, lines }) {
+function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
   const glowRef = useRef()
   const seed = seeded(index * 3.7)
   const x = side === 0 ? 0 : side * (3.4 + seeded(index * 5.1) * 1.4)
@@ -55,11 +63,19 @@ function Rune({ index, zoneZ, offset, side, kicker, lines }) {
   const rotY = side === 0 ? 0 : -side * (0.28 + seeded(index * 2.3) * 0.18)
   const tilt = (seeded(index * 7.9) - 0.5) * 0.08
   const phase = seed * Math.PI * 2
+  const [near, setNear] = useState(false)
+  const wasNear = useRef(false)
 
   useFrame(({ clock }) => {
+    const avatarZ = posRef?.current?.z ?? 0
+    const isNear = Math.abs(avatarZ - z) < VISIBLE_RANGE
+    if (isNear !== wasNear.current) {
+      wasNear.current = isNear
+      setNear(isNear)
+    }
     // o ref de um <Text> do drei/troika aponta pro mesh de texto — o material
     // emissivo (setado via "material-emissiveIntensity" abaixo) fica em .material
-    if (glowRef.current?.material) {
+    if (isNear && glowRef.current?.material) {
       const t = clock.getElapsedTime()
       glowRef.current.material.emissiveIntensity = 0.45 + Math.sin(t * 0.9 + phase) * 0.22
     }
@@ -67,56 +83,65 @@ function Rune({ index, zoneZ, offset, side, kicker, lines }) {
 
   return (
     <group position={[x, -7.3, z]} rotation={[tilt, rotY, 0]}>
-      <mesh castShadow receiveShadow geometry={SLAB_GEOMETRY} scale={1.35}>
+      {/* sem castShadow/receiveShadow: sombra dinâmica em ~20 pedras é o item mais
+          caro do frame em mobile, e aqui não acrescenta leitura — a pedra já lê
+          por silhueta e luz emissiva própria */}
+      <mesh geometry={SLAB_GEOMETRY} scale={1.35}>
         <meshStandardMaterial color="#1b1611" roughness={0.88} metalness={0.12} />
       </mesh>
-      {kicker && (
-        <Text
-          font={FONT_MEDIUM}
-          fontSize={0.15}
-          color="#C9A227"
-          anchorX="center"
-          anchorY="middle"
-          position={[0, 0.78, 0.13]}
-          letterSpacing={0.08}
-        >
-          {kicker}
-        </Text>
+      {/* texto (SDF, caro) só existe enquanto o avatar está perto — reduz de ~54
+          pra poucas instâncias ativas por frame, sem desmontar/remontar a runa */}
+      {near && (
+        <>
+          {kicker && (
+            <Text
+              font={FONT_MEDIUM}
+              fontSize={0.15}
+              color="#C9A227"
+              anchorX="center"
+              anchorY="middle"
+              position={[0, 0.78, 0.13]}
+              letterSpacing={0.08}
+            >
+              {kicker}
+            </Text>
+          )}
+          <Text
+            ref={glowRef}
+            font={FONT_BOLD}
+            fontSize={0.32}
+            maxWidth={2.7}
+            lineHeight={1.25}
+            color="#D4291C"
+            anchorX="center"
+            anchorY="middle"
+            textAlign="center"
+            position={[0, kicker ? 0.28 : 0.45, 0.13]}
+            material-emissive="#D4291C"
+            material-emissiveIntensity={0.5}
+          >
+            {lines[0]}
+          </Text>
+          <Text
+            font={FONT_BOLD}
+            fontSize={0.32}
+            maxWidth={2.7}
+            lineHeight={1.25}
+            color="#D4291C"
+            anchorX="center"
+            anchorY="middle"
+            textAlign="center"
+            position={[0, kicker ? -0.18 : -0.05, 0.13]}
+          >
+            {lines[1]}
+          </Text>
+        </>
       )}
-      <Text
-        ref={glowRef}
-        font={FONT_BOLD}
-        fontSize={0.32}
-        maxWidth={2.7}
-        lineHeight={1.25}
-        color="#D4291C"
-        anchorX="center"
-        anchorY="middle"
-        textAlign="center"
-        position={[0, kicker ? 0.28 : 0.45, 0.13]}
-        material-emissive="#D4291C"
-        material-emissiveIntensity={0.5}
-      >
-        {lines[0]}
-      </Text>
-      <Text
-        font={FONT_BOLD}
-        fontSize={0.32}
-        maxWidth={2.7}
-        lineHeight={1.25}
-        color="#D4291C"
-        anchorX="center"
-        anchorY="middle"
-        textAlign="center"
-        position={[0, kicker ? -0.18 : -0.05, 0.13]}
-      >
-        {lines[1]}
-      </Text>
     </group>
   )
 }
 
-export default function RuneStones() {
+export default function RuneStones({ posRef }) {
   const runes = useMemo(
     () =>
       RUNES.map((r, i) => ({
@@ -130,7 +155,16 @@ export default function RuneStones() {
   return (
     <group>
       {runes.map((r) => (
-        <Rune key={r.key} index={r.key} zoneZ={r.zoneZ} offset={r.offset} side={r.side} kicker={r.kicker} lines={r.lines} />
+        <Rune
+          key={r.key}
+          index={r.key}
+          zoneZ={r.zoneZ}
+          offset={r.offset}
+          side={r.side}
+          kicker={r.kicker}
+          lines={r.lines}
+          posRef={posRef}
+        />
       ))}
     </group>
   )

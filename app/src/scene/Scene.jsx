@@ -11,6 +11,15 @@ import Portal from './Portal'
 import RuneStones from './RuneStone'
 import { TOTAL_DEPTH } from '../data/sections'
 
+// Detecção simples de mobile (tela estreita ou touch como entrada primária) —
+// usada só pra baixar custo de render (sombras, resolução, bloom), nunca pra
+// mudar comportamento/controles. Celular tem GPU/fillrate muito menor que
+// desktop; sem isso a cena (sombras + ~18 luzes + bloom) ficava pesada demais
+// pra rodar fluido, a ponto do personagem parecer "travado" por FPS baixíssimo.
+const IS_MOBILE =
+  typeof window !== 'undefined' &&
+  (window.innerWidth < 820 || window.matchMedia('(pointer: coarse)').matches)
+
 // Scene: a experiência é só o modo Explorar agora — o personagem anda livremente
 // pelo santuário desde o carregamento da página (sem scroll-trilho nem botão pra
 // "ativar" exploração). A copy institucional vive em RuneStones — placas de pedra
@@ -20,8 +29,9 @@ import { TOTAL_DEPTH } from '../data/sections'
 export default function Scene({ joystickRef, posRef, onEnterPortal }) {
   return (
     <Canvas
-      shadows
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      shadows={!IS_MOBILE}
+      dpr={IS_MOBILE ? [1, 1.5] : [1, 2]}
+      gl={{ antialias: !IS_MOBILE, powerPreference: 'high-performance' }}
       camera={{ fov: 48, near: 0.1, far: 220, position: [0, -5.2, 11.2] }}
       onCreated={({ scene }) => {
         scene.fog = new THREE.Fog('#0A0A0A', 16, 85)
@@ -37,12 +47,17 @@ export default function Scene({ joystickRef, posRef, onEnterPortal }) {
             Intensidade/alcance calibrados pra uma câmera que passa perto do chão o
             tempo todo (não mais só de longe, como no scroll antigo) — valores altos
             demais saturavam tudo numa mancha vermelha lisa sem relevo. */}
-        {Array.from({ length: Math.ceil(TOTAL_DEPTH / 16) + 1 }, (_, i) => (
-          <pointLight key={i} position={[0, -5, 2 - i * 16]} color="#D4291C" intensity={3.2} distance={20} decay={2.4} />
+        {/* Espaçamento maior (24 -> antes 16) reduz o total de luzes simultâneas
+            ativas no shader — GPUs móveis custam caro por luz dinâmica por frame,
+            e 24 pointLights ao mesmo tempo (antes desta mudança) era um gargalo
+            real de performance em celular, mesmo sem as runas. Alcance/intensidade
+            compensados pra manter a mesma leitura visual com menos luzes. */}
+        {Array.from({ length: Math.ceil(TOTAL_DEPTH / 24) + 1 }, (_, i) => (
+          <pointLight key={i} position={[0, -5, 2 - i * 24]} color="#D4291C" intensity={3.6} distance={24} decay={2.2} />
         ))}
         {/* luzes roxas intercaladas — reforçam a camada "corrompida" */}
-        {Array.from({ length: Math.ceil(TOTAL_DEPTH / 24) + 1 }, (_, i) => (
-          <pointLight key={'p' + i} position={[0, 3, -8 - i * 24]} color="#6B2A6E" intensity={2} distance={18} decay={2.4} />
+        {Array.from({ length: Math.ceil(TOTAL_DEPTH / 32) + 1 }, (_, i) => (
+          <pointLight key={'p' + i} position={[0, 3, -8 - i * 32]} color="#6B2A6E" intensity={2.3} distance={22} decay={2.2} />
         ))}
         {/* luz de contorno fria vindo de cima — separa as formas do fundo (rim light cinematográfico) */}
         <directionalLight position={[6, 14, -4]} intensity={0.85} color="#EDEAE3" />
@@ -60,7 +75,7 @@ export default function Scene({ joystickRef, posRef, onEnterPortal }) {
             mas aqui agravado pelo volume de textos simultâneos. Isolando aqui,
             o pior caso é só as runas "piscarem" ausentes por um instante. */}
         <Suspense fallback={null}>
-          <RuneStones />
+          <RuneStones posRef={posRef} />
         </Suspense>
         {/* Suspense próprio: o avatar (.glb de ~3.6MB) não pode derrubar a cena
             inteira pro fallback enquanto carrega — isso deixava a tela toda preta
