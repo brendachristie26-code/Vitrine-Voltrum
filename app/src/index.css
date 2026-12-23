@@ -12,23 +12,28 @@ html, body {
   color: #EDEAE3;
   font-family: 'Archivo', sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* Sem scroll-trilho: a experiência é 100% viewport fixo, o avatar anda, a página
+     nunca rola — overflow:hidden evita barra de rolagem fantasma/bounce no touch. */
+  overflow: hidden;
+  height: 100%;
 }
 
-#root { width: 100%; }
+#root { width: 100%; height: 100%; }
 
-.app-root { position: relative; width: 100%; }
+.app-root { position: relative; width: 100%; height: 100%; }
 
 .canvas-fixed {
   position: fixed;
   inset: 0;
   z-index: 1;
+  transition: opacity 0.5s ease, filter 0.5s ease;
 }
 .canvas-fixed canvas { display: block; outline: none; }
-
-.scroll-spacer {
-  position: relative;
-  z-index: 2;
+/* breve fade pro branco/dourado ao atravessar o portal, antes de navegar pra
+   trabalhos.html (ver App.jsx: handleEnterPortal) */
+.canvas-fixed.ov-portal-fade {
+  opacity: 0.15;
+  filter: brightness(2.4) saturate(0.4);
 }
 
 ::selection { background: #D4291C; color: #fff; }

@@ -1,8 +1,53 @@
+import { useEffect, useRef } from 'react'
 import './Overlay.css'
+import { SECTIONS } from '../data/sections'
 
-export default function Overlay() {
+// Overlay: antes os painéis de texto (.ov-block) ganhavam foco conforme o SCROLL da
+// página; agora não há scroll — o personagem anda livremente pelo santuário 3D, então
+// o painel em foco passa a ser decidido pela distância Z do avatar até cada zona
+// (SECTIONS). Mantém a mesma copy/CSS de antes, só troca o gatilho.
+export default function Overlay({ posRef }) {
+  const rootRef = useRef(null)
+
+  useEffect(() => {
+    if (!posRef) return
+    const root = rootRef.current
+    if (!root) return
+    const blocks = Array.from(root.querySelectorAll('.ov-block'))
+    const byZone = new Map(blocks.map((el) => [el.dataset.zone, el]))
+    const ACTIVE_RANGE = 22 // metade da "largura" em Z de uma zona antes de começar a esmaecer
+    let raf
+
+    function tick() {
+      const z = posRef.current.z
+      // acha a zona cujo z está mais perto da posição atual do avatar
+      let closestId = SECTIONS[0].id
+      let closestDist = Infinity
+      for (const s of SECTIONS) {
+        const d = Math.abs(z - s.z)
+        if (d < closestDist) {
+          closestDist = d
+          closestId = s.id
+        }
+      }
+      byZone.forEach((el, zoneId) => {
+        const section = SECTIONS.find((s) => s.id === zoneId)
+        const dist = section ? Math.abs(z - section.z) : Infinity
+        const isClosest = zoneId === closestId
+        const effectiveDist = isClosest ? dist : Math.max(dist, ACTIVE_RANGE)
+        const t = Math.min(1, Math.max(0, (effectiveDist - ACTIVE_RANGE * 0.4) / (ACTIVE_RANGE * 0.9)))
+        const opacity = 1 - t
+        el.style.opacity = opacity.toFixed(3)
+        el.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none'
+      })
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [posRef])
+
   return (
-    <div className="overlay">
+    <div className="overlay" ref={rootRef}>
       <nav className="ov-nav">
         <div className="ov-brand"><span className="ov-mark" />VOLTRUM</div>
         <div className="ov-nav-links">
@@ -31,9 +76,9 @@ export default function Overlay() {
         </h1>
         <p className="ov-lede">
           Sem equipe comercial, sem proposta de 40 slides. <strong>Christie</strong> projeta, programa e sobe o
-          sistema — role a página e atravesse o santuário onde cada sistema vive.
+          sistema — ande pelo santuário onde cada sistema vive.
         </p>
-        <div className="ov-scrolldown">↓ role para entrar — tem algo observando</div>
+        <div className="ov-scrolldown">WASD / setas para andar — tem algo observando</div>
       </section>
 
       <section className="ov-block ov-right" data-zone="prova">

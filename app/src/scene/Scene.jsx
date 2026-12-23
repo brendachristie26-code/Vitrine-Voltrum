@@ -6,16 +6,20 @@ import Sanctuary from './Sanctuary'
 import StatsField from './StatsField'
 import Guardian from './Guardian'
 import Atmosphere from './Atmosphere'
-import ScrollRig from './ScrollRig'
 import ExploreController from './ExploreController'
+import Portal from './Portal'
 import { TOTAL_DEPTH } from '../data/sections'
 
-export default function Scene({ progressRef, exploring, joystickRef }) {
+// Scene: a experiência é só o modo Explorar agora — o personagem anda livremente
+// pelo santuário desde o carregamento da página (sem scroll-trilho nem botão pra
+// "ativar" exploração). O HUD de texto (Overlay) reage à posição do avatar via
+// posRef; ao chegar na antecâmara final, App.jsx navega pra trabalhos.html.
+export default function Scene({ joystickRef, posRef, onEnterPortal }) {
   return (
     <Canvas
       shadows
       gl={{ antialias: true, powerPreference: 'high-performance' }}
-      camera={{ fov: 48, near: 0.1, far: 220, position: [0, 1.4, 4] }}
+      camera={{ fov: 48, near: 0.1, far: 220, position: [0, -5.2, 11.2] }}
       onCreated={({ scene }) => {
         scene.fog = new THREE.Fog('#0A0A0A', 16, 85)
         scene.background = new THREE.Color('#0A0A0A')
@@ -27,10 +31,9 @@ export default function Scene({ progressRef, exploring, joystickRef }) {
         {/* luz principal vermelha vinda de baixo-frente — assinatura visual, não neon disperso.
             Espaçada ao longo de toda a profundidade — ritmo repetido e controlado,
             nunca um "corredor" uniformemente aceso.
-            Intensidade/alcance reduzidos (eram 7/32): vistos de longe pelo ScrollRig
-            ficavam dramáticos, mas no modo Explorar a câmera passa perto do chão/das
-            luzes e tudo saturava numa mancha vermelha lisa sem relevo — bug visto ao
-            vivo pela Christie (vídeo: cena inteira vermelha, sem leitura de forma). */}
+            Intensidade/alcance calibrados pra uma câmera que passa perto do chão o
+            tempo todo (não mais só de longe, como no scroll antigo) — valores altos
+            demais saturavam tudo numa mancha vermelha lisa sem relevo. */}
         {Array.from({ length: Math.ceil(TOTAL_DEPTH / 16) + 1 }, (_, i) => (
           <pointLight key={i} position={[0, -5, 2 - i * 16]} color="#D4291C" intensity={3.2} distance={20} decay={2.4} />
         ))}
@@ -45,18 +48,15 @@ export default function Scene({ progressRef, exploring, joystickRef }) {
         <Atmosphere />
         <StatsField />
         <Guardian />
+        <Portal />
         {/* Suspense próprio: o avatar (.glb de ~3.6MB) não pode derrubar a cena
             inteira pro fallback enquanto carrega — isso deixava a tela toda preta
             (sem ruínas, sem luzes aparentes) até o modelo terminar de baixar. Com
             um Suspense isolado aqui, só o avatar "pisca" ausente por um instante;
             Sanctuary/Atmosphere/Guardian/luzes acima seguem renderizando normal. */}
-        {exploring ? (
-          <Suspense fallback={null}>
-            <ExploreController joystickRef={joystickRef} />
-          </Suspense>
-        ) : (
-          <ScrollRig progressRef={progressRef} />
-        )}
+        <Suspense fallback={null}>
+          <ExploreController joystickRef={joystickRef} posRef={posRef} onEnterPortal={onEnterPortal} />
+        </Suspense>
 
         <EffectComposer multisampling={0}>
           <Bloom luminanceThreshold={0.32} luminanceSmoothing={0.85} intensity={0.55} height={300} mipmapBlur />

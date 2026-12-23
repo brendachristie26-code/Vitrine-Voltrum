@@ -79,18 +79,25 @@
 .ov-btn:hover { background: #FF4631; transform: translateY(-1px); }
 .ov-btn-lg { padding: 16px 30px; font-size: 1rem; margin-top: 20px; }
 
+/* Antes cada .ov-block ocupava 100vh e empilhava verticalmente — o scroll ia
+   revelando um atrás do outro. Agora não há scroll: o painel em foco (decidido pela
+   posição do avatar, ver Overlay.jsx) fica fixo sobre a cena 3D, e os outros ficam
+   transparentes/sem clique no mesmo lugar — um HUD que troca de conteúdo, não uma
+   lista que rola. */
 .ov-block {
-  min-height: 100vh;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0 7vw;
+  justify-content: flex-end;
+  padding: 0 7vw 64px;
   max-width: 720px;
-  will-change: opacity, transform;
+  transition: opacity 0.5s ease;
+  will-change: opacity;
 }
 .ov-left { align-items: flex-start; text-align: left; margin-right: auto; }
 .ov-right { align-items: flex-start; text-align: left; margin-left: auto; }
-.ov-center { align-items: center; text-align: center; margin: 0 auto; }
+.ov-center { align-items: center; text-align: center; margin: 0 auto; left: 0; right: 0; }
 
 .ov-eyebrow, .ov-kicker {
   font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #D4291C;

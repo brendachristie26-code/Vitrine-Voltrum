@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react'
 import './ExploreUI.css'
 
-// ExploreUI: botão de entrar/sair do modo Explorar + joystick virtual (visível
-// sempre, útil tanto em touch quanto para quem preferir arrastar com o mouse).
+// ExploreUI: joystick virtual (touch e mouse) pra andar pelo santuário. Não há mais
+// toggle de entrar/sair — andar é a própria experiência da home (ver App.jsx) — só o
+// controle de movimento permanece.
 // joystickRef é lido diretamente por ExploreController a cada frame — não passa por
 // state do React para não re-renderizar a 60fps. O visual do stick usa a ref do DOM
 // diretamente pelo mesmo motivo.
-export default function ExploreUI({ exploring, onToggle, joystickRef }) {
+export default function ExploreUI({ joystickRef }) {
   const [active, setActive] = useState(false)
   const baseRef = useRef(null)
   const stickRef = useRef(null)
@@ -46,34 +47,19 @@ export default function ExploreUI({ exploring, onToggle, joystickRef }) {
     if (stickRef.current) stickRef.current.style.transform = 'translate(0, 0)'
   }
 
-  if (!exploring) {
-    return (
-      <button className="explore-toggle" onClick={onToggle} type="button">
-        <span className="explore-toggle-dot" />
-        Explorar o santuário
-      </button>
-    )
-  }
-
   return (
-    <>
-      <button className="explore-exit" onClick={onToggle} type="button">
-        ✕ sair da exploração
-      </button>
-      <div
-        className="explore-joystick"
-        ref={baseRef}
-        onMouseDown={startDrag}
-        onMouseMove={onMove}
-        onMouseUp={endDrag}
-        onMouseLeave={endDrag}
-        onTouchStart={startDrag}
-        onTouchMove={onMove}
-        onTouchEnd={endDrag}
-      >
-        <div className="explore-joystick-stick" ref={stickRef} />
-      </div>
-      <div className="explore-hint">WASD / setas para andar — ou arraste o círculo</div>
-    </>
+    <div
+      className="explore-joystick"
+      ref={baseRef}
+      onMouseDown={startDrag}
+      onMouseMove={onMove}
+      onMouseUp={endDrag}
+      onMouseLeave={endDrag}
+      onTouchStart={startDrag}
+      onTouchMove={onMove}
+      onTouchEnd={endDrag}
+    >
+      <div className="explore-joystick-stick" ref={stickRef} />
+    </div>
   )
 }
