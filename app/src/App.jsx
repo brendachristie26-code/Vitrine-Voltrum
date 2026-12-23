@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import Scene from './scene/Scene'
+import SceneBoundary, { hasWebGL } from './scene/SceneBoundary'
 import Overlay from './components/Overlay'
 import { SECTIONS } from './data/sections'
 
@@ -9,7 +10,10 @@ const SCROLL_HEIGHT_VH = SECTIONS.length * 140
 
 function App() {
   const progressRef = useRef(0)
-  const scrollerRef = useRef(null)
+  const [webglOk] = useState(() => {
+    if (typeof window === 'undefined') return false
+    return hasWebGL()
+  })
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -30,9 +34,13 @@ function App() {
 
   return (
     <div className="app-root">
-      <div className="canvas-fixed">
-        <Scene progressRef={progressRef} />
-      </div>
+      {webglOk && (
+        <div className="canvas-fixed">
+          <SceneBoundary>
+            <Scene progressRef={progressRef} />
+          </SceneBoundary>
+        </div>
+      )}
       <div className="scroll-spacer" style={{ height: `${SCROLL_HEIGHT_VH}vh` }}>
         <Overlay />
       </div>
