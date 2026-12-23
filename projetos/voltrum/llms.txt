@@ -1,0 +1,15 @@
+# VOLTRUM
+
+> Plataforma brasileira de autogestão pessoal que integra saúde, finanças e produtividade em uma única experiência, com foco em clareza, privacidade (LGPD) e uso ético de IA.
+
+VOLTRUM ajuda o usuário a registrar hábitos de saúde, controlar finanças pessoais, organizar tarefas e refletir sobre seu dia. Os dados são do usuário — exportáveis, corrigíveis e removíveis a qualquer momento. A IA atua como ferramenta de reflexão (Coach VOLTRUM) e nunca substitui orientação profissional médica, financeira ou psicológica.
+
+## Pages
+
+- [Home](/): Visão geral da plataforma, benefícios e planos.
+- [Instalar app](/install): Como instalar o VOLTRUM como PWA no celular ou desktop.
+
+## Legal
+
+- [Política de Privacidade](/privacy): Como o VOLTRUM coleta, usa e protege dados pessoais (LGPD).
+- [Termos de Uso](/terms): Condições de uso, natureza do serviço, assinaturas e responsabilidades.

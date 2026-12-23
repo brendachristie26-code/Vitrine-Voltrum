@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SimuladorPRO - Simulador de Amortização</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/recharts/2.12.7/Recharts.js" crossorigin></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0a1628; font-family: 'DM Sans', sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const { useState, useMemo } = React;
+const { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area } = Recharts;
+
+
+// ── Bank data (Banco Central jan/2026) ──────────────────────────────────────
+const BANKS = {
+  imobiliario: [
+    { name: "Caixa",         am: 0.0093, aa: 0.1171 },
+    { name: "Itaú",          am: 0.0098, aa: 0.1240 },
+    { name: "Bradesco",      am: 0.0100, aa: 0.1262 },
+    { name: "Santander",     am: 0.0104, aa: 0.1322 },
+    { name: "Banco do Brasil",am: 0.0120, aa: 0.1540 },
+  ],
+  veicular: [
+    { name: "Santander",      am: 0.0158, aa: 0.2063 },
+    { name: "Bradesco",       am: 0.0170, aa: 0.2240 },
+    { name: "Banco do Brasil",am: 0.0194, aa: 0.2587 },
+    { name: "Caixa",          am: 0.0199, aa: 0.2671 },
+    { name: "Itaú",           am: 0.0210, aa: 0.2828 },
+  ],
+  pessoal: [
+    { name: "Santander",      am: 0.0264, aa: 0.3672 },
+    { name: "Caixa",          am: 0.0305, aa: 0.4341 },
+    { name: "Banco do Brasil",am: 0.0442, aa: 0.6806 },
+    { name: "Itaú",           am: 0.0462, aa: 0.7197 },
+    { name: "Bradesco",       am: 0.0644, aa: 1.1135 },
+  ],
+  consignadoInss: [
+    { name: "Itaú",           am: 0.0182, aa: 0.2418 },
+    { name: "Banco do Brasil",am: 0.0184, aa: 0.2445 },
+    { name: "Caixa",          am: 0.0184, aa: 0.2445 },
+    { name: "Bradesco",       am: 0.0185, aa: 0.2466 },
+    { name: "Santander",      am: 0.0186, aa: 0.2482 },
+  ],
+};
+
+// ── Math helpers ─────────────────────────────────────────────────────────────
+const toMonthly = (rate, type) =>
+  type === "aa" ? Math.pow(1 + rate / 100, 1 / 12) - 1 : rate / 100;
+
+function calcSAC(principal, mr, months) {
+  const amort = principal / months;
+  let saldo = principal, totalJuros = 0;
+  const rows = [];
+  for (let i = 1; i <= months; i++) {
+    const juros = saldo * mr;
+    saldo = Math.max(0, saldo - amort);
+    totalJuros += juros;
+    rows.push({ mes: i, parcela: amort + juros, amort, juros, saldo });
+  }
+  return { rows, totalJuros, totalPago: principal + totalJuros };
+}
+
+function calcPrice(principal, mr, months) {
+  const parcela =
+    principal * (mr * Math.pow(1 + mr, months)) / (Math.pow(1 + mr, months) - 1);
+  let saldo = principal, totalJuros = 0;
+  const rows = [];
+  for (let i = 1; i <= months; i++) {
+    const juros = saldo * mr;
+    const amort = parcela - juros;
+    saldo = Math.max(0, saldo - amort);
+    totalJuros += juros;
+    rows.push({ mes: i, parcela, amort, juros, saldo });
+  }
+  return { rows, totalJuros, totalPago: principal + totalJuros };
+}
+
+const fmt  = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const fmtP = v => `${(v * 100).toFixed(2)}%`;
+
+// ── Sub-components ────────────────────────────────────────────────────────────
+function Label({ children }) {
+  return (
+    <div style={{ fontSize: 11, color: "#5a7a9a", fontWeight: 700, marginBottom: 6,
+      marginTop: 16, textTransform: "uppercase", letterSpacing: 0.8 }}>
+      {children}
+    </div>
+  );
+}
+
+function Input({ prefix, suffix, style, ...props }) {
+  return (
+    <div style={{ position: "relative", ...style }}>
+      {prefix && (
+        <span style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)",
+          color: "#5a7a9a", fontSize: 13, pointerEvents: "none" }}>{prefix}</span>
+      )}
+      <input {...props} style={{
+        width: "100%", background: "#060a10", border: "1px solid #1e2d40",
+        borderRadius: 8, padding: `10px ${suffix ? 48 : 12}px 10px ${prefix ? 36 : 12}px`,
+        color: "#e8eaf0", fontSize: 14, fontFamily: "'JetBrains Mono', monospace",
+        transition: "border-color .2s, box-shadow .2s",
+      }} />
+      {suffix && (
+        <span style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
+          color: "#5a7a9a", fontSize: 12, pointerEvents: "none" }}>{suffix}</span>
+      )}
+    </div>
+  );
+}
+
+function Sel({ children, fullWidth, ...props }) {
+  return (
+    <select {...props} style={{
+      width: fullWidth ? "100%" : "auto", background: "#060a10",
+      border: "1px solid #1e2d40", borderRadius: 8, padding: "10px 12px",
+      color: "#e8eaf0", fontSize: 13, fontFamily: "'DM Sans', sans-serif",
+      cursor: "pointer",
+    }}>{children}</select>
+  );
+}
+
+function ToggleBtn({ active, onClick, children }) {
+  return (
+    <button onClick={onClick} style={{
+      flex: 1, padding: "10px", borderRadius: 8, border: "1px solid",
+      borderColor: active ? "#00d4aa" : "#1e2d40",
+      background: active ? "rgba(0,212,170,0.12)" : "transparent",
+      color: active ? "#00d4aa" : "#5a7a9a",
+      cursor: "pointer", fontSize: 13, fontWeight: 700,
+      fontFamily: "'DM Sans', sans-serif", transition: "all .2s",
+    }}>{children}</button>
+  );
+}
+
+function Stat({ label, value, color }) {
+  return (
+    <div>
+      <div style={{ fontSize: 11, color: "#5a7a9a" }}>{label}</div>
+      <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 13, fontWeight: 600,
+        color: color || "#e8eaf0", marginTop: 2 }}>{value}</div>
+    </div>
+  );
+}
+
+function SummaryCard({ title, data, color }) {
+  return (
+    <div style={{ background: "#0d1117", border: `1px solid ${color}44`,
+      borderRadius: 16, padding: 20 }}>
+      <div style={{ fontSize: 11, fontWeight: 700, color, marginBottom: 14,
+        textTransform: "uppercase", letterSpacing: 1 }}>{title}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <Stat label="1ª Parcela"      value={fmt(data.rows[0]?.parcela)} />
+        <Stat label="Última Parcela"  value={fmt(data.rows[data.rows.length - 1]?.parcela)} />
+        <Stat label="Total de Juros"  value={fmt(data.totalJuros)} color="#ff6b6b" />
+        <Stat label="Total Pago"      value={fmt(data.totalPago)}  color={color} />
+      </div>
+    </div>
+  );
+}
+
+function Th({ children, color }) {
+  return (
+    <th style={{ padding: "8px 12px", textAlign: "right",
+      color: color || "#5a7a9a", fontWeight: 700, fontSize: 10,
+      textTransform: "uppercase", letterSpacing: 0.5, whiteSpace: "nowrap" }}>
+      {children}
+    </th>
+  );
+}
+function Td({ children, num, color, center }) {
+  return (
+    <td style={{ padding: "8px 12px", textAlign: center ? "center" : "right",
+      fontFamily: num ? "'JetBrains Mono', monospace" : "inherit",
+      fontSize: 12, color: color || "#c8d0e0" }}>
+      {children}
+    </td>
+  );
+}
+
+const tooltipStyle = { background: "#0d1117", border: "1px solid #1e2d40",
+  borderRadius: 8, fontSize: 12, fontFamily: "'JetBrains Mono', monospace" };
+
+// ── Panels ────────────────────────────────────────────────────────────────────
+
+function PanelSimulador() {
+  const [valor,    setValor]    = useState(300000);
+  const [taxa,     setTaxa]     = useState(12);
+  const [taxaTipo, setTaxaTipo] = useState("aa");
+  const [parcelas, setParcelas] = useState(120);
+  const [result,   setResult]   = useState(null);
+
+  const handleSimular = () => {
+    const mr = toMonthly(taxa, taxaTipo);
+    setResult({ sac: calcSAC(valor, mr, parcelas), price: calcPrice(valor, mr, parcelas) });
+  };
+
+  const step = result ? Math.max(1, Math.floor(result.sac.rows.length / 50)) : 1;
+  const chartData = result
+    ? result.sac.rows
+        .filter((_, i) => i % step === 0 || i === result.sac.rows.length - 1)
+        .map(r => ({
+          mes: r.mes,
+          "SAC Parcela":  r.parcela,
+          "Price Parcela": result.price.rows[r.mes - 1]?.parcela,
+          "SAC Saldo":    r.saldo,
+          "Price Saldo":  result.price.rows[r.mes - 1]?.saldo,
+        }))
+    : [];
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: 24, alignItems: "start" }}>
+      {/* form */}
+      <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 16, padding: 22 }}>
+        <SectionTitle>Parâmetros</SectionTitle>
+        <Label>Valor do Financiamento</Label>
+        <Input prefix="R$" type="number" value={valor} onChange={e => setValor(+e.target.value)} />
+        <Label>Taxa de Juros</Label>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Input type="number" step="0.01" value={taxa} onChange={e => setTaxa(+e.target.value)} suffix="%" style={{ flex: 1 }} />
+          <Sel value={taxaTipo} onChange={e => setTaxaTipo(e.target.value)}>
+            <option value="aa">a.a</option>
+            <option value="am">a.m</option>
+          </Sel>
+        </div>
+        <Label>Parcelas</Label>
+        <Input type="number" value={parcelas} onChange={e => setParcelas(+e.target.value)} suffix="meses" />
+        <div style={{ fontSize: 11, color: "#5a7a9a", marginTop: 6 }}>≈ {(parcelas/12).toFixed(1)} anos</div>
+        <PrimaryBtn onClick={handleSimular} style={{ marginTop: 20 }}>SIMULAR</PrimaryBtn>
+      </div>
+
+      {/* results */}
+      <div>
+        {!result ? (
+          <EmptyState icon="📈" text="Preencha os parâmetros e clique em Simular" />
+        ) : (
+          <div style={{ animation: "fadeIn .4s ease" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
+              <SummaryCard title="Tabela SAC"   data={result.sac}   color="#00d4aa" />
+              <SummaryCard title="Tabela Price" data={result.price} color="#4d9fff" />
+            </div>
+
+            <DiffBanner
+              label="💡 SAC economiza em relação à Price"
+              value={fmt(result.price.totalJuros - result.sac.totalJuros)}
+            />
+
+            <ChartCard title="Evolução das Parcelas" mb={16}>
+              <ResponsiveContainer width="100%" height={200}>
+                <LineChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e2d40" />
+                  <XAxis dataKey="mes" tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+                  <YAxis tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+                  <Tooltip formatter={v => fmt(v)} labelFormatter={l => `Mês ${l}`} contentStyle={tooltipStyle} />
+                  <Legend />
+                  <Line type="monotone" dataKey="SAC Parcela"   stroke="#00d4aa" dot={false} strokeWidth={2} />
+                  <Line type="monotone" dataKey="Price Parcela" stroke="#4d9fff" dot={false} strokeWidth={2} />
+                </LineChart>
+              </ResponsiveContainer>
+            </ChartCard>
+
+            <ChartCard title="Saldo Devedor ao Longo do Tempo">
+              <ResponsiveContainer width="100%" height={200}>
+                <AreaChart data={chartData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#1e2d40" />
+                  <XAxis dataKey="mes" tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+                  <YAxis tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+                  <Tooltip formatter={v => fmt(v)} labelFormatter={l => `Mês ${l}`} contentStyle={tooltipStyle} />
+                  <Legend />
+                  <Area type="monotone" dataKey="SAC Saldo"   stroke="#00d4aa" fill="rgba(0,212,170,.07)"  strokeWidth={2} />
+                  <Area type="monotone" dataKey="Price Saldo" stroke="#4d9fff" fill="rgba(77,159,255,.07)" strokeWidth={2} />
+                </AreaChart>
+              </ResponsiveContainer>
+            </ChartCard>
+
+            {/* table */}
+            <div style={{ marginTop: 20, background: "#0d1117", border: "1px solid #1e2d40",
+              borderRadius: 16, padding: 20, overflowX: "auto" }}>
+              <div style={{ fontSize: 12, fontWeight: 600, color: "#8aabb5", marginBottom: 14 }}>
+                Tabela de Amortização — primeiros 24 meses
+              </div>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
+                <thead>
+                  <tr style={{ borderBottom: "1px solid #1e2d40" }}>
+                    <Th>Mês</Th>
+                    <Th color="#00d4aa">SAC Parcela</Th><Th color="#00d4aa">Juros</Th><Th color="#00d4aa">Saldo</Th>
+                    <Th color="#4d9fff">Price Parcela</Th><Th color="#4d9fff">Juros</Th><Th color="#4d9fff">Saldo</Th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.sac.rows.slice(0, 24).map((r, i) => {
+                    const p = result.price.rows[i];
+                    return (
+                      <tr key={i} style={{ background: i % 2 === 1 ? "rgba(255,255,255,.018)" : "transparent" }}>
+                        <Td center>{r.mes}</Td>
+                        <Td num color="#00d4aa">{fmt(r.parcela)}</Td>
+                        <Td num>{fmt(r.juros)}</Td>
+                        <Td num>{fmt(r.saldo)}</Td>
+                        <Td num color="#4d9fff">{fmt(p.parcela)}</Td>
+                        <Td num>{fmt(p.juros)}</Td>
+                        <Td num>{fmt(p.saldo)}</Td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function PanelComparador() {
+  const [cmpValor,   setCmpValor]   = useState(300000);
+  const [cmpParc,    setCmpParc]    = useState(120);
+  const [cmpTipo,    setCmpTipo]    = useState("imobiliario");
+  const [cmpTabela,  setCmpTabela]  = useState("SAC");
+
+  const results = useMemo(() => {
+    const banks = BANKS[cmpTipo] || [];
+    return banks
+      .map(b => {
+        const r = cmpTabela === "SAC"
+          ? calcSAC(cmpValor, b.am, cmpParc)
+          : calcPrice(cmpValor, b.am, cmpParc);
+        return { ...b, ...r, primeiraParcela: r.rows[0]?.parcela };
+      })
+      .sort((a, b) => a.totalPago - b.totalPago);
+  }, [cmpValor, cmpParc, cmpTipo, cmpTabela]);
+
+  const best = results[0];
+  const worst = results[results.length - 1];
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: 24, alignItems: "start" }}>
+      <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 16, padding: 22 }}>
+        <SectionTitle>Parâmetros</SectionTitle>
+        <Label>Valor</Label>
+        <Input prefix="R$" type="number" value={cmpValor} onChange={e => setCmpValor(+e.target.value)} />
+        <Label>Parcelas</Label>
+        <Input type="number" value={cmpParc} onChange={e => setCmpParc(+e.target.value)} suffix="meses" />
+        <Label>Tipo de Crédito</Label>
+        <Sel value={cmpTipo} onChange={e => setCmpTipo(e.target.value)} fullWidth>
+          <option value="imobiliario">Financiamento Imobiliário</option>
+          <option value="veicular">Financiamento Veicular</option>
+          <option value="pessoal">Empréstimo Pessoal</option>
+          <option value="consignadoInss">Consignado INSS</option>
+        </Sel>
+        <Label>Tabela de Amortização</Label>
+        <div style={{ display: "flex", gap: 8 }}>
+          <ToggleBtn active={cmpTabela === "SAC"}   onClick={() => setCmpTabela("SAC")}>SAC</ToggleBtn>
+          <ToggleBtn active={cmpTabela === "Price"} onClick={() => setCmpTabela("Price")}>Price</ToggleBtn>
+        </div>
+
+        {best && (
+          <div style={{ marginTop: 20, background: "rgba(0,212,170,.07)", border: "1px solid rgba(0,212,170,.25)",
+            borderRadius: 10, padding: 14 }}>
+            <div style={{ fontSize: 11, color: "#00d4aa", fontWeight: 700, marginBottom: 6 }}>✅ MELHOR OPÇÃO</div>
+            <div style={{ fontWeight: 700, fontSize: 15 }}>{best.name}</div>
+            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: "#00d4aa", marginTop: 4 }}>
+              {fmt(best.totalPago)} total
+            </div>
+            <div style={{ fontSize: 11, color: "#5a7a9a", marginTop: 4 }}>
+              Economize {fmt(worst.totalPago - best.totalPago)} vs pior opção
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div>
+        <ChartCard title="Total Pago por Banco" mb={20}>
+          <ResponsiveContainer width="100%" height={220}>
+            <BarChart data={results} layout="vertical" margin={{ right: 120 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#1e2d40" horizontal={false} />
+              <XAxis type="number" tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+              <YAxis type="category" dataKey="name" tick={{ fill: "#e8eaf0", fontSize: 12 }} width={95} />
+              <Tooltip formatter={v => fmt(v)} contentStyle={tooltipStyle} />
+              <Bar dataKey="totalPago" fill="#4d9fff" radius={[0, 6, 6, 0]}
+                label={{ position: "right", formatter: v => fmt(v), fill: "#8aabb5", fontSize: 11 }} />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 16, padding: 20 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: "#8aabb5", marginBottom: 16 }}>
+            Ranking — Do mais barato ao mais caro
+          </div>
+          {results.map((b, i) => (
+            <div key={b.name} style={{
+              display: "grid", gridTemplateColumns: "32px 1fr auto auto auto",
+              gap: 16, padding: "14px 12px", borderRadius: 10, alignItems: "center",
+              borderBottom: i < results.length - 1 ? "1px solid #1e2d40" : "none",
+              transition: "background .15s",
+            }}
+              onMouseEnter={e => e.currentTarget.style.background = "rgba(0,212,170,.04)"}
+              onMouseLeave={e => e.currentTarget.style.background = "transparent"}
+            >
+              <div style={{
+                width: 28, height: 28, borderRadius: "50%",
+                background: i === 0 ? "linear-gradient(135deg,#00d4aa,#00a07a)" : "#1a2840",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: 12, fontWeight: 700, color: i === 0 ? "#000" : "#5a7a9a",
+              }}>{i + 1}</div>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: 14 }}>{b.name}</div>
+                <div style={{ fontSize: 11, color: "#5a7a9a", fontFamily: "'JetBrains Mono',monospace" }}>
+                  {fmtP(b.am)} a.m · {fmtP(b.aa)} a.a
+                </div>
+              </div>
+              <div style={{ textAlign: "center" }}>
+                <div style={{ fontSize: 10, color: "#5a7a9a" }}>1ª Parcela</div>
+                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13 }}>{fmt(b.primeiraParcela)}</div>
+              </div>
+              <div style={{ textAlign: "center" }}>
+                <div style={{ fontSize: 10, color: "#5a7a9a" }}>Juros Total</div>
+                <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 13, color: "#ff6b6b" }}>{fmt(b.totalJuros)}</div>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div style={{ fontSize: 10, color: "#5a7a9a" }}>Total Pago</div>
+                <div style={{
+                  fontFamily: "'JetBrains Mono',monospace", fontSize: 15, fontWeight: 700,
+                  color: i === 0 ? "#00d4aa" : "#e8eaf0",
+                }}>{fmt(b.totalPago)}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PanelAntecipacao() {
+  const [antValor,    setAntValor]    = useState(300000);
+  const [antTaxa,     setAntTaxa]     = useState(12);
+  const [antParcelas, setAntParcelas] = useState(120);
+  const [antTabela,   setAntTabela]   = useState("SAC");
+  const [antExtra,    setAntExtra]    = useState(500);
+  const [antMes,      setAntMes]      = useState(1);
+
+  const res = useMemo(() => {
+    const mr = toMonthly(antTaxa, "aa");
+    const base = antTabela === "SAC"
+      ? calcSAC(antValor, mr, antParcelas)
+      : calcPrice(antValor, mr, antParcelas);
+
+    let saldo = antValor, totalJuros = 0, mesesAnt = 0;
+    const rowsAnt = [];
+    const parcelaFixa = base.rows[0]?.parcela || 0;
+
+    for (let i = 1; i <= antParcelas && saldo > 0.01; i++) {
+      const juros = saldo * mr;
+      let amort = antTabela === "SAC" ? antValor / antParcelas : parcelaFixa - juros;
+      if (i >= antMes) amort += antExtra;
+      amort = Math.min(amort, saldo);
+      totalJuros += juros;
+      saldo = Math.max(0, saldo - amort);
+      mesesAnt = i;
+      rowsAnt.push({
+        mes: i,
+        "Com amortização extra": saldo,
+        "Sem amortização extra": base.rows[i - 1]?.saldo ?? 0,
+      });
+      if (saldo <= 0.01) break;
+    }
+
+    const economia = base.totalJuros - totalJuros;
+    const mesesEcon = antParcelas - mesesAnt;
+    const custoExtra = antExtra * Math.max(0, mesesAnt - antMes + 1);
+
+    return { base, totalJuros, mesesAnt, rowsAnt, economia, mesesEcon, custoExtra };
+  }, [antValor, antTaxa, antParcelas, antTabela, antExtra, antMes]);
+
+  const step = Math.max(1, Math.floor(res.rowsAnt.length / 60));
+  const chartData = res.rowsAnt.filter((_, i) => i % step === 0);
+
+  const roi = res.custoExtra > 0 ? (res.economia / res.custoExtra * 100).toFixed(1) : "∞";
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: 24, alignItems: "start" }}>
+      <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 16, padding: 22 }}>
+        <SectionTitle>Financiamento Base</SectionTitle>
+        <Label>Valor</Label>
+        <Input prefix="R$" type="number" value={antValor} onChange={e => setAntValor(+e.target.value)} />
+        <Label>Taxa de Juros (a.a)</Label>
+        <Input type="number" step="0.01" value={antTaxa} onChange={e => setAntTaxa(+e.target.value)} suffix="%" />
+        <Label>Parcelas</Label>
+        <Input type="number" value={antParcelas} onChange={e => setAntParcelas(+e.target.value)} suffix="meses" />
+        <Label>Tabela</Label>
+        <div style={{ display: "flex", gap: 8 }}>
+          <ToggleBtn active={antTabela === "SAC"}   onClick={() => setAntTabela("SAC")}>SAC</ToggleBtn>
+          <ToggleBtn active={antTabela === "Price"} onClick={() => setAntTabela("Price")}>Price</ToggleBtn>
+        </div>
+
+        <div style={{ height: 1, background: "#1e2d40", margin: "20px 0" }} />
+        <div style={{ fontSize: 12, fontWeight: 700, color: "#ffa040", marginBottom: 4 }}>⚡ Amortização Extra</div>
+
+        <Label>Valor extra / mês</Label>
+        <Input prefix="R$" type="number" value={antExtra} onChange={e => setAntExtra(+e.target.value)} />
+        <Label>A partir do mês</Label>
+        <Input type="number" value={antMes} min={1} max={antParcelas}
+          onChange={e => setAntMes(Math.min(antParcelas, Math.max(1, +e.target.value)))} />
+      </div>
+
+      <div>
+        {/* KPI cards */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 14, marginBottom: 22 }}>
+          {[
+            { label: "Juros sem extra",   value: fmt(res.base.totalJuros), color: "#ff6b6b", sub: `${antParcelas} meses` },
+            { label: "Juros com extra",   value: fmt(res.totalJuros),      color: "#00d4aa", sub: `${res.mesesAnt} meses` },
+            { label: "💰 Economia",       value: fmt(res.economia),        color: "#00d4aa", highlight: true },
+            { label: "⏱ Meses antecipados", value: `${res.mesesEcon} meses`, color: "#ffa040", sub: `ROI: ${roi}%` },
+          ].map((k, i) => (
+            <div key={i} style={{
+              background: k.highlight ? "linear-gradient(135deg,rgba(0,212,170,.12),rgba(0,212,170,.04))" : "#0d1117",
+              border: `1px solid ${k.highlight ? "rgba(0,212,170,.35)" : "#1e2d40"}`,
+              borderRadius: 14, padding: 16, textAlign: "center",
+            }}>
+              <div style={{ fontSize: 10, color: "#5a7a9a", marginBottom: 6 }}>{k.label}</div>
+              <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 15, fontWeight: 700, color: k.color }}>
+                {k.value}
+              </div>
+              {k.sub && <div style={{ fontSize: 10, color: "#5a7a9a", marginTop: 4 }}>{k.sub}</div>}
+            </div>
+          ))}
+        </div>
+
+        <ChartCard title="Evolução do Saldo Devedor" mb={16}>
+          <ResponsiveContainer width="100%" height={260}>
+            <AreaChart data={chartData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#1e2d40" />
+              <XAxis dataKey="mes" tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+              <YAxis tickFormatter={v => `R$${(v/1000).toFixed(0)}k`} tick={{ fill: "#5a7a9a", fontSize: 11 }} />
+              <Tooltip formatter={v => fmt(v)} labelFormatter={l => `Mês ${l}`} contentStyle={tooltipStyle} />
+              <Legend />
+              <Area type="monotone" dataKey="Sem amortização extra" stroke="#ff6b6b" fill="rgba(255,107,107,.07)" strokeWidth={2} />
+              <Area type="monotone" dataKey="Com amortização extra" stroke="#00d4aa" fill="rgba(0,212,170,.10)" strokeWidth={2.5} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </ChartCard>
+
+        <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 12,
+          padding: 16, fontSize: 13, color: "#8aabb5", lineHeight: 1.7 }}>
+          <strong style={{ color: "#ffa040" }}>Resumo:</strong>{" "}
+          Pagando <strong style={{ color: "#fff" }}>{fmt(antExtra)}</strong> a mais a partir do mês{" "}
+          <strong style={{ color: "#fff" }}>{antMes}</strong>, você quita o financiamento{" "}
+          <strong style={{ color: "#00d4aa" }}>{res.mesesEcon} meses antes</strong> e economiza{" "}
+          <strong style={{ color: "#00d4aa" }}>{fmt(res.economia)}</strong> em juros.{" "}
+          Custo extra total investido:{" "}
+          <strong style={{ color: "#fff" }}>{fmt(res.custoExtra)}</strong> — retorno de{" "}
+          <strong style={{ color: "#ffa040" }}>{roi}%</strong> sobre o capital aplicado na amortização.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Shared UI atoms ───────────────────────────────────────────────────────────
+function SectionTitle({ children }) {
+  return (
+    <div style={{ fontSize: 11, fontWeight: 700, color: "#00d4aa", marginBottom: 4,
+      textTransform: "uppercase", letterSpacing: 1 }}>{children}</div>
+  );
+}
+function PrimaryBtn({ children, onClick, style }) {
+  const [hov, setHov] = useState(false);
+  return (
+    <button onClick={onClick}
+      onMouseEnter={() => setHov(true)}
+      onMouseLeave={() => setHov(false)}
+      style={{
+        width: "100%", background: "linear-gradient(135deg,#00d4aa,#0099ff)",
+        border: "none", borderRadius: 10, padding: "13px", color: "#000", fontWeight: 800,
+        fontSize: 13, fontFamily: "'DM Sans', sans-serif", cursor: "pointer",
+        transition: "all .2s",
+        transform: hov ? "translateY(-1px)" : "none",
+        boxShadow: hov ? "0 8px 24px rgba(0,212,170,.3)" : "none",
+        ...style,
+      }}>{children}</button>
+  );
+}
+function EmptyState({ icon, text }) {
+  return (
+    <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 16,
+      padding: 60, textAlign: "center", color: "#5a7a9a" }}>
+      <div style={{ fontSize: 48, marginBottom: 12 }}>{icon}</div>
+      <div style={{ fontSize: 14 }}>{text}</div>
+    </div>
+  );
+}
+function DiffBanner({ label, value }) {
+  return (
+    <div style={{ background: "linear-gradient(135deg,rgba(0,212,170,.07),rgba(77,159,255,.07))",
+      border: "1px solid rgba(0,212,170,.2)", borderRadius: 12, padding: "14px 18px",
+      marginBottom: 18, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ fontSize: 13, color: "#8aabb5" }}>{label}</div>
+      <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 18, fontWeight: 700, color: "#00d4aa" }}>
+        {value}
+      </div>
+    </div>
+  );
+}
+function ChartCard({ title, children, mb }) {
+  return (
+    <div style={{ background: "#0d1117", border: "1px solid #1e2d40", borderRadius: 16,
+      padding: 20, marginBottom: mb || 0 }}>
+      <div style={{ fontSize: 12, fontWeight: 600, color: "#8aabb5", marginBottom: 14 }}>{title}</div>
+      {children}
+    </div>
+  );
+}
+
+// ── Root App ──────────────────────────────────────────────────────────────────
+const TABS = [
+  { icon: "📊", label: "SAC vs Price" },
+  { icon: "🏦", label: "Comparador de Bancos" },
+  { icon: "⚡", label: "Amortização Antecipada" },
+];
+
+export default function App() {
+  const [tab, setTab] = useState(0);
+
+  return (
+    <div style={{ fontFamily: "'DM Sans', sans-serif", background: "#080c14",
+      minHeight: "100vh", color: "#e8eaf0" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        input, select, button { outline: none; }
+        input:focus, select:focus { border-color: #00d4aa !important; box-shadow: 0 0 0 2px rgba(0,212,170,.15) !important; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #1e2d40; border-radius: 3px; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+        .fade-in { animation: fadeIn .35s ease forwards; }
+      `}</style>
+
+      {/* Header */}
+      <header style={{
+        background: "linear-gradient(90deg,#0d1b2a 0%,#0a1628 100%)",
+        borderBottom: "1px solid #1a2840",
+      }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", padding: "18px 28px",
+          display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <div style={{
+              width: 42, height: 42, borderRadius: 12,
+              background: "linear-gradient(135deg,#00d4aa,#0077ff)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 20, boxShadow: "0 4px 16px rgba(0,212,170,.3)",
+            }}>₿</div>
+            <div>
+              <div style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-0.6px" }}>SimuladorPRO</div>
+              <div style={{ fontSize: 11, color: "#5a7a9a" }}>Financiamentos & Amortizações · Dados BCB jan/2026</div>
+            </div>
+          </div>
+          <div style={{ fontSize: 11, color: "#2a4060", fontFamily: "'JetBrains Mono',monospace" }}>
+            SAC · PRICE · COMPARADOR · ANTECIPAÇÃO
+          </div>
+        </div>
+      </header>
+
+      {/* Tabs */}
+      <nav style={{ background: "#0a0f18", borderBottom: "1px solid #1a2840" }}>
+        <div style={{ maxWidth: 1120, margin: "0 auto", display: "flex" }}>
+          {TABS.map((t, i) => (
+            <button key={i} onClick={() => setTab(i)} style={{
+              background: "none", border: "none", cursor: "pointer",
+              color: tab === i ? "#00d4aa" : "#5a7a9a",
+              padding: "15px 26px", fontSize: 13, fontWeight: 700,
+              fontFamily: "'DM Sans', sans-serif",
+              borderBottom: tab === i ? "2px solid #00d4aa" : "2px solid transparent",
+              transition: "all .2s",
+              display: "flex", alignItems: "center", gap: 7,
+            }}
+              onMouseEnter={e => { if (tab !== i) e.currentTarget.style.color = "#8aabb5"; }}
+              onMouseLeave={e => { if (tab !== i) e.currentTarget.style.color = "#5a7a9a"; }}
+            >
+              <span>{t.icon}</span> {t.label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* Content */}
+      <main style={{ maxWidth: 1120, margin: "0 auto", padding: "32px 28px" }}>
+        <div className="fade-in" key={tab}>
+          {tab === 0 && <PanelSimulador />}
+          {tab === 1 && <PanelComparador />}
+          {tab === 2 && <PanelAntecipacao />}
+        </div>
+      </main>
+
+      <footer style={{ borderTop: "1px solid #1a2840", padding: "18px 28px",
+        textAlign: "center", fontSize: 11, color: "#2a4060" }}>
+        Taxas de referência: Banco Central do Brasil · jan/2026 · Valores calculados para fins de simulação
+      </footer>
+    </div>
+  );
+}
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+import{c as L,s as t,m}from"./index-CW_ixTGt.js";/**
+ * @license lucide-react v0.462.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const D=L("FileJson",[["path",{d:"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z",key:"1rqfz7"}],["path",{d:"M14 2v4a2 2 0 0 0 2 2h4",key:"tnqrlb"}],["path",{d:"M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1",key:"1oajmo"}],["path",{d:"M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1",key:"mpwhp6"}]]);function A(){const u=async()=>{const{data:{user:e}}=await t.auth.getUser();if(!e)return null;const[s,l,i,o,r,d,a,f,g,_,p,v,R,b,q,S,$,y,C,E,k,j,T,w]=await Promise.all([t.from("profiles").select("*").eq("id",e.id).single(),t.from("health_entries").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("finance_entries").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("tasks").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("journal_entries").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("achievements").select("*").eq("user_id",e.id),t.from("financial_goals").select("*").eq("user_id",e.id),t.from("subscriptions").select("*").eq("user_id",e.id),t.from("ai_consultations").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("ai_consultation_credits").select("*").eq("user_id",e.id).single(),t.from("habits").select("*").eq("user_id",e.id),t.from("habit_logs").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("notes").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("lists").select("*").eq("user_id",e.id),t.from("list_items").select("*").eq("user_id",e.id),t.from("focus_sessions").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("meal_entries").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("macro_goals").select("*").eq("user_id",e.id),t.from("saved_meal_plans").select("*").eq("user_id",e.id),t.from("calculator_results").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("consent_records").select("*").eq("user_id",e.id).order("created_at",{ascending:!1}),t.from("recurring_tasks").select("*").eq("user_id",e.id),t.from("recurring_transactions").select("*").eq("user_id",e.id),t.from("ai_chat_messages").select("*").eq("user_id",e.id).order("created_at",{ascending:!1})]);return{exportedAt:new Date().toISOString(),version:"1.0",user:{id:e.id,email:e.email||""},profile:s.data,healthEntries:l.data||[],financeEntries:i.data||[],tasks:o.data||[],journalEntries:r.data||[],achievements:d.data||[],financialGoals:a.data||[],subscriptions:f.data||[],aiConsultations:g.data||[],aiCredits:_.data,habits:p.data||[],habitLogs:v.data||[],notes:R.data||[],lists:b.data||[],listItems:q.data||[],focusSessions:S.data||[],mealEntries:$.data||[],macroGoals:y.data||[],savedMealPlans:C.data||[],calculatorResults:E.data||[],consentRecords:k.data||[],recurringTasks:j.data||[],recurringTransactions:T.data||[],aiChatMessages:w.data||[]}},h=async()=>{const e=await u();if(!e)return!1;const s=new Blob([JSON.stringify(e,null,2)],{type:"application/json"}),l=URL.createObjectURL(s),i=document.createElement("a");return i.href=l,i.download=`${m.name.toLowerCase()}-dados-${new Date().toISOString().split("T")[0]}.json`,document.body.appendChild(i),i.click(),i.remove(),URL.revokeObjectURL(l),!0},c=(e,s)=>{if(e.length===0)return s.join(",")+`
+`;const l=o=>{if(o==null)return"";const r=String(o);return r.includes(",")||r.includes('"')||r.includes(`
+`)?`"${r.replace(/"/g,'""')}"`:r},i=e.map(o=>s.map(r=>l(o[r])).join(","));return[s.join(","),...i].join(`
+`)},n=e=>{if(e.length===0)return"";const s=Array.from(e.reduce((l,i)=>(Object.keys(i).forEach(o=>l.add(o)),l),new Set));return c(e,s)};return{exportAsJSON:h,exportAsCSV:async()=>{const e=await u();if(!e)return!1;const s=[];if(e.profile){const a=["id","display_name","level","xp","theme","subscription_tier","created_at","updated_at"];s.push({name:"perfil.csv",content:c([e.profile],a)})}if(e.healthEntries.length>0){const a=["id","date","type","value","name","qty","time","created_at"];s.push({name:"saude.csv",content:c(e.healthEntries,a)})}if(e.financeEntries.length>0){const a=["id","date","type","category","description","value","is_paid","due_date","is_installment","current_installment","total_installments","created_at"];s.push({name:"financas.csv",content:c(e.financeEntries,a)})}if(e.tasks.length>0){const a=["id","text","done","due_date","has_alarm","created_at"];s.push({name:"tarefas.csv",content:c(e.tasks,a)})}if(e.journalEntries.length>0){const a=["id","date","text","created_at"];s.push({name:"diario.csv",content:c(e.journalEntries,a)})}if(e.achievements.length>0){const a=["id","achievement_key","unlocked_at"];s.push({name:"conquistas.csv",content:c(e.achievements,a)})}if(e.financialGoals.length>0){const a=["id","name","type","target_amount","current_amount","deadline","is_completed","category","created_at"];s.push({name:"metas_financeiras.csv",content:c(e.financialGoals,a)})}if(e.subscriptions.length>0){const a=["id","name","amount","billing_cycle","next_due_date","category","active","created_at"];s.push({name:"assinaturas_registradas.csv",content:c(e.subscriptions,a)})}if(e.aiConsultations.length>0){const a=["id","consultation_type","area","message_count","created_at"];s.push({name:"consultas_ia.csv",content:c(e.aiConsultations,a)})}e.habits.length>0&&s.push({name:"habitos.csv",content:n(e.habits)}),e.habitLogs.length>0&&s.push({name:"habitos_registros.csv",content:n(e.habitLogs)}),e.notes.length>0&&s.push({name:"notas.csv",content:n(e.notes)}),e.lists.length>0&&s.push({name:"listas.csv",content:n(e.lists)}),e.listItems.length>0&&s.push({name:"listas_itens.csv",content:n(e.listItems)}),e.focusSessions.length>0&&s.push({name:"sessoes_foco.csv",content:n(e.focusSessions)}),e.mealEntries.length>0&&s.push({name:"refeicoes.csv",content:n(e.mealEntries)}),e.macroGoals.length>0&&s.push({name:"metas_macros.csv",content:n(e.macroGoals)}),e.savedMealPlans.length>0&&s.push({name:"planos_alimentares_salvos.csv",content:n(e.savedMealPlans)}),e.calculatorResults.length>0&&s.push({name:"calculadoras_saude.csv",content:n(e.calculatorResults)}),e.consentRecords.length>0&&s.push({name:"consentimentos.csv",content:n(e.consentRecords)}),e.recurringTasks.length>0&&s.push({name:"tarefas_recorrentes.csv",content:n(e.recurringTasks)}),e.recurringTransactions.length>0&&s.push({name:"transacoes_recorrentes.csv",content:n(e.recurringTransactions)}),e.aiChatMessages.length>0&&s.push({name:"conversas_ia.csv",content:n(e.aiChatMessages)});const i=`EXPORTAÇÃO DE DADOS - ${m.name}
+Data: ${new Date().toLocaleString("pt-BR")}
+Email: ${e.user.email}
+
+RESUMO DOS DADOS
+================
+Registros de Saúde: ${e.healthEntries.length}
+Transações Financeiras: ${e.financeEntries.length}
+Tarefas: ${e.tasks.length}
+Entradas de Diário: ${e.journalEntries.length}
+Conquistas: ${e.achievements.length}
+Metas Financeiras: ${e.financialGoals.length}
+Assinaturas Registradas: ${e.subscriptions.length}
+Consultas com IA: ${e.aiConsultations.length}
+Hábitos: ${e.habits.length}
+Notas: ${e.notes.length}
+Listas: ${e.lists.length}
+Sessões de Foco: ${e.focusSessions.length}
+Refeições Registradas: ${e.mealEntries.length}
+Planos Alimentares Salvos: ${e.savedMealPlans.length}
+Tarefas Recorrentes: ${e.recurringTasks.length}
+Transações Recorrentes: ${e.recurringTransactions.length}
+Mensagens com IA: ${e.aiChatMessages.length}
+
+Os arquivos CSV individuais estão incluídos abaixo, separados por linhas de divisão.
+
+`+s.map(a=>`
+
+${"=".repeat(60)}
+${a.name.toUpperCase()}
+${"=".repeat(60)}
+${a.content}`).join(""),o=new Blob([i],{type:"text/csv;charset=utf-8"}),r=URL.createObjectURL(o),d=document.createElement("a");return d.href=r,d.download=`${m.name.toLowerCase()}-dados-${new Date().toISOString().split("T")[0]}.csv`,document.body.appendChild(d),d.click(),d.remove(),URL.revokeObjectURL(r),!0},fetchAllUserData:u}}export{D as F,A as u};

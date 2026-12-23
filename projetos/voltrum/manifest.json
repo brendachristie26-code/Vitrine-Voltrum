@@ -1,0 +1,84 @@
+{
+  "name": "VOLTRUM - Transforme seus dados em autoconhecimento",
+  "short_name": "VOLTRUM",
+  "description": "Plataforma de descoberta pessoal baseada em evidências da sua própria vida.",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#0f1419",
+  "theme_color": "#3d5a47",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "pt-BR",
+  "categories": ["productivity", "lifestyle", "health", "finance"],
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dashboard - Desafios e XP"
+    },
+    {
+      "src": "/screenshot-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Finanças - Controle financeiro"
+    },
+    {
+      "src": "/screenshot-3.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Saúde - Acompanhamento"
+    },
+    {
+      "src": "/screenshot-4.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Coach IA - Assistente inteligente"
+    },
+    {
+      "src": "/screenshot-5.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Diário - Reflexões diárias"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Saúde",
+      "short_name": "Saúde",
+      "url": "/app/saude",
+      "icons": [{ "src": "/favicon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Finanças",
+      "short_name": "Finanças",
+      "url": "/app/financas",
+      "icons": [{ "src": "/favicon.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Diário",
+      "short_name": "Diário",
+      "url": "/app/diario",
+      "icons": [{ "src": "/favicon.png", "sizes": "192x192" }]
+    }
+  ]
+}
