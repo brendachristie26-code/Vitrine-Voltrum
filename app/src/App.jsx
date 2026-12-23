@@ -3,10 +3,6 @@ import Lenis from 'lenis'
 import Scene from './scene/Scene'
 import SceneBoundary, { hasWebGL } from './scene/SceneBoundary'
 import Overlay from './components/Overlay'
-import { SECTIONS } from './data/sections'
-
-// altura total de scroll "virtual": uma seção por zona + folga.
-const SCROLL_HEIGHT_VH = SECTIONS.length * 140
 
 function App() {
   const progressRef = useRef(0)
@@ -41,7 +37,7 @@ function App() {
           </SceneBoundary>
         </div>
       )}
-      <div className="scroll-spacer" style={{ height: `${SCROLL_HEIGHT_VH}vh` }}>
+      <div className="scroll-spacer">
         <Overlay />
       </div>
     </div>
