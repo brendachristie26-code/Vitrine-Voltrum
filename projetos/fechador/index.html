@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fechador — Ferramentas de conversão para afiliados e infoprodutores</title>
+<meta name="description" content="Gerador de páginas de pré-venda, recuperador de carrinho e quebrador de objeção, num só painel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f3ede2;
+    --cream-2:#ece3d3;
+    --ink:#16241f;
+    --petrol:#1d3a32;
+    --petrol-2:#28493f;
+    --gold:#c99a3d;
+    --line:#d9cdb3;
+    --paper:#fbf8f1;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .serif{font-family:'Fraunces',serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(243,237,226,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1rem;color:var(--petrol);}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500;opacity:.75;}
+  .nav-links a:hover{opacity:1;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 24px;border-radius:999px;
+    font-weight:600;font-size:.92rem;text-decoration:none;
+    border:1.5px solid transparent;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-solid{background:var(--petrol);color:var(--paper);}
+  .btn-solid:hover{transform:translateY(-1px);box-shadow:0 10px 24px -8px rgba(29,58,50,.45);}
+  .btn-ghost{background:transparent;border-color:var(--petrol);color:var(--petrol);}
+  .btn-ghost:hover{background:rgba(29,58,50,.06);}
+
+  /* HERO */
+  .hero{padding:88px 0 60px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.06em;
+    color:var(--petrol-2);background:rgba(29,58,50,.08);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .eyebrow .pulse{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(2.6rem,5vw,4.1rem);line-height:1.04;letter-spacing:-.01em;
+    color:var(--petrol);margin:0 0 22px;
+  }
+  h1 em{font-style:italic;color:var(--gold);}
+  .hero p.lead{font-size:1.15rem;line-height:1.6;color:#45524c;max-width:46ch;margin:0 0 32px;}
+  .hero-ctas{display:flex;gap:14px;margin-bottom:38px;flex-wrap:wrap;}
+  .trust-row{display:flex;gap:26px;flex-wrap:wrap;}
+  .trust-row .t{display:flex;align-items:center;gap:8px;font-size:.84rem;color:#4a564f;}
+  .trust-row .t svg{flex:none;}
+
+  /* HERO VISUAL — mini "stories" stack */
+  .hero-visual{position:relative;}
+  .stories{
+    background:var(--paper);border:1px solid var(--line);border-radius:22px;
+    padding:20px;box-shadow:0 30px 60px -24px rgba(22,36,31,.28);
+    transform:perspective(1200px) rotateY(-4deg) rotateX(2deg);
+  }
+  .stories-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .stories-head .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--petrol),var(--gold));flex:none;}
+  .stories-head .meta{font-size:.82rem;}
+  .stories-head .meta b{display:block;color:var(--ink);}
+  .stories-head .meta span{color:#8a8375;font-family:'IBM Plex Mono',monospace;font-size:.72rem;}
+  .bars{display:flex;gap:4px;margin-bottom:14px;}
+  .bars i{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden;position:relative;}
+  .bars i b{position:absolute;inset:0;background:var(--gold);width:0;display:block;border-radius:3px;}
+  .bars i.done b{width:100%;}
+  .bars i.active b{animation:fillbar 4s linear forwards;}
+  @keyframes fillbar{from{width:0;}to{width:100%;}}
+  .story-card{min-height:280px;border-radius:14px;background:linear-gradient(165deg,var(--petrol) 0%,var(--petrol-2) 70%);padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:var(--paper);}
+  .story-tag{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;color:#d8c48a;text-transform:uppercase;}
+  .story-num{font-family:'Fraunces',serif;font-size:2.3rem;font-weight:600;margin:10px 0 6px;}
+  .story-sub{font-size:.86rem;color:#cfe0da;line-height:1.5;}
+  .story-foot{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:#aebfb8;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;}
+  .float-badge{
+    position:absolute;bottom:-18px;left:-22px;background:var(--paper);border:1px solid var(--line);
+    border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -16px rgba(22,36,31,.3);
+    display:flex;align-items:center;gap:10px;
+  }
+  .float-badge .ico{width:30px;height:30px;border-radius:50%;background:rgba(201,154,61,.18);display:flex;align-items:center;justify-content:center;}
+  .float-badge b{display:block;font-family:'IBM Plex Mono',monospace;font-size:1rem;color:var(--petrol);}
+  .float-badge span{font-size:.72rem;color:#7c7667;}
+
+  /* SECTION HEAD */
+  .sec-head{max-width:620px;margin:0 0 48px;}
+  .sec-head .eyebrow{background:rgba(29,58,50,.08);}
+  .sec-head h2{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--petrol);margin:0 0 14px;line-height:1.12;}
+  .sec-head p{color:#575f58;line-height:1.6;font-size:1.02rem;}
+
+  section{padding:86px 0;}
+  .section-alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* TOOLS GRID */
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .tool-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .tool-card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -20px rgba(22,36,31,.2);}
+  .tool-num{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--gold);letter-spacing:.06em;}
+  .tool-card h3{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--petrol);margin:10px 0 10px;}
+  .tool-card p{font-size:.92rem;color:#5c6660;line-height:1.55;margin:0 0 16px;}
+  .tool-stats{display:flex;gap:16px;border-top:1px dashed var(--line);padding-top:14px;}
+  .tool-stats div{font-family:'IBM Plex Mono',monospace;}
+  .tool-stats b{display:block;color:var(--petrol);font-size:1.05rem;}
+  .tool-stats span{font-size:.68rem;color:#8a8375;}
+
+  /* LEDGER / PROVA SOCIAL ESTILO EXTRATO */
+  .ledger{background:var(--ink);border-radius:22px;padding:8px;overflow:hidden;}
+  .ledger-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;color:#cfe0da;}
+  .ledger-head b{font-family:'Fraunces',serif;font-size:1.1rem;color:#fff;}
+  .ledger-head span{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:#8fae9f;}
+  .ledger-row{
+    display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:12px;align-items:center;
+    padding:16px 24px;border-top:1px solid rgba(255,255,255,.08);
+  }
+  .ledger-row .who{color:#e8efe9;font-size:.92rem;}
+  .ledger-row .who span{display:block;font-size:.74rem;color:#7d9188;margin-top:2px;}
+  .ledger-row .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;padding:4px 10px;border-radius:999px;
+    width:fit-content;letter-spacing:.03em;
+  }
+  .tag-ok{background:rgba(120,196,151,.18);color:#8fdcae;}
+  .tag-run{background:rgba(201,154,61,.18);color:#e3c171;}
+  .ledger-row .val{font-family:'IBM Plex Mono',monospace;color:#fff;text-align:right;font-size:.98rem;}
+  .ledger-row .val.pos{color:#8fdcae;}
+
+  /* HOW IT WORKS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;counter-reset:step;}
+  .step{padding:26px 22px;border-left:1px solid var(--line);position:relative;}
+  .step:first-child{border-left:none;}
+  .step .sn{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--line);line-height:1;margin-bottom:14px;}
+  .step h4{font-size:1.02rem;color:var(--petrol);margin:0 0 8px;}
+  .step p{font-size:.88rem;color:#6b756e;line-height:1.5;margin:0;}
+
+  /* CTA FINAL */
+  .cta-final{
+    background:linear-gradient(160deg,var(--petrol) 0%,#0f201b 100%);
+    border-radius:28px;padding:64px 56px;text-align:center;color:var(--paper);
+    position:relative;overflow:hidden;
+  }
+  .cta-final::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 80% 20%, rgba(201,154,61,.25), transparent 50%);
+  }
+  .cta-final h2{font-family:'Fraunces',serif;font-size:clamp(1.8rem,3.6vw,2.6rem);margin:0 0 16px;position:relative;}
+  .cta-final p{color:#c7d8d0;max-width:50ch;margin:0 auto 32px;position:relative;line-height:1.6;}
+  .cta-final .btn-solid{background:var(--gold);color:var(--ink);position:relative;}
+
+  footer{padding:48px 0 60px;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  footer .f-logo{font-weight:700;color:var(--petrol);}
+  footer .f-note{font-size:.82rem;color:#8a8375;}
+
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .tools{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .step{border-left:none;border-top:1px solid var(--line);}
+    .ledger-row{grid-template-columns:1.6fr 1fr 1fr;}
+    .ledger-row .tag{display:none;}
+    .nav-links a:not(.btn){display:none;}
+  }
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1;transform:none;}
+    .bars i b{animation:none;width:0;}
+    .bars i.done b{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>Fechador</div>
+    <div class="nav-links">
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a class="btn btn-solid" href="#cta">Testar demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span> ferramentas de conversão · afiliados & infoprodutores</div>
+      <h1>Sua oferta já é boa.<br>Quem está <em>fechando</em> mal é o funil.</h1>
+      <p class="lead">Página de pré-venda, recuperação de carrinho e quebra de objeção — as três coisas que decidem se um clique vira venda, num painel só.</p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-solid">Ver o painel</a>
+        <a href="#ferramentas" class="btn btn-ghost">As 3 ferramentas ↓</a>
+      </div>
+      <div class="trust-row">
+        <div class="t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c99a3d" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Sem cartão para testar</div>
+        <div class="t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c99a3d" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Publica em minutos</div>
+        <div class="t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c99a3d" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> Dados em tempo real</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stories">
+        <div class="stories-head">
+          <div class="avatar"></div>
+          <div class="meta"><b>Carrinho recuperado</b><span>agora mesmo · lote #0412</span></div>
+        </div>
+        <div class="bars">
+          <i class="done"><b></b></i>
+          <i class="done"><b></b></i>
+          <i class="active"><b></b></i>
+          <i></i>
+        </div>
+        <div class="story-card">
+          <div>
+            <div class="story-tag">quebra de objeção · passo 3 de 4</div>
+            <div class="story-num">R$ 18.240</div>
+            <div class="story-sub">recuperado em carrinhos abandonados nas últimas 72h, sem desconto adicional.</div>
+          </div>
+          <div class="story-foot">
+            <span>289 sequências disparadas</span>
+            <span>31% de retorno</span>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge">
+        <div class="ico">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c99a3d" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        <div><b>4.3x</b><span>mais fechamento médio</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="ferramentas">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">o painel</div>
+      <h2>Três ferramentas. Um único objetivo: fechar.</h2>
+      <p>Cada uma resolve um ponto exato onde a venda escapa — antes do clique, durante a dúvida e depois do abandono.</p>
+    </div>
+    <div class="tools">
+      <div class="tool-card" data-reveal>
+        <div class="tool-num">01 — pré-venda</div>
+        <h3>Gerador de páginas</h3>
+        <p>Monta a página de pré-venda a partir do seu criativo e da promessa principal — estrutura testada por nicho, não um template genérico.</p>
+        <div class="tool-stats">
+          <div><b>6min</b><span>tempo médio p/ publicar</span></div>
+          <div><b>12</b><span>estruturas por nicho</span></div>
+        </div>
+      </div>
+      <div class="tool-card" data-reveal>
+        <div class="tool-num">02 — recuperação</div>
+        <h3>Recuperador de carrinho</h3>
+        <p>Detecta abandono no checkout e dispara sequência por WhatsApp e e-mail, cronometrada pelo comportamento — não por tempo fixo.</p>
+        <div class="tool-stats">
+          <div><b>31%</b><span>retorno médio</span></div>
+          <div><b>3</b><span>sequências simultâneas</span></div>
+        </div>
+      </div>
+      <div class="tool-card" data-reveal>
+        <div class="tool-num">03 — objeção</div>
+        <h3>Quebrador de barreira</h3>
+        <p>Identifica a objeção mais comum na conversa (preço, prazo, confiança) e responde com a prova certa, no momento certo.</p>
+        <div class="tool-stats">
+          <div><b>4</b><span>tipos de objeção mapeados</span></div>
+          <div><b>18%</b><span>ganho de fechamento</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt" id="resultados">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">extrato, não promessa</div>
+      <h2>O número é o argumento.</h2>
+      <p>Cada linha abaixo é um disparo real do simulador — dados fictícios de demonstração, no mesmo formato que aparece no seu painel.</p>
+    </div>
+    <div class="ledger" data-reveal>
+      <div class="ledger-head">
+        <b>Atividade recente</b>
+        <span>demo · dados ilustrativos</span>
+      </div>
+      <div class="ledger-row">
+        <div class="who">Carrinho recuperado <span>loja de curso — checkout etapa 2</span></div>
+        <div class="tag tag-ok">concluído</div>
+        <div class="mono" style="color:#7d9188;font-size:.78rem;">WhatsApp</div>
+        <div class="val pos">+ R$ 497,00</div>
+      </div>
+      <div class="ledger-row">
+        <div class="who">Objeção de preço quebrada <span>mentoria — parcela 12x</span></div>
+        <div class="tag tag-ok">concluído</div>
+        <div class="mono" style="color:#7d9188;font-size:.78rem;">E-mail</div>
+        <div class="val pos">+ R$ 1.980,00</div>
+      </div>
+      <div class="ledger-row">
+        <div class="who">Página de pré-venda publicada <span>infoproduto — nicho fitness</span></div>
+        <div class="tag tag-run">em teste A/B</div>
+        <div class="mono" style="color:#7d9188;font-size:.78rem;">Landing</div>
+        <div class="val">— R$ 0,00</div>
+      </div>
+      <div class="ledger-row">
+        <div class="who">Sequência de recuperação disparada <span>249 carrinhos — lote diário</span></div>
+        <div class="tag tag-run">em andamento</div>
+        <div class="mono" style="color:#7d9188;font-size:.78rem;">WhatsApp</div>
+        <div class="val">31% retorno</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="eyebrow">como funciona</div>
+      <h2>Do clique à confirmação, sem perder o fio.</h2>
+    </div>
+    <div class="steps" data-reveal>
+      <div class="step"><div class="sn">01</div><h4>Conecta sua oferta</h4><p>Cola o link do produto ou sobe o criativo — o Fechador lê a promessa principal.</p></div>
+      <div class="step"><div class="sn">02</div><h4>Escolhe a estrutura</h4><p>Seleciona o modelo de página por nicho, já testado para o seu tipo de produto.</p></div>
+      <div class="step"><div class="sn">03</div><h4>Ativa os gatilhos</h4><p>Liga a recuperação de carrinho e a quebra de objeção — eles rodam sozinhos a partir daqui.</p></div>
+      <div class="step"><div class="sn">04</div><h4>Acompanha o extrato</h4><p>Cada recuperação e cada venda aparecem no painel, linha por linha, como um extrato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <div class="cta-final" data-reveal>
+      <h2>O funil não precisa de mais tráfego.<br>Precisa fechar melhor o que já chega.</h2>
+      <p>Painel em demonstração — este é um protótipo de interface do produto Fechador, ainda em desenvolvimento pela Voltrum.</p>
+      <a href="https://wa.me/5511927390383" class="btn btn-solid" target="_blank" rel="noopener">Falar sobre o Fechador</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-logo">Fechador</div>
+    <div class="f-note">Protótipo de interface · produto em desenvolvimento pela Voltrum</div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar da story ativa reinicia em loop simples
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+  },{threshold:.15});
+  document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
