@@ -2,7 +2,7 @@ import { Canvas } from '@react-three/fiber'
 import { Suspense } from 'react'
 import * as THREE from 'three'
 import Monument from './Monument'
-import ProjectField from './ProjectField'
+import StatsField from './StatsField'
 import ScrollRig from './ScrollRig'
 import { TOTAL_DEPTH } from '../data/sections'
 
@@ -13,9 +13,7 @@ export default function Scene({ progressRef }) {
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ fov: 48, near: 0.1, far: 220, position: [0, 1.4, 4] }}
       onCreated={({ scene }) => {
-        // fog curto de propósito: com instalações de projeto espaçadas a cada 9 unidades,
-        // um alcance de névoa maior deixa 2-3 legíveis ao mesmo tempo e o texto se mistura
-        scene.fog = new THREE.Fog('#0A0A0A', 6, 22)
+        scene.fog = new THREE.Fog('#0A0A0A', 14, 60)
         scene.background = new THREE.Color('#0A0A0A')
       }}
     >
@@ -32,7 +30,7 @@ export default function Scene({ progressRef }) {
         <directionalLight position={[6, 14, -4]} intensity={0.9} color="#EDEAE3" />
 
         <Monument />
-        <ProjectField />
+        <StatsField />
         <ScrollRig progressRef={progressRef} />
       </Suspense>
     </Canvas>

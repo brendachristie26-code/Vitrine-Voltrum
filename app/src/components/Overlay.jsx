@@ -29,21 +29,23 @@ export default function Overlay() {
 
       <section className="ov-block ov-right" data-zone="prova">
         <div className="ov-kicker"><span className="ov-line" />PROVA, NÃO PROMESSA</div>
-        <h2>Isso não é um mockup. É a tela de produção, agora.</h2>
-        <p>Cada plataforma suspensa à sua frente é um sistema real. Clica e entra na demonstração.</p>
-        <a className="ov-link-arrow" href="./trabalhos.html">ou vê a lista completa dos 32 →</a>
+        <h2>Isso não é um mockup. São 32 sistemas de verdade, no ar.</h2>
+        <p>Cada número que você vai ver daqui pra frente é um sistema real, rodando — não protótipo de slide.</p>
+        <a className="ov-link-arrow" href="./trabalhos.html">ver a lista completa, com link de cada um →</a>
       </section>
 
       <section className="ov-block ov-left" data-zone="entregues">
         <div className="ov-kicker"><span className="ov-line" />PROJETOS ENTREGUES</div>
         <h2>Negócio local que virou presença digital de verdade.</h2>
         <p>Site que o cliente abre no celular e mostra pro amigo.</p>
+        <a className="ov-link-arrow" href="./trabalhos.html">ver os 8 entregues →</a>
       </section>
 
       <section className="ov-block ov-right" data-zone="produtos">
         <div className="ov-kicker"><span className="ov-line" />ECOSSISTEMA VOLTRUM</div>
         <h2>Produto próprio. Ninguém pediu, eu quis construir.</h2>
-        <p>23 sistemas navegáveis, suspensos na estrutura à sua volta.</p>
+        <p>23 sistemas de uso diário, nascidos de problema real — meu ou de quem eu atendo.</p>
+        <a className="ov-link-arrow" href="./trabalhos.html">ver os 23 em detalhe →</a>
       </section>
 
       <section className="ov-block ov-left" data-zone="experimentos">

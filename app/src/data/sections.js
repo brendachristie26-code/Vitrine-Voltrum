@@ -2,18 +2,17 @@
 // A câmera avança por este eixo conforme o scroll — cada zona é um espaço com identidade
 // própria, não um corredor repetitivo.
 //
-// Espaçamento entre instalações de projeto é generoso de propósito (ver ZONE_SPAN em
-// ProjectField.jsx): com 23 projetos na mesma zona, pouco espaço = texto 3D de vários
-// projetos se sobrepondo e ilegível. Cada zona aqui já reserva profundidade suficiente
-// para no máximo 1 instalação ficar legível por vez (ver fog em Scene.jsx).
+// As zonas "entregues" e "produtos" não têm mais instalações de projeto individuais
+// (removidas por ilegibilidade — ver StatsField.jsx) — só a arquitetura monumental e
+// marcadores simples de número/estatística, por isso a profundidade volta a ser compacta.
 export const SECTIONS = [
   { id: 'entrada', z: 0, label: 'ENTRADA' },
   { id: 'prova', z: -26, label: 'PROVA, NÃO PROMESSA' },
   { id: 'entregues', z: -58, label: 'PROJETOS ENTREGUES' },
-  { id: 'produtos', z: -146, label: 'ECOSSISTEMA VOLTRUM' },
-  { id: 'experimentos', z: -368, label: 'CONCEITOS & EXPERIMENTOS' },
-  { id: 'sobre', z: -400, label: 'QUEM FAZ ISSO' },
-  { id: 'contato', z: -430, label: 'FALA COMIGO' },
+  { id: 'produtos', z: -100, label: 'ECOSSISTEMA VOLTRUM' },
+  { id: 'experimentos', z: -138, label: 'CONCEITOS & EXPERIMENTOS' },
+  { id: 'sobre', z: -162, label: 'QUEM FAZ ISSO' },
+  { id: 'contato', z: -186, label: 'FALA COMIGO' },
 ]
 
-export const TOTAL_DEPTH = 440
+export const TOTAL_DEPTH = 200
