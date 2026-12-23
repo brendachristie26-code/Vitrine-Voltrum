@@ -166,7 +166,7 @@
     .workrow .wr-tags{display:none;}
   }
   /* preview de imagem que segue o cursor — some em telas sem hover/touo e reduced motion */
-  .hover-preview{position:fixed; top:0; left:0; width:230px; height:150px; pointer-events:none; z-index:200; opacity:0; transform:translate(-50%,-50%) scale(0.92); transition:opacity .2s ease, transform .2s ease; border:1px solid var(--line2); background:#000 center/cover no-repeat; box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+  .hover-preview{position:fixed; top:0; left:0; width:230px; height:150px; pointer-events:none; z-index:200; opacity:0; transform:translate(-50%,-50%) scale(0.92); transition:opacity .2s ease, transform .2s ease; border:1px solid var(--line2); background-color:#000; background-position:center; background-size:cover; background-repeat:no-repeat; box-shadow:0 20px 50px rgba(0,0,0,0.5);}
   .hover-preview.visible{opacity:1; transform:translate(-50%,-50%) scale(1);}
   @media (max-width:860px), (hover:none){ .hover-preview{display:none;} }
   @media (prefers-reduced-motion:reduce){ .workrow, .workrow .wr-name, .workrow .wr-arrow, .hover-preview{transition:none !important;} }
@@ -810,8 +810,11 @@ if(hasGsap){
     var name = nameEl ? nameEl.textContent.trim() : '';
     var img = shots[name];
     row.addEventListener('mouseenter', function(){
-      if(img){ preview.style.backgroundImage = 'url(' + img + ')'; }
-      else { preview.style.backgroundImage = 'none'; preview.style.background = 'linear-gradient(135deg,#1a1a1a,#0a0a0a)'; }
+      if(img){
+        preview.style.backgroundImage = 'url(' + img + ')';
+      } else {
+        preview.style.backgroundImage = 'linear-gradient(135deg,#1a1a1a,#0a0a0a)';
+      }
       preview.classList.add('visible');
     });
     row.addEventListener('mousemove', function(e){
