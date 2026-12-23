@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FluencyFlow — A1 ao C2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9F8F4;--sidebar:#16162A;--acc:#FF5733;--pri:#4F46E5;--pri2:#7C3AED;--ok:#059669;--warn:#D97706;--err:#DC2626;--sur:#fff;--bdr:#E5E3FF;--txt:#1A1830;--mut:#64748B;--rad:14px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lexend',sans-serif;background:var(--bg);color:var(--txt);display:flex;height:100vh;overflow:hidden;font-size:14px;}
+#sidebar{width:268px;min-width:268px;background:var(--sidebar);display:flex;flex-direction:column;overflow:hidden;}
+#sbh{padding:20px 16px 16px;border-bottom:1px solid rgba(255,255,255,0.07);}
+#sbh h1{font-family:'Fraunces',serif;font-size:21px;color:#fff;font-weight:900;letter-spacing:-.02em;}
+#sbh h1 span{color:var(--acc);}
+#sbh p{font-size:9px;color:rgba(196,191,255,.6);margin-top:2px;letter-spacing:.1em;text-transform:uppercase;}
+#sbscroll{flex:1;overflow-y:auto;padding:6px 0;}
+#sbscroll::-webkit-scrollbar{width:3px;}
+#sbscroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:2px;}
+.mgrp{margin-bottom:2px;}
+.mlbl{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.22);padding:10px 16px 4px;}
+.wbtn{width:100%;display:flex;align-items:center;gap:9px;padding:7px 16px;background:none;border:none;cursor:pointer;transition:background .15s;text-align:left;}
+.wbtn:hover{background:rgba(255,255,255,.04);}
+.wbtn.active{background:rgba(255,87,51,.13);}
+.wnum{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(196,191,255,.7);flex-shrink:0;transition:all .2s;}
+.wbtn.active .wnum{background:var(--acc);color:#fff;}
+.wbtn.done .wnum{background:var(--ok);color:#fff;}
+.winfo{flex:1;min-width:0;}
+.wtitle{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wbtn.active .wtitle{color:#FFD0C4;}
+.wsub{font-size:9.5px;color:rgba(196,191,255,.5);}
+.sbfoot{padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.07);}
+.plbl{display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,.3);margin-bottom:5px;}
+.pbg{background:rgba(255,255,255,.09);border-radius:3px;height:4px;overflow:hidden;}
+.pfill{background:var(--ok);height:100%;border-radius:3px;transition:width .5s ease;}
+.sbfoot-pills{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap;}
+.sbpill{font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;}
+.sbpill-streak{background:rgba(255,200,80,.12);color:#FBBF24;border:1px solid rgba(251,191,36,.2);}
+.sbpill-timer{background:rgba(79,70,229,.15);color:#A5B4FC;border:1px solid rgba(165,180,252,.15);font-family:monospace;}
+.sbfoot-actions{display:flex;gap:5px;margin-top:8px;}
+.sbfoot-btn{flex:1;padding:5px 0;border-radius:7px;font-size:10px;font-weight:700;font-family:'Lexend',sans-serif;cursor:pointer;border:none;transition:all .15s;}
+.sbfoot-btn-reset{background:rgba(220,38,38,.12);color:rgba(252,165,165,.8);}
+.sbfoot-btn-reset:hover{background:rgba(220,38,38,.22);}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+#topbar{background:#fff;border-bottom:2px solid var(--bdr);padding:16px 26px 0;flex-shrink:0;}
+#tbmeta{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.lvlbadge{padding:3px 9px;border-radius:20px;font-size:9.5px;font-weight:800;letter-spacing:.07em;}
+.A1{background:#DCFCE7;color:#166534;}.A2{background:#D1FAE5;color:#065F46;}
+.B1{background:#DBEAFE;color:#1E40AF;}.B2{background:#EDE9FE;color:#5B21B6;}
+.C1{background:#FEF3C7;color:#92400E;}.C2{background:#FFE4E6;color:#9F1239;}
+.wkinfo{font-size:10px;color:var(--mut);font-weight:500;}
+#ltitle{font-family:'Fraunces',serif;font-size:19px;font-weight:700;}
+#tabbar{display:flex;gap:0;margin-top:6px;}
+.tab{padding:9px 16px;font-size:12px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none;font-family:'Lexend',sans-serif;}
+.tab:hover{color:var(--pri);}
+.tab.active{color:var(--pri);border-bottom-color:var(--pri);}
+#content{flex:1;overflow-y:auto;padding:22px 26px;}
+.panel{display:none;animation:up .25s ease;}
+.panel.active{display:block;}
+@keyframes up{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.card{background:#fff;border-radius:14px;padding:22px;border:2px solid var(--bdr);margin-bottom:14px;}
+.cbanner{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:11px;padding:16px 20px;margin-bottom:18px;}
+.cbanner .eye{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:4px;}
+.cbanner h2{font-family:'Fraunces',serif;font-size:18px;font-weight:700;line-height:1.3;}
+.cbanner p{font-size:12px;margin-top:6px;opacity:.8;line-height:1.5;}
+.ths{margin-bottom:18px;}
+.ths h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:9px;display:flex;align-items:center;gap:6px;}
+.pbox{background:#F5F3FF;border:2px solid #DDD8FF;border-radius:10px;padding:12px 16px;font-size:13px;font-weight:600;color:var(--pri);line-height:1.7;}
+.pbox .arr{color:var(--acc);margin:0 4px;}
+.exlist{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.exi{padding:10px 14px;background:var(--bg);border-radius:8px;border-left:3px solid var(--acc);}
+.en{font-weight:600;font-size:13.5px;}
+.pt{font-size:11.5px;color:var(--mut);margin-top:2px;}
+.mk-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:7px;}
+.mk-wrong,.mk-right{padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:500;}
+.mk-wrong{background:#FEE2E2;border:1.5px solid #FECACA;color:#991B1B;}
+.mk-right{background:#DCFCE7;border:1.5px solid #BBF7D0;color:#065F46;}
+.mk-lbl{font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;opacity:.7;}
+.native-tip{background:linear-gradient(135deg,#FFFBF0,#FEF3C7);border:2px solid #FDE68A;border-radius:10px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;}
+.native-tip .ico{font-size:20px;flex-shrink:0;}
+.native-tip .body{font-size:12.5px;line-height:1.55;color:#78350F;}
+.pron-box{background:#F0F9FF;border:2px solid #BAE6FD;border-radius:10px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;}
+.pron-box .ico{font-size:18px;flex-shrink:0;}
+.pron-box .body{font-size:12.5px;line-height:1.55;color:#0C4A6E;}
+.ipa{font-family:monospace;background:#E0F2FE;padding:2px 6px;border-radius:4px;font-size:12px;font-weight:700;}
+.rpassage{font-size:14.5px;line-height:2;color:#374151;}
+.vocab-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.vocab-item{padding:10px 13px;background:var(--bg);border-radius:8px;border-left:3px solid var(--pri2);}
+.vocab-item .vword{font-weight:700;font-size:13px;color:var(--pri);}
+.vocab-item .vdef{font-size:11.5px;color:var(--mut);margin-top:2px;}
+.vocab-item .vex{font-size:11px;color:var(--txt);font-style:italic;margin-top:3px;}
+.cq-opt{width:100%;padding:10px 14px;background:#fff;border:2px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;text-align:left;font-family:'Lexend',sans-serif;display:flex;align-items:center;gap:9px;margin-bottom:6px;}
+.cq-opt:hover{border-color:var(--pri);background:#F5F3FF;}
+.cq-opt.correct{border-color:var(--ok);background:#DCFCE7;color:#065F46;}
+.cq-opt.wrong{border-color:var(--err);background:#FEE2E2;color:#991B1B;}
+.cletter{width:24px;height:24px;border-radius:6px;background:var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;color:var(--mut);}
+.score-bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#F5F3FF;border-radius:8px;margin-bottom:14px;}
+.score-label{font-size:11px;font-weight:600;color:var(--pri);}
+.score-val{font-size:16px;font-weight:800;color:var(--pri);margin-left:auto;}
+.score-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:20px;font-size:10px;font-weight:700;color:#166534;}
+.mc-opt{width:100%;padding:11px 14px;background:#fff;border:2px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;text-align:left;font-family:'Lexend',sans-serif;display:flex;align-items:center;gap:9px;margin-bottom:6px;}
+.mc-opt:hover{border-color:var(--pri);background:#F5F3FF;}
+.mc-opt.correct{border-color:var(--ok);background:#DCFCE7;color:#065F46;}
+.mc-opt.wrong{border-color:var(--err);background:#FEE2E2;color:#991B1B;}
+.mcltr{width:24px;height:24px;border-radius:6px;background:var(--bdr);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;color:var(--mut);}
+.fsent{font-size:16px;font-weight:500;line-height:2.5;}
+.bi{display:inline-block;min-width:80px;border:none;border-bottom:3px solid var(--pri);background:transparent;font-family:'Lexend',sans-serif;font-size:15px;font-weight:700;color:var(--pri);text-align:center;padding:0 5px;outline:none;transition:border-color .2s;}
+.bi:focus{border-color:var(--acc);}
+.bi.ok{border-color:var(--ok);color:var(--ok);}
+.bi.no{border-color:var(--err);color:var(--err);}
+.tr-pt{font-size:14px;font-weight:600;color:var(--txt);padding:10px 14px;background:#F8F7FF;border-radius:8px;border-left:3px solid var(--pri2);margin-bottom:8px;}
+.tr-input{width:100%;padding:10px 14px;border:2px solid var(--bdr);border-radius:9px;font-family:'Lexend',sans-serif;font-size:14px;color:var(--txt);outline:none;transition:border .2s;background:#fff;}
+.tr-input:focus{border-color:var(--pri);}
+.tr-aifb{margin-top:8px;font-size:13px;line-height:1.55;padding:10px 14px;border-radius:9px;display:none;}
+.tr-aifb.show{display:block;animation:up .25s ease;}
+.tr-aifb.ok{background:#DCFCE7;border:1.5px solid #BBF7D0;color:#065F46;}
+.tr-aifb.hint{background:#FEF3C7;border:1.5px solid #FDE68A;color:#78350F;}
+.tr-aifb.no{background:#FEE2E2;border:1.5px solid #FECACA;color:#991B1B;}
+.fb{border-radius:9px;padding:10px 14px;margin-top:8px;font-size:12.5px;font-weight:500;display:none;gap:8px;align-items:flex-start;}
+.fb.show{display:flex;animation:up .25s ease;}
+.fb.ok{background:#DCFCE7;border:1.5px solid #BBF7D0;color:#065F46;}
+.fb.no{background:#FEE2E2;border:1.5px solid #FECACA;color:#991B1B;}
+.fb.hint{background:#FEF3C7;border:1.5px solid #FDE68A;color:#78350F;}
+.ec-sent{font-size:14px;font-weight:500;padding:12px 16px;background:#FFF5F5;border:2px solid #FECACA;border-radius:9px;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.ec-reveal{display:none;}
+.ec-reveal.show{display:block;animation:up .25s ease;}
+.tbox{background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border-radius:10px;padding:12px 16px;margin-bottom:12px;}
+.tbox-lbl{font-size:10px;font-weight:700;color:var(--pri);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px;}
+.tbox-txt{font-size:16px;font-weight:700;}
+.dz{min-height:62px;background:#F8F7FF;border:2px dashed #C4B8FF;border-radius:10px;padding:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px;transition:all .2s;}
+.dz-ph{font-size:12px;color:#A5B4FC;font-weight:500;text-align:center;width:100%;}
+.wbank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.chip{padding:6px 12px;background:#fff;border:2px solid var(--bdr);border-bottom:4px solid #D4C8FF;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .12s;user-select:none;}
+.chip:hover{border-color:var(--pri);background:#F5F3FF;}
+.chip.placed{opacity:.22;cursor:default;pointer-events:none;}
+.pw{padding:6px 12px;background:var(--pri);color:#fff;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:4px;}
+.pw:hover{background:#3730A3;}
+.pw.ok-w{background:var(--ok);}
+.pw.no-w{background:var(--err);}
+.lab-circle{width:28px;height:28px;border-radius:50%;border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mut);}
+.lab-circle.active{border-color:var(--pri);color:var(--pri);}
+.lab-circle.done{border-color:var(--ok);background:var(--ok);color:#fff;}
+.aloud-card{background:linear-gradient(135deg,#F0F9FF,#E0F2FE);border:2px solid #BAE6FD;border-radius:11px;padding:14px 18px;}
+.aloud-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#0369A1;margin-bottom:8px;}
+.aloud-sent{font-size:15px;font-weight:600;color:#0C4A6E;margin-bottom:8px;line-height:1.6;}
+.typing-area{width:100%;padding:12px 16px;border:2px solid var(--bdr);border-radius:10px;font-family:'Lexend',sans-serif;font-size:15px;min-height:80px;resize:vertical;outline:none;transition:border .2s;background:#fff;color:var(--txt);}
+.typing-area:focus{border-color:var(--pri);}
+.btn{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;font-family:'Lexend',sans-serif;cursor:pointer;transition:all .12s;border:none;}
+.btn-pri{background:var(--pri);color:#fff;border-bottom:4px solid #3730A3;}
+.btn-pri:hover{background:#4338CA;}
+.btn-pri:active{transform:translateY(2px);}
+.btn-pri:disabled{background:var(--bdr);border-bottom-color:#C4BFFF;color:var(--mut);cursor:not-allowed;}
+.btn-ghost{background:#fff;color:var(--txt);border:2px solid var(--bdr);}
+.btn-acc{background:var(--acc);color:#fff;border-bottom:4px solid #CC3F1A;}
+.btn-sm{padding:7px 13px;font-size:12px;}
+.sdiv{display:flex;align-items:center;gap:10px;margin:18px 0;}
+.sdiv-line{flex:1;height:1px;background:var(--bdr);}
+.sdiv-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);white-space:nowrap;}
+.exh{display:flex;align-items:center;gap:9px;margin-bottom:16px;}
+.exico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.extl{font-weight:700;font-size:14px;}
+.exsub{font-size:11px;color:var(--mut);}
+.overlay{position:fixed;inset:0;background:rgba(22,22,42,.72);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.modal{background:#fff;border-radius:18px;padding:28px;max-width:400px;width:90%;transform:translateY(14px);transition:transform .3s;}
+.overlay.open .modal{transform:translateY(0);}
+.mico{width:64px;height:64px;border-radius:50%;background:#DCFCE7;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px;}
+.modal h2{font-family:'Fraunces',serif;font-size:21px;text-align:center;margin-bottom:7px;}
+.modal p{color:var(--mut);text-align:center;font-size:12.5px;line-height:1.6;margin-bottom:20px;}
+.mbtns{display:flex;gap:7px;justify-content:center;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px;}
+.stat-box{background:var(--bg);border-radius:10px;padding:10px;text-align:center;}
+.stat-num{font-size:20px;font-weight:900;font-family:'Fraunces',serif;color:var(--pri);}
+.stat-lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-top:2px;}
+.confetti-p{position:fixed;pointer-events:none;z-index:2000;animation:cf 2.8s ease-in forwards;}
+@keyframes cf{0%{transform:translateY(-10px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(900deg);opacity:0;}}
+
+/* ── AUDIO ── */
+.speak-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:20px;font-size:11px;font-weight:700;color:#1D4ED8;cursor:pointer;transition:all .15s;font-family:'Lexend',sans-serif;}
+.speak-btn:hover{background:#DBEAFE;transform:scale(1.04);}
+.speak-btn.speaking{background:#DBEAFE;border-color:#93C5FD;animation:pulse-speak .7s ease-in-out infinite alternate;}
+@keyframes pulse-speak{from{box-shadow:0 0 0 0 rgba(59,130,246,.3);}to{box-shadow:0 0 0 7px rgba(59,130,246,0);}}
+.speak-btn.unsupported{opacity:.35;cursor:not-allowed;}
+
+/* ── DASHBOARD ── */
+#panel-dashboard{display:none;}
+#panel-dashboard.active{display:block;}
+.dash-hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:16px;padding:22px;margin-bottom:14px;}
+.dash-hero h2{font-family:'Fraunces',serif;font-size:21px;font-weight:900;margin-bottom:3px;}
+.dash-hero p{font-size:12px;opacity:.8;line-height:1.5;}
+.dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px;}
+.kpi{background:#fff;border-radius:12px;padding:13px;border:2px solid var(--bdr);text-align:center;}
+.kpi-num{font-size:22px;font-weight:900;font-family:'Fraunces',serif;color:var(--pri);}
+.kpi-lbl{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-top:2px;}
+.dash-card{background:#fff;border-radius:12px;border:2px solid var(--bdr);padding:18px;margin-bottom:12px;}
+.dash-card h3{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.level-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.level-tag{width:30px;text-align:center;font-size:9px;font-weight:800;padding:2px 4px;border-radius:4px;}
+.level-bar-bg{flex:1;height:9px;background:var(--bdr);border-radius:5px;overflow:hidden;}
+.level-bar-fill{height:100%;border-radius:5px;transition:width .9s cubic-bezier(.34,1.56,.64,1);}
+.level-stat{font-size:11px;font-weight:700;color:var(--txt);white-space:nowrap;}
+.week-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.wk-cell{aspect-ratio:1;border-radius:8px;border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mut);cursor:pointer;transition:all .15s;background:#fff;}
+.wk-cell:hover{border-color:var(--pri);color:var(--pri);transform:scale(1.09);}
+.wk-cell.done{background:var(--ok);border-color:var(--ok);color:#fff;}
+.wk-cell.cur{background:var(--acc);border-color:var(--acc);color:#fff;}
+.bar-chart{display:flex;align-items:flex-end;gap:5px;height:80px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-fill{width:100%;border-radius:4px 4px 0 0;transition:height .9s ease;min-height:4px;}
+.bar-lbl{font-size:9px;font-weight:600;color:var(--mut);}
+.bar-val{font-size:9px;font-weight:700;color:var(--txt);}
+
+/* ── REVIEW MODE ── */
+.review-banner{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border:2px solid #F59E0B;border-radius:12px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.review-banner .rbi{font-size:24px;flex-shrink:0;}
+.review-banner h3{font-size:13px;font-weight:700;color:#78350F;margin-bottom:2px;}
+.review-banner p{font-size:11.5px;color:#92400E;}
+.rp-dots{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;}
+.rp-dot{width:10px;height:10px;border-radius:50%;background:var(--bdr);transition:all .3s;}
+.rp-dot.ok{background:var(--ok);}
+.rp-dot.no{background:var(--err);}
+.rp-dot.cur{background:var(--acc);transform:scale(1.35);}
+.review-q{font-size:14px;font-weight:600;margin-bottom:12px;line-height:1.5;color:var(--txt);}
+.review-opt{width:100%;padding:10px 14px;border:2px solid var(--bdr);border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;background:#fff;text-align:left;font-family:'Lexend',sans-serif;display:flex;align-items:center;gap:9px;transition:all .15s;margin-bottom:7px;}
+.review-opt:hover{border-color:var(--pri);background:#F5F3FF;}
+.review-opt.correct{border-color:var(--ok);background:#DCFCE7;color:#065F46;}
+.review-opt.wrong{border-color:var(--err);background:#FEE2E2;color:#991B1B;}
+.review-score{width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:4px solid var(--ok);margin:0 auto 14px;}
+.review-score .big{font-size:22px;font-weight:900;font-family:'Fraunces',serif;color:var(--ok);}
+.review-score .sm{font-size:9px;font-weight:700;text-transform:uppercase;color:var(--mut);}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <div id="sbh"><h1>Fluency<span>Flow</span></h1><p>Do Zero ao C2 · 6 Meses · 24 Semanas</p></div>
+  <div id="sbscroll"></div>
+  <div class="sbfoot">
+    <div class="plbl"><span>Progresso Geral</span><span id="ppct">0%</span></div>
+    <div class="pbg"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="sbfoot-pills">
+      <span class="sbpill sbpill-streak" id="streak-pill">🔥 0 dias</span>
+      <span class="sbpill sbpill-timer" id="timer-pill">⏱ 00:00</span>
+    </div>
+    <div class="sbfoot-actions">
+      <button class="sbfoot-btn sbfoot-btn-reset" onclick="confirmReset()">↺ Resetar</button>
+    </div>
+  </div>
+</aside>
+<main id="main">
+  <header id="topbar">
+    <div id="tbmeta">
+      <span class="lvlbadge A1" id="lvlbadge">A1</span>
+      <span class="wkinfo">Semana <span id="wknum">1</span> de 24</span>
+      <span class="score-pill" id="score-pill">⭐ 0 XP</span>
+    </div>
+    <h1 id="ltitle">Carregando...</h1>
+    <div id="tabbar">
+      <button class="tab active" onclick="switchTab('teoria')">🧠 Teoria</button>
+      <button class="tab" onclick="switchTab('leitura')">📖 Leitura</button>
+      <button class="tab" onclick="switchTab('exercicios')">✍️ Exercícios</button>
+      <button class="tab" onclick="switchTab('lab')">🔬 Lab</button>
+      <button class="tab" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      <button class="tab" onclick="openReview()">🔁 Revisão</button>
+    </div>
+  </header>
+  <div id="content">
+    <div id="panel-teoria" class="panel active"></div>
+    <div id="panel-leitura" class="panel"></div>
+    <div id="panel-exercicios" class="panel"></div>
+    <div id="panel-lab" class="panel"></div>
+    <div id="panel-dashboard" class="panel"></div>
+    <div id="panel-review" class="panel"></div>
+  </div>
+</main>
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="mico" id="mico">🎉</div>
+    <h2 id="mtitle"></h2>
+    <div class="stats-grid" id="mstats"></div>
+    <p id="mbody"></p>
+    <div class="mbtns">
+      <button class="btn btn-ghost" onclick="closeModal()">Ficar aqui</button>
+      <button class="btn btn-acc" id="mnext" onclick="advanceWeek()">Próxima →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const C = [
+{week:1,month:1,level:'A1',title:'Eu Existo: I am / You are / He is',
+apiCtx:'Present tense verb "to be" (am/is/are) for describing identity, professions, nationality, emotional and physical states.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>O verbo "to be" é a cola entre você e o mundo</h2><p>Em inglês, "ser" e "estar" são a mesma palavra. Um único verbo que une sujeito ao estado, profissão, sentimento ou identidade.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox"><b>Afirmativo:</b> Sujeito <span class="arr">+</span> Am/Is/Are <span class="arr">+</span> Complemento<br><b>Negativo:</b> Am/Is/Are + <b>not</b><br><b>Pergunta:</b> Am/Is/Are <span class="arr">+</span> Sujeito?<br><br>I → <b>am</b> &nbsp;|&nbsp; You/We/They → <b>are</b> &nbsp;|&nbsp; He/She/It → <b>is</b></div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">I am a developer from Brazil.</div><div class="pt">Sou desenvolvedor do Brasil.</div></li>
+<li class="exi"><div class="en">She is tired but happy.</div><div class="pt">Ela está cansada mas feliz.</div></li>
+<li class="exi"><div class="en">We are not ready yet.</div><div class="pt">Nós não estamos prontos ainda.</div></li>
+<li class="exi"><div class="en">Are you from São Paulo?</div><div class="pt">Você é de São Paulo?</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I have hungry.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I am hungry.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>She are my friend.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>She is my friend.</div></div>
+</div>
+<div class="ths"><h3><span>💡</span> Dica Nativa</h3><div class="native-tip"><div class="ico">💬</div><div class="body">Nativos quase sempre contraem: <b>I'm, You're, She's, We're, They're</b>. "I am tired" soa formal. No dia a dia: <b>"I'm tired"</b>. Pratique contrações desde já!</div></div></div>`,
+reading:{
+  title:'A New Developer in Town',
+  passage:`My name is Lucas. <strong>I am</strong> a software developer from Recife, Brazil. <strong>I am</strong> 28 years old and very excited about my career.\n\nMy team is small but talented. Ana <strong>is</strong> our designer — she <strong>is</strong> incredibly creative. Pedro <strong>is</strong> the backend engineer. He <strong>is</strong> quiet but his code <strong>is</strong> always perfect. We <strong>are</strong> not in the same city, but we <strong>are</strong> always connected online.\n\n"<strong>Are</strong> you happy working remotely?" my mother asks. "Yes, I <strong>am</strong>," I tell her. "The team <strong>is</strong> great and the work <strong>is</strong> meaningful." She <strong>is</strong> not convinced, but she <strong>is</strong> proud of me.`,
+  vocab:[
+    {word:'excited',def:'animado, empolgado',ex:'I am excited about this project.'},
+    {word:'talented',def:'talentoso',ex:'She is a talented designer.'},
+    {word:'convinced',def:'convencido',ex:'He is not convinced.'},
+    {word:'meaningful',def:'significativo',ex:'The work is meaningful.'},
+  ],
+  questions:[
+    {q:"What is Lucas's job?",opts:['Designer','Backend engineer','Software developer','Manager'],c:2,exp:'The text says "I am a software developer."'},
+    {q:'Which sentence is grammatically correct?',opts:['She are creative','He is quiet','They is connected','We am happy'],c:1,exp:'"He is" — He/She/It → is.'},
+    {q:'How do natives say "I am tired" casually?',opts:["I are tired","I'm tired","I be tired","I is tired"],c:1,exp:'Contraction: I am → I\'m.'},
+  ],
+  aloud:"She is incredibly creative and her code is always perfect."
+},
+exercises:{
+  mc:[
+    {q:'Choose the correct sentence:',opts:['I am hungry','I have hungry','I is hungry','I are hungry'],c:0,exp:'"Am" é usado com I.'},
+    {q:'"She ___ my best friend."',opts:['am','is','are','be'],c:1,exp:'She/He/It sempre usa "is".'},
+    {q:'"___ you from Brazil?" — "Yes, I ___."',opts:['Are / am','Is / is','Am / am','Are / are'],c:0,exp:'"Are you" para perguntas com You. Resposta: "am" pois sujeito é I.'},
+    {q:'Contraction of "We are not":',opts:["We isn't","We aren't","We amn't","We not"],c:1,exp:'"We are not" → "We aren\'t".'},
+    {q:'"They ___ ready for the presentation."',opts:['is','am','are','be'],c:2,exp:'They → are.'},
+  ],
+  fill:[
+    {before:'I ',blank:'am',after:' a student from Brazil.',hint:'I → am'},
+    {before:'She ',blank:'is',after:' not ready yet.',hint:'She → is'},
+    {before:'',blank:'Are',after:' you tired today?',hint:'Pergunta com You → Are'},
+    {before:'We ',blank:'are',after:' working on a new project.',hint:'We → are'},
+    {before:'He ',blank:"isn't",after:' from São Paulo.',hint:"He + not = isn't"},
+  ],
+  errors:[
+    {wrong:'I have 25 years old.',right:'I am 25 years old.',exp:'"Ter" anos não existe em inglês. Use "to be": I am 25.'},
+    {wrong:'She are very smart.',right:'She is very smart.',exp:'"She" usa sempre "is".'},
+    {wrong:'Are you agree with me?',right:'Do you agree with me?',exp:'"Agree" não é adjetivo — use "do you agree".'},
+  ],
+  translate:[
+    {pt:'Eu sou programador.',en:'I am a developer.',level:'easy'},
+    {pt:'Ela não está pronta ainda.',en:"She isn't ready yet.",level:'medium'},
+    {pt:'Vocês estão de acordo com a decisão?',en:'Are you in agreement with the decision?',level:'hard'},
+  ]
+},
+drag:[
+  {target:'Eu sou um desenvolvedor.',words:['I','am','a','developer.'],correct:['I','am','a','developer.']},
+  {target:'Ela não está pronta ainda.',words:['She','is','not','ready','yet.'],correct:['She','is','not','ready','yet.']},
+  {target:'Vocês são da mesma equipe?',words:['Are','you','from','the','same','team?'],correct:['Are','you','from','the','same','team?']},
+]},
+{week:2,month:1,level:'A1',title:'Rotinas: O Gatilho Do / Does',
+apiCtx:'Simple present tense with Do/Does for daily routines, habits, and facts.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Do/Does: o interruptor das ações cotidianas</h2><p>Para falar de rotinas, hábitos e fatos permanentes, você precisa do gatilho Do/Does.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox"><b>Afirmativo:</b> I/You/We/They + Verbo base &nbsp;|&nbsp; He/She/It + Verbo+S<br><b>Negativo:</b> Don't/Doesn't + Verbo base<br><b>Pergunta:</b> Do/Does + Sujeito + Verbo base?</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">I work from home every day.</div><div class="pt">Trabalho de casa todo dia.</div></li>
+<li class="exi"><div class="en">She works at a startup. She doesn't work on weekends.</div><div class="pt">Ela trabalha numa startup. Não trabalha nos fins de semana.</div></li>
+<li class="exi"><div class="en">Do you speak Spanish? — No, I don't.</div><div class="pt">Você fala espanhol? — Não.</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>She work at Google.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>She works at Google.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>Does she works there?</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>Does she work there?</div></div>
+</div>
+<div class="ths"><h3><span>💡</span> Dica Nativa</h3><div class="native-tip"><div class="ico">💬</div><div class="body">A terceira pessoa +S é armadilha constante. Treine: <b>"She works, he eats, it starts"</b>. Mas com Does e Did, o verbo SEMPRE fica na base: <b>"Does she work?"</b> — nunca "works".</div></div></div>`,
+reading:{
+  title:'A Typical Tuesday',
+  passage:`Marco <strong>works</strong> as a product manager in São Paulo. He <strong>wakes up</strong> at 6 AM every day. He <strong>doesn't drink</strong> coffee — he <strong>prefers</strong> green tea.\n\n"<strong>Do</strong> you ever feel tired?" his colleague Sofia <strong>asks</strong>. "Not really," Marco <strong>says</strong>. "I <strong>exercise</strong> three times a week." Sofia <strong>doesn't understand</strong> how he <strong>does</strong> it. She <strong>needs</strong> two cups of coffee just to start.\n\nMarco <strong>runs</strong> daily standups at 9 AM. The team <strong>uses</strong> a project board. They <strong>don't have</strong> long meetings — each standup <strong>lasts</strong> exactly 15 minutes. That's the rule Marco <strong>enforces</strong> without exception.`,
+  vocab:[
+    {word:'prefers',def:'prefere',ex:'She prefers tea over coffee.'},
+    {word:'exercise',def:'se exercitar',ex:'I exercise every morning.'},
+    {word:'standup',def:'reunião diária rápida',ex:'We run standups at 9 AM.'},
+    {word:'enforces',def:'impõe, faz cumprir',ex:'He enforces the rule.'},
+  ],
+  questions:[
+    {q:'What does Marco drink in the morning?',opts:['Coffee','Orange juice','Green tea','Water'],c:2,exp:'"He prefers green tea."'},
+    {q:'How long do the standups last?',opts:['5 min','10 min','20 min','15 min'],c:3,exp:'"Each standup lasts exactly 15 minutes."'},
+    {q:'Which is correct third-person -s?',opts:['He work fast','She helps the team','They works together','Marco use a board'],c:1,exp:'"She helps" — she/he/it + verb+s.'},
+  ],
+  aloud:"Marco doesn't drink coffee — he prefers green tea and exercises every day."
+},
+exercises:{
+  mc:[
+    {q:'"She ___ to the gym every morning."',opts:['go','goes','do go','going'],c:1,exp:'She → terceira pessoa → goes.'},
+    {q:'"___ you like working from home?"',opts:['Does','Do','Is','Are'],c:1,exp:'"Do" com I/You/We/They.'},
+    {q:'"He ___ eat meat." (negativa)',opts:["don't","doesn't","isn't","hasn't"],c:1,exp:'"He" → doesn\'t + verbo base.'},
+    {q:'What is WRONG: "Does she works at night?"',opts:['Does','she','works','at night'],c:2,exp:'Depois de Does, verbo base: "Does she work?"'},
+    {q:'"They ___ have meetings on Fridays."',opts:["doesn't","don't","isn't","aren't"],c:1,exp:'"They" → don\'t.'},
+  ],
+  fill:[
+    {before:'She ',blank:'works',after:' at a startup.',hint:"She → work+s"},
+    {before:'Do you ',blank:'speak',after:' English at work?',hint:'Depois de Do → verbo base'},
+    {before:'He ',blank:"doesn't",after:' like long emails.',hint:"He + not = doesn't"},
+    {before:'',blank:'Does',after:' she travel often?',hint:'She → Does (pergunta)'},
+    {before:'They ',blank:"don't",after:' work on weekends.',hint:"They + not = don't"},
+  ],
+  errors:[
+    {wrong:'She go to the office on Tuesdays.',right:'She goes to the office on Tuesdays.',exp:'"She" exige +s: goes.'},
+    {wrong:'Does he works late?',right:'Does he work late?',exp:'Depois de Does, verbo base (sem -s).'},
+    {wrong:"I don't likes coffee.",right:"I don't like coffee.",exp:"Depois de don't, verbo base."},
+  ],
+  translate:[
+    {pt:'Ela trabalha de casa.',en:'She works from home.',level:'easy'},
+    {pt:'Você fala mais de um idioma?',en:'Do you speak more than one language?',level:'medium'},
+    {pt:'Ele não entende por que ela não gosta de reuniões.',en:"He doesn't understand why she doesn't like meetings.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Ela trabalha numa startup.',words:['She','works','at','a','startup.'],correct:['She','works','at','a','startup.']},
+  {target:'Você fala inglês?',words:['Do','you','speak','English?'],correct:['Do','you','speak','English?']},
+  {target:'Ele não gosta de reuniões longas.',words:["He","doesn't","like","long","meetings."],correct:["He","doesn't","like","long","meetings."]},
+]},
+{week:3,month:1,level:'A1',title:"Can e Can't: Superpoderes",
+apiCtx:'Modal verb "can" for abilities, possibilities, and requests.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>CAN = medidor de capacidade. Nunca muda de forma.</h2><p>I can, she can, they can — sempre igual. Simples assim.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">Sujeito <span class="arr">+</span> CAN <span class="arr">+</span> Verbo base (NUNCA com "to"!)<br>Negativo: CAN'T + Verbo base &nbsp;|&nbsp; Pergunta: CAN + Sujeito + Verbo base?</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">I can speak English and Portuguese.</div><div class="pt">Consigo falar inglês e português.</div></li>
+<li class="exi"><div class="en">She can't drive but she can ride a bike.</div><div class="pt">Ela não sabe dirigir mas sabe andar de bike.</div></li>
+<li class="exi"><div class="en">Can you help me with this?</div><div class="pt">Você pode me ajudar?</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I can to speak English.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I can speak English.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>She cans drive.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>She can drive.</div></div>
+</div>
+<div class="ths"><h3><span>💡</span> Dica Nativa</h3><div class="native-tip"><div class="ico">🎙️</div><div class="body">Na fala, <b>"can"</b> fica fraco <span class="ipa">/kən/</span> e <b>"can't"</b> fica forte <span class="ipa">/kɑːnt/</span>. Essa diferença de intensidade é como nativos as distinguem!</div></div></div>`,
+reading:{
+  title:"What Can She Do?",
+  passage:`Beatriz <strong>can</strong> do many things. She <strong>can</strong> code in three programming languages. She <strong>can</strong> also speak English, Spanish, and a little Mandarin.\n\n"<strong>Can</strong> you teach me?" her intern asks. "I <strong>can</strong> teach you the basics," she says. "But some things you <strong>can't</strong> learn from a class — you need to practice constantly."\n\nBeatriz <strong>can't</strong> sing or draw to save her life. But in technology, she <strong>can</strong> solve almost any problem. She <strong>can</strong> debug code faster than anyone on her team.`,
+  vocab:[
+    {word:'impressed',def:'impressionado',ex:'They were impressed by her skills.'},
+    {word:'intern',def:'estagiário/a',ex:'The intern asked questions.'},
+    {word:'constantly',def:'constantemente',ex:'Practice constantly.'},
+    {word:'debug',def:'depurar, achar erros no código',ex:'She can debug code very fast.'},
+  ],
+  questions:[
+    {q:'How many programming languages can Beatriz code in?',opts:['One','Two','Three','Four'],c:2,exp:'"She can code in three programming languages."'},
+    {q:"What can't Beatriz do well?",opts:['Code','Speak languages','Sing or draw','Debug code'],c:2,exp:'"She can\'t sing or draw to save her life."'},
+    {q:'Which is correct?',opts:["She cans speak Spanish","She can to speak Spanish","She can speak Spanish","She can speaks Spanish"],c:2,exp:'"Can" always followed by base verb — no "to", no -s.'},
+  ],
+  aloud:"She can debug code faster than anyone on her team."
+},
+exercises:{
+  mc:[
+    {q:'"___ she swim?" "Yes, she ___."',opts:['Can / cans','Can / can','Does / does','Is / can'],c:1,exp:'"Can she swim? Yes, she can." — can não muda de forma.'},
+    {q:'Which is CORRECT?',opts:['I can to drive','She cans cook','He can play guitar','They can to run'],c:2,exp:'"He can play guitar" — verbo base depois de can.'},
+    {q:'"I ___ find my keys." (negativa)',opts:["can't","doesn't","am not","isn't"],c:0,exp:'"Can\'t" é a negativa de can.'},
+    {q:'Can + verb = ?',opts:['Can + to + verb','Can + verb-ing','Can + base verb','Can + verb+s'],c:2,exp:'Can sempre seguido do verbo base.'},
+    {q:'"___ I ask you something?" (polite)',opts:['Do','Does','Can','Am'],c:2,exp:'"Can I...?" forma mais comum de pedidos educados.'},
+  ],
+  fill:[
+    {before:'She ',blank:'can',after:' speak three languages.',hint:'Habilidade → can'},
+    {before:'He ',blank:"can't",after:' drive — he never learned.',hint:"Negativa de can = can't"},
+    {before:'',blank:'Can',after:' you help me with this?',hint:'Pergunta → Can'},
+    {before:'They ',blank:'can',after:' solve almost any problem.',hint:'They + can (sem S)'},
+    {before:'I ',blank:"can't",after:' draw at all.',hint:"can't = negativa"},
+  ],
+  errors:[
+    {wrong:'She cans play the piano.',right:'She can play the piano.',exp:'"Can" nunca recebe -s.'},
+    {wrong:'Can you to help me now?',right:'Can you help me now?',exp:'Depois de "can", sem "to".'},
+    {wrong:'I can coding in Python.',right:'I can code in Python.',exp:'Depois de "can", verbo base (não -ing).'},
+  ],
+  translate:[
+    {pt:'Ela sabe falar inglês muito bem.',en:'She can speak English very well.',level:'easy'},
+    {pt:'Você pode me ajudar com isso?',en:'Can you help me with this?',level:'medium'},
+    {pt:'Ele não consegue entender por que eles não conseguem resolver o problema.',en:"He can't understand why they can't solve the problem.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Ela consegue falar três idiomas.',words:['She','can','speak','three','languages.'],correct:['She','can','speak','three','languages.']},
+  {target:'Você pode me ajudar agora?',words:['Can','you','help','me','now?'],correct:['Can','you','help','me','now?']},
+  {target:'Eles não sabem nadar.',words:["They","can't","swim."],correct:["They","can't","swim."]},
+]},
+
+{week:4,month:1,level:'A1',title:'Vocabulário de Sobrevivência + Fonética',
+apiCtx:'Essential survival vocabulary and basic phonetics including the schwa sound.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>100 palavras certas valem mais que 1000 decoradas</h2><p>E o som schwa /ə/ é o segredo da pronúncia natural.</p></div>
+<div class="ths"><h3><span>🏠</span> Grupos de Sobrevivência</h3><ul class="exlist">
+<li class="exi"><div class="en">📍 Lugares: home, work, school, hospital, airport, restaurant, store</div></li>
+<li class="exi"><div class="en">⏰ Tempo: today, tomorrow, yesterday, now, later, always, never, sometimes</div></li>
+<li class="exi"><div class="en">💛 Sentimentos: happy, sad, tired, hungry, thirsty, scared, excited, bored, angry</div></li>
+<li class="exi"><div class="en">🔢 Quantidades: a lot, some, any, many, much, a few, enough</div></li>
+</ul></div>
+<div class="ths"><h3><span>🔊</span> O Som Schwa — Segredo do Inglês Natural</h3><div class="pron-box"><div class="ico">🎙️</div><div class="body">O <span class="ipa">/ə/</span> é o som mais comum do inglês. Um "a" fraco, sem esforço.<br><strong>Exemplos:</strong> "about" = <span class="ipa">/əˈbaʊt/</span> · "teacher" = <span class="ipa">/ˈtiːtʃər/</span><br><strong>Prática:</strong> "I'm a teacher" — o "a" soa como "uh".</div></div></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I am with hunger.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I am hungry.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I have 30 years.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I am 30 years old.</div></div>
+</div>`,
+reading:{title:'First Day Nerves',passage:`Today is Camila's first day at a new company. She feels <strong>excited</strong> but also a little <strong>scared</strong>. The office is near a <strong>station</strong>. She leaves <strong>home</strong> early.\n\n"Are you new here?" asks a man named Felipe. "Yes! I <strong>am</strong>." He works in the same department. "<strong>Are</strong> you <strong>hungry</strong>? There is a restaurant on the second floor," Felipe says. "They <strong>always</strong> have great food."\n\nCamila is <strong>happy</strong> to hear that. She is <strong>no longer</strong> scared — just <strong>excited</strong>.`,
+  vocab:[{word:'nerves',def:'nervosismo',ex:'First day nerves are normal.'},{word:'reception',def:'recepção',ex:'Wait at the reception.'},{word:'department',def:'departamento',ex:'We work in the same department.'},{word:'no longer',def:'não mais',ex:'I am no longer scared.'}],
+  questions:[
+    {q:'How does Camila feel at first?',opts:['Only happy','Only scared','Excited and scared','Bored and tired'],c:2,exp:'"She feels excited but also a little scared."'},
+    {q:'Where is the restaurant?',opts:['Near the station','On the second floor','In reception','Outside'],c:1,exp:'"There is a restaurant on the second floor."'},
+    {q:'Which word is the OPPOSITE of "always"?',opts:['Sometimes','Never','Often','Usually'],c:1,exp:'"Never" is the opposite of "always."'},
+  ],
+  aloud:"She is excited but also a little scared — it's her first day."
+},
+exercises:{
+  mc:[
+    {q:'Correct way to say "tenho fome":',opts:['I have hunger','I am hungry','I feel hunger','I got hungry'],c:1,exp:'"I am hungry" — estados físicos usam "to be".'},
+    {q:'"There are ___ people waiting outside."',opts:['much','a little','some','any'],c:2,exp:'"Some" = algum/alguns — afirmativas com plural.'},
+    {q:'Which word means "entediado"?',opts:['scared','tired','bored','angry'],c:2,exp:'"Bored" = entediado.'},
+    {q:'"___ do you live?" "Near the station."',opts:['When','What','Where','Who'],c:2,exp:'"Where" pergunta sobre lugar.'},
+    {q:'Schwa /ə/ appears in:',opts:['cat /kæt/','free /friː/',"about /əˈbaʊt/",'park /pɑːk/'],c:2,exp:'"About" começa com o schwa /ə/.'},
+  ],
+  fill:[
+    {before:'I am so ',blank:'excited',after:' about this!',hint:'Animado = excited'},
+    {before:'There are ',blank:'some',after:' good restaurants nearby.',hint:'Alguns (plural) = some'},
+    {before:'She is ',blank:'never',after:' late for meetings.',hint:'Oposto de always = never'},
+    {before:'Are you ',blank:'hungry',after:"? Let's grab lunch.",hint:'Com fome = hungry'},
+    {before:'He is ',blank:'angry',after:' about the delay.',hint:'Bravo = angry'},
+  ],
+  errors:[
+    {wrong:'I have 25 years.',right:'I am 25 years old.',exp:'Idade usa "to be": I am 25 years old.'},
+    {wrong:'She is with cold.',right:'She is cold.',exp:'"Cold" é adjetivo direto — sem preposição.'},
+    {wrong:'Are there much people at the event?',right:'Are there many people at the event?',exp:'"Many" para contáveis. "Much" para incontáveis.'},
+  ],
+  translate:[
+    {pt:'Estou cansado e com fome.',en:'I am tired and hungry.',level:'easy'},
+    {pt:'Às vezes ela fica brava com reuniões longas.',en:'She is sometimes angry about long meetings.',level:'medium'},
+    {pt:'Há algumas pessoas animadas esperando no aeroporto.',en:'There are some excited people waiting at the airport.',level:'hard'},
+  ]
+},
+drag:[
+  {target:'Eu estou muito cansado hoje.',words:['I','am','very','tired','today.'],correct:['I','am','very','tired','today.']},
+  {target:'Ela está com fome — vamos ao restaurante.',words:['She','is','hungry','—',"let's",'go','to','the','restaurant.'],correct:['She','is','hungry','—',"let's",'go','to','the','restaurant.']},
+  {target:'Eles nunca chegam na hora.',words:['They','never','arrive','on','time.'],correct:['They','never','arrive','on','time.']},
+]},
+{week:5,month:2,level:'A2',title:'O que Aconteceu: Gatilho Did',
+apiCtx:'Simple past tense with regular verbs (+ed) and common irregular verbs.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>DID: o interruptor que manda tudo para o passado</h2><p>Uma única palavra transforma qualquer ação presente em passada.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">Afirmativo: Verbo+ED (regular) ou forma irregular<br>Negativo: DIDN'T + Verbo base<br>Pergunta: DID + Sujeito + Verbo base?</div></div>
+<div class="ths"><h3><span>🔀</span> Irregulares Essenciais</h3><div class="pbox">go→<b>went</b> | have→<b>had</b> | come→<b>came</b> | see→<b>saw</b><br>make→<b>made</b> | take→<b>took</b> | give→<b>gave</b> | say→<b>said</b><br>eat→<b>ate</b> | sleep→<b>slept</b> | buy→<b>bought</b> | leave→<b>left</b></div></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>Did you went to the party?</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>Did you go to the party?</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>She didn't came.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>She didn't come.</div></div>
+</div>
+<div class="ths"><h3><span>💡</span> Dica Nativa</h3><div class="native-tip"><div class="ico">🔊</div><div class="body">O -ed tem 3 pronúncias: <span class="ipa">/d/</span> depois de vogal (played), <span class="ipa">/t/</span> depois de surdo (worked), <span class="ipa">/ɪd/</span> depois de /t/ ou /d/ (wanted). "Worked" = <span class="ipa">/wɜːkt/</span>, não "work-ed"!</div></div></div>`,
+reading:{title:'The Presentation That Almost Went Wrong',passage:`Last Tuesday, Renata <strong>had</strong> the most important presentation of her career. She <strong>woke up</strong> early, <strong>practiced</strong> her slides, and <strong>took</strong> the 7 AM train.\n\nBut then things <strong>went</strong> wrong. The projector <strong>didn't work</strong>. The client <strong>looked</strong> impatient. Renata <strong>took</strong> a deep breath and <strong>made</strong> a decision: she <strong>did</strong> the entire presentation from memory, drawing on a whiteboard.\n\nThe CEO <strong>stood up</strong>, <strong>clapped</strong>, and <strong>said</strong>, "That <strong>was</strong> the best presentation I have seen in years." Renata <strong>went</strong> back to her office, <strong>called</strong> her manager, and they both <strong>laughed</strong> for a long time.`,
+  vocab:[{word:'projector',def:'projetor',ex:"The projector didn't work."},{word:'impatient',def:'impaciente',ex:'The client looked impatient.'},{word:'whiteboard',def:'quadro branco',ex:'She drew on the whiteboard.'},{word:'clapped',def:'aplaudiu',ex:'The CEO clapped.'}],
+  questions:[
+    {q:'What went wrong?',opts:['The slides were wrong',"The projector didn't work",'She was late','She forgot notes'],c:1,exp:'"The projector didn\'t work."'},
+    {q:'How did she solve it?',opts:['She cancelled','Used her phone','Did it from memory on a whiteboard','Asked for help'],c:2,exp:'"She did the entire presentation from memory, drawing on a whiteboard."'},
+    {q:'Correct past of "go":',opts:['goed','gone','went','going'],c:2,exp:'"Go" irregular → went.'},
+  ],
+  aloud:"She took a deep breath, made a decision, and delivered the best presentation of her career."
+},
+exercises:{
+  mc:[
+    {q:'Past of "go":',opts:['goed','gone','went','going'],c:2,exp:'"Go" irregular → went.'},
+    {q:'"She ___ the meeting early." (leave)',opts:['leaved','left','leave','leaves'],c:1,exp:'"Leave" irregular → left.'},
+    {q:'"Did you ___ dinner?"',opts:['ate','eat','eaten','eating'],c:1,exp:'Depois de Did, verbo base: "eat".'},
+    {q:'"They ___ anything about it."',opts:["didn't said","didn't say","don't said","doesn't say"],c:1,exp:"didn't + verbo base: didn't say."},
+    {q:'Which is simple past?',opts:['She works late','She is working','She worked late','She will work'],c:2,exp:'"Worked" = passado simples regular.'},
+  ],
+  fill:[
+    {before:'She ',blank:'went',after:' to the airport but missed her flight.',hint:'Passado de go → went'},
+    {before:'Did you ',blank:'eat',after:' before the meeting?',hint:'Depois de did → base'},
+    {before:'They ',blank:"didn't",after:' say anything.',hint:'Negativa no passado'},
+    {before:'He ',blank:'took',after:' a deep breath and started over.',hint:'Passado de take → took'},
+    {before:'I ',blank:'worked',after:' until midnight yesterday.',hint:'work → worked (regular)'},
+  ],
+  errors:[
+    {wrong:'Did she went to the conference?',right:'Did she go to the conference?',exp:'Depois de Did, verbo base: go.'},
+    {wrong:'He buyed a new laptop.',right:'He bought a new laptop.',exp:'"Buy" irregular → bought.'},
+    {wrong:"I didn't ate breakfast today.",right:"I didn't eat breakfast today.",exp:"Depois de didn't, verbo base: eat."},
+  ],
+  translate:[
+    {pt:'Ela foi à reunião ontem.',en:'She went to the meeting yesterday.',level:'easy'},
+    {pt:'Você comeu antes de sair?',en:'Did you eat before leaving?',level:'medium'},
+    {pt:'Eles não disseram nada e foram embora sem explicar.',en:"They didn't say anything and left without explaining.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Você dormiu bem ontem?',words:['Did','you','sleep','well','last','night?'],correct:['Did','you','sleep','well','last','night?']},
+  {target:'Ela foi à reunião mas não disse nada.',words:['She','went','to','the','meeting','but',"didn't",'say','anything.'],correct:['She','went','to','the','meeting','but',"didn't",'say','anything.']},
+  {target:'Eles tomaram a decisão sem perguntar.',words:['They','made','the','decision','without','asking.'],correct:['They','made','the','decision','without','asking.']},
+]},
+{week:6,month:2,level:'A2',title:'O Cenário: Was/Were + ING',
+apiCtx:'Past continuous for scene setting and interrupted actions.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Was + ING: a câmera lenta do passado</h2><p>O passado simples conta o evento. O passado contínuo pinta o cenário.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">Was/Were + Verbo+ING<br>I/He/She/It → <b>was</b> | You/We/They → <b>were</b></div></div>
+<div class="ths"><h3><span>🎬</span> Dois Usos Essenciais</h3><ul class="exlist">
+<li class="exi"><div class="en">CENÁRIO: It was raining and people were rushing home.</div></li>
+<li class="exi"><div class="en">INTERRUPÇÃO: I was cooking when she arrived.</div></li>
+<li class="exi"><div class="en">While she was presenting, her laptop died.</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>They was watching TV.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>They were watching TV.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I was sleep when you called.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I was sleeping when you called.</div></div>
+</div>
+<div class="ths"><h3><span>💡</span> Dica Nativa</h3><div class="native-tip"><div class="ico">💬</div><div class="body">A combinação mágica da narrativa: <b>"I was [doing X] when [Y happened]"</b>. Use sempre ao contar histórias!</div></div></div>`,
+reading:{title:'While the City Slept',passage:`It was 2 AM. The city <strong>was sleeping</strong>, but five engineers <strong>were working</strong> frantically. The production server <strong>was crashing</strong> every 20 minutes.\n\nDaniel <strong>was debugging</strong> when he found it — a single line of code. While he <strong>was fixing</strong> it, his phone rang. The CTO <strong>was calling</strong>.\n\n"While we <strong>were updating</strong> the database, an old script <strong>was running</strong> and causing conflicts." Two minutes later, everything worked. Outside, it <strong>was still raining</strong>. But inside, the team <strong>was celebrating</strong> with cold pizza.`,
+  vocab:[{word:'frantically',def:'freneticamente',ex:'They were working frantically.'},{word:'crashing',def:'caindo (sistema)',ex:'The server was crashing.'},{word:'conflict',def:'conflito',ex:'The scripts were causing conflicts.'},{word:'celebrating',def:'comemorando',ex:'The team was celebrating.'}],
+  questions:[
+    {q:'What time did the story happen?',opts:['Day','2 PM','2 AM','Midnight'],c:2,exp:'"It was 2 AM."'},
+    {q:'What caused the problem?',opts:['A virus','User error','An old script running simultaneously','Hardware failure'],c:2,exp:'"An old script was running and causing conflicts."'},
+    {q:'Which uses Past Continuous correctly?',opts:['They was working','She were sleeping','He was running the report','I were eating'],c:2,exp:'"He was running" — He/She/It uses "was" + -ing.'},
+  ],
+  aloud:"While we were updating the database, an old script was running at the same time."
+},
+exercises:{
+  mc:[
+    {q:'"I ___ when she called." (sleep)',opts:['was sleeping','were sleeping','slept','sleeping'],c:0,exp:'I + was + sleeping.'},
+    {q:'"They ___ TV all evening."',opts:['was watching','were watching','watched','watching'],c:1,exp:'They → were watching.'},
+    {q:'"While he ___, the alarm went off." (present)',opts:['was presenting','were presenting','presented','is presenting'],c:0,exp:'He → was presenting.'},
+    {q:'What does "I was sleeping when he arrived" mean?',opts:['I slept after','I was in the middle of sleeping','I had already slept','I sleep always'],c:1,exp:'Past continuous = ação em progresso quando outra interrompeu.'},
+    {q:'Which is WRONG?',opts:['She was reading','They were laughing','He were running','I was thinking'],c:2,exp:'"He were running" — He usa "was".'},
+  ],
+  fill:[
+    {before:'It ',blank:'was raining',after:' when I left.',hint:'It + was + rain+ing'},
+    {before:'They ',blank:'were working',after:' when the power went out.',hint:'They + were + work+ing'},
+    {before:'What ',blank:'were you doing',after:' at midnight?',hint:'You → were + do+ing'},
+    {before:'She ',blank:'was presenting',after:' when her laptop crashed.',hint:'She + was + present+ing'},
+    {before:'While I ',blank:'was cooking',after:', he arrived.',hint:'I + was + cook+ing'},
+  ],
+  errors:[
+    {wrong:'They was arguing when the boss walked in.',right:'They were arguing when the boss walked in.',exp:'"They" → were.'},
+    {wrong:'I was sleep when you texted me.',right:'I was sleeping when you texted me.',exp:'Precisa do -ing: sleeping.'},
+    {wrong:'While she presents, her laptop crashed.',right:'While she was presenting, her laptop crashed.',exp:'Cenário de fundo → past continuous.'},
+  ],
+  translate:[
+    {pt:'Ela estava trabalhando quando eu liguei.',en:'She was working when I called.',level:'easy'},
+    {pt:'O que você estava fazendo às 3 da manhã?',en:'What were you doing at 3 AM?',level:'medium'},
+    {pt:'Enquanto eles estavam apresentando, o servidor caiu.',en:'While they were presenting, the server crashed.',level:'hard'},
+  ]
+},
+drag:[
+  {target:'Ela estava lendo quando eu cheguei.',words:['She','was','reading','when','I','arrived.'],correct:['She','was','reading','when','I','arrived.']},
+  {target:'Eles estavam trabalhando até tarde.',words:['They','were','working','late.'],correct:['They','were','working','late.']},
+  {target:'O que você estava fazendo às 8h?',words:['What','were','you','doing','at','8 AM?'],correct:['What','were','you','doing','at','8 AM?']},
+]},
+{week:7,month:2,level:'A2',title:'Planos e Decisões: Going to vs Will',
+apiCtx:'Future with going to (planned actions) vs will (spontaneous decisions, promises).',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Dois futuros, dois propósitos. Nunca intercambiáveis.</h2><p>Going to = plano já existia. Will = decisão tomada agora.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">Going to: Am/Is/Are + going to + Verbo base<br>Will: Sujeito + Will/'ll + Verbo base</div></div>
+<div class="ths"><h3><span>🔀</span> Quando Usar Cada Um</h3><ul class="exlist">
+<li class="exi"><div class="en">I'm going to quit next month. (plano decidido)</div></li>
+<li class="exi"><div class="en">"The phone is ringing!" — "I'll get it!" (decisão agora)</div></li>
+<li class="exi"><div class="en">Look at those clouds — it's going to rain. (evidência)</div></li>
+<li class="exi"><div class="en">I won't tell anyone, I promise. (promessa)</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I going to travel tomorrow.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I am going to travel.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I will go to a party. (plano)</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I am going to go to a party.</div></div>
+</div>`,
+reading:{title:'The Big Career Change',passage:`Mariana has made her decision. She <strong>is going to</strong> leave her corporate job and start a consulting business. She <strong>is going to</strong> tell her boss next week.\n\n"Are you nervous?" her friend asks. "<strong>I'll</strong> be fine," Mariana says. "<strong>I am going to</strong> work from home, set my own hours, and choose my own clients."\n\n"But what if you don't get clients?" "Then <strong>I'll</strong> adapt." She <strong>is going to</strong> sign three contracts next month. "If things get difficult, <strong>I'll</strong> find a solution. I always do."`,
+  vocab:[{word:'stable',def:'estável',ex:'A stable corporate job.'},{word:'consulting',def:'consultoria',ex:'Start a consulting business.'},{word:'frowns',def:'franze a testa',ex:'Her friend frowns.'},{word:'potential',def:'potencial',ex:'Three potential clients.'}],
+  questions:[
+    {q:'Why use "going to" for Mariana\'s plan?',opts:['Spontaneous decision','Already planned','Guessing','Making a promise'],c:1,exp:'"Going to" for plans already decided before speaking.'},
+    {q:'When Mariana says "I\'ll be fine," what is it?',opts:['Planned event','Evidence prediction','Spontaneous reassurance','Past event'],c:2,exp:'"Will" = spontaneous reassurance.'},
+    {q:'Which is INCORRECT?',opts:["She is going to sign","They will help her","I going to start","He won't be there"],c:2,exp:'"I going to" — falta "am": "I am going to."'},
+  ],
+  aloud:"I'm going to work from home and set my own hours."
+},
+exercises:{
+  mc:[
+    {q:'"The phone is ringing!" — "___ get it!"',opts:["I'm going to","I will","I am","I do"],c:1,exp:'"Will" para decisões espontâneas.'},
+    {q:'"She ___ start her company next year." (plano)',opts:["will","is going to","does","shall"],c:1,exp:'"Going to" para planos já decididos.'},
+    {q:'"Look at those clouds — it ___ rain."',opts:["will","is going to","rains","rained"],c:1,exp:'"Going to" com evidência visível.'},
+    {q:'Which is WRONG?',opts:["I'm going to travel","She will help","They going to leave","He won't come"],c:2,exp:'"They going to" — falta "are": "They are going to."'},
+    {q:'"I promise I ___ tell anyone."',opts:["am not going to","won't","don't","am not"],c:1,exp:'"Won\'t" para promessas espontâneas.'},
+  ],
+  fill:[
+    {before:'I ',blank:"'m going to",after:' quit next month.',hint:'Plano decidido: am going to'},
+    {before:"It's getting dark — it ",blank:"'s going to",after:' rain.',hint:'Evidência → going to'},
+    {before:"The phone's ringing — I ",blank:"'ll",after:' answer.',hint:'Decisão espontânea → will'},
+    {before:'She ',blank:"isn't going to",after:' accept that offer.',hint:'Negativa de going to'},
+    {before:'I ',blank:"won't",after:' tell anyone.',hint:'Promessa → won\'t'},
+  ],
+  errors:[
+    {wrong:'I going to present tomorrow.',right:'I am going to present tomorrow.',exp:'"Going to" precisa do "to be": am/is/are going to.'},
+    {wrong:'Look — those clouds will rain.',right:"Those clouds mean it's going to rain.",exp:'Previsão com evidência → going to.'},
+    {wrong:"I'll call you tomorrow. (plano feito há dias)",right:"I'm going to call you tomorrow.",exp:'Plano já decidido → going to.'},
+  ],
+  translate:[
+    {pt:'Ela vai começar um novo emprego na semana que vem.',en:"She's going to start a new job next week.",level:'easy'},
+    {pt:'Vou te ajudar com isso! (decisão agora)',en:"I'll help you with that!",level:'medium'},
+    {pt:'Eles não vão desistir tão cedo.',en:"They aren't going to give up so easily.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Ela vai começar um novo emprego.',words:['She','is','going','to','start','a','new','job.'],correct:['She','is','going','to','start','a','new','job.']},
+  {target:'Vou te ajudar com isso!',words:["I'll","help","you","with","that!"],correct:["I'll","help","you","with","that!"]},
+  {target:'Eles não vão desistir.',words:["They","aren't","going","to","give","up."],correct:["They","aren't","going","to","give","up."]},
+]},
+{week:8,month:2,level:'A2',title:'Comparações: Much, Many, -er/-est',
+apiCtx:'Quantifiers and comparatives/superlatives.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>MUCH vs MANY: a diferença que o brasileiro sempre erra</h2><p>Tudo depende se você consegue contar. Dá para contar = Many. Não dá = Much.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Regra</h3><div class="pbox">MANY + contável (friends, emails, meetings)<br>MUCH + incontável (time, money, water, information)<br>A LOT OF + ambos (informal, afirmativo)</div></div>
+<div class="ths"><h3><span>📊</span> Comparativos</h3><div class="pbox">Curto (1-2 sílabas): fast→<b>faster</b>→<b>fastest</b><br>Longo: interesting→<b>more interesting</b>→<b>most interesting</b><br>Irregulares: good→<b>better</b>→<b>best</b> | bad→<b>worse</b>→<b>worst</b></div></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I have many work to do.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I have a lot of work.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>She is more faster.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>She is faster.</div></div>
+</div>`,
+reading:{title:'Two Cities, One Choice',passage:`Lucas has a difficult decision: London or Berlin? He <strong>doesn't have much</strong> time — the offer expires in 10 days.\n\nLondon has <strong>many</strong> more tech companies and <strong>much</strong> better networking. But rent is <strong>much</strong> higher — almost three times <strong>more expensive</strong> than Berlin. Berlin is <strong>cheaper</strong>, <strong>more relaxed</strong>, and has a <strong>better</strong> quality of life.\n\n"<strong>How many</strong> people do you know there?" "In London, <strong>more</strong>. In Berlin, <strong>fewer</strong>." In the end, Lucas chose Berlin. "<strong>The best</strong> decision isn't always the most obvious one."`,
+  vocab:[{word:'expires',def:'vence, expira',ex:'The offer expires in 10 days.'},{word:'networking',def:'relacionamento profissional',ex:'London has better networking.'},{word:'on the other hand',def:'por outro lado',ex:'On the other hand, Berlin is cheaper.'},{word:'obvious',def:'óbvio',ex:"It wasn't obvious."}],
+  questions:[
+    {q:'Why does Lucas have little time?',opts:['He is busy','The offer expires soon','He must sell apartment','Many meetings'],c:1,exp:'"The offer expires in 10 days."'},
+    {q:'Which city is more expensive?',opts:['Berlin','Same','London','Neither'],c:2,exp:'"Three times more expensive" refers to London.'},
+    {q:'Which comparative is CORRECT?',opts:['more fast','more better','more expensive','more taller'],c:2,exp:'"More expensive" — palavras longas usam "more".'},
+  ],
+  aloud:"London is much more expensive than Berlin, but it has many more opportunities."
+},
+exercises:{
+  mc:[
+    {q:'"I don\'t have ___ time for this."',opts:['many','a lot','much','few'],c:2,exp:'"Time" incontável → much.'},
+    {q:'"There are ___ people at the event."',opts:['much','many','a lot','less'],c:1,exp:'"People" contável → many.'},
+    {q:'Comparative of "good":',opts:['gooder','more good','better','most good'],c:2,exp:'"Good" irregular → better.'},
+    {q:'"São Paulo is ___ than Curitiba." (large)',opts:['more big','bigger','biggest','most big'],c:1,exp:'"Big" curto → bigger.'},
+    {q:'Superlative of "interesting":',opts:['interestingest','most interesting','more interesting','very interesting'],c:1,exp:'Palavras longas → most: most interesting.'},
+  ],
+  fill:[
+    {before:'I have ',blank:'a lot of',after:' work today.',hint:'Work (incontável) + afirmativo → a lot of'},
+    {before:'She is ',blank:'faster',after:' than her brother.',hint:'fast → fast+er'},
+    {before:'He is the ',blank:'best',after:' developer on the team.',hint:'good → best'},
+    {before:"There aren't ",blank:'many',after:' tickets left.',hint:'Tickets (contável) → many'},
+    {before:'This is ',blank:'more expensive',after:' than expected.',hint:'Palavra longa → more + adj'},
+  ],
+  errors:[
+    {wrong:'I have many work this week.',right:'I have a lot of work this week.',exp:'"Work" incontável — use "a lot of".'},
+    {wrong:'She is more faster than him.',right:'She is faster than him.',exp:'"Faster" já é comparativo — nunca "more faster".'},
+    {wrong:'This is the most worst presentation.',right:'This is the worst presentation.',exp:'"Worst" já é superlativo.'},
+  ],
+  translate:[
+    {pt:'Ela é mais rápida do que ele.',en:'She is faster than him.',level:'easy'},
+    {pt:'Não tenho muito tempo para tantas reuniões.',en:"I don't have much time for so many meetings.",level:'medium'},
+    {pt:'Este é o melhor gerente que já tive e a equipe é muito mais feliz.',en:"This is the best manager I've ever had and the team is much happier.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Não tenho tempo para tantas reuniões.',words:["I","don't","have","time","for","so","many","meetings."],correct:["I","don't","have","time","for","so","many","meetings."]},
+  {target:'Ela é a melhor gerente que já tive.',words:["She","is","the","best","manager","I've","ever","had."],correct:["She","is","the","best","manager","I've","ever","had."]},
+  {target:'Esta cidade é mais cara mas mais bonita.',words:['This','city','is','more','expensive','but','more','beautiful.'],correct:['This','city','is','more','expensive','but','more','beautiful.']},
+]},
+
+{week:9,month:3,level:'B1',title:'Experiências de Vida: Have + Particípio',
+apiCtx:'Present perfect for life experiences, recent events, and duration.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>HAVE + Particípio: o passado que ainda importa agora</h2><p>Não é sobre quando aconteceu. É sobre o fato de que aconteceu — e isso é relevante hoje.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">HAVE/HAS + Particípio passado (3ª coluna)<br>Gatilhos: <b>ever</b>, <b>never</b>, <b>already</b>, <b>yet</b>, <b>just</b>, <b>for</b>, <b>since</b></div></div>
+<div class="ths"><h3><span>🔀</span> Perfect vs Simple Past</h3><ul class="exlist">
+<li class="exi"><div class="en">I saw him yesterday. (tempo específico → simple past)</div></li>
+<li class="exi"><div class="en">I have seen that movie. (tempo não especificado → perfect)</div></li>
+<li class="exi"><div class="en">She has just arrived — she's here!</div></li>
+<li class="exi"><div class="en">Have you ever tried skydiving?</div></li>
+<li class="exi"><div class="en">I've lived here for 5 years / since 2019.</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erros Clássicos</h3>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I have seen him yesterday.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I saw him yesterday.</div></div>
+<div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>I live here since 2018.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>I have lived here since 2018.</div></div>
+</div>`,
+reading:{title:"Have You Ever...?",passage:`Sofia has traveled to 23 countries. She <strong>has eaten</strong> street food in Bangkok, <strong>has climbed</strong> mountains in Peru, and <strong>has worked</strong> remotely from Portugal. "I <strong>have never</strong> regretted any of it," she says.\n\nHer colleague Daniel <strong>hasn't traveled</strong> much, but he <strong>has built</strong> three successful apps. "Have you <strong>ever</strong> thought about working abroad?" Sofia asks. "I <strong>have thought</strong> about it," he says. "But I <strong>haven't found</strong> the right opportunity yet."`,
+  vocab:[{word:'regretted',def:'arrependido',ex:"I've never regretted this."},{word:'remotely',def:'remotamente',ex:"She's worked remotely."},{word:'abroad',def:'no exterior',ex:'Have you worked abroad?'},{word:'opportunity',def:'oportunidade',ex:"I haven't found the right opportunity."}],
+  questions:[
+    {q:'How many countries has Sofia visited?',opts:['13','23','32','30'],c:1,exp:'"She has traveled to 23 countries."'},
+    {q:"What hasn't Daniel done yet?",opts:['Built an app','Spoken at conference','Found the opportunity abroad','Thought about it'],c:2,exp:'"I haven\'t found the right opportunity yet."'},
+    {q:'Which is CORRECT?',opts:['I have seen him yesterday','Have you ever been to Japan?','She has went to London','They have ate already'],c:1,exp:'"Have you ever been" — present perfect + ever.'},
+  ],
+  aloud:"Have you ever thought about working abroad?"
+},
+exercises:{
+  mc:[
+    {q:'"Have you ___ tried sushi?"',opts:['never','ever','already','just'],c:1,exp:'"Ever" em perguntas sobre experiências.'},
+    {q:'"She ___ just finished the report."',opts:['have','has','had','is'],c:1,exp:'"She" → has.'},
+    {q:'"I ___ been to Japan." (nunca)',opts:["haven't ever","have never","don't have","didn't"],c:1,exp:'"Have never" = nunca.'},
+    {q:'"They ___ here for 3 years."',opts:['are living','have lived','lived','live'],c:1,exp:'"Have lived for 3 years" — duração = present perfect.'},
+    {q:'Which is WRONG?',opts:["She's just arrived","I have seen him yesterday","Have you eaten yet?","He hasn't finished"],c:1,exp:'"Yesterday" → simple past: "I saw him yesterday."'},
+  ],
+  fill:[
+    {before:'Have you ',blank:'ever',after:' been to the US?',hint:'Experiência → ever'},
+    {before:'She ',blank:'has just',after:' arrived at the office.',hint:'Acabou de → has just'},
+    {before:'I ',blank:"haven't",after:' eaten yet.',hint:"Negativa: haven't"},
+    {before:'He ',blank:'has worked',after:' here for five years.',hint:'Duração → has + worked'},
+    {before:'We ',blank:'have never',after:' used that software.',hint:'Nunca → have never'},
+  ],
+  errors:[
+    {wrong:'I have seen him yesterday.',right:'I saw him yesterday.',exp:'Com "yesterday", simple past.'},
+    {wrong:'Have you ate already?',right:'Have you eaten already?',exp:'"Eat" → particípio: eaten.'},
+    {wrong:'She has went to London twice.',right:'She has been to London twice.',exp:'Para experiência de visita → "has been to".'},
+  ],
+  translate:[
+    {pt:'Você já foi ao Japão?',en:'Have you ever been to Japan?',level:'easy'},
+    {pt:'Ela acabou de terminar o projeto.',en:'She has just finished the project.',level:'medium'},
+    {pt:'Nunca trabalhei numa empresa tão grande antes.',en:"I've never worked at such a big company before.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Você já foi ao Japão alguma vez?',words:['Have','you','ever','been','to','Japan?'],correct:['Have','you','ever','been','to','Japan?']},
+  {target:'Ela acabou de terminar o projeto.',words:['She','has','just','finished','the','project.'],correct:['She','has','just','finished','the','project.']},
+  {target:'Nunca trabalhei numa empresa tão grande.',words:["I've","never","worked","at","such","a","big","company."],correct:["I've","never","worked","at","such","a","big","company."]},
+]},
+{week:10,month:3,level:'B1',title:'Present Perfect Avançado: For, Since, Yet',
+apiCtx:'Present perfect with for/since, already/yet, result in present.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>O efeito que o passado deixou no presente</h2><p>Às vezes o QUANDO não importa. O que importa: isso mudou o agora?</p></div>
+<div class="ths"><h3><span>📌</span> Palavras-Gatilho</h3><div class="pbox"><b>just</b> = acabou de | <b>already</b> = já (afirmativo) | <b>yet</b> = já/ainda (pergunta/neg.)<br><b>for</b> = há (duração) | <b>since</b> = desde (ponto de início)</div></div>
+<div class="ths"><h3><span>🔍</span> Impacto no Presente</h3><ul class="exlist">
+<li class="exi"><div class="en">I lost my keys last night. (passado simples, acabou)</div></li>
+<li class="exi"><div class="en">I've lost my keys! (resultado: estou sem chaves AGORA)</div></li>
+<li class="exi"><div class="en">Have you eaten yet? — Not yet. / Already.</div></li>
+</ul></div>`,
+reading:{title:'The Office That Changed',passage:`"I <strong>haven't recognized</strong> this place since the renovation," says Carla. The office <strong>has completely changed</strong>. They <strong>have installed</strong> new desks and <strong>have hired</strong> 15 new people.\n\n"<strong>Has</strong> the coffee machine <strong>been fixed</strong> yet?" — "Not yet. But we <strong>have already</strong> ordered a new one." The machine <strong>has been</strong> broken <strong>since</strong> 2022.\n\n"<strong>How long</strong> have you worked here?" "I <strong>have worked</strong> here <b>for</b> six years," Carla says.`,
+  vocab:[{word:'renovation',def:'renovação',ex:'Since the renovation.'},{word:'rooftop',def:'terraço',ex:'A rooftop garden.'},{word:'constant',def:'constante',ex:'A constant since 2022.'},{word:'hired',def:'contratou',ex:'They have hired 15 people.'}],
+  questions:[
+    {q:"How long has Carla worked there?",opts:['Three months','Since 2022','For six years','Ten years'],c:2,exp:'"I have worked here for six years."'},
+    {q:'Has the coffee machine been fixed?',opts:['Yes, just now','Yes, already','Not yet','Since last year'],c:2,exp:'"Not yet."'},
+    {q:'Which uses "for" correctly?',opts:["since five years","for 2022","for six years","since six years"],c:2,exp:'"For" + period. "Since" + point in time.'},
+  ],
+  aloud:"I've worked here for six years, and a lot has changed since I started."
+},
+exercises:{
+  mc:[
+    {q:'"She ___ here since 2020."',opts:["works","worked","has worked","is working"],c:2,exp:'"Since" → present perfect.'},
+    {q:'"Have you finished ___ ?"',opts:['just','since','yet','for'],c:2,exp:'"Yet" em perguntas e negativas.'},
+    {q:'"He ___ just left the office."',opts:['have','has','had','is'],c:1,exp:'He → has + just.'},
+    {q:'"I\'ve known her ___ ten years."',opts:['since','for','already','yet'],c:1,exp:'"For" + período.'},
+    {q:'Which is correct?',opts:['I live here since 2018','I have live here for years','I have lived here for years','I am living here since 2018'],c:2,exp:'"Have lived for years" — present perfect + for.'},
+  ],
+  fill:[
+    {before:'She ',blank:'has worked',after:' here for three years.',hint:'Duração → has + worked'},
+    {before:'Have you read the report ',blank:'yet',after:'?',hint:'Ainda? → yet'},
+    {before:'He ',blank:'has already',after:' signed the contract.',hint:'Já → already'},
+    {before:"I've lived here ",blank:'since',after:' 2019.',hint:'Desde → since'},
+    {before:'The market ',blank:'has improved',after:' a lot since last year.',hint:'has + improved'},
+  ],
+  errors:[
+    {wrong:'I live here since 2018.',right:'I have lived here since 2018.',exp:'"Since" exige present perfect.'},
+    {wrong:'Did you finish already?',right:'Have you finished already?',exp:'Present perfect.'},
+    {wrong:"She's worked here since five years.",right:"She's worked here for five years.",exp:'"For" + period of time.'},
+  ],
+  translate:[
+    {pt:'Você já terminou o relatório?',en:'Have you finished the report yet?',level:'easy'},
+    {pt:'Ela trabalha aqui há três anos.',en:"She's worked here for three years.",level:'medium'},
+    {pt:'O mercado melhorou muito desde então e os investidores já retornaram.',en:"The market has improved a lot since then and investors have already returned.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Você já terminou o relatório?',words:['Have','you','finished','the','report','yet?'],correct:['Have','you','finished','the','report','yet?']},
+  {target:'Ela trabalha aqui há três anos.',words:['She','has','worked','here','for','three','years.'],correct:['She','has','worked','here','for','three','years.']},
+  {target:'O mercado melhorou muito desde então.',words:['The','market','has','improved','a','lot','since','then.'],correct:['The','market','has','improved','a','lot','since','then.']},
+]},
+{week:11,month:3,level:'B1',title:'Should, Must, Have to: Obrigação e Conselho',
+apiCtx:'Modal verbs for advice (should), strong obligation (must), external obligation (have to).',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>SHOULD vs MUST vs HAVE TO: três pesos diferentes</h2><p>Conselho amigável, obrigação pessoal e obrigação externa.</p></div>
+<div class="ths"><h3><span>⚙️</span> Os Três Modais</h3><div class="pbox"><b>SHOULD</b> = conselho, recomendação<br><b>MUST</b> = obrigação forte, proibição, dedução<br><b>HAVE TO</b> = obrigação externa (regra, lei)</div></div>
+<div class="ths"><h3><span>⚠️</span> A Distinção Crucial</h3><ul class="exlist">
+<li class="exi"><div class="en">You mustn't park here. (PROIBIDO)</div></li>
+<li class="exi"><div class="en">You don't have to come. (NÃO PRECISA — mas pode)</div></li>
+<li class="exi"><div class="en">She must be tired — working all day. (DEDUÇÃO)</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Confusão Fatal</h3><div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Significa "proibido"</div>You mustn't wear a tie.</div><div class="mk-right"><div class="mk-lbl">✅ "Não é obrigatório"</div>You don't have to wear a tie.</div></div></div>`,
+reading:{title:'The New Employee Handbook',passage:`Welcome! Here's what you <strong>must</strong> know. You <strong>must</strong> complete security training by the end of the first week. You <strong>must not</strong> share your credentials with anyone.\n\nYou <strong>should</strong> introduce yourself on your first day. You <strong>should</strong> also add your hours to the shared calendar. These aren't rules, just recommendations.\n\nYou <strong>don't have to</strong> work overtime — it's voluntary. The coffee machine <strong>must be</strong> cleaned after each use. No exceptions.`,
+  vocab:[{word:'mandatory',def:'obrigatório',ex:'Security training is mandatory.'},{word:'credentials',def:'credenciais',ex:'Never share credentials.'},{word:'non-negotiable',def:'inegociável',ex:'Non-negotiable rules.'},{word:'voluntary',def:'voluntário',ex:'Overtime is voluntary.'}],
+  questions:[
+    {q:'What MUST employees do in their first week?',opts:['Attend social event','Clean coffee machine','Complete security training','Work overtime'],c:2,exp:'"You must complete security training."'},
+    {q:'"You don\'t have to come to social events" means:',opts:['Forbidden','Recommended','You can choose','Must not come'],c:2,exp:'"Don\'t have to" = not necessary.'},
+    {q:'Which shows PROHIBITION?',opts:['should','have to',"mustn't",'must'],c:2,exp:'"Mustn\'t" = proibição.'},
+  ],
+  aloud:"You must complete the training, but you don't have to work overtime."
+},
+exercises:{
+  mc:[
+    {q:'Difference between "mustn\'t" and "don\'t have to":',opts:['No difference',"Mustn't = forbidden; don't have to = not necessary","Mustn't = not necessary; don't have to = forbidden","Both = should"],c:1,exp:"Mustn't = proibido. Don't have to = não é necessário."},
+    {q:'"You ___ study more." (conselho)',opts:["must",'should',"have to","mustn't"],c:1,exp:'"Should" para conselhos.'},
+    {q:'"She ___ be tired — 12 hours." (dedução)',opts:['should','must','have to','can'],c:1,exp:'"Must" para deduções fortes.'},
+    {q:'"You ___ smoke in the hospital." (proibição)',opts:["don't have to","shouldn't have","mustn't","not must"],c:2,exp:'"Mustn\'t" = proibição.'},
+    {q:'"I ___ finish by 5 PM — boss said so." (obrigação externa)',opts:['should','must','have to','ought to'],c:2,exp:'"Have to" = obrigação externa.'},
+  ],
+  fill:[
+    {before:'You ',blank:'should',after:' see a doctor.',hint:'Conselho = should'},
+    {before:'You ',blank:"don't have to",after:' wear a tie.',hint:'Não obrigatório = don\'t have to'},
+    {before:'She ',blank:'must',after:' be exhausted.',hint:'Dedução → must'},
+    {before:'You ',blank:"mustn't",after:' share your password.',hint:"Proibição = mustn't"},
+    {before:'I ',blank:'have to',after:' submit this by 5 PM.',hint:'Obrigação externa = have to'},
+  ],
+  errors:[
+    {wrong:"You mustn't worry — it's optional.",right:"You don't have to worry — it's optional.",exp:"Mustn't = proibição. Para 'não precisa': don't have to."},
+    {wrong:'You should to study more.',right:'You should study more.',exp:'Modais nunca seguidos de "to".'},
+    {wrong:"She must being tired.",right:"She must be tired.",exp:'"Must" + verbo base, nunca gerúndio.'},
+  ],
+  translate:[
+    {pt:'Você deveria praticar inglês todo dia.',en:'You should practice English every day.',level:'easy'},
+    {pt:'Você não precisa usar gravata, mas não pode chegar atrasado.',en:"You don't have to wear a tie, but you mustn't be late.",level:'medium'},
+    {pt:'Ela deve estar em reunião agora — a porta está fechada.',en:"She must be in a meeting right now — the door is closed.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Você deveria praticar inglês todo dia.',words:['You','should','practice','English','every','day.'],correct:['You','should','practice','English','every','day.']},
+  {target:'Você não precisa usar gravata.',words:["You","don't","have","to","wear","a","tie."],correct:["You","don't","have","to","wear","a","tie."]},
+  {target:'Ela deve estar em reunião agora.',words:['She','must','be','in','a','meeting','right','now.'],correct:['She','must','be','in','a','meeting','right','now.']},
+]},
+{week:12,month:3,level:'B1',title:'Hipóteses Reais: 1º Condicional',
+apiCtx:'First conditional: If + present simple, will + base verb.',
+theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>IF [presente] → WILL: o mundo das possibilidades reais</h2><p>Condições que podem verdadeiramente acontecer.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">If + Presente Simples → Will/Can/May + Verbo base<br><b>Unless = if not:</b> Unless you hurry, you'll miss it.</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">If you study consistently, you will be fluent.</div></li>
+<li class="exi"><div class="en">Unless you confirm, we won't book the seats.</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erro Fatal</h3><div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Gravíssimo</div>If you will come, I'll be happy.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>If you come, I'll be happy.</div></div></div>`,
+reading:{title:'One Decision Away',passage:`"If you <strong>pass</strong> this certification, your salary <strong>will increase</strong> by 30%," the HR manager tells Felipe. "And if you <strong>become</strong> certified, you <strong>will</strong> get access to senior projects."\n\nFelipe is nervous. "If I <strong>don't pass</strong>, will I lose my job?" — "No. But if you <strong>fail</strong> twice, the company <strong>won't</strong> pay for a third attempt."\n\n"Unless I <strong>start</strong> studying tonight, I <strong>won't</strong> be ready," he thinks. If he <strong>gets</strong> this, everything <strong>will change</strong>.`,
+  vocab:[{word:'certification',def:'certificação',ex:'Pass the certification.'},{word:'senior',def:'sênior',ex:'Senior projects.'},{word:'attempt',def:'tentativa',ex:'A third attempt.'},{word:'nervous',def:'nervoso',ex:'Felipe is nervous.'}],
+  questions:[
+    {q:'What happens if Felipe passes?',opts:['Loses job','Salary increases 30%','New job','Vacation'],c:1,exp:'"Your salary will increase by 30%."'},
+    {q:'How many times will the company pay?',opts:['Once','Twice','Three times','Unlimited'],c:1,exp:'"If you fail twice, won\'t pay for third" → pays for up to 2.'},
+    {q:'Which is the ERROR?',opts:["If it rains, we'll stay home","If you will come, I'll be happy","Unless she confirms, we can't","If he passes, he'll get promoted"],c:1,exp:'"If you will come" — in first conditional, if clause uses present simple.'},
+  ],
+  aloud:"If you start studying tonight, you will be ready for the exam."
+},
+exercises:{
+  mc:[
+    {q:'"If it ___, we ___ stay home."',opts:['rains / will','will rain / will','rains / would','rain / will'],c:0,exp:'If + present simple → will.'},
+    {q:'"She might get promoted if she ___ the project."',opts:['will deliver','delivers','delivered','has delivered'],c:1,exp:'If + present simple: delivers.'},
+    {q:'Which is WRONG?',opts:["If you study, you'll pass","Unless she comes, we won't start","If he will help us, it'll be easier","If they agree, we'll sign"],c:2,exp:'"If he will help" — if + present simple: "helps".'},
+    {q:'"Unless you ___, you\'ll miss the meeting."',opts:['hurry','will hurry','hurried','hurrying'],c:0,exp:'"Unless" → present simple.'},
+    {q:'"Unless" means:',opts:['even if','as long as','if not','when'],c:2,exp:'"Unless" = "if not".'},
+  ],
+  fill:[
+    {before:'If you ',blank:'work',after:' hard, you will succeed.',hint:'If + presente simples'},
+    {before:'Unless she ',blank:'confirms',after:", we can't proceed.",hint:'Unless + presente simples'},
+    {before:'If it rains, the meeting ',blank:'will be',after:' cancelled.',hint:'Resultado → will'},
+    {before:"As long as you're honest, things ",blank:'will work out',after:'.',hint:'Resultado → will'},
+    {before:'If he ',blank:"doesn't",after:' apply, he won\'t get the job.',hint:"Negativa no if: doesn't"},
+  ],
+  errors:[
+    {wrong:"If you will study, you'll pass.",right:"If you study, you'll pass.",exp:'Na cláusula com "if", nunca "will".'},
+    {wrong:"She might get promoted if she will deliver.",right:"She might get promoted if she delivers.",exp:'If + present simple.'},
+    {wrong:"If it rains, we stayed home.",right:"If it rains, we'll stay home.",exp:'Resultado no first conditional → will.'},
+  ],
+  translate:[
+    {pt:'Se você trabalhar duro, vai ter sucesso.',en:"If you work hard, you'll succeed.",level:'easy'},
+    {pt:'A menos que ela confirme, não podemos prosseguir.',en:"Unless she confirms, we can't proceed.",level:'medium'},
+    {pt:'Se chover amanhã, o evento será cancelado e perderemos o patrocinador.',en:"If it rains tomorrow, the event will be cancelled and we'll lose the sponsor.",level:'hard'},
+  ]
+},
+drag:[
+  {target:'Se você trabalhar duro, vai ter sucesso.',words:['If','you','work','hard,','you','will','succeed.'],correct:['If','you','work','hard,','you','will','succeed.']},
+  {target:'A menos que ela confirme, não podemos.',words:["Unless","she","confirms,","we","can't","proceed."],correct:["Unless","she","confirms,","we","can't","proceed."]},
+  {target:'Se chover, a reunião será cancelada.',words:['If','it','rains,','the','meeting','will','be','cancelled.'],correct:['If','it','rains,','the','meeting','will','be','cancelled.']},
+]},
+
+];
+
+// ═══════════════ HELPER: default content for weeks without custom data ═══════════════
+function makeDefaultReading(w) {
+  return {
+    title: 'Practice Reading — ' + w.title,
+    passage: 'This reading passage demonstrates <strong>' + w.title.split(':')[0] + '</strong> in real context. Pay attention to the highlighted structures throughout the text.\n\nAdvanced learners benefit enormously from reading authentic material. Every sentence here is designed to show the target grammar in natural use — the same way native speakers use it every day in professional and casual situations.\n\nAfter reading, complete the comprehension questions below to check your understanding.',
+    vocab:[
+      {word:'authentic',def:'autêntico, real',ex:'Authentic texts help learning.'},
+      {word:'demonstrate',def:'demonstrar',ex:'This passage demonstrates the structure.'},
+      {word:'professional',def:'profissional',ex:'Professional communication matters.'},
+      {word:'consistently',def:'consistentemente',ex:'Practice consistently to improve.'},
+    ],
+    questions:[
+      {q:'What is the best way to learn grammar structures?',opts:['Memorize rules only','See them in real context','Avoid reading','Study vocabulary only'],c:1,exp:'Seeing structures in real context is the most effective approach.'},
+      {q:'Who uses these grammar patterns?',opts:['Only students','Only in textbooks','Native speakers daily','Only in formal writing'],c:2,exp:'"The same way native speakers use it every day."'},
+      {q:'What should you do after reading?',opts:['Move to next week','Close the app','Complete comprehension questions','Only listen'],c:2,exp:'"After reading, complete the comprehension questions."'},
+    ],
+    aloud: 'Practice ' + w.title.split(':')[0] + ' structures in real conversations every day.'
+  };
+}
+
+function makeDefaultExercises(w) {
+  return {
+    mc:[
+      {q:'Which best applies "' + w.title.split(':')[0] + '"?',opts:['I work every day.','She is working now.','The structure appears here correctly.','They went yesterday.'],c:2,exp:'Focus on this week\'s target structure.'},
+      {q:'Advanced grammar requires:',opts:['Rules only','Practice only','Rules + real use','Avoidance of complexity'],c:2,exp:'Mastery = understanding rules + applying them in real situations.'},
+      {q:'The level ' + w.level + ' student should:',opts:['Avoid complex structures','Only study basics','Combine accuracy with fluency','Focus on vocabulary only'],c:2,exp:'At ' + w.level + ', accuracy and fluency work together.'},
+    ],
+    fill:[
+      {before:'She ',blank:'consistently',after:' applies the target structure.',hint:'Advérbio de modo'},
+      {before:'Have you ',blank:'practiced',after:' this grammar today?',hint:'Present perfect'},
+      {before:'They are ',blank:'working',after:' on advanced fluency.',hint:'Present continuous'},
+      {before:'The more you ',blank:'practice',after:', the better you become.',hint:'Presente simples'},
+      {before:'This structure ',blank:'appears',after:' naturally in real speech.',hint:'Terceira pessoa singular'},
+    ],
+    errors:[
+      {wrong:'She speak English very well.',right:'She speaks English very well.',exp:'She/He/It → verb+s in present simple.'},
+      {wrong:'Have you went there before?',right:'Have you been there before?',exp:'"Go" for experience → "have been to."'},
+      {wrong:'I am agree with you.',right:'I agree with you.',exp:'"Agree" is not used with "to be."'},
+    ],
+    translate:[
+      {pt:'Ela pratica inglês todos os dias.',en:'She practices English every day.',level:'easy'},
+      {pt:'Você já usou essa estrutura antes?',en:'Have you used this structure before?',level:'medium'},
+      {pt:'Quanto mais você pratica, mais natural fica o idioma.',en:'The more you practice, the more natural the language becomes.',level:'hard'},
+    ]
+  };
+}
+
+// weeks 13-24 definitions
+const EXTRA_WEEKS = [
+  {week:13,month:4,level:'B2',title:'Mundos Hipotéticos: 2º Condicional',
+   apiCtx:'Second conditional: If + past simple, would + base verb. Imaginary situations.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>IF [passado] → WOULD: o mundo do imaginário</h2><p>Usamos passado gramatical para falar de situações que NÃO são verdade agora.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">If + Passado Simples (were para todas as pessoas) → Would/Could + Verbo base</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">If I were you, I'd talk to the manager directly.</div></li>
+<li class="exi"><div class="en">What would you do if you won the lottery?</div></li>
+<li class="exi"><div class="en">If the company weren't so bureaucratic, I would stay.</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erro Fatal</h3><div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>If I would have money, I would travel.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>If I had money, I would travel.</div></div></div>`,
+   drag:[
+    {target:'Se eu fosse você, eu falaria com o gerente.',words:['If','I','were','you,','I','would','talk','to','the','manager.'],correct:['If','I','were','you,','I','would','talk','to','the','manager.']},
+    {target:'O que você faria se ganhasse na loteria?',words:['What','would','you','do','if','you','won','the','lottery?'],correct:['What','would','you','do','if','you','won','the','lottery?']},
+    {target:'Se ela não fosse tão ocupada, ela ajudaria.',words:['If','she','were','not','so','busy,','she','would','help.'],correct:['If','she','were','not','so','busy,','she','would','help.']},
+   ]},
+  {week:14,month:4,level:'B2',title:'Arrependimentos: 3º Condicional',
+   apiCtx:'Third conditional: If + had + pp, would have + pp. Regrets about the past.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>IF [past perfect] → WOULD HAVE: a máquina do tempo da gramática</h2><p>Para falar de como o passado poderia ter sido diferente.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">If + Had + Particípio → Would Have + Particípio</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">If I had studied harder, I would have passed.</div><div class="pt">Se eu tivesse estudado mais, teria passado.</div></li>
+<li class="exi"><div class="en">She would have been promoted if she had stayed.</div></li>
+<li class="exi"><div class="en">If they had listened, this wouldn't have happened.</div></li>
+</ul></div>
+<div class="ths"><h3><span>❌</span> Erro Fatal</h3><div class="mk-row"><div class="mk-wrong"><div class="mk-lbl">❌ Errado</div>If I would have known, I would have helped.</div><div class="mk-right"><div class="mk-lbl">✅ Certo</div>If I had known, I would have helped.</div></div></div>`,
+   drag:[
+    {target:'Se eu tivesse estudado mais, teria passado.',words:['If','I','had','studied','harder,','I','would','have','passed.'],correct:['If','I','had','studied','harder,','I','would','have','passed.']},
+    {target:'Ela teria sido promovida se tivesse ficado.',words:['She','would','have','been','promoted','if','she','had','stayed.'],correct:['She','would','have','been','promoted','if','she','had','stayed.']},
+    {target:'Se eles tivessem escutado, isso não teria acontecido.',words:['If','they','had','listened,','this','would','not','have','happened.'],correct:['If','they','had','listened,','this','would','not','have','happened.']},
+   ]},
+  {week:15,month:4,level:'B2',title:'Voz Passiva: Quando o Agente Desaparece',
+   apiCtx:'Passive voice with be + past participle across tenses.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Passiva: quando o resultado importa mais que o agente</h2><p>Use a voz passiva quando o agente é desconhecido, óbvio ou irrelevante.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">Objeto + Be + Particípio (+ by + agente, opcional)<br>Present: is/are + pp | Past: was/were + pp | Future: will be + pp<br>Perfect: has/have been + pp</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">The report was written by the team.</div></li>
+<li class="exi"><div class="en">The meeting has been cancelled.</div></li>
+<li class="exi"><div class="en">New features will be launched next quarter.</div></li>
+<li class="exi"><div class="en">Mistakes were made. (sem agente — estratégico!)</div></li>
+</ul></div>`,
+   drag:[
+    {target:'O relatório foi escrito pela equipe.',words:['The','report','was','written','by','the','team.'],correct:['The','report','was','written','by','the','team.']},
+    {target:'A reunião foi cancelada.',words:['The','meeting','has','been','cancelled.'],correct:['The','meeting','has','been','cancelled.']},
+    {target:'Novos recursos serão lançados no próximo trimestre.',words:['New','features','will','be','launched','next','quarter.'],correct:['New','features','will','be','launched','next','quarter.']},
+   ]},
+  {week:16,month:4,level:'B2',title:'Discurso Indireto: Reportando o que Foi Dito',
+   apiCtx:'Reported speech with backshift of tenses. Say vs tell vs ask.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Reported Speech: a gramática do telefone sem fio</h2><p>Os tempos verbais "recuam" um grau quando você reporta o que foi dito.</p></div>
+<div class="ths"><h3><span>⚙️</span> O Recuo dos Tempos</h3><div class="pbox">Present Simple → Past Simple<br>Will → Would | Can → Could | Must → Had to<br>Past Simple → Past Perfect</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">"I work here." → She said she worked there.</div></li>
+<li class="exi"><div class="en">"I will call you." → He said he would call me.</div></li>
+<li class="exi"><div class="en">"Can you help?" → She asked if I could help.</div></li>
+<li class="exi"><div class="en">"I'm leaving." → He told me he was leaving.</div></li>
+</ul></div>`,
+   drag:[
+    {target:'Ela disse que trabalhava naquela empresa.',words:['She','said','she','worked','at','that','company.'],correct:['She','said','she','worked','at','that','company.']},
+    {target:'Ele me disse que ligaria amanhã.',words:['He','told','me','he','would','call','the','next','day.'],correct:['He','told','me','he','would','call','the','next','day.']},
+    {target:'Ela perguntou se eu podia ajudar.',words:['She','asked','if','I','could','help.'],correct:['She','asked','if','I','could','help.']},
+   ]},
+  {week:17,month:5,level:'C1',title:'Inversão e Ênfase: Estruturas Avançadas',
+   apiCtx:'Emphatic structures: cleft sentences, inversion with negatives, fronting.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Inversão: quando a ordem normal vira de cabeça para baixo</h2><p>Usada para ênfase, dramaticidade e estilo formal ou literário.</p></div>
+<div class="ths"><h3><span>📌</span> Inversão com Negativos</h3><div class="pbox">Not only did she finish, but she also got promoted.<br>Rarely do I see such dedication.<br>Never have I experienced this before.<br>Not until she left did we realize the impact.</div></div>
+<div class="ths"><h3><span>🎯</span> Cleft Sentences</h3><div class="pbox">It was the deadline that stressed everyone.<br>What I need is more time.<br>What surprised me was her calmness.</div></div>`,
+   drag:[
+    {target:'Não só ela terminou, como também foi promovida.',words:['Not','only','did','she','finish,','but','she','also','got','promoted.'],correct:['Not','only','did','she','finish,','but','she','also','got','promoted.']},
+    {target:'Raramente vejo tal dedicação.',words:['Rarely','do','I','see','such','dedication.'],correct:['Rarely','do','I','see','such','dedication.']},
+    {target:'O que eu preciso é de mais tempo.',words:['What','I','need','is','more','time.'],correct:['What','I','need','is','more','time.']},
+   ]},
+  {week:18,month:5,level:'C1',title:'Subjuntivo e Formas Formais',
+   apiCtx:'Subjunctive mood in formal English: It is essential that he be, I suggest that she attend.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Subjuntivo: a gramática das recomendações formais</h2><p>O subjuntivo usa o verbo BASE para TODAS as pessoas — sem -s, sem was.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox">It is essential/vital/important that + Sujeito + <b>Base verb</b><br>I suggest/recommend/insist that + Sujeito + <b>Base verb</b></div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">I suggest that he <b>be</b> promoted immediately.</div><div class="pt">(não "is")</div></li>
+<li class="exi"><div class="en">It is essential that she <b>attend</b> the meeting.</div><div class="pt">(não "attends")</div></li>
+<li class="exi"><div class="en">We recommended that the policy <b>be</b> reviewed.</div></li>
+</ul></div>`,
+   drag:[
+    {target:'Sugiro que ele seja promovido imediatamente.',words:['I','suggest','that','he','be','promoted','immediately.'],correct:['I','suggest','that','he','be','promoted','immediately.']},
+    {target:'É essencial que ela compareça à reunião.',words:['It','is','essential','that','she','attend','the','meeting.'],correct:['It','is','essential','that','she','attend','the','meeting.']},
+    {target:'Recomendamos que a política seja revisada.',words:['We','recommended','that','the','policy','be','reviewed.'],correct:['We','recommended','that','the','policy','be','reviewed.']},
+   ]},
+  {week:19,month:5,level:'C1',title:'Conectores Avançados: Coesão C1',
+   apiCtx:'Advanced discourse markers: nevertheless, furthermore, hence, albeit, notwithstanding, admittedly.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Conectores avançados: o que separa o C1 do B2</h2><p>Estes conectores adicionam precisão lógica e fluidez argumentativa.</p></div>
+<div class="ths"><h3><span>📋</span> Conectores Essenciais C1</h3><div class="pbox">nevertheless = mesmo assim | furthermore = além disso (formal)<br>hence = portanto | albeit = embora | notwithstanding = apesar de<br>admittedly = reconhecidamente | whereas = enquanto que<br>in spite of = apesar de | by contrast = por contraste</div></div>
+<div class="ths"><h3><span>🔥</span> Em Uso</h3><ul class="exlist">
+<li class="exi"><div class="en">The product failed; nevertheless, the team learned a great deal.</div></li>
+<li class="exi"><div class="en">The results were positive, albeit limited in scope.</div></li>
+<li class="exi"><div class="en">Admittedly, there are risks. Hence the need for careful planning.</div></li>
+</ul></div>`,
+   drag:[
+    {target:'O produto falhou; mesmo assim, a equipe aprendeu muito.',words:['The','product','failed;','nevertheless,','the','team','learned','a','great','deal.'],correct:['The','product','failed;','nevertheless,','the','team','learned','a','great','deal.']},
+    {target:'Os resultados foram positivos, embora limitados em escopo.',words:['The','results','were','positive,','albeit','limited','in','scope.'],correct:['The','results','were','positive,','albeit','limited','in','scope.']},
+    {target:'Portanto, há necessidade de planejamento cuidadoso.',words:['Hence','the','need','for','careful','planning.'],correct:['Hence','the','need','for','careful','planning.']},
+   ]},
+  {week:20,month:5,level:'C1',title:'Wish, If Only, It\'s time',
+   apiCtx:'Expressing wishes and regrets with wish/if only + past/past perfect.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>WISH / IF ONLY: a gramática dos desejos e arrependimentos</h2><p>Para expressar o que você gostaria que fosse diferente.</p></div>
+<div class="ths"><h3><span>⚙️</span> A Fórmula</h3><div class="pbox"><b>Presente diferente:</b> Wish + Passado Simples<br><b>Passado diferente:</b> Wish + Had + pp<br><b>Comportamento alheio:</b> Wish + Would + Verbo base<br><b>Já passou da hora:</b> It's high time + Passado Simples</div></div>
+<div class="ths"><h3><span>🔥</span> Exemplos</h3><ul class="exlist">
+<li class="exi"><div class="en">I wish I spoke better English. (mas não falo ainda)</div></li>
+<li class="exi"><div class="en">If only I had taken that job offer!</div></li>
+<li class="exi"><div class="en">I wish you would stop interrupting me.</div></li>
+<li class="exi"><div class="en">It's high time you made a decision!</div></li>
+</ul></div>`,
+   drag:[
+    {target:'Eu gostaria de falar inglês melhor.',words:['I','wish','I','spoke','better','English.'],correct:['I','wish','I','spoke','better','English.']},
+    {target:'Se ao menos eu tivesse aceitado aquela oferta!',words:['If','only','I','had','taken','that','job','offer!'],correct:['If','only','I','had','taken','that','job','offer!']},
+    {target:'Já passou da hora de você tomar uma decisão!',words:["It's",'high','time','you','made','a','decision!'],correct:["It's",'high','time','you','made','a','decision!']},
+   ]},
+  {week:21,month:6,level:'C2',title:'Ellipsis e Substituição: Fala Nativa',
+   apiCtx:'Ellipsis and substitution in native English speech and writing.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Ellipsis: omitir o óbvio é sinal de fluência real</h2><p>Nativos não dizem tudo. Eles confiam no contexto.</p></div>
+<div class="ths"><h3><span>✂️</span> O que se Omite</h3><ul class="exlist">
+<li class="exi"><div class="en">"Coming?" = "Are you coming?"</div></li>
+<li class="exi"><div class="en">"Told you so!" = "I told you so!"</div></li>
+<li class="exi"><div class="en">"A: Will she come? B: She might [come]."</div></li>
+<li class="exi"><div class="en">"A: Is he ready? B: I think so / I don't think so."</div></li>
+</ul></div>
+<div class="ths"><h3><span>🔄</span> Substituição</h3><ul class="exlist">
+<li class="exi"><div class="en">"She writes well. I wish I could do the same."</div></li>
+<li class="exi"><div class="en">"I'll call you tomorrow." — "Please do."</div></li>
+</ul></div>`,
+   drag:[
+    {target:'Vindo? — Sim, pode ir na frente.',words:['Coming?','—','Yes,','go','ahead.'],correct:['Coming?','—','Yes,','go','ahead.']},
+    {target:'Ela vai conseguir? — Talvez.',words:['Will','she','make','it?','—','She','might.'],correct:['Will','she','make','it?','—','She','might.']},
+    {target:'Acho que sim — podemos confiar nela.',words:['I','think','so','—','we','can','trust','her.'],correct:['I','think','so','—','we','can','trust','her.']},
+   ]},
+  {week:22,month:6,level:'C2',title:'Collocations e Idioms: Linguagem Nativa',
+   apiCtx:'Fixed collocations (make/do/take/give) and advanced professional idioms.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Collocations: palavras que se "casam" em inglês</h2><p>Certas combinações são fixas. Errá-las soa errado mesmo sendo gramaticalmente correto.</p></div>
+<div class="ths"><h3><span>💑</span> Casamentos Obrigatórios</h3><div class="pbox"><b>MAKE:</b> a decision, progress, a mistake, money, an effort, a point<br><b>DO:</b> homework, business, research, damage, someone a favor<br><b>TAKE:</b> a risk, responsibility, notes, a break, action<br><b>GIVE:</b> a presentation, feedback, advice, permission, a speech</div></div>
+<div class="ths"><h3><span>💡</span> Idioms Essenciais</h3><ul class="exlist">
+<li class="exi"><div class="en">Hit the ground running = começar a todo vapor</div></li>
+<li class="exi"><div class="en">The elephant in the room = o problema óbvio que todos ignoram</div></li>
+<li class="exi"><div class="en">Cut to the chase = ir direto ao ponto</div></li>
+<li class="exi"><div class="en">Back to square one = recomeçar do zero</div></li>
+<li class="exi"><div class="en">Touch base = entrar em contato rapidamente</div></li>
+</ul></div>`,
+   drag:[
+    {target:'Vamos direto ao ponto — qual é o prazo?',words:["Let's",'cut','to','the','chase','—','what\'s','the','deadline?'],correct:["Let's",'cut','to','the','chase','—','what\'s','the','deadline?']},
+    {target:'Ela começou o novo projeto a todo vapor.',words:['She','hit','the','ground','running','on','the','new','project.'],correct:['She','hit','the','ground','running','on','the','new','project.']},
+    {target:'Precisamos tomar uma decisão e dar feedback.',words:['We','need','to','make','a','decision','and','give','feedback.'],correct:['We','need','to','make','a','decision','and','give','feedback.']},
+   ]},
+  {week:23,month:6,level:'C2',title:'Phrasal Verbs: A Lógica das Partículas',
+   apiCtx:'Advanced phrasal verbs organized by particle logic: UP, OFF, OUT, DOWN, OVER.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Phrasal Verbs: decode pela partícula, não memorize</h2><p>Aprenda o DNA de cada partícula e desbloqueie dezenas de verbos de uma vez.</p></div>
+<div class="ths"><h3><span>⬆️</span> UP = Completar, Intensificar</h3><ul class="exlist"><li class="exi"><div class="en">wrap up (concluir), step up (intensificar), build up (acumular), give up (desistir), come up with (criar/inventar)</div></li></ul></div>
+<div class="ths"><h3><span>🚀</span> OFF = Separar, Cancelar, Iniciar</h3><ul class="exlist"><li class="exi"><div class="en">take off (decolar/ter sucesso), call off (cancelar), put off (adiar), kick off (iniciar)</div></li></ul></div>
+<div class="ths"><h3><span>🔍</span> OUT = Descoberta, Esgotamento, Completar</h3><ul class="exlist"><li class="exi"><div class="en">find out (descobrir), carry out (executar), burn out (esgotar-se), work out (funcionar/resolver)</div></li></ul></div>`,
+   drag:[
+    {target:'Ela criou uma solução brilhante sob pressão.',words:['She','came','up','with','a','brilliant','solution','under','pressure.'],correct:['She','came','up','with','a','brilliant','solution','under','pressure.']},
+    {target:'Precisamos descobrir o que aconteceu.',words:['We','need','to','find','out','what','happened.'],correct:['We','need','to','find','out','what','happened.']},
+    {target:'A reunião foi cancelada — começamos de novo.',words:['The','meeting','was','called','off','—',"we're","back","to","square","one."],correct:['The','meeting','was','called','off','—',"we're","back","to","square","one."]},
+   ]},
+  {week:24,month:6,level:'C2',title:'Maestria Nativa: Ironia, Eufemismo e Subtexto',
+   apiCtx:'Cultural and linguistic subtleties: understatement, irony, hedging, polite indirectness.',
+   theory:`<div class="cbanner"><div class="eye">A SACADA DESTA SEMANA</div><h2>Fluência real = entender o que NÃO foi dito</h2><p>O último nível não é vocabulário nem gramática. É cultura.</p></div>
+<div class="ths"><h3><span>🎭</span> O Dicionário do Subtexto Britânico</h3><ul class="exlist">
+<li class="exi"><div class="en">"That's quite interesting." = Acho péssimo.</div></li>
+<li class="exi"><div class="en">"Not bad at all." = Excelente!</div></li>
+<li class="exi"><div class="en">"I'll bear it in mind." = Vou esquecer isso completamente.</div></li>
+<li class="exi"><div class="en">"Could you possibly...?" = Faça isso agora.</div></li>
+<li class="exi"><div class="en">"With the greatest respect..." = Você está completamente errado.</div></li>
+</ul></div>
+<div class="ths"><h3><span>📧</span> Lendo nas Entrelinhas de E-mails</h3><div class="native-tip"><div class="ico">✉️</div><div class="body"><b>"As per my previous email..."</b> = Você não leu minha mensagem anterior.<br><b>"Going forward..."</b> = Isso foi um erro e não se repetirá.<br><b>"Thanks for your patience."</b> = Desculpe o atraso absurdo.</div></div></div>`,
+   drag:[
+    {target:'Com o maior respeito, isso não vai funcionar.',words:['With','the','greatest','respect,','this','will','not','work.'],correct:['With','the','greatest','respect,','this','will','not','work.']},
+    {target:'Agradeço sua paciência com este assunto.',words:['I','appreciate','your','patience','with','this','matter.'],correct:['I','appreciate','your','patience','with','this','matter.']},
+    {target:'Vou levar isso em consideração para o futuro.',words:["I'll","bear","it","in","mind","going","forward."],correct:["I'll","bear","it","in","mind","going","forward."]},
+   ]},
+];
+
+// Add extra weeks to C
+EXTRA_WEEKS.forEach(w => {
+  w.reading = makeDefaultReading(w);
+  w.exercises = makeDefaultExercises(w);
+  C.push(w);
+});
+
+
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+const S = {
+  week: 0, tab: 'teoria',
+  progress: JSON.parse(localStorage.getItem('ff_prog') || '{}'),
+  xp: parseInt(localStorage.getItem('ff_xp') || '0'),
+  tabDone: {},
+  dragIdx: 0,
+  dragDone: [],
+  sessionStart: Date.now(),
+  streak: parseInt(localStorage.getItem('ff_streak') || '0'),
+  lastStudy: localStorage.getItem('ff_lastStudy') || ''
+};
+const MONTHS = [
+  {n:1, l:'Mês 1 — A1 · Sobrevivência'},
+  {n:2, l:'Mês 2 — A2 · Narrativas'},
+  {n:3, l:'Mês 3 — B1 · Experiências'},
+  {n:4, l:'Mês 4 — B2 · Argumentação'},
+  {n:5, l:'Mês 5 — C1 · Nuance'},
+  {n:6, l:'Mês 6 — C2 · Maestria'},
+];
+
+// ═══════════════════════════════════════════════
+// STREAK & TIMER
+// ═══════════════════════════════════════════════
+function updateStreak() {
+  const today = new Date().toDateString();
+  if (S.lastStudy === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+  S.streak = (S.lastStudy === yesterday) ? S.streak + 1 : 1;
+  S.lastStudy = today;
+  localStorage.setItem('ff_streak', S.streak);
+  localStorage.setItem('ff_lastStudy', today);
+  document.getElementById('streak-pill').textContent = `🔥 ${S.streak} ${S.streak === 1 ? 'dia' : 'dias'}`;
+}
+
+setInterval(() => {
+  const secs = Math.floor((Date.now() - S.sessionStart) / 1000);
+  const m = String(Math.floor(secs / 60)).padStart(2, '0');
+  const s = String(secs % 60).padStart(2, '0');
+  document.getElementById('timer-pill').textContent = `⏱ ${m}:${s}`;
+}, 1000);
+
+// ═══════════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════════
+function buildSidebar() {
+  const nav = document.getElementById('sbscroll');
+  nav.innerHTML = '';
+  MONTHS.forEach(m => {
+    const g = document.createElement('div');
+    g.className = 'mgrp';
+    g.innerHTML = `<div class="mlbl">${m.l}</div>`;
+    C.filter(w => w.month === m.n).forEach(w => {
+      const i = C.indexOf(w);
+      const done = !!S.progress[i];
+      const active = i === S.week;
+      const b = document.createElement('button');
+      b.className = `wbtn${active ? ' active' : ''}${done ? ' done' : ''}`;
+      b.innerHTML = `<div class="wnum">${done ? '✓' : w.week}</div>
+        <div class="winfo">
+          <div class="wtitle">${w.title}</div>
+          <div class="wsub">${w.level} · ${done ? 'Concluída ✓' : 'Pendente'}</div>
+        </div>`;
+      b.onclick = () => loadWeek(i);
+      g.appendChild(b);
+    });
+    nav.appendChild(g);
+  });
+}
+
+// ═══════════════════════════════════════════════
+// LOAD WEEK
+// ═══════════════════════════════════════════════
+function loadWeek(i) {
+  S.week = i; S.tab = 'teoria'; S.tabDone = {}; S.dragIdx = 0; S.dragDone = [];
+  const w = C[i];
+  document.getElementById('lvlbadge').textContent = w.level;
+  document.getElementById('lvlbadge').className = `lvlbadge ${w.level}`;
+  document.getElementById('wknum').textContent = w.week;
+  document.getElementById('ltitle').textContent = w.title;
+  renderTheory(w);
+  renderReading(w);
+  renderExercises(w);
+  renderLab(w);
+  switchTab('teoria');
+  buildSidebar();
+  document.getElementById('content').scrollTop = 0;
+  updateXPDisplay();
+  updateStreak();
+  localStorage.setItem('ff_lastWeek', i);
+}
+
+// ═══════════════════════════════════════════════
+// TAB SWITCH
+// ═══════════════════════════════════════════════
+function switchTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('panel-' + t);
+  if (panel) panel.classList.add('active');
+  const tabs = document.querySelectorAll('.tab');
+  const map = ['teoria','leitura','exercicios','lab','dashboard','review'];
+  map.forEach((name, idx) => { if (name === t && tabs[idx]) tabs[idx].classList.add('active'); });
+  if (t === 'dashboard') renderDashboard();
+}
+
+// ── TTS (Audio) ──────────────────────────────────
+// ── TTS Engine ──────────────────────────────────
+const TTS = {
+  ok: 'speechSynthesis' in window,
+  pref: null,
+  init() {
+    if (!this.ok) return;
+    const pick = () => {
+      const vv = speechSynthesis.getVoices();
+      this.pref = vv.find(v => v.lang === 'en-US' && v.localService)
+        || vv.find(v => v.lang.startsWith('en-US'))
+        || vv.find(v => v.lang.startsWith('en-GB'))
+        || vv.find(v => v.lang.startsWith('en'))
+        || null;
+    };
+    pick();
+    speechSynthesis.addEventListener('voiceschanged', pick);
+  },
+  say(text, rate, btnId) {
+    if (!this.ok) return;
+    speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,''));
+    utt.rate = rate || 0.88; utt.pitch = 1; utt.volume = 1;
+    if (this.pref) utt.voice = this.pref; else utt.lang = 'en-US';
+    const btn = btnId ? document.getElementById(btnId) : null;
+    if (btn) {
+      btn.classList.add('speaking');
+      utt.onend = utt.onerror = () => btn.classList.remove('speaking');
+    }
+    speechSynthesis.speak(utt);
+  }
+};
+TTS.init();
+
+// Helper — renders a speak button as HTML string
+function ttsBtn(text, id, label, rate) {
+  label = label || '🔊 Ouvir';
+  rate  = rate  || 0.88;
+  if (!TTS.ok) return `<button class="speak-btn unsupported">🔇 Áudio</button>`;
+  const safe = text.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/`/g,'\\`');
+  return `<button class="speak-btn" id="${id}" onclick="TTS.say('${safe}',${rate},'${id}')">${label}</button>`;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER TEORIA
+// ═══════════════════════════════════════════════
+function renderTheory(w) {
+  const aloudText = w.drag[0].correct.join(' ');
+  document.getElementById('panel-teoria').innerHTML = `
+    <div class="card">
+      <p style="font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px">Semana ${w.week} de 24 · Nível ${w.level}</p>
+      ${w.theory}
+    </div>
+    <div style="padding:4px 0 10px">
+      <div class="aloud-card">
+        <h4>🔊 Repita em Voz Alta Antes de Avançar</h4>
+        <div class="aloud-sent">${aloudText}</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center">
+          ${ttsBtn(aloudText,'sp-th-n','🔊 Ouvir',.88)}
+          ${ttsBtn(aloudText,'sp-th-s','🐢 Devagar',.62)}
+          <span style="font-size:11px;color:#0369A1">Ouça antes de avançar</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:16px 0">
+      <button class="btn btn-pri" onclick="markTabDone('teoria');switchTab('leitura')" style="padding:12px 30px">Avançar para Leitura →</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER READING
+// ═══════════════════════════════════════════════
+function renderReading(w) {
+  const r = w.reading;
+  let vocabHTML = '';
+  if (r.vocab && r.vocab.length) {
+    vocabHTML = `<div class="sdiv"><div class="sdiv-line"></div><div class="sdiv-lbl">📚 Vocabulário-chave</div><div class="sdiv-line"></div></div>
+    <div class="vocab-row">${r.vocab.map(v => `<div class="vocab-item">
+      <div class="vword">${v.word}</div>
+      <div class="vdef">${v.def}</div>
+      <div class="vex">"${v.ex}"</div>
+    </div>`).join('')}</div>`;
+  }
+  let qHTML = '';
+  if (r.questions && r.questions.length) {
+    qHTML = `<div class="sdiv"><div class="sdiv-line"></div><div class="sdiv-lbl">❓ Compreensão</div><div class="sdiv-line"></div></div>
+    ${r.questions.map((q, qi) => `<div style="margin-bottom:18px">
+      <p style="font-weight:600;font-size:13.5px;margin-bottom:10px">${qi + 1}. ${q.q}</p>
+      <div id="cq-${qi}">
+        ${q.opts.map((o, oi) => `<button class="cq-opt" onclick="answerCQ(${qi},${oi},${q.c},'${(q.exp||'').replace(/'/g,"\\'").replace(/"/g,'\\"')}')">
+          <span class="cletter">${'ABCD'[oi]}</span>${o}</button>`).join('')}
+      </div>
+      <div class="fb" id="cq-fb-${qi}"></div>
+    </div>`).join('')}`;
+  }
+  document.getElementById('panel-leitura').innerHTML = `
+    <div class="card">
+      <div class="exh">
+        <div class="exico" style="background:#DBEAFE">📖</div>
+        <div><div class="extl">${r.title}</div>
+        <div class="exsub">Observe as estruturas em negrito — o conceito da semana em uso real</div></div>
+      </div>
+      <p class="rpassage">${r.passage.replace(/\n/g, '<br><br>')}</p>
+      ${vocabHTML}
+      ${qHTML}
+      ${r.aloud ? `<div class="sdiv"><div class="sdiv-line"></div><div class="sdiv-lbl">🔊 Leia em Voz Alta</div><div class="sdiv-line"></div></div>
+      <div class="aloud-card">
+        <h4>Pratique esta frase — depois grave e ouça!</h4>
+        <div class="aloud-sent">${r.aloud}</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          ${ttsBtn(r.aloud,'sp-rd-n','🔊 Normal',.88)}
+          ${ttsBtn(r.aloud,'sp-rd-s','🐢 Devagar',.62)}
+        </div>
+      </div>` : ''}
+    </div>
+    <div style="text-align:center;padding:16px 0">
+      <button class="btn btn-pri" onclick="markTabDone('leitura');switchTab('exercicios')" style="padding:12px 30px">Ir para Exercícios →</button>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER EXERCISES
+// ═══════════════════════════════════════════════
+function renderExercises(w) {
+  const ex = w.exercises;
+  let html = `<div class="score-bar"><span class="score-label">📊 Acertos</span><span id="ex-score" class="score-val">0 / 0</span></div>`;
+
+  // MC
+  html += `<div class="card"><div class="exh"><div class="exico" style="background:#D1FAE5">🎯</div>
+    <div><div class="extl">Múltipla Escolha</div><div class="exsub">${ex.mc.length} questões</div></div></div>`;
+  ex.mc.forEach((q, qi) => {
+    html += `<div style="margin-bottom:20px">
+      <p style="font-weight:600;margin-bottom:10px;font-size:13.5px">${qi + 1}. ${q.q}</p>
+      <div id="mc-${qi}">
+        ${q.opts.map((o, oi) => `<button class="mc-opt" onclick="answerMC(${qi},${oi},${q.c},'${(q.exp||'').replace(/'/g,"\\'").replace(/"/g,'\\"')}')">
+          <span class="mcltr">${'ABCD'[oi]}</span>${o}</button>`).join('')}
+      </div>
+      <div class="fb" id="mc-fb-${qi}"></div></div>`;
+  });
+  html += `</div>`;
+
+  // Fill
+  html += `<div class="card"><div class="exh"><div class="exico" style="background:#FEF3C7">✍️</div>
+    <div><div class="extl">Complete as Frases</div><div class="exsub">${ex.fill.length} frases — pressione Enter ou clique Verificar</div></div></div>`;
+  ex.fill.forEach((s, si) => {
+    const blank = s.blank.replace(/'/g,"\\'").replace(/"/g,'\\"');
+    html += `<div style="margin-bottom:18px">
+      <div class="fsent">${s.before}<input class="bi" id="fi-${si}" placeholder="???" autocomplete="off"
+        onkeydown="if(event.key==='Enter')chkFill(${si},'${blank}')" />${s.after}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+        <button class="btn btn-sm btn-ghost" onclick="chkFill(${si},'${blank}')">Verificar</button>
+        ${s.hint ? `<span style="font-size:11px;color:var(--mut);font-style:italic">💡 ${s.hint}</span>` : ''}
+      </div>
+      <div class="fb" id="fi-fb-${si}"></div></div>`;
+  });
+  html += `</div>`;
+
+  // Errors
+  html += `<div class="card"><div class="exh"><div class="exico" style="background:#FFE4E6">🔍</div>
+    <div><div class="extl">Corrija o Erro</div><div class="exsub">Cada frase tem 1 erro — clique para revelar</div></div></div>`;
+  ex.errors.forEach((e, ei) => {
+    html += `<div style="margin-bottom:14px">
+      <div class="ec-sent"><span>❌</span> ${e.wrong}</div>
+      <div id="ec-${ei}" class="ec-reveal">
+        <div class="ec-sent" style="background:#F0FDF4;border-color:#BBF7D0"><span>✅</span> ${e.right}</div>
+        <div style="font-size:11.5px;color:var(--mut);font-style:italic;margin-top:4px">💡 ${e.exp}</div>
+      </div>
+      <button class="btn btn-sm btn-ghost" id="ec-btn-${ei}" onclick="revealError(${ei})" style="margin-top:6px">Revelar correção</button></div>`;
+  });
+  html += `</div>`;
+
+  // Translation
+  html += `<div class="card"><div class="exh"><div class="exico" style="background:#EDE9FE">🌐</div>
+    <div><div class="extl">Tradução</div><div class="exsub">Traduza para o inglês</div></div></div>`;
+  ex.translate.forEach((t, ti) => {
+    const diff = {'easy':'🟢 Fácil','medium':'🟡 Médio','hard':'🔴 Difícil'}[t.level || 'medium'];
+    const en = t.en.replace(/'/g,"\\'").replace(/"/g,'\\"');
+    html += `<div style="margin-bottom:20px">
+      <div class="tr-pt">${diff} &nbsp; ${t.pt}</div>
+      <input class="tr-input" id="tr-${ti}" placeholder="Digite em inglês..."
+        onkeydown="if(event.key==='Enter')checkTrans(${ti},'${en}')" />
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn btn-sm btn-pri" onclick="checkTrans(${ti},'${en}')">Verificar</button>
+        <button class="btn btn-sm btn-ghost" onclick="showAns(${ti},'${en}')">Ver resposta</button>
+      </div>
+      <div class="tr-aifb" id="tr-fb-${ti}"></div></div>`;
+  });
+  html += `</div>`;
+  html += `<div style="text-align:center;padding:16px 0">
+    <button class="btn btn-pri" onclick="markTabDone('exercicios');switchTab('lab')" style="padding:12px 30px">Ir para o Lab →</button>
+  </div>`;
+
+  document.getElementById('panel-exercicios').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════
+// RENDER LAB
+// ═══════════════════════════════════════════════
+function renderLab(w) {
+  document.getElementById('panel-lab').innerHTML = `
+    <div class="card">
+      <div class="exh"><div class="exico" style="background:#FFE4E6">🔬</div>
+        <div><div class="extl">Laboratório de Construção</div>
+        <div class="exsub">Monte as frases — depois escreva livremente</div></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:16px;align-items:center" id="lab-circles">
+        ${w.drag.map((_, i) => `<div class="lab-circle${i===0?' active':''}" id="lc-${i}">${i+1}</div>`).join('')}
+        <span style="font-size:11px;color:var(--mut);margin-left:4px">progresso</span>
+      </div>
+      <div id="drag-container"></div>
+    </div>
+    <div class="card" id="typing-card">
+      <div class="exh"><div class="exico" style="background:#DBEAFE">⌨️</div>
+        <div><div class="extl">Escrita Livre</div>
+        <div class="exsub">Escreva 2–3 frases usando o conceito da semana</div></div>
+      </div>
+      <div style="background:#F5F3FF;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px;color:var(--pri)">
+        💡 Use <strong>${w.title.split(':')[0]}</strong> em frases sobre sua rotina, trabalho ou um plano real.
+      </div>
+      <textarea class="typing-area" id="free-write" placeholder="Type your sentences here..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-pri" onclick="checkFreeWrite()">Avaliar com IA 🤖</button>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('free-write').value=''">Limpar</button>
+      </div>
+      <div class="tr-aifb" id="fw-fb"></div>
+    </div>`;
+  renderDragSlide(w, 0);
+}
+
+function renderDragSlide(w, idx) {
+  S.dragIdx = idx;
+  const container = document.getElementById('drag-container');
+  if (!container) return;
+  document.querySelectorAll('.lab-circle').forEach((c, i) => {
+    c.className = 'lab-circle' + (S.dragDone.includes(i) ? ' done' : i === idx ? ' active' : '');
+  });
+  const drag = w.drag[idx];
+  container.innerHTML = `
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--pri);color:#fff;font-size:11px;font-weight:700;margin-bottom:10px">${idx+1}</div>
+    <div class="tbox"><div class="tbox-lbl">Traduza para inglês:</div><div class="tbox-txt">${drag.target}</div></div>
+    <div class="dz" id="dz"><span class="dz-ph">Clique nas palavras para montar a frase</span></div>
+    <div class="wbank" id="wb"></div>
+    <div class="fb" id="drag-fb"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-ghost" onclick="clearDrag()" style="flex:1">↺ Limpar</button>
+      <button class="btn btn-pri" id="btn-drag" onclick="checkDrag()" style="flex:2" disabled>Verificar</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:10px;justify-content:center">
+      ${idx > 0 ? `<button class="btn btn-ghost btn-sm" onclick="goSlide(${idx-1})">← Anterior</button>` : ''}
+      ${idx < w.drag.length-1 ? `<button class="btn btn-ghost btn-sm" onclick="goSlide(${idx+1})">Próxima →</button>` : ''}
+    </div>`;
+  buildWBank(w, idx);
+}
+
+function goSlide(i) { renderDragSlide(C[S.week], i); }
+
+let dragState = [];
+function buildWBank(w, idx) {
+  const bank = document.getElementById('wb');
+  if (!bank) return;
+  bank.innerHTML = '';
+  dragState = [];
+  [...w.drag[idx].words].sort(() => Math.random() - .5).forEach((word, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.id = `chip-${i}`; b.textContent = word;
+    b.onclick = () => addWord(word, b);
+    bank.appendChild(b);
+  });
+}
+function addWord(word, btn) {
+  if (btn.classList.contains('placed')) return;
+  btn.classList.add('placed');
+  dragState.push({word, btn});
+  renderDZ();
+}
+function renderDZ() {
+  const zone = document.getElementById('dz');
+  if (!zone) return;
+  zone.innerHTML = '';
+  if (!dragState.length) {
+    zone.innerHTML = '<span class="dz-ph">Clique nas palavras para montar a frase</span>';
+    document.getElementById('btn-drag').disabled = true;
+    return;
+  }
+  dragState.forEach((it, i) => {
+    const d = document.createElement('div');
+    d.className = 'pw';
+    d.innerHTML = `${it.word} <span style="opacity:.5;font-size:9px">✕</span>`;
+    d.onclick = () => { dragState.splice(i, 1); it.btn.classList.remove('placed'); renderDZ(); };
+    zone.appendChild(d);
+  });
+  document.getElementById('btn-drag').disabled = false;
+}
+function clearDrag() {
+  dragState.forEach(it => it.btn.classList.remove('placed'));
+  dragState = [];
+  renderDZ();
+  const fb = document.getElementById('drag-fb');
+  if (fb) { fb.className = 'fb'; fb.innerHTML = ''; }
+}
+function checkDrag() {
+  const w = C[S.week];
+  const idx = S.dragIdx;
+  const cur = dragState.map(i => i.word).join(' ');
+  const ok = w.drag[idx].correct.join(' ');
+  const fb = document.getElementById('drag-fb');
+  if (cur === ok) {
+    fb.className = 'fb ok show';
+    fb.innerHTML = `<span style="font-size:16px">🎉</span><div><strong>Perfeito!</strong> +20 XP</div>`;
+    addXP(20);
+    if (!S.dragDone.includes(idx)) S.dragDone.push(idx);
+    document.querySelectorAll('.lab-circle')[idx].className = 'lab-circle done';
+    document.getElementById('btn-drag').disabled = true;
+    if (idx < w.drag.length - 1) {
+      setTimeout(() => goSlide(idx + 1), 1400);
+    } else {
+      setTimeout(() => { markTabDone('lab'); showModal(); }, 1200);
+    }
+  } else {
+    fb.className = 'fb no show';
+    const cor = w.drag[idx].correct;
+    let hint = 'Tente reordenar as palavras.';
+    if (dragState.length && dragState[0].word !== cor[0]) hint = `Comece com "${cor[0]}"`;
+    else if (dragState.length !== cor.length) hint = `A frase tem ${cor.length} palavras.`;
+    fb.innerHTML = `<span style="font-size:16px">💭</span><div><strong>Quase!</strong> ${hint}</div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════
+// AI FREE WRITE
+// ═══════════════════════════════════════════════
+async function checkFreeWrite() {
+  const text = document.getElementById('free-write').value.trim();
+  const fb = document.getElementById('fw-fb');
+  if (!text || text.length < 10) {
+    fb.className = 'tr-aifb hint show';
+    fb.innerHTML = '⚠️ Escreva ao menos 2 frases antes de avaliar.';
+    return;
+  }
+  const btn = document.querySelector('#typing-card .btn-pri');
+  btn.textContent = 'Avaliando... ⏳'; btn.disabled = true;
+  fb.className = 'tr-aifb hint show'; fb.innerHTML = '🤖 Analisando sua escrita...';
+  const w = C[S.week];
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 500,
+        messages: [{
+          role: "user",
+          content: `You are an encouraging English teacher for a Brazilian student at level ${w.level}. They are studying: ${w.apiCtx}\n\nStudent wrote:\n"${text}"\n\nGive feedback in Portuguese (informal, friendly). Structure:\n1. ✅ O que acertou (1-2 pontos específicos)\n2. 💡 Uma correção principal (se houver erro: errado → correto)\n3. 🚀 Uma sugestão para soar mais nativo\nMax 100 words. Be encouraging!`
+        }]
+      })
+    });
+    const d = await res.json();
+    if (d.content && d.content[0]) {
+      fb.className = 'tr-aifb ok show';
+      fb.innerHTML = d.content[0].text.replace(/\n/g, '<br>');
+      addXP(30);
+    } else throw new Error();
+  } catch(e) {
+    fb.className = 'tr-aifb hint show';
+    fb.innerHTML = '⚠️ IA indisponível agora. Continue praticando — você está no caminho certo!';
+  }
+  btn.textContent = 'Avaliar com IA 🤖'; btn.disabled = false;
+}
+
+// ═══════════════════════════════════════════════
+// EXERCISE HELPERS
+// ═══════════════════════════════════════════════
+function answerCQ(qi, oi, correct, exp) {
+  const wrap = document.getElementById(`cq-${qi}`);
+  if (!wrap || wrap.dataset.done) return;
+  wrap.dataset.done = '1';
+  wrap.querySelectorAll('.cq-opt').forEach((b, i) => {
+    b.onclick = null;
+    if (i === correct) b.classList.add('correct');
+    else if (i === oi) b.classList.add('wrong');
+    else b.style.opacity = '.4';
+  });
+  const fb = document.getElementById(`cq-fb-${qi}`);
+  if (oi === correct) {
+    fb.className = 'fb ok show';
+    fb.innerHTML = `<span>✅</span><div><strong>Correto!</strong>${exp ? ' ' + exp : ''}</div>`;
+    addXP(10);
+  } else {
+    fb.className = 'fb no show';
+    fb.innerHTML = `<span>💡</span><div>${exp || 'Resposta incorreta.'}</div>`;
+  }
+}
+
+function answerMC(qi, oi, correct, exp) {
+  const wrap = document.getElementById(`mc-${qi}`);
+  if (!wrap || wrap.dataset.done) return;
+  wrap.dataset.done = '1';
+  wrap.querySelectorAll('.mc-opt').forEach((b, i) => {
+    b.onclick = null;
+    if (i === correct) b.classList.add('correct');
+    else if (i === oi) b.classList.add('wrong');
+    else b.style.opacity = '.4';
+  });
+  const fb = document.getElementById(`mc-fb-${qi}`);
+  if (oi === correct) {
+    fb.className = 'fb ok show';
+    fb.innerHTML = `<span>✅</span><div><strong>Correto!</strong> ${exp || ''}</div>`;
+    addXP(10);
+  } else {
+    fb.className = 'fb no show';
+    fb.innerHTML = `<span>💡</span><div>${exp || 'Resposta incorreta.'}</div>`;
+  }
+  updateExScore();
+}
+
+function chkFill(si, correct) {
+  const inp = document.getElementById(`fi-${si}`);
+  if (inp.disabled) return;
+  const val = inp.value.trim().toLowerCase().replace(/['"]/g, '');
+  const cor = correct.toLowerCase().replace(/['"]/g, '');
+  const fb = document.getElementById(`fi-fb-${si}`);
+  if (val === cor || cor.includes(val) && val.length > 2) {
+    inp.classList.add('ok'); inp.disabled = true;
+    fb.className = 'fb ok show';
+    fb.innerHTML = `<span>✅</span><div><strong>Correto!</strong> "${correct}"</div>`;
+    addXP(10); updateExScore();
+  } else {
+    inp.classList.add('no');
+    fb.className = 'fb no show';
+    fb.innerHTML = `<span>💡</span><div>Resposta: <strong>"${correct}"</strong></div>`;
+    setTimeout(() => { inp.classList.remove('no'); inp.value = ''; fb.className = 'fb'; }, 2200);
+  }
+}
+
+function revealError(ei) {
+  document.getElementById(`ec-${ei}`).classList.add('show');
+  const btn = document.getElementById(`ec-btn-${ei}`);
+  btn.textContent = 'Correção revelada ✓'; btn.disabled = true;
+}
+
+function checkTrans(ti, expected) {
+  const inp = document.getElementById(`tr-${ti}`);
+  const fb = document.getElementById(`tr-fb-${ti}`);
+  const answer = inp.value.trim();
+  if (!answer) { fb.className = 'tr-aifb hint show'; fb.innerHTML = '⚠️ Digite sua tradução.'; return; }
+  const norm = s => s.toLowerCase().replace(/[.,!?'"]/g, '').replace(/\s+/g, ' ').trim();
+  const isOk = norm(answer) === norm(expected);
+  const words = norm(expected).split(' ');
+  const matches = words.filter(w => norm(answer).includes(w)).length;
+  const isClose = matches / words.length > 0.72;
+  if (isOk) {
+    fb.className = 'tr-aifb ok show';
+    fb.innerHTML = `✅ <strong>Perfeito!</strong> +15 XP`;
+    addXP(15); updateExScore();
+  } else if (isClose) {
+    fb.className = 'tr-aifb hint show';
+    fb.innerHTML = `🔶 Quase! Sugerido: <strong>${expected}</strong>`;
+  } else {
+    fb.className = 'tr-aifb no show';
+    fb.innerHTML = `❌ Sugerido: <strong>${expected}</strong>`;
+  }
+}
+
+function showAns(ti, en) {
+  const fb = document.getElementById(`tr-fb-${ti}`);
+  fb.className = 'tr-aifb hint show';
+  fb.innerHTML = `💡 Resposta: <strong>${en}</strong>`;
+}
+
+function updateExScore() {
+  const el = document.getElementById('ex-score');
+  if (!el) return;
+  const correct = document.querySelectorAll('.mc-opt.correct, .cq-opt.correct, .bi.ok').length;
+  const total = document.querySelectorAll('[data-done="1"]').length + document.querySelectorAll('.bi.ok').length;
+  el.textContent = `${correct} / ${total}`;
+}
+
+// ═══════════════════════════════════════════════
+// XP & PROGRESS
+// ═══════════════════════════════════════════════
+function addXP(n) { S.xp += n; localStorage.setItem('ff_xp', S.xp); updateXPDisplay(); }
+function updateXPDisplay() { document.getElementById('score-pill').textContent = `⭐ ${S.xp} XP`; }
+
+function markTabDone(tab) {
+  if (!S.tabDone) S.tabDone = {};
+  S.tabDone[tab] = true;
+  addXP(5);
+}
+
+function markDone() {
+  S.progress[S.week] = true;
+  localStorage.setItem('ff_prog', JSON.stringify(S.progress));
+  const done = Object.keys(S.progress).length;
+  const pct = Math.round(done / 24 * 100);
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+  addXP(100);
+  buildSidebar();
+}
+
+// ═══════════════════════════════════════════════
+// MODAL & CONFETTI
+// ═══════════════════════════════════════════════
+function showModal() {
+  markDone();
+  const w = C[S.week];
+  const last = S.week === C.length - 1;
+  const done = Object.keys(S.progress).length;
+  document.getElementById('mico').textContent = last ? '🏆' : '🎉';
+  document.getElementById('mtitle').textContent = last ? 'Você chegou ao C2!' : 'Semana Concluída!';
+  document.getElementById('mstats').innerHTML = `
+    <div class="stat-box"><div class="stat-num">${S.xp}</div><div class="stat-lbl">⭐ XP Total</div></div>
+    <div class="stat-box"><div class="stat-num">${done}/24</div><div class="stat-lbl">📅 Semanas</div></div>
+    <div class="stat-box"><div class="stat-num">${S.streak}</div><div class="stat-lbl">🔥 Streak</div></div>
+    <div class="stat-box"><div class="stat-num">${Math.round((Date.now() - S.sessionStart) / 60000)}</div><div class="stat-lbl">⏱ Min.</div></div>`;
+  document.getElementById('mbody').textContent = last
+    ? 'Parabéns! 24 semanas concluídas. Você é fluente!'
+    : `"${w.title}" dominada. +100 XP ganhos!`;
+  const nb = document.getElementById('mnext');
+  if (last) { nb.textContent = '🔄 Reiniciar'; nb.onclick = () => { closeModal(); loadWeek(0); }; }
+  else { nb.textContent = 'Próxima →'; nb.onclick = advanceWeek; }
+  document.getElementById('overlay').classList.add('open');
+  spawnConfetti();
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('overlay')) return;
+  document.getElementById('overlay').classList.remove('open');
+}
+function advanceWeek() { closeModal(); if (S.week + 1 < C.length) loadWeek(S.week + 1); }
+
+function spawnConfetti() {
+  const colors = ['#FF5733','#4F46E5','#059669','#D97706','#7C3AED','#0EA5E9','#F59E0B'];
+  for (let i = 0; i < 55; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.className = 'confetti-p';
+      const size = 6 + Math.random() * 8;
+      p.style.cssText = `left:${Math.random()*100}vw;top:0;width:${size}px;height:${size}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*1.5}s;`;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+// ═══════════════════════════════════════════════
+// RESET & KEYBOARD
+// ═══════════════════════════════════════════════
+function confirmReset() {
+  if (confirm('Resetar todo o progresso? XP e semanas concluídas serão apagados.')) {
+    ['ff_prog','ff_xp','ff_streak','ff_lastStudy','ff_lastWeek'].forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.altKey && e.key === 'ArrowRight' && S.week < C.length - 1) loadWeek(S.week + 1);
+  if (e.altKey && e.key === 'ArrowLeft' && S.week > 0) loadWeek(S.week - 1);
+});
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+function init() {
+  buildSidebar();
+  const done = Object.keys(S.progress).length;
+  const pct = Math.round(done / 24 * 100);
+  document.getElementById('pfill').style.width = pct + '%';
+  document.getElementById('ppct').textContent = pct + '%';
+  document.getElementById('streak-pill').textContent = `🔥 ${S.streak} ${S.streak === 1 ? 'dia' : 'dias'}`;
+  updateXPDisplay();
+  const last = parseInt(localStorage.getItem('ff_lastWeek') || '0');
+  loadWeek(Math.min(last, C.length - 1));
+}
+
+window.onload = init;
+
+</script>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURE 1 — AUDIO (Web Speech API)
+════════════════════════════════════════════════ -->
+
+
+<!-- ═══════════════════════════════════════════════
+     FEATURE 2 — DASHBOARD
+════════════════════════════════════════════════ -->
+<script>
+function renderDashboard() {
+  const doneCount = Object.keys(S.progress).length;
+  const pct       = Math.round(doneCount / 24 * 100);
+  const mins      = Math.round((Date.now() - S.sessionStart) / 60000);
+
+  /* ── level bars ── */
+  const LEVELS = {
+    A1:{wks:[1,2,3,4],  color:'#16A34A',bg:'#DCFCE7'},
+    A2:{wks:[5,6,7,8],  color:'#0891B2',bg:'#CFFAFE'},
+    B1:{wks:[9,10,11,12],color:'#1D4ED8',bg:'#DBEAFE'},
+    B2:{wks:[13,14,15,16],color:'#7C3AED',bg:'#EDE9FE'},
+    C1:{wks:[17,18,19,20],color:'#B45309',bg:'#FEF3C7'},
+    C2:{wks:[21,22,23,24],color:'#BE123C',bg:'#FFE4E6'},
+  };
+  const levelRows = Object.entries(LEVELS).map(([lv,d]) => {
+    const tot  = d.wks.length;
+    const done = d.wks.filter(wk => { const i=C.findIndex(w=>w.week===wk); return i>=0&&!!S.progress[i]; }).length;
+    const p    = Math.round(done/tot*100);
+    return `<div class="level-row">
+      <span class="level-tag" style="background:${d.bg};color:${d.color}">${lv}</span>
+      <div class="level-bar-bg"><div class="level-bar-fill" style="width:${p}%;background:${d.color}"></div></div>
+      <span class="level-stat">${done}/${tot}</span>
+    </div>`;
+  }).join('');
+
+  /* ── week grid ── */
+  const weekGrid = C.map((w,i) => {
+    const cls = S.progress[i] ? 'done' : i===S.week ? 'cur' : '';
+    return `<div class="wk-cell ${cls}" onclick="loadWeek(${i});switchTab('teoria')" title="S${w.week}: ${w.title}">${w.week}</div>`;
+  }).join('');
+
+  /* ── bar chart (XP per month) ── */
+  const M_COLORS = ['#16A34A','#0891B2','#1D4ED8','#7C3AED','#B45309','#BE123C'];
+  const mxp = [1,2,3,4,5,6].map(m =>
+    C.filter(w=>w.month===m).filter((_,j,arr)=>!!S.progress[C.indexOf(arr[j])]).length * 100
+  );
+  const maxBar = Math.max(...mxp, 100);
+  const bars = mxp.map((xp,mi) => {
+    const h = Math.round(xp/maxBar*72);
+    return `<div class="bar-col">
+      <div class="bar-val" style="min-height:14px">${xp||''}</div>
+      <div class="bar-fill" style="height:${h}px;background:${M_COLORS[mi]}"></div>
+      <div class="bar-lbl">M${mi+1}</div>
+    </div>`;
+  }).join('');
+
+  /* ── next week ── */
+  const ni = C.findIndex((_,i)=>!S.progress[i]);
+  const nw = ni>=0 ? C[ni] : null;
+
+  /* ── XP history sparkline (last 7 sessions simulated from localStorage) ── */
+  const xpLog = JSON.parse(localStorage.getItem('ff_xplog')||'[]');
+
+  document.getElementById('panel-dashboard').innerHTML = `
+    <div class="dash-hero">
+      <h2>📊 Seu Progresso</h2>
+      <p>${doneCount===0 ? 'Sua jornada começa aqui — complete a primeira semana!' :
+          doneCount===24 ? '🏆 Todas as 24 semanas concluídas — você é fluente!' :
+          `${doneCount} de 24 semanas · ${pct}% do caminho percorrido`}</p>
+    </div>
+
+    <div class="dash-kpis">
+      <div class="kpi"><div class="kpi-num">${doneCount}</div><div class="kpi-lbl">✅ Semanas</div></div>
+      <div class="kpi"><div class="kpi-num">${pct}%</div><div class="kpi-lbl">📈 Total</div></div>
+      <div class="kpi"><div class="kpi-num">${S.xp}</div><div class="kpi-lbl">⭐ XP</div></div>
+      <div class="kpi"><div class="kpi-num">🔥 ${S.streak}</div><div class="kpi-lbl">Streak</div></div>
+    </div>
+
+    <div class="dash-card">
+      <h3>📅 Mapa de Semanas</h3>
+      <div class="week-grid">${weekGrid}</div>
+      <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut)"><span style="width:10px;height:10px;border-radius:2px;background:var(--ok);display:inline-block"></span>Concluída</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut)"><span style="width:10px;height:10px;border-radius:2px;background:var(--acc);display:inline-block"></span>Atual</span>
+        <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut)"><span style="width:10px;height:10px;border-radius:2px;background:var(--bdr);display:inline-block"></span>Pendente</span>
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <h3>🎓 Progresso por Nível</h3>
+      ${levelRows}
+    </div>
+
+    <div class="dash-card">
+      <h3>📊 XP por Mês</h3>
+      <div class="bar-chart">${bars}</div>
+    </div>
+
+    ${nw ? `<div class="dash-card" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE);border-color:#C4B8FF">
+      <h3 style="color:var(--pri2)">🚀 Continue de Onde Parou</h3>
+      <p style="font-weight:700;font-size:14px;color:var(--pri);margin-bottom:5px">Semana ${nw.week}: ${nw.title}</p>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:14px">Nível ${nw.level} · ${nw.apiCtx.slice(0,80)}…</p>
+      <button class="btn btn-pri" onclick="loadWeek(${ni});switchTab('teoria')" style="padding:10px 22px">Estudar agora →</button>
+    </div>` : `<div class="dash-card" style="background:linear-gradient(135deg,#DCFCE7,#BBF7D0);border-color:#86EFAC;text-align:center;padding:28px">
+      <div style="font-size:40px;margin-bottom:10px">🏆</div>
+      <p style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#065F46">Parabéns! Você completou as 24 semanas!</p>
+      <p style="font-size:12.5px;color:#047857;margin-top:6px">Você passou de A1 ao C2. Use o modo Revisão para manter seu inglês afiado.</p>
+    </div>`}
+  `;
+}
+</script>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURE 3 — REVIEW MODE
+════════════════════════════════════════════════ -->
+<script>
+const RV = { qs:[], cur:0, ans:[] };
+
+function openReview() {
+  const doneWeeks = C.filter((_,i) => !!S.progress[i]);
+  if (doneWeeks.length === 0) {
+    // Show locked state inside the panel
+    switchTab('review');
+    document.getElementById('panel-review').innerHTML = `
+      <div class="review-banner">
+        <div class="rbi">🔒</div>
+        <div><h3>Modo Revisão bloqueado</h3>
+        <p>Complete ao menos 1 semana para desbloquear a revisão.</p></div>
+      </div>
+      <div class="card" style="text-align:center;padding:28px">
+        <p style="font-size:28px;margin-bottom:10px">📚</p>
+        <p style="font-weight:700;color:var(--txt);margin-bottom:6px">Comece estudando!</p>
+        <p style="color:var(--mut);font-size:13px;margin-bottom:18px">A revisão mistura perguntas de todas as semanas que você concluiu.</p>
+        <button class="btn btn-pri" onclick="loadWeek(0);switchTab('teoria')">Ir para Semana 1 →</button>
+      </div>`;
+    return;
+  }
+  // Build question pool from all done weeks
+  RV.qs  = [];
+  RV.cur = 0;
+  RV.ans = [];
+  doneWeeks.forEach(w => {
+    if (!w.exercises?.mc) return;
+    w.exercises.mc.forEach(q => RV.qs.push({
+      wTitle: w.title, wLevel: w.level,
+      q: q.q, opts: q.opts, c: q.c, exp: q.exp||''
+    }));
+    // Also add fill-in as a MC-style (show the correct + 3 distractors from same week)
+    if (w.exercises.fill) {
+      w.exercises.fill.slice(0,2).forEach(f => {
+        const correct = f.blank;
+        const distractors = ['am','is','are','was','were','do','does','did','have','has','had','will','would','can','could','should','must'].filter(d=>d!==correct.toLowerCase()).slice(0,3);
+        RV.qs.push({
+          wTitle: w.title, wLevel: w.level,
+          q: `Complete: "${f.before}___${f.after}"`,
+          opts: [correct, ...distractors].sort(()=>Math.random()-.5),
+          c: null, // will compute below
+          exp: `A resposta correta é: "${correct}"`
+        });
+        // Fix correct index
+        const last = RV.qs[RV.qs.length-1];
+        last.c = last.opts.indexOf(correct);
+        if (last.c === -1) { last.opts[0] = correct; last.c = 0; }
+      });
+    }
+  });
+  // Shuffle and cap at 20
+  RV.qs = RV.qs.sort(()=>Math.random()-.5).slice(0,20);
+  switchTab('review');
+  renderReviewQ();
+}
+
+function renderReviewQ() {
+  const panel = document.getElementById('panel-review');
+  if (RV.cur >= RV.qs.length) { renderReviewResults(); return; }
+
+  const q    = RV.qs[RV.cur];
+  const tot  = RV.qs.length;
+  const pct  = Math.round(RV.cur / tot * 100);
+
+  const dots = RV.qs.map((_,i) => {
+    const cls = i < RV.cur ? (RV.ans[i]?'ok':'no') : i===RV.cur ? 'cur' : '';
+    return `<div class="rp-dot ${cls}"></div>`;
+  }).join('');
+
+  panel.innerHTML = `
+    <div class="review-banner">
+      <div class="rbi">🔁</div>
+      <div>
+        <h3>Modo Revisão — ${RV.cur+1} / ${tot}</h3>
+        <p><strong>${q.wTitle}</strong> · ${q.wLevel}</p>
+      </div>
+    </div>
+    <div class="card">
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--mut);margin-bottom:5px">
+          <span>Progresso</span><span>${pct}%</span>
+        </div>
+        <div style="height:5px;background:var(--bdr);border-radius:3px;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:var(--acc);border-radius:3px;transition:width .4s"></div>
+        </div>
+      </div>
+      <div class="rp-dots">${dots}</div>
+      <div class="review-q">${q.q}</div>
+      <div id="rv-opts">
+        ${q.opts.map((o,oi)=>`<button class="review-opt" onclick="answerRV(${oi},${q.c},'${(q.exp||'').replace(/'/g,"\\'").replace(/"/g,'\\"')}')">
+          <span class="mcltr">${'ABCD'[oi]}</span>${o}</button>`).join('')}
+      </div>
+      <div class="fb" id="rv-fb"></div>
+    </div>
+    <div style="text-align:right;padding:4px 0 14px">
+      <button class="btn btn-ghost btn-sm" onclick="skipRV()">Pular →</button>
+    </div>`;
+}
+
+function answerRV(oi, correct, exp) {
+  document.querySelectorAll('.review-opt').forEach(b => b.onclick = null);
+  document.querySelectorAll('.review-opt').forEach((b,i) => {
+    if (i === correct) b.classList.add('correct');
+    else if (i === oi)  b.classList.add('wrong');
+    else b.style.opacity = '.4';
+  });
+  const ok = oi === correct;
+  RV.ans.push(ok);
+  if (ok) addXP(8);
+  const fb = document.getElementById('rv-fb');
+  fb.className = `fb ${ok?'ok':'no'} show`;
+  fb.innerHTML = ok
+    ? `<span>✅</span><div><strong>Correto! +8 XP</strong>${exp?' · '+exp:''}</div>`
+    : `<span>💡</span><div>${exp||'Resposta incorreta.'}</div>`;
+  setTimeout(() => { RV.cur++; renderReviewQ(); }, 1700);
+}
+
+function skipRV() {
+  RV.ans.push(false);
+  RV.cur++;
+  renderReviewQ();
+}
+
+function renderReviewResults() {
+  const tot  = RV.qs.length;
+  const hits = RV.ans.filter(Boolean).length;
+  const pct  = Math.round(hits/tot*100);
+  const grade = pct>=80 ? {msg:'Excelente! 🏆',color:'var(--ok)'}
+              : pct>=60 ? {msg:'Bom trabalho! 💪',color:'var(--pri)'}
+              :           {msg:'Continue praticando! 📚',color:'var(--warn)'};
+
+  document.getElementById('panel-review').innerHTML = `
+    <div class="review-banner">
+      <div class="rbi">🏁</div>
+      <div><h3>Revisão Concluída!</h3><p>${tot} perguntas respondidas · +${hits*8} XP</p></div>
+    </div>
+    <div class="card" style="text-align:center;padding:28px">
+      <div class="review-score" style="border-color:${grade.color}">
+        <div class="big" style="color:${grade.color}">${pct}%</div>
+        <div class="sm">acertos</div>
+      </div>
+      <p style="font-size:17px;font-weight:700;color:${grade.color};margin-bottom:6px">${grade.msg}</p>
+      <p style="font-size:13px;color:var(--mut);margin-bottom:22px">${hits} de ${tot} corretas</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-pri" onclick="openReview()">🔁 Nova Revisão</button>
+        <button class="btn btn-ghost" onclick="switchTab('teoria')">← Voltar ao Estudo</button>
+        <button class="btn btn-ghost" onclick="switchTab('dashboard')">📊 Dashboard</button>
+      </div>
+    </div>
+    <div class="card">
+      <p style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:14px">📋 Gabarito completo</p>
+      ${RV.qs.map((q,i)=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--bdr)">
+        <span style="font-size:15px;flex-shrink:0">${RV.ans[i]===true?'✅':RV.ans[i]===false?'❌':'⏭️'}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12.5px;font-weight:600;color:var(--txt);margin-bottom:2px">${q.q}</div>
+          ${RV.ans[i]!==true?`<div style="font-size:11.5px;color:var(--ok)">✓ ${q.opts[q.c]}</div>`:''}
+          <div style="font-size:10px;color:var(--mut);margin-top:2px">${q.wTitle} · ${q.wLevel}</div>
+        </div>
+      </div>`).join('')}
+    </div>`;
+}
+</script>
+</body>
+</html>

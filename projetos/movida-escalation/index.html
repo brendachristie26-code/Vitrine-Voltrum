@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Escalonamento - Movida</title>
+
+    <!-- Biblioteca SheetJS para Importar/Exportar Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <style>
+        /* --- ESTILOS GERAIS COMPACTOS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 13px; /* Fonte base menor para compactação */
+        }
+
+        body {
+            background: #f0f2f5; /* Fundo ligeiramente diferente para contraste sutil */
+            color: #111;
+        }
+
+        /* --- Barra de Rolagem Ultra-Compacta e Moderna --- */
+        ::-webkit-scrollbar {
+            width: 8px; /* Largura fina para vertical */
+            height: 8px; /* Altura fina para horizontal - resolve o seu problema */
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 4px;
+            border: 2px solid #f1f1f1; /* Cria um pequeno espaçamento */
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        /* --- LAYOUT COMPACTO --- */
+        .top-bar {
+            background: #ff5a00;
+            color: white;
+            text-align: center;
+            padding: 10px; /* Reduzido de 14px */
+            font-size: 16px; /* Reduzido de 18px */
+            font-weight: 600;
+        }
+
+        .container {
+            width: 98%; /* Ocupa mais largura */
+            max-width: 1600px; /* Maior largura máxima */
+            margin: 15px auto; /* Reduzido de 30px */
+        }
+
+        .title {
+            margin-bottom: 15px; /* Reduzido de 25px */
+        }
+
+        .title h1 {
+            color: #ff5a00;
+            font-size: 28px; /* Reduzido de 36px */
+        }
+
+        .title p {
+            color: #555;
+            margin-top: 3px; /* Reduzido de 5px */
+            font-size: 12px; /* Reduzido de 14px */
+        }
+
+        /* --- CARTÕES COMPACTOS --- */
+        .cards {
+            display: flex;
+            gap: 12px; /* Reduzido de 20px */
+            flex-wrap: wrap;
+            margin-bottom: 20px; /* Reduzido de 30px */
+        }
+
+        .card {
+            flex: 1;
+            min-width: 180px; /* Reduzido de 200px */
+            background: white;
+            border-radius: 8px; /* Reduzido de 12px */
+            padding: 10px 15px; /* Reduzido de 20px */
+            border-top: 3px solid #ff5a00; /* Mais fina */
+            box-shadow: 0 1px 5px rgba(0, 0, 0, .05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            color: #777;
+            font-size: 11px; /* Reduzido de 14px */
+        }
+
+        .card-value {
+            color: #111;
+            font-size: 24px; /* Reduzido de 32px */
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* --- FERRAMENTAS E FILTROS COMPACTOS --- */
+        .toolbar {
+            display: flex;
+            gap: 10px; /* Reduzido de 15px */
+            flex-wrap: wrap;
+            margin-bottom: 15px; /* Reduzido de 20px */
+            align-items: center;
+        }
+
+        .toolbar input[type="text"],
+        .toolbar select {
+            flex: 1;
+            min-width: 180px;
+            padding: 8px 12px; /* Reduzido de 14px */
+            border: 1px solid #ccc; /* Cor de borda mais suave */
+            border-radius: 6px; /* Reduzido de 8px */
+            background: white;
+            color: #111;
+            font-size: 13px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        .toolbar input[type="text"]:focus,
+        .toolbar select:focus {
+            border-color: #ff5a00;
+            box-shadow: 0 0 0 2px rgba(255, 90, 0, 0.1);
+        }
+
+        .btn {
+            padding: 8px 14px; /* Reduzido de 14px 20px */
+            border: none;
+            border-radius: 6px;
+            background: #ff5a00;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            background: #e04e00;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #ff5a00;
+            border: 1px solid #ff5a00;
+        }
+
+        .btn-outline:hover {
+            background: #fff2ea;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* --- TABELA ULTRA-DENSA E COMPACTA --- */
+        .table-container {
+            background: white;
+            border-radius: 8px; /* Reduzido de 12px */
+            overflow: auto;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, .05);
+            max-height: 500px; /* Altura máxima da área de dados */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap; /* Impede quebras de linha para compactação horizontal */
+            table-layout: fixed; /* Ajuda na compactação e controle de largura */
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        thead tr {
+            background: #ff5a00;
+        }
+
+        thead th {
+            color: white !important;
+            padding: 10px 8px; /* Reduzido de 15px */
+            text-align: left;
+            font-size: 12px; /* Reduzido de 14px */
+            font-weight: 600;
+            text-transform: uppercase;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Definindo larguras de coluna específicas para compactar */
+        table th:nth-child(1), table td:nth-child(1) { width: 15%; } /* AMBIENTE */
+        table th:nth-child(2), table td:nth-child(2) { width: 20%; } /* SISTEMA */
+        table th:nth-child(3), table td:nth-child(3) { width: 12%; } /* SQUAD */
+        table th:nth-child(4), table td:nth-child(4) { width: 18%; } /* TECH LEAD */
+        table th:nth-child(5), table td:nth-child(5) { width: 15%; } /* GERENTE */
+        table th:nth-child(6), table td:nth-child(6) { width: 10%; } /* STATUS */
+        table th:nth-child(7), table td:nth-child(7) { width: 10%; } /* AÇÕES */
+
+        tbody tr {
+            border-bottom: 1px solid #f0f0f0; /* Cor de borda mais suave */
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        tbody tr:hover {
+            background: #fff8f5;
+        }
+
+        tbody td {
+            padding: 8px; /* Reduzido de 14px */
+            color: #111 !important;
+            font-size: 13px;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .badge {
+            background: #ff5a00;
+            color: white;
+            padding: 3px 8px; /* Reduzido de 5px 12px */
+            border-radius: 4px; /* Reduzido de 20px */
+            font-size: 11px; /* Reduzido de 12px */
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        .badge-inactive {
+            background: #888; /* Cinza mais sutil */
+        }
+
+        /* --- BOTÕES DE AÇÃO COMPACTOS --- */
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px; /* Reduzido de 18px */
+            padding: 4px; /* Reduzido de 6px */
+            border-radius: 4px;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background: #ffe3d1;
+        }
+
+        /* --- CAMPOS DE EDIÇÃO COMPACTOS --- */
+        .edit-input {
+            width: 100%;
+            min-width: 100px;
+            padding: 6px; /* Reduzido de 8px */
+            border: 1px solid #ff5a00;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .edit-select {
+            width: 100%;
+            padding: 6px;
+            border: 1px solid #ff5a00;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        /* --- RODAPÉ COMPACTO --- */
+        .footer {
+            text-align: center;
+            margin-top: 20px; /* Reduzido de 30px */
+            margin-bottom: 20px;
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        Infraestrutura Movida • Portal de Escalonamento
+    </div>
+
+    <div class="container">
+
+        <div class="title">
+            <h1>Mapa de Aplicações</h1>
+            <p>Consulta rápida de responsáveis, squads e sistemas</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-title">Aplicações</div>
+                <div class="card-value" id="count-apps">0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Tech Leads</div>
+                <div class="card-value" id="count-techleads">0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Squads</div>
+                <div class="card-value" id="count-squads">0</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Gerentes</div>
+                <div class="card-value" id="count-gerentes">0</div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Pesquisar ambiente, sistema ou tech lead...">
+            
+            <select id="squadFilter">
+                <option value="">Todas as Squads</option>
+            </select>
+
+            <select id="gerenteFilter">
+                <option value="">Todos os Gerentes</option>
+            </select>
+
+            <div class="file-upload-wrapper">
+                <button class="btn btn-outline">📥 Importar Excel</button>
+                <input type="file" id="fileInput" accept=".xlsx, .xls, .csv">
+            </div>
+            
+            <button class="btn" onclick="exportTableToExcel()">📤 Exportar Excel</button>
+        </div>
+
+        <div class="table-container">
+            <table id="myTable">
+                <thead>
+                    <tr>
+                        <th title="Ambiente da Aplicação">AMBIENTE</th>
+                        <th title="Nome do Sistema">SISTEMA</th>
+                        <th title="Squad Responsável">SQUAD</th>
+                        <th title="Líder Técnico">TECH LEAD</th>
+                        <th title="Gerente da Área">GERENTE</th>
+                        <th title="Status Atual">STATUS</th>
+                        <th title="Ações Disponíveis">AÇÕES</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td title="ms-agenda">ms-agenda</td>
+                        <td title="Sistema Vetor">Sistema Vetor</td>
+                        <td title="Operações">Operações</td>
+                        <td title="Henrique Fernandes Silveira">Henrique Fernandes Silveira</td>
+                        <td title="Carlos Mendes">Carlos Mendes</td>
+                        <td><span class="badge">ATIVO</span></td>
+                        <td><button class="action-btn" onclick="toggleEdit(this)" title="Editar">✏️</button></td>
+                    </tr>
+                    <tr>
+                        <td title="ms-cartao">ms-cartao</td>
+                        <td title="Sistema Vetor e Site Movida">Sistema Vetor e Site Movida</td>
+                        <td title="Financeiro">Financeiro</td>
+                        <td title="Joao Paulo Ribeiro Pontes">Joao Paulo Ribeiro Pontes</td>
+                        <td title="Ana Paula Souza">Ana Paula Souza</td>
+                        <td><span class="badge">ATIVO</span></td>
+                        <td><button class="action-btn" onclick="toggleEdit(this)" title="Editar">✏️</button></td>
+                    </tr>
+                    <tr>
+                        <td title="ms-auth">ms-auth</td>
+                        <td title="Portal B2B">Portal B2B</td>
+                        <td title="Segurança">Segurança</td>
+                        <td title="Everton Pereira da Costa">Everton Pereira da Costa</td>
+                        <td title="Roberto Almeida">Roberto Almeida</td>
+                        <td><span class="badge badge-inactive">INATIVO</span></td>
+                        <td><button class="action-btn" onclick="toggleEdit(this)" title="Editar">✏️</button></td>
+                    </tr>
+                    <tr>
+                        <td title="ms-checklist">ms-checklist</td>
+                        <td title="Tablets">Tablets</td>
+                        <td title="Lojas">Lojas</td>
+                        <td title="Fernando Takacs">Fernando Takacs</td>
+                        <td title="Carlos Mendes">Carlos Mendes</td>
+                        <td><span class="badge">ATIVO</span></td>
+                        <td><button class="action-btn" onclick="toggleEdit(this)" title="Editar">✏️</button></td>
+                    </tr>
+                    <tr>
+                        <td title="ms-webcheckin">ms-webcheckin</td>
+                        <td title="Site Movida">Site Movida</td>
+                        <td title="Digital">Digital</td>
+                        <td title="Marcelo Ezequiel Moura Aragao">Marcelo Ezequiel Moura Aragao</td>
+                        <td title="Ana Paula Souza">Ana Paula Souza</td>
+                        <td><span class="badge">ATIVO</span></td>
+                        <td><button class="action-btn" onclick="toggleEdit(this)" title="Editar">✏️</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            NOC Movida • Consulta de Escalonamento
+        </div>
+
+    </div>
+
+    <script>
+        // Elementos DOM
+        const inputSearch = document.getElementById("searchInput");
+        const selectSquad = document.getElementById("squadFilter");
+        const selectGerente = document.getElementById("gerenteFilter");
+        const tableBody = document.getElementById("tableBody");
+        const fileInput = document.getElementById("fileInput");
+
+        // Eventos de Filtro
+        inputSearch.addEventListener("keyup", applyFilters);
+        selectSquad.addEventListener("change", applyFilters);
+        selectGerente.addEventListener("change", applyFilters);
+
+        // Inicialização
+        document.addEventListener("DOMContentLoaded", () => {
+            populateDropdowns();
+            updateDashboardCards();
+        });
+
+        // Função para extrair o valor real da célula
+        function getCellValue(cell) {
+            const input = cell.querySelector('input');
+            const select = cell.querySelector('select');
+            if (input) return input.value.trim();
+            if (select) return select.value.trim();
+            return cell.textContent.trim();
+        }
+
+        // Função para preencher os Selects dinamicamente
+        function populateDropdowns() {
+            const rows = document.querySelectorAll("#myTable tbody tr");
+            let squads = new Set();
+            let gerentes = new Set();
+
+            rows.forEach(row => {
+                const cells = row.getElementsByTagName("td");
+                if (cells.length >= 5) {
+                    squads.add(getCellValue(cells[2]));
+                    gerentes.add(getCellValue(cells[4]));
+                }
+            });
+
+            const currentSquad = selectSquad.value;
+            const currentGerente = selectGerente.value;
+
+            selectSquad.innerHTML = '<option value="">Todas as Squads</option>';
+            selectGerente.innerHTML = '<option value="">Todos os Gerentes</option>';
+
+            Array.from(squads).sort().forEach(squad => {
+                if(!squad) return;
+                let opt = document.createElement("option");
+                opt.value = squad.toLowerCase();
+                opt.textContent = squad;
+                if(squad.toLowerCase() === currentSquad) opt.selected = true;
+                selectSquad.appendChild(opt);
+            });
+
+            Array.from(gerentes).sort().forEach(gerente => {
+                if(!gerente) return;
+                let opt = document.createElement("option");
+                opt.value = gerente.toLowerCase();
+                opt.textContent = gerente;
+                if(gerente.toLowerCase() === currentGerente) opt.selected = true;
+                selectGerente.appendChild(opt);
+            });
+        }
+
+        // Função principal de Filtro
+        function applyFilters() {
+            const filterText = inputSearch.value.toLowerCase();
+            const filterSquad = selectSquad.value;
+            const filterGerente = selectGerente.value;
+            
+            const rows = document.querySelectorAll("#myTable tbody tr");
+
+            rows.forEach(row => {
+                const cells = row.getElementsByTagName("td");
+                if (cells.length === 0) return;
+
+                let rowTextContent = "";
+                for(let i = 0; i < 6; i++) {
+                    rowTextContent += getCellValue(cells[i]).toLowerCase() + " ";
+                }
+
+                const squad = getCellValue(cells[2]).toLowerCase();
+                const gerente = getCellValue(cells[4]).toLowerCase();
+
+                const matchText = rowTextContent.includes(filterText);
+                const matchSquad = (filterSquad === "" || squad === filterSquad);
+                const matchGerente = (filterGerente === "" || gerente === filterGerente);
+
+                if (matchText && matchSquad && matchGerente) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        // Atualiza os contadores do Dashboard
+        function updateDashboardCards() {
+            const rows = document.querySelectorAll("#myTable tbody tr");
+            let apps = rows.length;
+            let squads = new Set();
+            let techLeads = new Set();
+            let gerentes = new Set();
+
+            rows.forEach(row => {
+                const cells = row.getElementsByTagName("td");
+                if (cells.length >= 5) {
+                    squads.add(getCellValue(cells[2]));
+                    techLeads.add(getCellValue(cells[3]));
+                    gerentes.add(getCellValue(cells[4]));
+                }
+            });
+
+            document.getElementById("count-apps").innerText = apps;
+            document.getElementById("count-squads").innerText = squads.size;
+            document.getElementById("count-techleads").innerText = techLeads.size;
+            document.getElementById("count-gerentes").innerText = gerentes.size;
+        }
+
+        // --- FUNÇÃO DE EDIÇÃO INLINE ---
+        function toggleEdit(btn) {
+            const tr = btn.closest('tr');
+            const isEditing = tr.classList.contains('editing');
+            const cells = tr.querySelectorAll('td');
+
+            if (isEditing) {
+                // SALVAR: Pega os valores dos inputs e volta para texto
+                const ambiente = cells[0].querySelector('input').value;
+                const sistema = cells[1].querySelector('input').value;
+                const squad = cells[2].querySelector('input').value;
+                const techLead = cells[3].querySelector('input').value;
+                const gerente = cells[4].querySelector('input').value;
+                const status = cells[5].querySelector('select').value;
+
+                cells[0].textContent = ambiente;
+                cells[0].title = ambiente;
+                cells[1].textContent = sistema;
+                cells[1].title = sistema;
+                cells[2].textContent = squad;
+                cells[2].title = squad;
+                cells[3].textContent = techLead;
+                cells[3].title = techLead;
+                cells[4].textContent = gerente;
+                cells[4].title = gerente;
+                
+                // Trata a cor do badge baseado no status
+                const badgeClass = status === 'INATIVO' ? 'badge badge-inactive' : 'badge';
+                cells[5].innerHTML = `<span class="${badgeClass}">${status}</span>`;
+
+                tr.classList.remove('editing');
+                btn.innerHTML = '✏️';
+                btn.title = 'Editar';
+
+                // Atualiza filtros e dashboards com os novos dados
+                populateDropdowns();
+                updateDashboardCards();
+                applyFilters();
+
+            } else {
+                // EDITAR: Transforma texto em inputs
+                const ambiente = cells[0].textContent.trim();
+                const sistema = cells[1].textContent.trim();
+                const squad = cells[2].textContent.trim();
+                const techLead = cells[3].textContent.trim();
+                const gerente = cells[4].textContent.trim();
+                const status = cells[5].textContent.trim();
+
+                cells[0].innerHTML = `<input type="text" class="edit-input" value="${ambiente}">`;
+                cells[1].innerHTML = `<input type="text" class="edit-input" value="${sistema}">`;
+                cells[2].innerHTML = `<input type="text" class="edit-input" value="${squad}">`;
+                cells[3].innerHTML = `<input type="text" class="edit-input" value="${techLead}">`;
+                cells[4].innerHTML = `<input type="text" class="edit-input" value="${gerente}">`;
+                
+                cells[5].innerHTML = `
+                    <select class="edit-select">
+                        <option value="ATIVO" ${status === 'ATIVO' ? 'selected' : ''}>ATIVO</option>
+                        <option value="INATIVO" ${status === 'INATIVO' ? 'selected' : ''}>INATIVO</option>
+                    </select>
+                `;
+
+                tr.classList.add('editing');
+                btn.innerHTML = '✔️';
+                btn.title = 'Salvar';
+            }
+        }
+
+        // Exportar Tabela para Excel
+        function exportTableToExcel() {
+            // Clona a tabela
+            let tableClone = document.getElementById("myTable").cloneNode(true);
+            
+            // Remove a coluna de "AÇÕES"
+            const rows = tableClone.querySelectorAll("tr");
+            rows.forEach(row => {
+                if(row.lastElementChild) {
+                    row.removeChild(row.lastElementChild);
+                }
+            });
+
+            let wb = XLSX.utils.table_to_book(tableClone, { sheet: "Escalonamento" });
+            XLSX.writeFile(wb, "Portal_Escalonamento_Movida.xlsx");
+        }
+
+        // Importar Tabela do Excel
+        fileInput.addEventListener("change", function (e) {
+            let file = e.target.files[0];
+            if (!file) return;
+
+            let reader = new FileReader();
+            reader.onload = function (e) {
+                let data = new Uint8Array(e.target.result);
+                let workbook = XLSX.read(data, { type: "array" });
+                let firstSheet = workbook.SheetNames[0];
+                
+                let excelData = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], { header: 1 });
+
+                tableBody.innerHTML = "";
+
+                for (let i = 1; i < excelData.length; i++) {
+                    let row = excelData[i];
+                    
+                    if (row.length > 0) {
+                        let tr = document.createElement("tr");
+
+                        // 6 colunas de dados
+                        for (let j = 0; j < 6; j++) {
+                            let td = document.createElement("td");
+                            let cellValue = row[j] || "-"; 
+                            td.title = cellValue; // Adiciona tooltip para ler texto cortado
+                            
+                            if (j === 5) {
+                                const badgeClass = cellValue.toString().toUpperCase() === 'INATIVO' ? 'badge badge-inactive' : 'badge';
+                                td.innerHTML = `<span class="${badgeClass}">${cellValue}</span>`;
+                            } else {
+                                td.textContent = cellValue;
+                            }
+                            tr.appendChild(td);
+                        }
+
+                        // Adiciona a coluna de Ações
+                        let tdAction = document.createElement("td");
+                        tdAction.innerHTML = `<button class="action-btn" onclick="toggleEdit(this)" title="Editar">✏️</button>`;
+                        tr.appendChild(tdAction);
+
+                        tableBody.appendChild(tr);
+                    }
+                }
+
+                populateDropdowns();
+                updateDashboardCards();
+                applyFilters();
+                
+                fileInput.value = "";
+                alert("Tabela importada com sucesso!");
+            };
+            reader.readAsArrayBuffer(file);
+        });
+
+    </script>
+</body>
+
+</html>

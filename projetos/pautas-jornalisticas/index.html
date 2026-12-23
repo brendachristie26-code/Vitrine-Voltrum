@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Pautas Jornalísticas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilos adicionais para scroll e modal */
+        .kanban-col { min-height: 300px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white p-4 shadow-md flex justify-between items-center">
+        <h1 class="text-xl font-bold">Dashboard de Pautas Jornalísticas</h1>
+        <button onclick="abrirModal()" class="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded text-sm font-semibold transition">
+            + Nova Pauta
+        </button>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="flex-1 flex overflow-hidden">
+        
+        <!-- Sidebar: Gerador de Ideias -->
+        <aside class="w-80 bg-white border-r p-5 flex flex-col shadow-sm z-10 overflow-y-auto">
+            <h2 class="text-lg font-bold mb-4 text-slate-800">Ideação & Ângulos</h2>
+            <p class="text-sm text-slate-500 mb-4">Insira um tema bruto para a IA sugerir abordagens.</p>
+            
+            <input type="text" id="temaBruto" placeholder="Ex: Crise hídrica no interior..." 
+                   class="w-full border border-slate-300 rounded p-2 mb-3 text-sm focus:outline-none focus:border-blue-500">
+            <button onclick="gerarIdeias()" class="w-full bg-slate-800 text-white py-2 rounded text-sm font-semibold hover:bg-slate-700 transition">
+                Gerar Ângulos
+            </button>
+
+            <!-- Resultados da Ideação -->
+            <div id="resultadoIdeias" class="mt-6 hidden">
+                <h3 class="text-sm font-bold text-slate-700 mb-2">Sugestões (Mock IA):</h3>
+                <div class="bg-slate-100 p-3 rounded border text-xs text-slate-700 space-y-2">
+                    <p><strong>Formato:</strong> Reportagem de Comportamento</p>
+                    <p><strong>Ângulo:</strong> Como os moradores estão adaptando suas rotinas diárias.</p>
+                    <p><strong>Perguntas p/ Fontes:</strong><br>- Qual foi a mudança mais drástica?<br>- Como os comércios locais estão lidando?</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Kanban Board -->
+        <section class="flex-1 p-6 overflow-x-auto">
+            <div class="flex gap-4 h-full items-start">
+                
+                <!-- Coluna: Ideias -->
+                <div class="bg-slate-200 rounded-lg w-72 flex-shrink-0 flex flex-col max-h-full">
+                    <div class="p-3 border-b border-slate-300 flex justify-between items-center bg-slate-200 rounded-t-lg">
+                        <h3 class="font-bold text-slate-700">Ideias</h3>
+                        <span class="bg-slate-300 text-slate-600 text-xs px-2 py-1 rounded-full">1</span>
+                    </div>
+                    <div class="p-3 flex-1 overflow-y-auto kanban-col space-y-3">
+                        <div onclick="abrirModal()" class="bg-white p-3 rounded shadow-sm border border-slate-200 cursor-pointer hover:border-blue-400 transition">
+                            <span class="text-xs font-bold text-purple-600 bg-purple-100 px-2 py-1 rounded mb-2 inline-block">Hard News</span>
+                            <h4 class="font-semibold text-slate-800 text-sm">Queda na bolsa e impacto local</h4>
+                            <p class="text-xs text-slate-500 mt-2">Criado em: 30/10/2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna: Rascunho -->
+                <div class="bg-slate-200 rounded-lg w-72 flex-shrink-0 flex flex-col max-h-full">
+                    <div class="p-3 border-b border-slate-300 flex justify-between items-center bg-slate-200 rounded-t-lg">
+                        <h3 class="font-bold text-slate-700">Rascunho / Lide</h3>
+                    </div>
+                    <div class="p-3 flex-1 overflow-y-auto kanban-col space-y-3"></div>
+                </div>
+
+                <!-- Coluna: Apuração -->
+                <div class="bg-slate-200 rounded-lg w-72 flex-shrink-0 flex flex-col max-h-full">
+                    <div class="p-3 border-b border-slate-300 flex justify-between items-center bg-slate-200 rounded-t-lg">
+                        <h3 class="font-bold text-slate-700">Apuração (Check)</h3>
+                    </div>
+                    <div class="p-3 flex-1 overflow-y-auto kanban-col space-y-3"></div>
+                </div>
+
+                <!-- Coluna: Revisão IA -->
+                <div class="bg-slate-200 rounded-lg w-72 flex-shrink-0 flex flex-col max-h-full">
+                    <div class="p-3 border-b border-slate-300 flex justify-between items-center bg-slate-200 rounded-t-lg">
+                        <h3 class="font-bold text-slate-700">Revisão IA</h3>
+                    </div>
+                    <div class="p-3 flex-1 overflow-y-auto kanban-col space-y-3"></div>
+                </div>
+
+                <!-- Coluna: Publicar -->
+                <div class="bg-slate-200 rounded-lg w-72 flex-shrink-0 flex flex-col max-h-full">
+                    <div class="p-3 border-b border-slate-300 flex justify-between items-center bg-slate-200 rounded-t-lg">
+                        <h3 class="font-bold text-slate-700">Pronto para Publicar</h3>
+                    </div>
+                    <div class="p-3 flex-1 overflow-y-auto kanban-col space-y-3"></div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal do Editor (Oculto por padrão) -->
+    <div id="editorModal" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50 p-4">
+        <div class="bg-white w-full max-w-5xl rounded-lg shadow-xl flex flex-col h-[90vh]">
+            
+            <!-- Header do Modal -->
+            <div class="flex justify-between items-center p-4 border-b">
+                <input type="text" value="Queda na bolsa e impacto local" class="text-xl font-bold text-slate-800 outline-none w-1/2">
+                <div class="flex gap-2">
+                    <select class="border p-1 rounded text-sm text-slate-600 outline-none">
+                        <option>Hard News</option>
+                        <option>Entrevista</option>
+                        <option>Perfil</option>
+                    </select>
+                    <button onclick="fecharModal()" class="text-slate-500 hover:text-red-500 font-bold px-3">X</button>
+                </div>
+            </div>
+
+            <!-- Corpo do Modal -->
+            <div class="flex flex-1 overflow-hidden">
+                <!-- Área Principal de Texto e IA -->
+                <div class="flex-1 flex flex-col border-r p-4">
+                    <textarea class="w-full flex-1 border border-slate-200 rounded p-4 resize-none focus:outline-none focus:border-blue-400 text-slate-700 leading-relaxed" placeholder="Comece a escrever o seu lide aqui..."></textarea>
+                    
+                    <!-- Botões de Ação IA -->
+                    <div class="mt-4 flex gap-2">
+                        <button onclick="alert('IA: O Lide não responde ONDE e QUANDO. Ajuste sugerido: Adicione a localização temporal no primeiro período.')" class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 px-3 py-2 rounded text-sm font-semibold flex items-center gap-1 transition">
+                            <span>✨ Análise de Lide</span>
+                        </button>
+                        <button class="bg-emerald-100 text-emerald-700 hover:bg-emerald-200 px-3 py-2 rounded text-sm font-semibold flex items-center gap-1 transition">
+                            <span>📝 Revisão Ortográfica</span>
+                        </button>
+                        <button class="bg-amber-100 text-amber-700 hover:bg-amber-200 px-3 py-2 rounded text-sm font-semibold flex items-center gap-1 transition">
+                            <span>⚖️ Ajustar Tom (Mais Objetivo)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Módulo de Apuração (Sidebar direita do modal) -->
+                <div class="w-80 p-4 bg-slate-50 flex flex-col overflow-y-auto">
+                    <h3 class="font-bold text-slate-700 mb-4 border-b pb-2">Módulo de Apuração</h3>
+                    
+                    <!-- Fact-checking -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-semibold text-slate-600 mb-2">Checklist de Verificação</h4>
+                        <label class="flex items-center gap-2 text-sm text-slate-700 mb-1 cursor-pointer">
+                            <input type="checkbox" class="rounded"> Fontes oficiais consultadas?
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700 mb-1 cursor-pointer">
+                            <input type="checkbox" class="rounded"> O outro lado foi ouvido?
+                        </label>
+                        <label class="flex items-center gap-2 text-sm text-slate-700 mb-1 cursor-pointer">
+                            <input type="checkbox" class="rounded"> Dados estatísticos conferidos?
+                        </label>
+                    </div>
+
+                    <!-- Referências -->
+                    <div>
+                        <h4 class="text-sm font-semibold text-slate-600 mb-2">Referências e Links</h4>
+                        <div class="flex gap-2 mb-2">
+                            <input type="url" placeholder="Cole uma URL" class="flex-1 border border-slate-300 rounded p-1 text-xs outline-none">
+                            <button class="bg-slate-300 hover:bg-slate-400 px-2 rounded text-xs font-bold">+</button>
+                        </div>
+                        <ul class="text-xs text-blue-600 space-y-1 mt-2">
+                            <li><a href="#" class="hover:underline">Documento Oficial - PDF</a></li>
+                            <li><a href="#" class="hover:underline">Página de dados do IBGE</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer do Modal -->
+            <div class="p-3 border-t bg-slate-100 flex justify-end">
+                <button onclick="fecharModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded text-sm font-bold transition">Salvar Pauta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts simples para interação de UI -->
+    <script>
+        function abrirModal() {
+            document.getElementById('editorModal').classList.remove('hidden');
+            document.getElementById('editorModal').classList.add('flex');
+        }
+
+        function fecharModal() {
+            document.getElementById('editorModal').classList.add('hidden');
+            document.getElementById('editorModal').classList.remove('flex');
+        }
+
+        function gerarIdeias() {
+            const input = document.getElementById('temaBruto').value;
+            if(input) {
+                document.getElementById('resultadoIdeias').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

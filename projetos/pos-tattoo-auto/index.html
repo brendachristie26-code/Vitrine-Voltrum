@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pós-Tattoo Auto — Lais Farias</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.3.0/dist/tabler-icons.min.css">
+<style>
+/* TODO O SEU CSS ORIGINAL MANTIDO */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:#0e0e0e; --bg2:#181818; --bg3:#222; --bg4:#2a2a2a;
+  --border:#2e2e2e; --border2:#3a3a3a; --border3:#484848;
+  --text:#f0ede8; --text2:#a09890; --text3:#6a6360;
+  --amber:#EF9F27; --amber-bg:#2a1f0a; --amber-text:#f5b84a; --amber-border:#5a3d0d;
+  --green:#639922; --green-bg:#162009; --green-text:#90c45a; --green-border:#2d4a0f;
+  --blue:#378ADD; --blue-bg:#0a1a2e; --blue-text:#6aabee; --blue-border:#173a6a;
+  --pink:#D4537E; --pink-bg:#2a0f1c; --pink-text:#e887ab; --pink-border:#5a1f3a;
+  --radius:8px; --radius-lg:12px; --radius-xl:16px;
+}
+body { font-family:'Georgia','Times New Roman',serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+.header { background:var(--bg2); border-bottom:1px solid var(--border); padding:16px 28px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:20; }
+.logo-area { display:flex; align-items:center; gap:12px; }
+.logo-icon { width:38px; height:38px; border-radius:9px; background:var(--amber-bg); border:1px solid var(--amber-border); display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--amber); }
+.logo-title { font-size:17px; color:var(--text); }
+.logo-sub { font-size:11px; color:var(--text3); font-family:sans-serif; letter-spacing:.06em; text-transform:uppercase; margin-top:1px; }
+.add-btn { background:var(--amber); color:#1a0f00; border:none; border-radius:var(--radius); padding:7px 16px; font-size:13px; cursor:pointer; font-family:sans-serif; font-weight:700; display:flex; align-items:center; gap:5px; transition:all .15s; }
+.add-btn:hover { opacity:.85; }
+
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:20px 28px 0; }
+.stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:13px 15px; }
+.stat-label { font-size:10px; color:var(--text3); font-family:sans-serif; letter-spacing:.07em; text-transform:uppercase; margin-bottom:5px; }
+.stat-value { font-size:26px; color:var(--text); letter-spacing:-.02em; }
+
+.tab-bar { display:flex; gap:4px; padding:16px 28px 0; flex-wrap: wrap; }
+.tab-btn { background:transparent; border:1px solid var(--border); border-radius:var(--radius); padding:7px 15px; font-size:13px; cursor:pointer; color:var(--text2); font-family:sans-serif; display:flex; align-items:center; gap:6px; transition:all .15s; }
+.tab-btn.active { background:var(--bg3); color:var(--text); border-color:var(--border2); }
+.tab-btn:hover:not(.active) { background:var(--bg2); border-color:var(--border2); color:var(--text); }
+
+.content { padding:16px 28px 48px; }
+.clients-layout { display:grid; grid-template-columns:310px 1fr; gap:14px; align-items:start; }
+.client-list { display:flex; flex-direction:column; gap:3px; }
+.client-row { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:var(--radius); cursor:pointer; border:1px solid transparent; transition:all .12s; }
+.client-row:hover { background:var(--bg2); border-color:var(--border); }
+.client-row.selected { background:var(--bg2); border-color:var(--border2); }
+.avatar { border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; flex-shrink:0; font-family:sans-serif; border:1px solid rgba(255,255,255,.08); }
+.badge { font-size:11px; padding:2px 8px; border-radius:20px; font-family:sans-serif; font-weight:500; }
+
+.detail-panel { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-xl); overflow:hidden; }
+.dp-header { padding:16px 16px 14px; border-bottom:1px solid var(--border); }
+.dp-client-top { display:flex; align-items:center; gap:11px; margin-bottom:13px; }
+.dp-info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+.dp-mini { background:var(--bg3); border-radius:var(--radius); padding:8px 10px; }
+.dp-mini-lbl { font-size:10px; color:var(--text3); font-family:sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+.dp-mini-val { font-size:13px; color:var(--text); font-family:sans-serif; font-weight:500; margin-top:3px; }
+.dp-mini-val.hi { color:var(--pink-text); }
+
+.dp-progress { padding:13px 16px; border-bottom:1px solid var(--border); }
+.sec-lbl { font-size:10px; color:var(--text3); font-family:sans-serif; letter-spacing:.07em; text-transform:uppercase; margin-bottom:9px; }
+.prog-row { display:flex; gap:5px; }
+.prog-step { flex:1; }
+.prog-bar { height:3px; border-radius:2px; margin-bottom:5px; transition:background .3s; }
+.prog-name { font-size:9px; text-align:center; color:var(--text3); font-family:sans-serif; line-height:1.3; }
+.prog-name.done { color:var(--text2); }
+
+.dp-cards { padding:13px 16px; display:flex; flex-direction:column; gap:10px; }
+.dp-action { padding:0 16px 16px; display:flex; gap:8px; }
+
+.sec-card { border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border); }
+.sec-card-hdr { padding:9px 12px; display:flex; align-items:center; gap:7px; border-bottom-width:1px; border-bottom-style:solid; background:var(--bg3); }
+.sec-card-hdr i { font-size:15px; }
+.sec-card-title { font-size:12px; font-weight:500; font-family:sans-serif; color:var(--text); }
+.sec-card-date { font-size:11px; margin-left:auto; font-family:sans-serif; }
+
+.cica-card { border-color:var(--green-border); background:#0e1a09; }
+.cica-card .sec-card-hdr { border-bottom-color:var(--green-border); background:rgba(99,153,34,.1); }
+.aval-card { border-color:var(--blue-border); background:#071223; }
+.aval-card .sec-card-hdr { border-bottom-color:var(--blue-border); background:rgba(55,138,221,.1); }
+.stars { font-size:15px; margin-bottom:7px; }
+.aval-comment { font-size:12px; color:var(--text2); font-family:sans-serif; line-height:1.5; font-style:italic; }
+
+.coupon-card { border:2px dashed var(--amber-border); background:var(--amber-bg); }
+.coupon-card .sec-card-hdr { border-bottom-color:var(--amber-border); border-bottom-style:dashed; background:rgba(239,159,39,.05); }
+.coupon-body { padding:11px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.coupon-code { font-family:monospace; font-size:19px; font-weight:700; color:var(--amber); letter-spacing:.1em; background:rgba(239,159,39,.1); padding:6px 12px; border-radius:var(--radius); border:1px solid var(--amber-border); }
+.coupon-discount { font-size:21px; font-family:sans-serif; font-weight:700; color:var(--amber-text); text-align:right; }
+.coupon-detail { font-size:11px; color:var(--text3); font-family:sans-serif; text-align:right; line-height:1.5; }
+.copy-btn { background:transparent; border:1px solid var(--amber-border); border-radius:var(--radius); padding:3px 9px; font-size:11px; color:var(--amber-text); cursor:pointer; font-family:sans-serif; transition:all .15s; display:flex; align-items:center; gap:4px; margin-top:6px; }
+.copy-btn:hover { background:rgba(239,159,39,.15); }
+
+.bday-card { border-color:var(--pink-border); background:var(--pink-bg); }
+.bday-card .sec-card-hdr { border-bottom-color:var(--pink-border); background:rgba(212,83,126,.1); }
+.bday-body { padding:11px 12px; display:flex; align-items:center; gap:12px; }
+.bday-date-big { font-size:16px; font-family:sans-serif; font-weight:600; color:var(--pink-text); }
+.bday-sub { font-size:11px; color:var(--text3); font-family:sans-serif; margin-top:3px; }
+.bday-sent-badge { font-size:11px; background:rgba(212,83,126,.2); color:var(--pink-text); padding:2px 8px; border-radius:20px; font-family:sans-serif; border:1px solid var(--pink-border); }
+
+/* ESTILOS NOVOS: ANAMNESE E GALERIA */
+.anamnese-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; font-family: sans-serif; font-size: 12px; color: var(--text2); }
+.anamnese-item { background: var(--bg3); padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.anamnese-val { font-weight: 600; color: var(--text); }
+.anamnese-val.warn { color: var(--amber-text); }
+
+.galeria-grid { display: flex; gap: 10px; padding: 12px; overflow-x: auto; }
+
+.foto-thumb { aspect-ratio:1; border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; cursor:pointer; background:var(--bg3); border:1px solid var(--border2); overflow:hidden; position:relative; transition:border-color .15s; min-height:80px; min-width: 80px; flex-shrink: 0; }
+.foto-thumb:hover { border-color:var(--border3); }
+.foto-thumb svg { position:absolute; inset:0; width:100%; height:100%; opacity:.3; }
+.foto-thumb-lbl { font-size:10px; color:var(--text3); font-family:sans-serif; z-index:1; }
+.foto-thumb-icon { font-size:20px; color:var(--text3); z-index:1; }
+
+.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:100; display:none; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal-box { background:var(--bg2); border:1px solid var(--border2); border-radius:var(--radius-xl); width:400px; max-width:94vw; overflow:hidden; }
+.modal-hdr { padding:13px 15px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+.modal-title { font-size:14px; font-weight:500; color:var(--text); font-family:sans-serif; }
+.modal-close { background:transparent; border:none; color:var(--text3); font-size:20px; cursor:pointer; line-height:1; padding:2px; transition:color .12s; }
+.modal-close:hover { color:var(--text); }
+.modal-body { padding:14px; }
+.foto-full { width:100%; border-radius:var(--radius-lg); aspect-ratio:4/3; background:var(--bg3); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; border:1px solid var(--border); }
+.foto-full svg { position:absolute; inset:0; width:100%; height:100%; opacity:.4; }
+.foto-caption-txt { font-size:12px; color:var(--text3); font-family:sans-serif; margin-top:9px; text-align:center; font-style:italic; }
+
+/* TABELAS */
+.data-table { width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 13px; background: var(--bg2); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+.data-table th { text-align: left; padding: 12px 16px; background: var(--bg3); color: var(--text3); text-transform: uppercase; font-size: 10px; letter-spacing: .05em; }
+.data-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text2); }
+.tag { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.tag-pago { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+.tag-pendente { background: var(--pink-bg); color: var(--pink-text); border: 1px solid var(--pink-border); }
+.tag-parcial { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+.tag-saida { background: rgba(212,83,126,.1); color: var(--pink-text); border: 1px solid var(--pink-border); }
+
+/* FORMS */
+.form-panel { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px; display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.form-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+.form-group label { font-size: 10px; color: var(--text3); font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+.form-group input, .form-group select, .form-group textarea { background: var(--bg3); border: 1px solid var(--border2); color: var(--text); padding: 9px 12px; border-radius: var(--radius); font-family: sans-serif; font-size: 13px; outline: none; transition: border-color 0.2s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--amber); }
+.btn-submit { background: var(--amber); color: #1a0f00; border: none; border-radius: var(--radius); padding: 10px 20px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: sans-serif; transition: opacity 0.2s; white-space: nowrap; height: 36px; }
+.btn-submit:hover { opacity: 0.85; }
+
+/* FLUXO & MENSAGENS */
+.fluxo-list { display:flex; flex-direction:column; max-width:560px; }
+.fluxo-item { display:flex; gap:14px; }
+.fluxo-spine { display:flex; flex-direction:column; align-items:center; }
+.fluxo-dot { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:16px; }
+.fluxo-line { width:1px; height:36px; background:var(--border); margin:3px 0; }
+.fluxo-body { padding-bottom:4px; padding-top:5px; flex:1; }
+.fluxo-title { font-size:14px; color:var(--text); font-family:sans-serif; font-weight:500; display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+.fluxo-day { font-size:11px; padding:2px 7px; border-radius:20px; font-family:sans-serif; }
+.fluxo-desc { font-size:13px; color:var(--text2); font-family:sans-serif; margin-top:4px; line-height:1.5; }
+
+.msg-tabs { display:flex; flex-wrap:wrap; gap:5px; }
+.msg-tab-btn { background:transparent; border:1px solid var(--border); border-radius:var(--radius); padding:5px 11px; font-size:12px; cursor:pointer; color:var(--text2); font-family:sans-serif; transition:all .12s; }
+.msg-tab-btn.active { background:var(--bg3); color:var(--text); border-color:var(--border2); }
+.msg-tab-btn:hover:not(.active) { background:var(--bg2); color:var(--text); }
+.chat-window { background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:14px; max-width:480px; }
+.chat-hdr { display:flex; align-items:center; gap:9px; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:12px; }
+.chat-av { width:30px; height:30px; border-radius:50%; background:var(--green-bg); border:1px solid var(--green-border); display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--green-text); }
+.msg-row { display:flex; margin-bottom:6px; }
+.msg-row.out { justify-content:flex-end; }
+.bubble { max-width:86%; padding:8px 12px; border-radius:13px; font-size:13px; line-height:1.55; font-family:sans-serif; }
+.bubble.out { background:#2a1a05; color:#f5c06a; border:1px solid rgba(239,159,39,.2); border-bottom-right-radius:3px; }
+.bubble.in { background:var(--bg3); color:var(--text); border:1px solid var(--border); border-bottom-left-radius:3px; }
+
+.sim-btn { flex: 1; background:transparent; border:1px solid var(--border2); border-radius:var(--radius); padding:9px; font-size:13px; cursor:pointer; color:var(--text2); font-family:sans-serif; display:flex; align-items:center; justify-content:center; gap:6px; transition:all .15s; }
+.sim-btn:hover { background:var(--bg3); color:var(--text); border-color:var(--amber); }
+.sim-btn-wpp { background: rgba(37, 211, 102, 0.1); border-color: #1a4d2e; color: #4ade80; }
+.sim-btn-wpp:hover { background: rgba(37, 211, 102, 0.2); border-color: #25d366; color: #25d366; }
+
+.done-badge { width:100%; font-size:12px; color:var(--green-text); background:var(--green-bg); padding:8px 12px; border-radius:var(--radius); text-align:center; font-family:sans-serif; border:1px solid var(--green-border); }
+
+.tmpl-msg-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: flex-start; background: var(--bg2); padding: 10px; border-radius: var(--radius); border: 1px solid var(--border); }
+.tmpl-msg-row textarea { flex: 1; resize: vertical; min-height: 50px; }
+
+/* ESTILOS DO DASHBOARD (NOVO) */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.dash-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; }
+.dash-title { font-size: 14px; font-weight: bold; font-family: sans-serif; margin-bottom: 12px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.dash-list { display: flex; flex-direction: column; gap: 8px; }
+.dash-item { background: var(--bg3); padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--border2); display: flex; justify-content: space-between; align-items: center; font-family: sans-serif; font-size: 13px; }
+
+/* SALDO FINANCEIRO */
+.finance-summary { display: flex; gap: 10px; margin-bottom: 16px; }
+.fin-box { flex: 1; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; }
+.fin-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text3); font-family: sans-serif; margin-bottom: 4px; }
+.fin-val { font-size: 22px; font-weight: bold; font-family: sans-serif; }
+.fin-val.in { color: var(--green-text); }
+.fin-val.out { color: var(--pink-text); }
+.fin-val.total { color: var(--amber-text); }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation:fadeIn .2s ease forwards; }
+@media(max-width:760px){
+  .clients-layout{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .header,.stats-grid,.tab-bar,.content{padding-left:14px;padding-right:14px}
+  .form-panel, .dash-grid, .finance-summary { flex-direction: column; align-items: stretch; }
+  .btn-submit { width: 100%; margin-top: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="modal-overlay" id="fotoModal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modalTitle">Foto</div>
+      <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="foto-full" id="modalImg"></div>
+      <div class="foto-caption-txt" id="modalCaption"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="templateModal">
+  <div class="modal-box" style="width: 550px;">
+    <div class="modal-hdr">
+      <div class="modal-title" id="tmplModalTitle">Nova Mensagem</div>
+      <button class="modal-close" onclick="closeTemplateModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label>Nome da Aba / Etapa</label>
+        <input type="text" id="tmplName" placeholder="Ex: Dia 7 — Dúvidas Frequentes" style="width: 100%; margin-top: 4px;">
+      </div>
+      <div class="form-group">
+        <label style="margin-bottom: 4px;">Balões de Mensagem</label>
+        <div id="tmplMsgsContainer" style="max-height: 40vh; overflow-y: auto; padding-right: 5px;"></div>
+      </div>
+      <button class="sim-btn" onclick="addTempMsg()" style="margin-bottom: 20px; border-style: dashed;"><i class="ti ti-message-plus"></i> Adicionar balão à conversa</button>
+      
+      <div style="display: flex; gap: 10px;">
+        <button class="btn-submit" onclick="saveTemplate()" style="flex: 1;">Salvar Fluxo</button>
+        <button class="sim-btn" id="btnDeleteTmpl" onclick="deleteTemplate()" style="flex: 0; padding: 0 15px; color: var(--pink-text); border-color: var(--pink-border); display: none;" title="Excluir Aba"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="logo-area">
+    <div class="logo-icon"><i class="ti ti-needle-thread"></i></div>
+    <div>
+      <div class="logo-title">Pós-Tattoo Auto</div>
+      <div class="logo-sub">Lais Farias — Estúdio</div>
+    </div>
+  </div>
+  <button class="add-btn" onclick="addClient()"><i class="ti ti-plus"></i> Novo cliente</button>
+</div>
+
+<div class="stats-grid" id="statsGrid"></div>
+<div class="tab-bar" id="tabBar"></div>
+<div class="content" id="content"></div>
+
+<script>
+// === DADOS DO SISTEMA ===
+const STEPS=[
+  {day:3,  label:"Cicatrização",  icon:"ti-heart-handshake",desc:"Pergunta sobre cicatrização e envia cuidados",dotBg:"#162009",dotColor:"#90c45a",dotBorder:"#2d4a0f",barColor:"#639922"},
+  {day:14, label:"Foto + Aval.",  icon:"ti-camera",         desc:"Pede foto do resultado e avaliação",         dotBg:"#0a1a2e",dotColor:"#6aabee",dotBorder:"#173a6a",barColor:"#378ADD"},
+  {day:90, label:"Cupom",         icon:"ti-discount-2",     desc:"Envia cupom para retoque ou nova sessão",    dotBg:"#2a1f0a",dotColor:"#f5b84a",dotBorder:"#5a3d0d",barColor:"#EF9F27"},
+  {day:"🎂",label:"Aniversário", icon:"ti-gift",            desc:"Mensagem personalizada com desconto",       dotBg:"#2a0f1c",dotColor:"#e887ab",dotBorder:"#5a3d0d",barColor:"#D4537E"},
+];
+
+let TEMPLATES=[
+  {step:"Dia 3 — Cicatrização",msgs:[
+    {out:true, text:"Oi {nome}! Aqui é a Lais 🌿 Passando pra saber como tá a cicatrização da sua tattoo. Tá tudo bem por aí?"},
+    {out:false,text:"Oi Lais! Tá indo bem sim, seguindo as instruções direitinho 😊"},
+    {out:true, text:"Ótimo! Lembra de manter hidratado e longe do sol por pelo menos 30 dias. Qualquer dúvida me chama aqui! 🖤"},
+  ]},
+  {step:"Dia 14 — Foto & Avaliação",msgs:[
+    {out:true, text:"Oi {nome}! Faz 2 semanas da sua tattoo 😍 Me manda uma foto de como tá ficando? Amoooo ver o resultado!"},
+    {out:false,text:"Claro! [foto enviada]"},
+    {out:true, text:"QUE LINDO ficou!! 🥹🖤 Me conta, de 1 a 5, como foi a experiência comigo? Tua opinião é muito importante 💜"},
+  ]},
+  {step:"Mês 3 — Cupom Retoque",msgs:[
+    {out:true, text:"Ei {nome}! Já faz 3 meses da sua tattoo ✨ Preparei um cupom exclusivo de 15% OFF pro seu retoque: VOLTA15 — válido por 30 dias 🎁"},
+  ]},
+  {step:"Aniversário 🎂",msgs:[
+    {out:true, text:"Feliz aniversário, {nome}!! 🎉🖤 Que sua vida seja tão bonita quanto sua arte! Te separei 20% OFF como presente: BDAY20 💜"},
+  ]},
+];
+
+const AVATARS=[
+  {color:"#0a1a2e",tc:"#6aabee"},
+  {color:"#162009",tc:"#90c45a"},
+  {color:"#2a0f1c",tc:"#e887ab"},
+  {color:"#2a1f0a",tc:"#f5b84a"},
+];
+
+const SVGS=[
+  `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M100 38C78 38 58 54 58 76c0 22 16 33 42 48 26-15 42-26 42-48 0-22-20-38-42-38z" fill="#EF9F27" opacity=".55"/><path d="M100 124 L96 170 M96 142 L74 132 M96 153 L80 150" stroke="#EF9F27" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/><circle cx="100" cy="69" r="16" fill="#1a0f00" opacity=".5"/><path d="M88 65 Q100 58 112 65 Q106 75 100 78 Q94 75 88 65z" fill="#EF9F27" opacity=".3"/></svg>`,
+  `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M65 165 C72 138 125 118 115 86 C106 58 68 68 78 38 C88 18 122 22 132 50" stroke="#6aabee" stroke-width="7" fill="none" stroke-linecap="round" opacity=".65"/><ellipse cx="133" cy="47" rx="8" ry="6" fill="#6aabee" opacity=".65"/><path d="M138 41 L147 35 M138 43 L148 43" stroke="#6aabee" stroke-width="2" opacity=".65" stroke-linecap="round"/><circle cx="95" cy="100" r="4" fill="#6aabee" opacity=".4"/></svg>`,
+  `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><polygon points="100,28 164,78 140,158 60,158 36,78" stroke="#e887ab" stroke-width="2" fill="none" opacity=".55"/><polygon points="100,48 148,83 128,148 72,148 52,83" stroke="#e887ab" stroke-width="1.5" fill="none" opacity=".35"/><polygon points="100,68 132,88 120,138 80,138 68,88" stroke="#e887ab" stroke-width="1" fill="none" opacity=".2"/><circle cx="100" cy="100" r="8" fill="#e887ab" opacity=".3"/></svg>`,
+  `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path d="M112 42C90 48 74 70 80 96c5 24 28 36 48 30-22 12-50 2-62-22C54 78 66 50 88 40c9-4 18-4 24 2z" fill="#f5b84a" opacity=".6"/><circle cx="148" cy="52" r="5" fill="#f5b84a" opacity=".55"/><circle cx="158" cy="73" r="3.5" fill="#f5b84a" opacity=".45"/><circle cx="133" cy="38" r="2.5" fill="#f5b84a" opacity=".4"/><circle cx="162" cy="48" r="2" fill="#f5b84a" opacity=".35"/><circle cx="140" cy="35" r="1.5" fill="#f5b84a" opacity=".3"/></svg>`,
+];
+
+// ADICIONADO DADOS DA Ficha de Anamnese e Galeria para os clientes
+let clients=[
+  {id:1,name:"Ana Beatriz",  initials:"AB",av:0,tattoo:"2025-05-02",birthday:"1997-09-14",phone:"5512998012345",status:"active",   currentStep:1,sent:[0],   coupon:"VOLTA15",rating:null,comment:"",svgIdx:0, anamnese:{alergia:"Nenhuma", doenca:"Não", med:"Nenhum", keloide:"Não"}, refs:[0]},
+  {id:2,name:"Camila Rocha", initials:"CR",av:1,tattoo:"2025-04-18",birthday:"1995-03-22",phone:"5512987654321",status:"active",   currentStep:2,sent:[0,1], coupon:"VOLTA15",rating:5,  comment:"Amei demais! Vou voltar com certeza 🖤",svgIdx:1, anamnese:{alergia:"Corante Vermelho", doenca:"Não", med:"Nenhum", keloide:"Não"}, refs:[1]},
+  {id:3,name:"Fernanda Lima",initials:"FL",av:2,tattoo:"2025-02-10",birthday:"1993-07-30",phone:"5512976543210",status:"completed",currentStep:4,sent:[0,1,2,3],coupon:"VOLTA15",rating:5, comment:"Melhor tatuadora que já fui!",svgIdx:2, anamnese:{alergia:"Nenhuma", doenca:"Diabetes tipo 2", med:"Insulina", keloide:"Não"}, refs:[2]},
+  {id:4,name:"Juliana Souza",initials:"JS",av:3,tattoo:"2025-05-10",birthday:"2000-12-05",phone:"5512991234567",status:"waiting",  currentStep:0,sent:[],   coupon:"VOLTA15",rating:null,comment:"",svgIdx:3, anamnese:{alergia:"Nenhuma", doenca:"Não", med:"Nenhum", keloide:"Não"}, refs:[3]},
+];
+
+let appointments = [
+  { id: 1, date: "2025-05-20", time: "14:00", client: "Ana Beatriz", phone: "(12) 99801-2345", tattoo: "Floral Antebraço" },
+  { id: 2, date: "2025-05-21", time: "10:30", client: "Ricardo Gomes", phone: "(12) 99700-1122", tattoo: "Blackwork Costela" },
+  { id: 3, date: "2025-05-21", time: "16:00", client: "Camila Rocha", phone: "(12) 98765-4321", tattoo: "Retoque" }
+];
+
+let payments = [
+  { type: "in", client: "Ana Beatriz", desc: "Tattoo Floral", value: 450.00, method: "Pix", status: "pago" },
+  { type: "in", client: "Camila Rocha", desc: "Tattoo Costas", value: 800.00, method: "Crédito", status: "parcial" },
+  { type: "in", client: "Ricardo Gomes", desc: "Blackwork", value: 600.00, method: "Débito", status: "pendente" }
+];
+
+let expenses = [
+  { type: "out", desc: "Caixa de Agulhas 3RL", value: 120.00, method: "Pix", status: "pago" },
+  { type: "out", desc: "Aluguel Estúdio", value: 900.00, method: "Pix", status: "pago" }
+];
+
+let selectedId=1, activeTab="inicio", activeTmpl=0;
+
+// === UTILIDADES ===
+function daysSince(d){return Math.floor((new Date("2025-05-15")-new Date(d))/86400000);}
+function fmtDate(d){ if(!d) return ""; const parts=d.split("-"); if(parts.length!==3) return d; return`${parts[2]}/${parts[1]}/${parts[0]}`;}
+function fmtBday(d){const[,m,d2]=d.split("-");const n=["","Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];return`${d2} de ${n[+m]}`;}
+function daysUntilBday(d){const[,m,d2]=d.split("-");const now=new Date("2025-05-15");const next=new Date(now.getFullYear(),+m-1,+d2);if(next<now)next.setFullYear(now.getFullYear()+1);return Math.ceil((next-now)/86400000);}
+
+function statusBadge(c){
+  if(c.status==="completed")return{label:"Concluído", bg:"#162009",color:"#90c45a"};
+  if(c.status==="waiting")  return{label:"Aguardando",bg:"#1e1e1e", color:"#a09890"};
+  return                          {label:"Ativo",     bg:"#2a1f0a", color:"#f5b84a"};
+}
+function nextAction(c){
+  if(c.status==="completed")return"Fluxo completo";
+  if(c.status==="waiting")  return"Aguard. dia 3";
+  const d=daysSince(c.tattoo);
+  if(c.currentStep===0)return`Envia em ${3-d}d`;
+  if(c.currentStep===1)return`Envia em ${14-d}d`;
+  if(c.currentStep===2)return`Envia em ${90-d}d`;
+  return"No aniversário";
+}
+function generateWppLink(phone, message) {
+  let cleanPhone = phone.replace(/\D/g, '');
+  if(!cleanPhone.startsWith('55')) cleanPhone = '55' + cleanPhone;
+  return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+}
+
+// === RENDERIZAÇÃO BASE ===
+function renderStats(){
+  const active=clients.filter(c=>c.status==="active").length;
+  const done=clients.filter(c=>c.status==="completed").length;
+  const msgs=clients.reduce((s,c)=>s+c.sent.length,0);
+  document.getElementById("statsGrid").innerHTML=
+    [["Clientes total",clients.length],["Fluxos ativos",active],["Concluídos",done],["Msgs enviadas",msgs]]
+    .map(([l,v])=>`<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join("");
+}
+
+function renderTabs(){
+  document.getElementById("tabBar").innerHTML=[
+    {id:"inicio",  icon:"ti-layout-dashboard", label:"Início"},
+    {id:"clientes",icon:"ti-users",         label:"Clientes"},
+    {id:"marcacoes",icon:"ti-calendar-event",label:"Marcações"},
+    {id:"pagamentos",icon:"ti-wallet",       label:"Financeiro"},
+    {id:"fluxo",   icon:"ti-git-branch",    label:"Fluxo Auto"},
+    {id:"msgs",    icon:"ti-message-circle",label:"Mensagens"},
+  ].map(t=>`<button class="tab-btn ${activeTab===t.id?"active":""}" onclick="switchTab('${t.id}')"><i class="ti ${t.icon}"></i>${t.label}</button>`).join("");
+}
+
+function switchTab(t){activeTab=t;renderTabs();renderContent();}
+
+function renderContent(){
+  const el=document.getElementById("content");
+  el.innerHTML="";
+  const d=document.createElement("div");
+  d.className="fade-in";
+  
+  if(activeTab==="inicio") d.innerHTML=buildInicio();
+  else if(activeTab==="clientes") d.innerHTML=buildClientes();
+  else if(activeTab==="marcacoes") d.innerHTML=buildMarcacoes();
+  else if(activeTab==="pagamentos") d.innerHTML=buildFinanceiro();
+  else if(activeTab==="fluxo") d.innerHTML=buildFluxo();
+  else if(activeTab==="msgs") d.innerHTML=buildMensagens();
+  
+  el.appendChild(d);
+}
+
+// === DASHBOARD (INÍCIO) ===
+function buildInicio() {
+  const pendingMsgs = clients.filter(c => c.status !== "completed");
+  
+  return `
+    <div class="dash-grid">
+      <div class="dash-card">
+        <div class="dash-title"><i class="ti ti-calendar-event" style="color:var(--amber);"></i> Próximas Marcações</div>
+        <div class="dash-list">
+          ${appointments.slice(0, 3).map(a => `
+            <div class="dash-item">
+              <div><strong style="color:var(--text);">${a.client}</strong><br><span style="color:var(--text3);">${a.tattoo}</span></div>
+              <div style="text-align:right;"><strong style="color:var(--amber);">${fmtDate(a.date)}</strong><br><span style="color:var(--text2);">${a.time}</span></div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+      
+      <div class="dash-card">
+        <div class="dash-title"><i class="ti ti-send" style="color:var(--blue-text);"></i> Mensagens Pendentes Hoje</div>
+        <div class="dash-list">
+          ${pendingMsgs.slice(0, 3).map(c => `
+            <div class="dash-item">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="avatar" style="width:30px;height:30px;font-size:10px;background:${AVATARS[c.av].color};color:${AVATARS[c.av].tc};">${c.initials}</div>
+                <div><strong style="color:var(--text);">${c.name}</strong><br><span style="color:var(--text3);">${STEPS[c.currentStep]?.label || 'Aniversário'}</span></div>
+              </div>
+              <button class="sim-btn sim-btn-wpp" style="flex:0; padding:6px 12px; font-weight:bold;" onclick="window.open('${generateWppLink(c.phone, "Oi " + c.name + "!")}', '_blank')"><i class="ti ti-brand-whatsapp"></i></button>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// === ABA FINANCEIRO (FLUXO DE CAIXA) ===
+function salvarRecebimento() {
+  const c = document.getElementById("novoClienteP").value;
+  const d = document.getElementById("novaDescP").value;
+  const v = document.getElementById("novoValor").value;
+  const m = document.getElementById("novoMetodo").value;
+  const s = document.getElementById("novoStatus").value;
+  if(!c || !v) return alert("Preencha Cliente e Valor!");
+  payments.push({ type: "in", client: c, desc: d, value: parseFloat(v), method: m, status: s });
+  renderContent();
+}
+
+function salvarDespesa() {
+  const d = document.getElementById("novaDespesaDesc").value;
+  const v = document.getElementById("novaDespesaValor").value;
+  if(!d || !v) return alert("Preencha Descrição e Valor!");
+  expenses.push({ type: "out", desc: d, value: parseFloat(v), method: "Débito", status: "pago" });
+  renderContent();
+}
+
+function buildFinanceiro(){
+  const totalIn = payments.filter(p => p.status !== 'pendente').reduce((sum, p) => sum + p.value, 0);
+  const totalOut = expenses.reduce((sum, e) => sum + e.value, 0);
+  const balance = totalIn - totalOut;
+
+  return `
+    <div class="finance-summary">
+      <div class="fin-box"><div class="fin-lbl">Entradas Recebidas</div><div class="fin-val in">R$ ${totalIn.toFixed(2)}</div></div>
+      <div class="fin-box"><div class="fin-lbl">Despesas / Saídas</div><div class="fin-val out">R$ ${totalOut.toFixed(2)}</div></div>
+      <div class="fin-box"><div class="fin-lbl">Saldo Líquido</div><div class="fin-val total" style="color: ${balance >= 0 ? 'var(--green-text)' : 'var(--pink-text)'}">R$ ${balance.toFixed(2)}</div></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+      <div>
+        <h3 style="font-size:14px; margin-bottom:10px; color:var(--text);"><i class="ti ti-arrow-down-left" style="color:var(--green-text)"></i> Adicionar Recebimento</h3>
+        <div class="form-panel" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:2;"><label>Cliente</label><input type="text" id="novoClienteP"></div>
+            <div class="form-group" style="flex:1;"><label>Valor (R$)</label><input type="number" step="0.01" id="novoValor"></div>
+          </div>
+          <div class="form-group"><label>Descrição / Serviço</label><input type="text" id="novaDescP" placeholder="Ex: Tattoo Costela"></div>
+          <div style="display:flex; gap:10px;">
+            <div class="form-group"><label>Método</label><select id="novoMetodo"><option value="Pix">Pix</option><option value="Crédito">Crédito</option></select></div>
+            <div class="form-group"><label>Status</label><select id="novoStatus"><option value="pago">Pago</option><option value="parcial">Parcial</option><option value="pendente">Pendente</option></select></div>
+            <button class="btn-submit" style="margin-top:20px;" onclick="salvarRecebimento()">Salvar</button>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead><tr><th>Cliente/Ref</th><th>Valor</th><th>Status</th></tr></thead>
+          <tbody>
+            ${payments.map(p => `<tr><td><strong>${p.client}</strong><br><span style="font-size:10px;color:var(--text3)">${p.desc}</span></td><td>R$ ${p.value.toFixed(2)}</td><td><span class="tag tag-${p.status}">${p.status.toUpperCase()}</span></td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="font-size:14px; margin-bottom:10px; color:var(--text);"><i class="ti ti-arrow-up-right" style="color:var(--pink-text)"></i> Adicionar Despesa</h3>
+        <div class="form-panel" style="flex-direction:column; align-items:stretch;">
+          <div class="form-group"><label>Descrição do Gasto</label><input type="text" id="novaDespesaDesc" placeholder="Ex: Tintas, Aluguel, Agulhas"></div>
+          <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:1;"><label>Valor (R$)</label><input type="number" step="0.01" id="novaDespesaValor"></div>
+            <button class="btn-submit" style="margin-top:20px; background:var(--pink-bg); color:var(--pink-text); border:1px solid var(--pink-border);" onclick="salvarDespesa()">Salvar Gasto</button>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead><tr><th>Despesa</th><th>Valor</th><th>Status</th></tr></thead>
+          <tbody>
+            ${expenses.map(e => `<tr><td>${e.desc}</td><td>R$ ${e.value.toFixed(2)}</td><td><span class="tag tag-saida">PAGO</span></td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// === ABA MARCAÇÕES ===
+function salvarMarcacao() {
+  const d = document.getElementById("novaData").value;
+  const h = document.getElementById("novaHora").value;
+  const c = document.getElementById("novoClienteM").value;
+  const t = document.getElementById("novoTelM").value;
+  const s = document.getElementById("novoServico").value;
+  if(!d || !h || !c) return alert("Preencha ao menos Data, Hora e Cliente!");
+  appointments.push({ id: Date.now(), date: d, time: h, client: c, phone: t, tattoo: s });
+  appointments.sort((a,b) => new Date(a.date+"T"+a.time) - new Date(b.date+"T"+b.time));
+  renderContent();
+}
+
+function buildMarcacoes(){
+  return `
+    <div class="form-panel">
+      <div class="form-group"><label>Data</label><input type="date" id="novaData"></div>
+      <div class="form-group"><label>Horário</label><input type="time" id="novaHora"></div>
+      <div class="form-group"><label>Nome do Cliente</label><input type="text" id="novoClienteM" placeholder="Ex: Ana Silva"></div>
+      <div class="form-group"><label>Telefone</label><input type="text" id="novoTelM" placeholder="(00) 00000-0000"></div>
+      <div class="form-group" style="flex: 2;"><label>Tatuagem / Serviço</label><input type="text" id="novoServico" placeholder="Ex: Borboleta antebraço"></div>
+      <button class="btn-submit" onclick="salvarMarcacao()">+ Agendar</button>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Data/Hora</th><th>Cliente</th><th>Telefone</th><th>Tatuagem/Serviço</th></tr></thead>
+      <tbody>
+        ${appointments.map(a => `<tr><td><strong>${fmtDate(a.date)}</strong> às ${a.time}</td><td>${a.client}</td><td>${a.phone}</td><td>${a.tattoo}</td></tr>`).join("")}
+      </tbody>
+    </table>`;
+}
+
+// === ABA CLIENTES (COM ANAMNESE E GALERIA) ===
+function buildClientes(){
+  const sel=clients.find(c=>c.id===selectedId);
+  const list=clients.map(c=>{
+    const st=statusBadge(c);const av=AVATARS[c.av];
+    return`<div class="client-row ${c.id===selectedId?"selected":""}" onclick="selectClient(${c.id})">
+      <div class="avatar" style="width:38px;height:38px;font-size:12px;background:${av.color};color:${av.tc};">${c.initials}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;color:var(--text);font-family:sans-serif;font-weight:500;">${c.name}</div>
+        <div style="font-size:11px;color:var(--text3);font-family:sans-serif;margin-top:1px;">${c.phone}</div>
+      </div>
+      <div style="flex-shrink:0;text-align:right;">
+        <span class="badge" style="background:${st.bg};color:${st.color};">${st.label}</span>
+        <div style="font-size:10px;color:var(--text3);font-family:sans-serif;margin-top:3px;">${nextAction(c)}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  if(!sel) return`<div class="clients-layout"><div class="client-list">${list}</div><div></div></div>`;
+
+  const av=AVATARS[sel.av];
+  const st=statusBadge(sel);
+  const dbu=daysUntilBday(sel.birthday);
+  const bars=STEPS.map((s,i)=>`<div class="prog-step"><div class="prog-bar" style="background:${sel.sent.includes(i)?s.barColor:"#2e2e2e"};"></div><div class="prog-name ${sel.sent.includes(i)?"done":""}">${s.label}</div></div>`).join("");
+
+  // NOVO CARD: ANAMNESE
+  const anamneseCard=`
+    <div class="sec-card">
+      <div class="sec-card-hdr">
+        <i class="ti ti-heart-rate-monitor" style="color:var(--text2);"></i>
+        <span class="sec-card-title" style="color:var(--text2);">Ficha de Anamnese</span>
+        <span class="sec-card-date" style="color:var(--green-text);"><i class="ti ti-check"></i> Assinado</span>
+      </div>
+      <div class="anamnese-grid">
+        <div class="anamnese-item"><span>Alergias</span> <span class="anamnese-val ${sel.anamnese.alergia!=='Nenhuma'?'warn':''}">${sel.anamnese.alergia}</span></div>
+        <div class="anamnese-item"><span>Doenças Crônicas</span> <span class="anamnese-val ${sel.anamnese.doenca!=='Não'?'warn':''}">${sel.anamnese.doenca}</span></div>
+        <div class="anamnese-item"><span>Medicamentos</span> <span class="anamnese-val">${sel.anamnese.med}</span></div>
+        <div class="anamnese-item"><span>Tendência Queloide</span> <span class="anamnese-val">${sel.anamnese.keloide}</span></div>
+      </div>
+    </div>`;
+
+  // NOVO CARD: GALERIA E DECALQUES
+  const galeriaCard=`
+    <div class="sec-card">
+      <div class="sec-card-hdr">
+        <i class="ti ti-photo" style="color:var(--text2);"></i>
+        <span class="sec-card-title" style="color:var(--text2);">Referências & Decalques</span>
+      </div>
+      <div class="galeria-grid">
+        ${sel.refs.map(rIdx => `
+          <div class="foto-thumb" onclick="openModal('Referência da Tattoo','Imagem salva do WhatsApp',${rIdx})">
+            ${SVGS[rIdx]}<i class="ti ti-zoom-in foto-thumb-icon"></i>
+          </div>
+        `).join("")}
+        <div class="foto-thumb" style="border-style:dashed;">
+          <i class="ti ti-plus" style="font-size:24px; color:var(--text3)"></i>
+        </div>
+      </div>
+    </div>`;
+
+  let cicaCard="";
+  if(sel.sent.includes(0)){
+    cicaCard=`<div class="sec-card cica-card"><div class="sec-card-hdr"><i class="ti ti-heart-handshake" style="color:#90c45a;"></i><span class="sec-card-title" style="color:#90c45a;">Foto de cicatrização</span><span class="sec-card-date" style="color:#3a6030;">Dia 3</span></div><div style="padding:11px 12px;display:grid;grid-template-columns:90px 1fr;gap:11px;align-items:center;"><div class="foto-thumb" onclick="openModal('Cicatrização — Dia 3','Dia 3 após sessão',${sel.svgIdx})">${SVGS[sel.svgIdx]}<i class="ti ti-zoom-in foto-thumb-icon"></i><span class="foto-thumb-lbl">ver foto</span></div><div><span style="font-size:11px;background:var(--green-bg);color:var(--green-text);padding:2px 9px;border-radius:20px;font-family:sans-serif;border:1px solid var(--green-border);">Cicatrizando bem</span><div style="font-size:12px;color:var(--text3);font-family:sans-serif;line-height:1.4;margin-top:7px;">Resposta recebida no dia 3. Sem sinais de inflamação.</div></div></div></div>`;
+  }
+  let avalCard="";
+  if(sel.sent.includes(1)){
+    const svgIdx2=(sel.svgIdx+1)%4;
+    avalCard=`<div class="sec-card aval-card"><div class="sec-card-hdr"><i class="ti ti-camera" style="color:var(--blue-text);"></i><span class="sec-card-title" style="color:var(--blue-text);">Foto + Avaliação</span><span class="sec-card-date" style="color:#2a4060;">Dia 14</span></div><div style="padding:11px 12px;display:grid;grid-template-columns:90px 1fr;gap:11px;align-items:start;"><div class="foto-thumb" onclick="openModal('Resultado — Dia 14','Semana 2',${svgIdx2})">${SVGS[svgIdx2]}<i class="ti ti-zoom-in foto-thumb-icon"></i><span class="foto-thumb-lbl">ver foto</span></div><div><div class="stars">${"⭐".repeat(sel.rating||5)}</div><div class="aval-comment">${sel.comment?`"${sel.comment}"`:"<span style='color:var(--text3);font-style:normal;'>Avaliação pendente</span>"}</div></div></div></div>`;
+  }
+  let cupomCard="";
+  if(sel.sent.includes(2)){
+    cupomCard=`<div class="sec-card coupon-card"><div class="sec-card-hdr"><i class="ti ti-discount-2" style="color:var(--amber-text);"></i><span class="sec-card-title" style="color:var(--amber-text);">Cupom enviado</span><span class="sec-card-date" style="color:#5a3d0d;">Mês 3</span></div><div class="coupon-body"><div><div class="coupon-code">${sel.coupon}</div><button class="copy-btn" onclick="copyCode('${sel.coupon}',this)"><i class="ti ti-copy" style="font-size:12px;"></i> Copiar</button></div><div><div class="coupon-discount">15% OFF</div><div class="coupon-detail">Retoque ou nova sessão<br>Válido por 30 dias</div></div></div></div>`;
+  }
+  const bdaySent=sel.sent.includes(3);
+  const bdayCard=`<div class="sec-card bday-card"><div class="sec-card-hdr"><i class="ti ti-gift" style="color:var(--pink-text);"></i><span class="sec-card-title" style="color:var(--pink-text);">Aniversário</span>${bdaySent?`<span class="bday-sent-badge" style="margin-left:auto;">Mensagem enviada ✓</span>`:""}</div><div class="bday-body"><div><div class="bday-date-big">${fmtBday(sel.birthday)}</div><div class="bday-sub">${bdaySent?`Recebeu 20% OFF como presente 🎉`:`Em ${dbu} dia${dbu!==1?"s":""}`}</div></div><span style="font-size:22px;margin-left:auto;opacity:${bdaySent?1:.35};">${bdaySent?"🎉":"🎂"}</span></div></div>`;
+  
+  const emptyState=sel.sent.length===0?`<div class="empty-state"><div style="font-size:24px;color:var(--text3);margin-bottom:7px;"><i class="ti ti-clock"></i></div><div style="font-size:12px;color:var(--text3);font-family:sans-serif;">Aguardando o primeiro disparo (Dia 3)</div></div>`:"";
+  
+  const nextStepTxt = STEPS[sel.currentStep]?.label||"";
+  const wppText = encodeURIComponent(`Oi ${sel.name}! Aqui é a Lais, tudo bem?`);
+  const action=sel.status==="completed"
+    ?`<div class="done-badge"><i class="ti ti-circle-check" style="vertical-align:-2px; margin-right:5px;"></i>Fluxo completo — todas as mensagens foram enviadas</div>`
+    :`
+      <button class="sim-btn sim-btn-wpp" onclick="window.open('https://wa.me/${sel.phone}?text=${wppText}', '_blank')"><i class="ti ti-brand-whatsapp" style="font-size:16px;"></i> Chamar no WhatsApp</button>
+      <button class="sim-btn" onclick="simulateSend(${sel.id})"><i class="ti ti-send" style="font-size:16px;"></i> Simular ${nextStepTxt}</button>
+    `;
+
+  const detail=`<div class="detail-panel"><div class="dp-header"><div class="dp-client-top"><div class="avatar" style="width:44px;height:44px;font-size:14px;background:${av.color};color:${av.tc};">${sel.initials}</div><div style="flex:1;"><div style="font-size:15px;color:var(--text);font-family:sans-serif;font-weight:500;">${sel.name}</div><div style="font-size:12px;color:var(--text3);font-family:sans-serif;margin-top:2px;">${sel.phone}</div></div><span class="badge" style="background:${st.bg};color:${st.color};">${st.label}</span></div><div class="dp-info-grid"><div class="dp-mini"><div class="dp-mini-lbl">Data da tattoo</div><div class="dp-mini-val">${fmtDate(sel.tattoo)}</div></div><div class="dp-mini"><div class="dp-mini-lbl">Aniversário</div><div class="dp-mini-val hi">${fmtBday(sel.birthday)}</div></div><div class="dp-mini"><div class="dp-mini-lbl">Próxima ação</div><div class="dp-mini-val">${nextAction(sel)}</div></div></div></div><div class="dp-progress"><div class="sec-lbl">Progresso do fluxo</div><div class="prog-row">${bars}</div></div><div class="dp-cards">${anamneseCard}${galeriaCard}${emptyState}${cicaCard}${avalCard}${cupomCard}${bdayCard}</div><div class="dp-action">${action}</div></div>`;
+  return`<div class="clients-layout"><div class="client-list">${list}</div>${detail}</div>`;
+}
+
+// === ABAS EXTRAS (FLUXO, EDITOR DE TEMPLATE E MODAIS) MANTIDAS ===
+let editingTmplIdx = -1; 
+let tempTmplMsgs = []; 
+function openTemplateModal(idx) {
+  const modal = document.getElementById('templateModal');
+  const btnDelete = document.getElementById('btnDeleteTmpl');
+  if(idx !== undefined && idx !== -1) {
+    editingTmplIdx = idx; document.getElementById('tmplName').value = TEMPLATES[idx].step;
+    tempTmplMsgs = JSON.parse(JSON.stringify(TEMPLATES[idx].msgs)); 
+    document.getElementById('tmplModalTitle').textContent = "Editar Aba de Mensagem";
+    btnDelete.style.display = "block";
+  } else {
+    editingTmplIdx = -1; document.getElementById('tmplName').value = "";
+    tempTmplMsgs = [{out: true, text: ""}]; 
+    document.getElementById('tmplModalTitle').textContent = "Nova Aba de Mensagem";
+    btnDelete.style.display = "none";
+  }
+  renderTmplMsgsForm(); modal.classList.add('open');
+}
+function closeTemplateModal() { document.getElementById('templateModal').classList.remove('open'); }
+function renderTmplMsgsForm() {
+  const container = document.getElementById('tmplMsgsContainer');
+  if(tempTmplMsgs.length === 0) { container.innerHTML = `<div style="font-size:12px; color:var(--text3); padding:10px;">Nenhum balão.</div>`; return; }
+  container.innerHTML = tempTmplMsgs.map((m, i) => `<div class="tmpl-msg-row fade-in"><div class="form-group" style="flex: 0 0 100px; min-width: 100px;"><select class="tmpl-select"><option value="true" ${m.out ? "selected" : ""}>Lais</option><option value="false" ${!m.out ? "selected" : ""}>Cliente</option></select></div><div class="form-group" style="flex: 1;"><textarea class="tmpl-text" placeholder="Digite o texto da mensagem...">${m.text}</textarea></div><button onclick="removeTempMsg(${i})" style="background:transparent; border:none; color:var(--pink-text); padding:8px 4px; cursor:pointer;" title="Remover balão"><i class="ti ti-trash" style="font-size:16px;"></i></button></div>`).join("");
+}
+function addTempMsg() { syncTempMsgsFromDOM(); tempTmplMsgs.push({out: true, text: ""}); renderTmplMsgsForm(); setTimeout(() => {const c=document.getElementById('tmplMsgsContainer'); c.scrollTop=c.scrollHeight;}, 50); }
+function removeTempMsg(i) { syncTempMsgsFromDOM(); tempTmplMsgs.splice(i, 1); renderTmplMsgsForm(); }
+function syncTempMsgsFromDOM() { const selects = document.querySelectorAll('#tmplMsgsContainer .tmpl-select'); const textareas = document.querySelectorAll('#tmplMsgsContainer .tmpl-text'); tempTmplMsgs = Array.from(selects).map((sel, i) => ({ out: sel.value === 'true', text: textareas[i].value })); }
+function saveTemplate() { const name = document.getElementById('tmplName').value.trim(); if(!name) return alert("Dê um nome para a aba (Ex: Dia 7)!"); syncTempMsgsFromDOM(); if(editingTmplIdx === -1) { TEMPLATES.push({ step: name, msgs: tempTmplMsgs }); activeTmpl = TEMPLATES.length - 1; } else { TEMPLATES[editingTmplIdx].step = name; TEMPLATES[editingTmplIdx].msgs = tempTmplMsgs; } closeTemplateModal(); renderContent(); }
+function deleteTemplate() { if(confirm(`Tem certeza que deseja excluir a aba "${TEMPLATES[editingTmplIdx].step}"?`)) { TEMPLATES.splice(editingTmplIdx, 1); activeTmpl = 0; closeTemplateModal(); renderContent(); } }
+
+function buildFluxo(){
+  return`<div class="fluxo-list">${STEPS.map((s,i)=>`<div class="fluxo-item"><div class="fluxo-spine"><div class="fluxo-dot" style="background:${s.dotBg};border:1.5px solid ${s.dotBorder};"><i class="ti ${s.icon}" style="color:${s.dotColor};"></i></div>${i<STEPS.length-1?`<div class="fluxo-line"></div>`:""}</div><div class="fluxo-body"><div class="fluxo-title">${s.label}<span class="fluxo-day" style="background:${s.dotBg};color:${s.dotColor};">${typeof s.day==="number"?"Dia "+s.day:s.day}</span></div><div class="fluxo-desc">${s.desc}</div></div></div>`).join("")}</div>`;
+}
+
+function buildMensagens(){
+  if(activeTmpl >= TEMPLATES.length) activeTmpl = 0;
+  const tabs = TEMPLATES.map((t,i)=>`<button class="msg-tab-btn ${i===activeTmpl?"active":""}" onclick="setTmpl(${i})">${t.step}</button>`).join("");
+  const t = TEMPLATES[activeTmpl];
+  const msgs = t && t.msgs.length > 0 ? t.msgs.map(m=>`<div class="msg-row ${m.out?"out":"in"}"><div class="bubble ${m.out?"out":"in"}">${m.text.replace(/\n/g, '<br>')}</div></div>`).join("") : `<div style="text-align:center; padding:20px; color:var(--text3); font-size:12px;">Nenhuma mensagem cadastrada.</div>`;
+  return`<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;"><div class="msg-tabs" style="margin-bottom:0;">${tabs}</div><div style="display:flex; gap:8px;">${t ? `<button class="add-btn" style="padding:6px 12px; font-size:12px; background:transparent; border:1px solid var(--border2); color:var(--text);" onclick="openTemplateModal(${activeTmpl})"><i class="ti ti-pencil"></i> Editar Aba</button>` : ''}<button class="add-btn" style="padding:6px 12px; font-size:12px;" onclick="openTemplateModal(-1)"><i class="ti ti-plus"></i> Nova Aba</button></div></div><div class="chat-window"><div class="chat-hdr"><div class="chat-av"><i class="ti ti-needle-thread" style="font-size:13px;"></i></div><div><div style="font-size:13px;font-weight:500;color:var(--text);font-family:sans-serif;">Lais Farias · Tatuadora</div><div style="font-size:11px;color:var(--text3);font-family:sans-serif;">WhatsApp Business</div></div></div>${msgs}</div>`;
+}
+
+function setTmpl(i){activeTmpl=i;renderContent();}
+function selectClient(id){selectedId=id;renderContent();}
+function simulateSend(id){
+  const c=clients.find(c=>c.id===id);
+  if(!c||c.status==="completed")return;
+  if(c.currentStep<STEPS.length){c.sent.push(c.currentStep);c.currentStep++;if(c.currentStep>=STEPS.length)c.status="completed";else c.status="active";}
+  renderStats();renderContent();
+}
+function addClient(){
+  const pool=[{n:"Marina Costa",i:"MC",av:0,p:"5512995011122",b:"1998-06-18",s:0},{n:"Priscila Alves",i:"PA",av:1,p:"5512984325566",b:"1996-11-03",s:1}];
+  const e=pool[clients.length%pool.length];
+  clients.push({id:Date.now(),name:e.n,initials:e.i,av:e.av,tattoo:"2025-05-15",birthday:e.b,phone:e.p,status:"waiting",currentStep:0,sent:[],coupon:"VOLTA15",rating:null,comment:"",svgIdx:e.s, anamnese:{alergia:"Nenhuma", doenca:"Não", med:"Nenhum", keloide:"Não"}, refs:[e.s]});
+  selectedId=clients[clients.length-1].id;
+  renderStats();renderContent();
+}
+function openModal(title,caption,svgIdx){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalCaption").textContent=caption;
+  document.getElementById("modalImg").innerHTML=SVGS[svgIdx]+`<i class="ti ti-photo" style="font-size:40px;color:var(--text3);z-index:1;"></i>`;
+  document.getElementById("fotoModal").classList.add("open");
+}
+function closeModal(){document.getElementById("fotoModal").classList.remove("open");}
+function copyCode(code,btn){
+  navigator.clipboard.writeText(code).catch(()=>{});
+  btn.innerHTML='<i class="ti ti-check" style="font-size:12px;"></i> Copiado!';
+  setTimeout(()=>{btn.innerHTML='<i class="ti ti-copy" style="font-size:12px;"></i> Copiar';},1800);
+}
+
+renderStats();renderTabs();renderContent();
+</script>
+</body>
+</html>
