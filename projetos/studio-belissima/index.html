@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Studio Roberto Belíssima · A sua próxima transformação</title>
+<meta name="description" content="Studio Roberto Belíssima — salão de beleza nota 4.9 em São Paulo. Veja o cabelo se transformar: cortes, cor e cuidado. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6efe4; --ink:#26201b; --ink-soft:#6a5d51;
+    --caramel:#e0a94e; --plum:#43293a; --terra:#c8573f; --sage:#4c7a63; --rose:#e79a95;
+    --gold:#c69440; --ease:cubic-bezier(.22,.68,.28,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  html,body{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.015em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(22px,5vw,30px)}
+
+  /* top bar */
+  .top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5vw,34px);transition:background .35s,padding .3s,color .35s}
+  .top.solid{background:rgba(246,239,228,.82);backdrop-filter:blur(10px);padding:14px clamp(22px,5vw,34px)}
+  .brand{font-family:'Fraunces';font-weight:600;font-size:1.32rem;color:var(--ink)}
+  .brand em{font-style:italic;color:var(--gold)}
+  .top .book{font-family:'Nunito Sans';font-weight:700;font-size:.92rem;background:var(--ink);color:var(--paper);padding:11px 22px;border-radius:999px;transition:transform .2s var(--ease),background .2s,color .2s}
+  .top .book:hover{transform:translateY(-2px)}
+  .top.on-dark .brand{color:var(--paper)} .top.on-dark .brand em{color:var(--caramel)}
+  .top.on-dark .book{background:var(--paper);color:var(--ink)}
+
+  /* dot nav */
+  .dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:16px}
+  .dots a{width:11px;height:11px;border-radius:50%;background:currentColor;opacity:.32;transition:opacity .3s,transform .3s var(--ease);color:var(--ink);position:relative}
+  .dots a.active{opacity:1;transform:scale(1.35)}
+  .dots a::after{content:attr(data-l);position:absolute;right:22px;top:50%;transform:translateY(-50%);font-family:'Nunito Sans';font-size:.72rem;font-weight:700;white-space:nowrap;background:var(--ink);color:var(--paper);padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+  .dots a:hover::after{opacity:1}
+  .dots.light a{color:var(--paper)}
+
+  /* hero */
+  .hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 0 80px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,60px);align-items:center}
+  .kicker{font-family:'Nunito Sans';font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;opacity:.7;margin-bottom:18px;display:block}
+  .hero h1{font-size:clamp(2.7rem,7.4vw,5.8rem);max-width:15ch}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p{font-size:clamp(1.05rem,1.8vw,1.35rem);margin-top:20px;max-width:34ch;opacity:.9}
+  .cta{margin-top:32px;display:inline-flex;align-items:center;gap:.5em;font-family:'Nunito Sans';font-weight:700;font-size:1rem;padding:15px 28px;border-radius:999px;background:var(--ink);color:var(--paper);transition:transform .2s var(--ease),box-shadow .25s}
+  .cta.light{background:var(--paper);color:var(--ink)}
+  .cta .ar{transition:transform .25s var(--ease)}
+  .cta:hover{transform:translateY(-3px)}
+  .cta:hover .ar{transform:translateX(4px)}
+  .hero .art-wrap{position:relative;display:flex;justify-content:center}
+  .hero .art-wrap::before{content:"";position:absolute;width:min(80%,420px);aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.06)}
+  .emblem{position:relative;width:min(66%,320px);animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:'Nunito Sans';font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;display:flex;flex-direction:column;align-items:center;gap:8px;animation:bob 2.2s ease-in-out infinite}
+  .cue i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent)}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+  /* TRANSFORM scrollytelling */
+  .transform{position:relative;display:grid;grid-template-columns:1fr 1fr}
+  .steps-col{grid-column:1}
+  .stepblock{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px clamp(22px,5vw,40px);max-width:620px;margin-left:auto;opacity:.3;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .stepblock.active{opacity:1;transform:none}
+  .stepblock .kicker{opacity:.7}
+  .stepblock h2{font-size:clamp(2.4rem,5.5vw,4.4rem)}
+  .stepblock h2 em{font-style:italic}
+  .stepblock .lead{font-size:clamp(1.05rem,1.7vw,1.3rem);margin-top:18px;max-width:34ch;opacity:.9}
+  .s-facts{list-style:none;margin:22px 0 6px;display:flex;flex-direction:column;gap:9px;max-width:34ch}
+  .s-facts li{display:flex;gap:10px;align-items:flex-start;font-size:1rem;opacity:.94}
+  .s-facts .ck{font-weight:800;color:var(--gold);flex-shrink:0}
+  .s-meta{margin-top:12px;font-size:.85rem;font-weight:700;letter-spacing:.03em;opacity:.65}
+  .stepblock .cta{margin-top:26px;align-self:flex-start}
+
+  .sticky-art{grid-column:2;position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center}
+  .stage{position:relative;width:min(78%,440px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+  .stage::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--spot,var(--caramel));transition:background .9s var(--ease);box-shadow:0 40px 80px -40px rgba(0,0,0,.35)}
+  .portrait{position:relative;width:64%;height:auto;filter:drop-shadow(0 14px 20px rgba(0,0,0,.18));animation:idle 5.5s ease-in-out infinite}
+  @keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .stage.bounce{animation:bounce .55s var(--ease)}
+  @keyframes bounce{0%{transform:scale(.965)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+  .spark{position:absolute;color:var(--gold);opacity:.5;pointer-events:none;animation:twinkle 3s ease-in-out infinite}
+  .spark.s1{top:5%;left:10%;font-size:1.3rem}
+  .spark.s2{bottom:14%;right:6%;font-size:1.6rem;animation-delay:1s}
+  .spark.s3{top:22%;right:14%;font-size:1rem;animation-delay:.5s}
+  .spark.s4{bottom:26%;left:6%;font-size:1.1rem;animation-delay:1.6s}
+  @keyframes twinkle{0%,100%{transform:scale(.8);opacity:.35}50%{transform:scale(1.25);opacity:.9}}
+  .port{opacity:0;transform:scale(.955);filter:blur(5px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);will-change:opacity,transform,filter}
+  .port.on{opacity:1;transform:scale(1);filter:blur(0)}
+  .look-badge{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:rgba(38,32,27,.86);color:var(--paper);font-family:'Nunito Sans';font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 18px;border-radius:999px;white-space:nowrap}
+
+  /* info sections */
+  .info{padding:clamp(80px,12vh,140px) 0}
+  .sc-cream{background:#efe6d8}
+  .head .kicker{opacity:.65}
+  .head h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+  .head h2 em{font-style:italic;color:var(--gold)}
+
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .why{background:var(--paper);border:1px solid #e3d7c6;border-radius:20px;padding:26px;transition:transform .35s var(--ease)}
+  .why:hover{transform:translateY(-5px)}
+  .why .ic{font-size:1.5rem}
+  .why h3{font-size:1.2rem;margin:12px 0 6px}
+  .why p{color:var(--ink-soft);font-size:.95rem}
+
+  .team{background:var(--plum);color:#f3e6dd;padding:clamp(80px,12vh,140px) 0}
+  .team .head h2 em{color:var(--caramel)} .team .head .kicker{color:#c8b4a8}
+  .team-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:46px}
+  .mem{text-align:center}
+  .mem .av{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Fraunces';font-size:2rem;font-weight:600;color:#2a1620}
+  .mem .a1{background:linear-gradient(140deg,#e0a94e,#c8573f)} .mem .a2{background:linear-gradient(140deg,#e79a95,#c69440)}
+  .mem .a3{background:linear-gradient(140deg,#c8573f,#7a3a2a)} .mem .a4{background:linear-gradient(140deg,#4c7a63,#2f5544)} .mem .a5{background:linear-gradient(140deg,#c69440,#8a6420)}
+  .mem b{font-family:'Fraunces';font-size:1.2rem;font-weight:600;display:block}
+  .mem span{font-size:.9rem;color:#c8b4a8}
+  .team-note{text-align:center;margin-top:30px;font-size:.84rem;color:#c8b4a8;font-style:italic}
+
+  .svc-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .svc{background:var(--paper);border:1px solid #e3d7c6;border-radius:22px;padding:30px;transition:transform .35s var(--ease),box-shadow .35s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 22px 46px -24px rgba(38,32,27,.4)}
+  .svc h3{font-size:1.5rem;margin-bottom:8px}
+  .svc p{color:var(--ink-soft);font-size:.98rem;margin-bottom:16px}
+  .svc ul{list-style:none;font-size:.96rem}
+  .svc li{padding:8px 0;border-top:1px dotted #ddd0bd;display:flex;justify-content:space-between}
+  .svc li span{opacity:.6;font-size:.85rem}
+  .extra-line{text-align:center;margin-top:30px;color:var(--ink-soft)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+  .step{background:var(--paper);border:1px solid #e3d7c6;border-radius:20px;padding:30px}
+  .step .num{font-family:'Fraunces';font-size:2.6rem;font-weight:600;color:var(--caramel);line-height:1}
+  .step h3{font-size:1.3rem;margin:8px 0 6px}
+  .step p{color:var(--ink-soft);font-size:.96rem}
+
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+  .rev{background:var(--paper);border-radius:22px;padding:28px;transition:transform .35s var(--ease),box-shadow .35s}
+  .rev:hover{transform:translateY(-5px);box-shadow:0 20px 44px -24px rgba(38,32,27,.35)}
+  .rev .stars{color:var(--caramel);margin-bottom:12px;letter-spacing:1px}
+  .rev p{font-family:'Fraunces';font-size:1.16rem;font-weight:500;line-height:1.3}
+  .rev .who{margin-top:18px;display:flex;align-items:center;gap:11px}
+  .rev .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--caramel))}
+  .rev .who b{display:block;font-size:.9rem} .rev .who span{font-size:.78rem;color:var(--ink-soft)}
+
+  .faq{max-width:760px;margin:40px auto 0}
+  .faq details{border-bottom:1px solid #ddd0bd;padding:4px 0}
+  .faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 4px;position:relative;font-family:'Fraunces';font-size:1.24rem;font-weight:600}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:8px;top:16px;font-size:1.6rem;color:var(--gold);transition:transform .25s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .a{padding:0 4px 22px;color:var(--ink-soft)}
+
+  .visit{background:var(--plum);color:#f3e6dd;padding:clamp(80px,12vh,140px) 0}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,54px);align-items:start}
+  .visit h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:26px}
+  .visit h2 em{font-style:italic;color:var(--caramel)}
+  .irow{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.14)}
+  .irow:last-of-type{border-bottom:1px solid rgba(255,255,255,.14)}
+  .irow .k{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#c8b4a8;width:118px;flex-shrink:0;padding-top:3px;font-weight:700}
+  .irow .v{font-size:1rem}
+  .irow .v a{border-bottom:1px solid var(--caramel)}
+  .hours span{display:flex;justify-content:space-between;max-width:280px;padding:3px 0;color:#dcccc0;font-size:.95rem}
+  .visit .cta{margin-top:28px;background:var(--paper);color:var(--plum)}
+  .map{border-radius:26px;overflow:hidden;position:relative;height:clamp(320px,50vh,500px);background:#000}
+  .map iframe{width:100%;height:100%;border:0;filter:grayscale(.2) contrast(.95)}
+  .map-btn{position:absolute;left:18px;bottom:18px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.86rem;padding:11px 18px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+  .note{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:22px;font-style:italic}
+
+  .final{min-height:88svh;display:flex;align-items:center;text-align:center;background:var(--caramel);color:#3a2708}
+  .final h2{font-size:clamp(2.6rem,7vw,5.4rem);max-width:16ch;margin:0 auto 14px}
+  .final p{font-size:1.15rem;margin-bottom:32px;opacity:.85}
+  .final .cta{background:#3a2708;color:var(--caramel);font-size:1.05rem;padding:17px 34px}
+
+  footer{background:var(--ink);color:#b6ab9f;padding:56px 0 40px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:center}
+  .foot .brand{color:var(--paper);font-size:1.4rem}
+  .foot .fl{display:flex;gap:22px;flex-wrap:wrap}
+  .foot a{color:#c9bcae;font-size:.92rem} .foot a:hover{color:var(--caramel)}
+  .foot-c{margin-top:26px;font-size:.8rem;color:#8a7d70;border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+
+  .wa{position:fixed;right:22px;bottom:22px;z-index:55;display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#0a3d1e;font-weight:700;padding:13px 19px;border-radius:999px;box-shadow:0 14px 32px -10px rgba(37,211,102,.55);transition:transform .2s var(--ease);font-size:.88rem}
+  .wa:hover{transform:translateY(-3px) scale(1.03)}
+  .wa svg{width:21px;height:21px;fill:#0a3d1e}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+  @media(max-width:860px){
+    .dots{display:none}
+    .hero .wrap,.visit-grid,.svc-row,.rev-grid,.why-grid,.steps{grid-template-columns:1fr}
+    .hero{text-align:center}.hero .art-wrap{order:-1;margin-bottom:6px}
+    .team-grid{grid-template-columns:repeat(2,1fr);gap:26px}
+    /* transform -> stack: sticky art on top */
+    .transform{grid-template-columns:1fr}
+    .sticky-art{grid-column:1;position:sticky;top:56px;height:44svh;z-index:5;background:linear-gradient(var(--paper),rgba(246,239,228,0))}
+    .stage{width:min(64%,260px)}
+    .steps-col{grid-column:1}
+    .stepblock{min-height:74svh;margin:0 auto;text-align:center;padding:40px clamp(22px,6vw,30px)}
+    .stepblock .cta{align-self:center}
+    .s-facts{margin-inline:auto;text-align:left}
+    .foot{flex-direction:column;text-align:center}
+  }
+  @media(max-width:480px){.team-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.3rem,10vw,3.4rem)}}
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .emblem,.cue,.port,.stage::before,.portrait,.stage,.spark{animation:none;transition:none}
+    .stepblock{opacity:1}
+    html,body{scroll-behavior:auto}
+  }
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<!-- shared face symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c6a0"/><stop offset="1" stop-color="#e2a374"/></linearGradient>
+  <g id="face">
+    <path d="M58 300 Q62 234 96 216 L144 216 Q178 234 182 300 Z" fill="url(#skin)"/>
+    <path d="M106 198 L106 214 Q120 224 134 214 L134 198 Z" fill="#dda478"/>
+    <ellipse cx="120" cy="150" rx="50" ry="58" fill="url(#skin)"/>
+    <circle cx="70" cy="154" r="8" fill="#e2a374"/><circle cx="170" cy="154" r="8" fill="#e2a374"/>
+    <path d="M86 134 Q99 129 112 135" stroke="#7a5236" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M128 135 Q141 129 154 134" stroke="#7a5236" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M88 150 Q99 157 110 150" stroke="#3b2a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M130 150 Q141 157 152 150" stroke="#3b2a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M88 150 L85 154 M92 153 L90 158" stroke="#3b2a24" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M152 150 L155 154 M148 153 L150 158" stroke="#3b2a24" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M120 152 Q116 166 122 169" stroke="#d2955f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="92" cy="170" rx="9" ry="5.5" fill="#e79a86" opacity=".35"/><ellipse cx="148" cy="170" rx="9" ry="5.5" fill="#e79a86" opacity=".35"/>
+    <path d="M110 182 Q120 178 130 182 Q120 190 110 182 Z" fill="#c76a60"/>
+    <path d="M110 182 Q120 184 130 182" stroke="#a84f47" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  </g>
+</defs></svg>
+
+<div class="top" id="top">
+  <a href="#inicio" class="brand">Roberto <em>Belíssima</em></a>
+  <a href="https://wa.me/551139795878?text=Oi!%20Quero%20agendar%20um%20hor%C3%A1rio" class="book">Agendar</a>
+</div>
+
+<nav class="dots" id="dots">
+  <a href="#inicio" data-l="Início" class="active"></a>
+  <a href="#looks" data-l="Transformações"></a>
+  <a href="#porque" data-l="Por que"></a>
+  <a href="#equipe" data-l="Equipe"></a>
+  <a href="#avaliacoes" data-l="Avaliações"></a>
+  <a href="#visita" data-l="Onde estamos"></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio" data-top="light">
+  <div class="wrap">
+    <div>
+      <span class="kicker rv">Studio Roberto Belíssima · São Paulo</span>
+      <h1 class="rv d1">Um cabelo. <em>Mil transformações.</em></h1>
+      <p class="rv d2">Role a página e veja o mesmo rosto ganhar vida em cada look — do clássico do Roberto à cor dos sonhos. É isso que a gente faz há mais de 20 anos.</p>
+      <a href="#looks" class="cta rv d3">Ver a transformação <span class="ar">↓</span></a>
+    </div>
+    <div class="art-wrap rv d2">
+      <svg class="emblem" viewBox="0 0 220 220" fill="none">
+        <circle cx="110" cy="110" r="104" stroke="#c69440" stroke-width="2" stroke-dasharray="4 8"/>
+        <g stroke="#43293a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <circle cx="70" cy="150" r="13"/><circle cx="70" cy="150" r="3" fill="#43293a"/>
+          <path d="M82 141 L150 78"/><path d="M82 159 L150 78"/><circle cx="150" cy="72" r="9" fill="#e0a94e" stroke="none"/>
+        </g>
+        <g fill="#c8573f"><path d="M150 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
+        <g fill="#4c7a63"><path d="M44 74l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="cue">Role<i></i></div>
+</section>
+
+<!-- TRANSFORM -->
+<section class="transform" id="looks">
+  <div class="steps-col">
+    <div class="stepblock active" data-port="morena" data-spot="#e0a94e">
+      <span class="kicker">Look 01</span>
+      <h2>A Morena <em>Iluminada</em></h2>
+      <p class="lead">Mechas que pegam luz de qualquer ângulo. Colorimetria é o forte da casa — cor com técnica e saúde.</p>
+      <ul class="s-facts"><li><span class="ck">✓</span> Avaliação do fio antes de começar</li><li><span class="ck">✓</span> Mechas ou luzes + tonalização</li><li><span class="ck">✓</span> Finalização e dicas de manutenção</li></ul>
+      <div class="s-meta">Duração média: 3 a 4h · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20fazer%20mechas" class="cta">Quero esse look <span class="ar">→</span></a>
+    </div>
+    <div class="stepblock" data-port="loiro" data-spot="#d9b45f">
+      <span class="kicker">Look 02</span>
+      <h2>O Loiro <em>dos Sonhos</em></h2>
+      <p class="lead">Do escuro ao loiro sem drama: descoloração cuidadosa, matização e muito respeito pelo fio.</p>
+      <ul class="s-facts"><li><span class="ck">&#10003;</span> Diagnóstico e teste de mecha</li><li><span class="ck">&#10003;</span> Descoloração + matização</li><li><span class="ck">&#10003;</span> Tratamento reconstrutor</li></ul>
+      <div class="s-meta">Duração média: 3 a 5h · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20ficar%20loira" class="cta">Quero esse look <span class="ar">&#8594;</span></a>
+    </div>
+    <div class="stepblock" data-port="classico" data-spot="#43293a" data-dark="1">
+      <span class="kicker">Look 03</span>
+      <h2>O Clássico <em>do Roberto</em></h2>
+      <p class="lead">O corte certeiro que virou assinatura. Linhas limpas, do jeito que valoriza o seu rosto.</p>
+      <ul class="s-facts"><li><span class="ck">✓</span> Consulta rápida de visagismo</li><li><span class="ck">✓</span> Lavagem + corte</li><li><span class="ck">✓</span> Escova e finalização</li></ul>
+      <div class="s-meta">Duração média: 1h · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20agendar%20um%20corte" class="cta">Quero esse look <span class="ar">→</span></a>
+    </div>
+    <div class="stepblock" data-port="cacheado" data-spot="#4c7a63" data-dark="1">
+      <span class="kicker">Look 04</span>
+      <h2>O Cacheado <em>Assumido</em></h2>
+      <p class="lead">Cachos definidos, com volume e vida. Corte certo e cuidado pra textura natural brilhar.</p>
+      <ul class="s-facts"><li><span class="ck">&#10003;</span> Corte pensado pro seu cacho</li><li><span class="ck">&#10003;</span> Hidratação e definição</li><li><span class="ck">&#10003;</span> Dicas de finalização em casa</li></ul>
+      <div class="s-meta">Duração média: 1h30 a 2h · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20cuidar%20dos%20meus%20cachos" class="cta">Quero esse look <span class="ar">&#8594;</span></a>
+    </div>
+    <div class="stepblock" data-port="ruiva" data-spot="#c8573f">
+      <span class="kicker">Look 05</span>
+      <h2>A <em>Ruiva</em></h2>
+      <p class="lead">Cor vibrante, viva e uniforme — feita pra durar e sem maltratar o fio.</p>
+      <ul class="s-facts"><li><span class="ck">✓</span> Teste de mecha e definição da cor</li><li><span class="ck">✓</span> Coloração completa</li><li><span class="ck">✓</span> Tratamento pós-cor</li></ul>
+      <div class="s-meta">Duração média: 2 a 3h · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20mudar%20a%20cor%20do%20cabelo" class="cta">Quero esse look <span class="ar">→</span></a>
+    </div>
+    <div class="stepblock" data-port="coque" data-spot="#a86a72">
+      <span class="kicker">Look 06</span>
+      <h2>O Coque <em>Elegante</em></h2>
+      <p class="lead">Cabelo preso do jeito certo: penteado limpo e sofisticado pra qualquer ocasião.</p>
+      <ul class="s-facts"><li><span class="ck">&#10003;</span> Penteado preso ou semipreso</li><li><span class="ck">&#10003;</span> Acabamento e fixação</li><li><span class="ck">&#10003;</span> Ideal pra eventos e trabalho</li></ul>
+      <div class="s-meta">Duração média: 40min a 1h · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20um%20penteado%20preso" class="cta">Quero esse look <span class="ar">&#8594;</span></a>
+    </div>
+    <div class="stepblock" data-port="eles" data-spot="#6b4a36" data-dark="1">
+      <span class="kicker">Look 07</span>
+      <h2>Eles <em>Também</em></h2>
+      <p class="lead">Corte, barba e cuidado no capricho. Aqui o público masculino é de casa há anos.</p>
+      <ul class="s-facts"><li><span class="ck">✓</span> Corte masculino e infantil</li><li><span class="ck">✓</span> Barba e acabamento</li><li><span class="ck">✓</span> Atende toda a família</li></ul>
+      <div class="s-meta">Duração média: 45min · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20agendar%20corte%20masculino" class="cta">Quero esse look <span class="ar">→</span></a>
+    </div>
+    <div class="stepblock" data-port="noiva" data-spot="#e79a95">
+      <span class="kicker">Look 08</span>
+      <h2>Pra Casar <em>(ou arrasar)</em></h2>
+      <p class="lead">Penteados, maquiagem e beleza completa pro seu grande dia — do ensaio à festa.</p>
+      <ul class="s-facts"><li><span class="ck">✓</span> Penteado + prova antecipada</li><li><span class="ck">✓</span> Maquiagem profissional</li><li><span class="ck">✓</span> Pacotes pra noiva e madrinhas</li></ul>
+      <div class="s-meta">Agende com antecedência · sob avaliação</div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20beleza%20para%20um%20evento" class="cta">Quero esse look <span class="ar">→</span></a>
+    </div>
+  </div>
+
+  <div class="sticky-art">
+    <div class="stage" id="stage">
+      <svg class="portrait" viewBox="0 0 240 300">
+        <g class="port on" data-look="morena">
+          <path d="M62 156 Q52 78 120 66 Q188 78 178 156 Q190 244 166 300 L150 300 Q168 244 156 170 Q150 122 120 120 Q90 122 84 170 Q72 244 90 300 L74 300 Q50 244 62 156 Z" fill="#2e2129"/>
+          <path d="M70 176 Q64 244 86 300 L78 300 Q58 244 62 176 Z" fill="#c98a4f" opacity=".8"/>
+          <path d="M170 176 Q176 244 154 300 L162 300 Q182 246 168 176 Z" fill="#c98a4f" opacity=".8"/>
+          <use href="#face"/>
+          <path d="M70 150 Q66 200 82 250 Q74 200 80 156 Z" fill="#2e2129"/>
+          <path d="M170 150 Q174 200 158 250 Q166 200 160 156 Z" fill="#2e2129"/>
+        </g>
+        <g class="port" data-look="loiro">
+          <path d="M62 156 Q54 80 120 68 Q186 80 178 156 Q188 246 160 300 L146 300 Q164 244 156 168 Q150 122 120 120 Q90 122 84 168 Q76 244 94 300 L80 300 Q52 246 62 156 Z" fill="#e3cd93"/>
+          <path d="M72 172 Q66 244 90 300 L82 300 Q60 246 64 172 Z" fill="#f4e9c6"/>
+          <path d="M168 172 Q174 246 150 300 L158 300 Q182 244 160 172 Z" fill="#f4e9c6"/>
+          <use href="#face"/>
+          <path d="M72 150 Q68 198 84 244 Q76 198 82 156 Z" fill="#d9c081"/>
+        </g>
+        <g class="port" data-look="classico">
+          <path d="M66 152 Q58 82 120 70 Q182 82 174 152 Q176 200 150 212 L150 172 Q150 128 120 126 Q90 128 90 172 L90 212 Q64 200 66 152 Z" fill="#241a22"/>
+          <use href="#face"/>
+          <path d="M70 140 Q108 118 120 120 Q132 118 170 140 Q150 128 120 128 Q90 128 70 140 Z" fill="#241a22"/>
+        </g>
+        <g class="port" data-look="cacheado">
+          <path d="M120 60 C172 60 200 100 196 144 C214 156 208 202 176 214 C182 244 150 254 120 252 C90 254 58 244 64 214 C32 202 26 156 44 144 C40 100 68 60 120 60 Z" fill="#2b1d18"/>
+          <use href="#face"/>
+          <g fill="none" stroke="#43302a" stroke-width="3" stroke-linecap="round" opacity=".45">
+            <path d="M74 96 q10 8 0 16"/><path d="M166 96 q-10 8 0 16"/><path d="M60 150 q10 8 0 16"/><path d="M180 150 q-10 8 0 16"/><path d="M96 74 q10 6 0 14"/><path d="M144 74 q-10 6 0 14"/>
+          </g>
+        </g>
+        <g class="port" data-look="ruiva">
+          <path d="M62 154 Q56 82 120 70 Q184 82 178 154 Q186 214 158 246 L154 176 Q150 130 120 128 Q90 130 86 176 L82 246 Q54 214 62 154 Z" fill="#b8471f"/>
+          <path d="M72 176 Q66 220 86 250 Q76 216 80 176 Z" fill="#d46a3c" opacity=".85"/>
+          <path d="M168 176 Q174 220 154 250 Q164 216 160 176 Z" fill="#d46a3c" opacity=".85"/>
+          <use href="#face"/>
+          <path d="M72 150 Q108 118 120 122 Q132 118 168 150 Q150 130 120 130 Q90 130 72 150 Z" fill="#9c3a17"/>
+        </g>
+        <g class="port" data-look="coque">
+          <ellipse cx="120" cy="92" rx="30" ry="24" fill="#33242e"/>
+          <ellipse cx="120" cy="92" rx="15" ry="11" fill="#241922"/>
+          <path d="M72 152 Q66 84 120 74 Q174 84 168 152 Q166 118 120 114 Q74 118 72 152 Z" fill="#29202a"/>
+          <use href="#face"/>
+          <path d="M74 138 Q70 128 78 122" stroke="#29202a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M166 138 Q170 128 162 122" stroke="#29202a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="port" data-look="eles">
+          <path d="M60 300 Q64 236 96 218 L144 218 Q176 236 180 300 Z" fill="url(#skin)"/>
+          <path d="M108 200 L108 216 Q120 226 132 216 L132 200 Z" fill="#dda478"/>
+          <path d="M74 158 Q72 100 120 96 Q168 100 166 158 Q170 132 156 122 Q150 134 128 132 Q120 118 112 132 Q90 134 84 122 Q70 132 74 158 Z" fill="#241a14"/>
+          <ellipse cx="120" cy="156" rx="48" ry="54" fill="url(#skin)"/>
+          <path d="M78 172 Q80 214 120 226 Q160 214 162 172 Q150 202 120 204 Q90 202 78 172 Z" fill="#2b1f16"/>
+          <path d="M88 132 Q100 126 112 132" stroke="#3a2a1e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M128 132 Q140 126 152 132" stroke="#3a2a1e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+          <path d="M90 150 Q100 156 110 150" stroke="#3b2a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M130 150 Q140 156 150 150" stroke="#3b2a24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M120 152 Q116 164 122 168" stroke="#c98a5a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+        </g>
+        <g class="port" data-look="noiva">
+          <ellipse cx="120" cy="88" rx="32" ry="25" fill="#35262f"/>
+          <path d="M96 80 Q120 66 144 80" stroke="#241922" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M68 150 Q60 82 120 72 Q180 82 172 150 Q170 114 120 110 Q70 114 68 150 Z" fill="#2e2129"/>
+          <use href="#face"/>
+          <path d="M72 150 Q66 190 78 224 Q72 190 80 156 Z" fill="#2e2129"/>
+          <g transform="translate(158 96)"><circle r="7" fill="#f6efe4"/><circle cx="9" cy="3" r="6" fill="#f6efe4"/><circle cx="-9" cy="3" r="6" fill="#f6efe4"/><circle cx="4" cy="-8" r="6" fill="#f6efe4"/><circle cx="-4" cy="-8" r="6" fill="#f6efe4"/><circle r="3.5" fill="#e0a94e"/></g>
+        </g>
+      </svg>
+      <div class="look-badge" id="badge">A Morena Iluminada</div>
+      <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="info" id="porque">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv">Por que o Belíssima</span><h2 class="rv d1">Reputação que se <em>construiu no capricho.</em></h2></div>
+    <div class="why-grid">
+      <div class="why rv"><div class="ic">⭐</div><h3>Nota 4.9 no Google</h3><p>Mais de 336 avaliações de clientes reais — muitos de mais de 10 anos.</p></div>
+      <div class="why rv d1"><div class="ic">🏆</div><h3>+20 anos de história</h3><p>Roberto cuida de cabelos há mais de duas décadas na mesma região.</p></div>
+      <div class="why rv d2"><div class="ic">💧</div><h3>Produtos de primeira linha</h3><p>Marcas profissionais de qualidade em cortes, cor e tratamentos.</p></div>
+      <div class="why rv"><div class="ic">✨</div><h3>Salão completo</h3><p>Cabelo, unhas, sobrancelha, maquiagem, estética e podologia num lugar só.</p></div>
+      <div class="why rv d1"><div class="ic">🤍</div><h3>Atendimento familiar</h3><p>O acolhimento do casal Roberto e Anita que faz o cliente virar de casa.</p></div>
+      <div class="why rv d2"><div class="ic">♿</div><h3>Pensado pra você</h3><p>Espaço acessível para PCD, Wi-Fi, pagamento no cartão e programa de fidelidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="equipe" data-top="dark">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv">Quem cuida de você</span><h2 class="rv d1">A <em>equipe</em> Belíssima.</h2></div>
+    <div class="team-grid">
+      <div class="mem rv"><div class="av a1">R</div><b>Roberto</b><span>Cabeleireiro &amp; colorista · fundador</span></div>
+      <div class="mem rv d1"><div class="av a2">A</div><b>Anita</b><span>Co-proprietária · atendimento</span></div>
+      <div class="mem rv d2"><div class="av a3">A</div><b>Adriana</b><span>Colorimetria &amp; mechas</span></div>
+      <div class="mem rv d1"><div class="av a4">T</div><b>Tony</b><span>Escova &amp; finalização</span></div>
+      <div class="mem rv d2"><div class="av a5">M</div><b>Márcia</b><span>Manicure &amp; pedicure</span></div>
+    </div>
+    <p class="team-note">Equipe citada nas avaliações do Google — confirme os nomes e funções antes de publicar.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="info sc-cream" id="servicos">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv">Um salão completo</span><h2 class="rv d1">Tudo num <em>lugar só.</em></h2></div>
+    <div class="svc-row">
+      <div class="svc rv"><h3>Cortes &amp; Escova</h3><p>A assinatura do Roberto e finalização impecável.</p><ul><li>Corte feminino <span>sob avaliação</span></li><li>Corte masculino <span>sob avaliação</span></li><li>Escova <span>sob avaliação</span></li></ul></div>
+      <div class="svc rv d1"><h3>Mechas &amp; Cor</h3><p>Colorimetria com técnica: mechas, luzes e coloração.</p><ul><li>Mechas / luzes <span>sob avaliação</span></li><li>Coloração <span>sob avaliação</span></li><li>Morena iluminada <span>sob avaliação</span></li></ul></div>
+      <div class="svc rv d2"><h3>Tratamentos</h3><p>Reconstrução, brilho e maciez pro fio.</p><ul><li>Progressiva <span>sob avaliação</span></li><li>Hidratação <span>sob avaliação</span></li><li>Cronograma <span>sob avaliação</span></li></ul></div>
+    </div>
+    <p class="extra-line rv">E ainda: manicure &amp; pedicure · sobrancelhas · maquiagem · estética · podologia</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="info" id="como">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv">Simples assim</span><h2 class="rv d1">Agendar leva <em>menos de um minuto.</em></h2></div>
+    <div class="steps">
+      <div class="step rv"><div class="num">01</div><h3>Chame no WhatsApp</h3><p>Toque em qualquer botão de agendar. Sem formulário, sem cadastro.</p></div>
+      <div class="step rv d1"><div class="num">02</div><h3>Escolha serviço e horário</h3><p>A gente confirma o melhor dia e explica o que o seu cabelo precisa.</p></div>
+      <div class="step rv d2"><div class="num">03</div><h3>Venha se transformar</h3><p>É só chegar. O resto fica com o Roberto e a equipe.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="info sc-cream" id="avaliacoes">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv">4.9 ★ · 336 avaliações no Google</span><h2 class="rv d1">Quem entra, <em>volta.</em></h2></div>
+    <div class="rev-grid">
+      <div class="rev rv"><div class="stars">★★★★★</div><p>"Não é apenas um salão, é a nossa segunda casa! Frequento há mais de 10 anos."</p><div class="who"><span class="av"></span><span><b>Erica Moura</b><span>Google</span></span></div></div>
+      <div class="rev rv d1"><div class="stars">★★★★★</div><p>"Esse é o lugar! Trata todos com atenção, dignidade e respeito. Nota 1000."</p><div class="who"><span class="av"></span><span><b>Danilo Scarpim</b><span>Local Guide · Google</span></span></div></div>
+      <div class="rev rv d2"><div class="stars">★★★★★</div><p>"Ambiente aconchegante, meu cabelo ficou do jeito que eu queria. Roberto e Anita são demais."</p><div class="who"><span class="av"></span><span><b>Nathália</b><span>Google</span></span></div></div>
+      <div class="rev rv"><div class="stars">★★★★★</div><p>"Equipe maravilhosa, atendimento pontual e produtos de altíssima qualidade."</p><div class="who"><span class="av"></span><span><b>Kellen Araujo</b><span>Local Guide · Google</span></span></div></div>
+      <div class="rev rv d1"><div class="stars">★★★★★</div><p>"Simplesmente perfeito! Sempre saio me sentindo renovada e satisfeita."</p><div class="who"><span class="av"></span><span><b>Flavia Nascimento</b><span>Google</span></span></div></div>
+      <div class="rev rv d2"><div class="stars">★★★★★</div><p>"Cliente há mais de 15 anos. Serviço de qualidade e atendimento excepcional!"</p><div class="who"><span class="av"></span><span><b>Caio Mansini</b><span>Google</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="info" id="faq">
+  <div class="wrap">
+    <div class="head"><span class="kicker rv">Antes de vir</span><h2 class="rv d1">Perguntas <em>frequentes.</em></h2></div>
+    <div class="faq rv d1">
+      <details><summary>Preciso agendar ou atendem por ordem de chegada?</summary><div class="a">O ideal é agendar pelo WhatsApp pra garantir o melhor horário com o profissional certo — principalmente pra cor e tratamentos, que levam mais tempo.</div></details>
+      <details><summary>Vocês atendem homens e crianças?</summary><div class="a">Sim! É um salão completo pra toda a família — corte feminino, masculino e infantil, além de barba e acabamento.</div></details>
+      <details><summary>Fazem avaliação antes da coloração?</summary><div class="a">Sempre. Antes de qualquer cor ou mecha, avaliamos o estado do fio pra definir a técnica certa e proteger o cabelo.</div></details>
+      <details><summary>Quais as formas de pagamento?</summary><div class="a">Aceitamos cartão e outras formas combinadas na hora. Confirme os detalhes com a recepção ao agendar.</div></details>
+      <details><summary>O espaço é acessível? Tem Wi-Fi?</summary><div class="a">Sim — espaço acessível para pessoas com deficiência, Wi-Fi para os clientes e programa de fidelidade.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visita" data-top="dark">
+  <div class="wrap visit-grid">
+    <div>
+      <span class="kicker rv" style="color:#c8b4a8">Onde estamos</span>
+      <h2 class="rv d1">Venha nos <em>fazer uma visita.</em></h2>
+      <div class="rv d1">
+        <div class="irow"><div class="k">Endereço</div><div class="v">R. Joaquim Ribeiro, 114 — Sítio Morro Grande, São Paulo · SP, 02809-000</div></div>
+        <div class="irow"><div class="k">Horário</div><div class="v hours"><span><span>Ter — Sex</span><span>09h — 20h</span></span><span><span>Sábado</span><span>08h — 18h</span></span><span><span>Dom &amp; Seg</span><span>Fechado</span></span></div></div>
+        <div class="irow"><div class="k">Telefone</div><div class="v"><a href="tel:+551139795878">(11) 3979-5878</a></div></div>
+        <div class="irow"><div class="k">Instagram</div><div class="v"><a href="https://instagram.com/robertobelissima_oficial" target="_blank" rel="noopener">@robertobelissima_oficial</a></div></div>
+        <div class="irow"><div class="k">E-mail</div><div class="v"><a href="mailto:belissima.roberto@hotmail.com">belissima.roberto@hotmail.com</a></div></div>
+        <div class="irow"><div class="k">Comodidades</div><div class="v">Wi-Fi · Cartão · Acessível PCD · Fidelidade</div></div>
+      </div>
+      <a href="https://wa.me/551139795878?text=Oi!%20Quero%20agendar%20no%20Studio%20Roberto%20Bel%C3%ADssima" class="cta rv d2">Agendar pelo WhatsApp <span class="ar">→</span></a>
+    </div>
+    <div class="map rv d1">
+      <iframe title="Localização do Studio Roberto Belíssima" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Studio%20Roberto%20Bel%C3%ADssima%2C%20R.%20Joaquim%20Ribeiro%2C%20114%20-%20S%C3%ADtio%20Morro%20Grande%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2002809-000&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+      <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&destination=R.%20Joaquim%20Ribeiro%2C%20114%20-%20S%C3%ADtio%20Morro%20Grande%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2002809-000" target="_blank" rel="noopener">📍 Como chegar</a>
+    </div>
+  </div>
+  <p class="note rv">Fotos e horário oficiais entram aqui quando você mandar — hoje é uma prévia.</p>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap rv">
+    <h2>Pronta pra sua transformação?</h2>
+    <p>O próximo look é o seu. Bora?</p>
+    <a href="https://wa.me/551139795878?text=Oi!%20Quero%20agendar%20no%20Studio%20Roberto%20Bel%C3%ADssima" class="cta">Agendar meu horário <span class="ar">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#inicio" class="brand">Roberto <em style="font-style:italic;color:var(--caramel)">Belíssima</em></a>
+      <div class="fl">
+        <a href="#looks">Transformações</a><a href="#servicos">Serviços</a><a href="#avaliacoes">Avaliações</a><a href="#visita">Onde estamos</a>
+        <a href="https://instagram.com/robertobelissima_oficial" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/551139795878">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-c">© Studio Roberto Belíssima — R. Joaquim Ribeiro, 114, São Paulo/SP · Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/551139795878?text=Oi!%20Vim%20pelo%20site%20e%20quero%20agendar" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.3 4.7 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.4 15 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+  var topbar=document.getElementById('top'), dots=document.getElementById('dots');
+  var dotLinks=[].slice.call(dots.querySelectorAll('a'));
+  var ports=[].slice.call(document.querySelectorAll('.port'));
+  var stage=document.getElementById('stage'), badge=document.getElementById('badge');
+  var labels={morena:'A Morena Iluminada',loiro:'O Loiro dos Sonhos',classico:'O Clássico do Roberto',cacheado:'O Cacheado Assumido',ruiva:'A Ruiva',coque:'O Coque Elegante',eles:'Eles Também',noiva:'Pra Casar'};
+
+  addEventListener('scroll',function(){ topbar.classList.toggle('solid',scrollY>60); },{passive:true});
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // dot active + top color by section
+  var secObs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){
+      var id=e.target.id;
+      dotLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id)});
+      var mode=e.target.dataset.top;
+      if(mode!==undefined){ topbar.classList.toggle('on-dark',mode==='dark'); dots.classList.toggle('light',mode==='dark'); }
+    }
+  })},{threshold:.5});
+  document.querySelectorAll('section[id]').forEach(function(s){secObs.observe(s)});
+
+  // TRANSFORM: activate step nearest viewport center
+  var blocks=[].slice.call(document.querySelectorAll('.stepblock'));
+  var curLook=null;
+  var stepObs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){
+      blocks.forEach(function(b){b.classList.toggle('active',b===e.target)});
+      var look=e.target.dataset.port, spot=e.target.dataset.spot;
+      ports.forEach(function(p){p.classList.toggle('on',p.dataset.look===look)});
+      stage.style.setProperty('--spot',spot);
+      badge.textContent=labels[look]||'';
+      curLook=look;
+      var dark=e.target.dataset.dark==='1';
+      topbar.classList.toggle('on-dark',dark); dots.classList.toggle('light',dark);
+    }
+  })},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+  blocks.forEach(function(b){stepObs.observe(b)});
+</script>
+</body>
+</html>
