@@ -34,8 +34,13 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  width: 20px;
   flex: none;
+}
+.ov-critter-eyes {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 .ov-critter-eye {
   display: inline-block;
@@ -45,14 +50,11 @@
   box-shadow: 0 0 4px 1px rgba(255,90,69,0.85), 0 0 10px 2px rgba(212,41,28,0.45);
   animation: critter-blink 3.4s ease-in-out infinite;
 }
-.ov-critter-eye + .ov-critter-eye { margin-left: 5px; }
-.ov-critter > .ov-critter-eye:first-child { position: relative; }
-.ov-critter-eye:nth-child(2) { position: relative; left: -4px; }
 .ov-critter-mouth {
   width: 6px; height: 3px;
   border-bottom: 1px solid rgba(255,90,69,0.75);
   border-radius: 0 0 6px 6px;
-  margin-top: -1px;
+  margin-top: 3px;
 }
 @keyframes critter-blink {
   0%, 36%, 46%, 100% { opacity: 1; transform: scaleY(1); }
