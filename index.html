@@ -140,20 +140,36 @@
   .cat-head h2{font-size:1.6rem; margin:0 0 10px; font-weight:700;}
   .cat-head p{color:var(--dim); font-size:0.94rem; margin:0;}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:10px; perspective:1100px;}
-  .card{position:relative; background:var(--bg); padding:26px; overflow:hidden; transition:background .3s, transform .3s; text-decoration:none; color:var(--txt); display:flex; flex-direction:column; min-height:210px;}
-  .card:hover{background:var(--bg2); transform:translateY(-4px);}
-  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
-  .card-badge{font-family:var(--mono); font-size:0.64rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--dim); background:var(--bg3); border:1px solid var(--line2); padding:4px 9px;}
-  .card-badge.live{color:#5FA86B; border-color:rgba(95,168,107,0.3); background:rgba(95,168,107,0.08);}
-  .card-arrow{color:var(--dim2); font-size:1.05rem; transition:transform .25s, color .25s;}
-  .card:hover .card-arrow{transform:translate(3px,-3px); color:var(--red);}
-  .card h3{font-size:1.1rem; margin:0 0 8px; font-weight:600;}
-  .card p{font-size:0.86rem; color:var(--dim); margin:0; flex:1;}
-  .card-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
-  .card-tags span{font-family:var(--mono); font-size:0.66rem; color:var(--dim); background:var(--bg3); padding:3px 8px;}
-  .card.no-link{cursor:default;}
-  @media (prefers-reduced-motion:reduce){ .card, .card-arrow{transition:none !important; transform:none !important;} }
+  /* Lista tipográfica — cada projeto é uma linha de texto em escala, sem caixa nem
+     thumbnail fixa. Ao passar o mouse, uma prévia de imagem segue o cursor (padrão
+     visto ao vivo em lainagency.com/works). Contador real 01/NN no canto. */
+  .worklist{border-top:1px solid var(--line); margin-bottom:6px;}
+  .workcount{font-family:var(--mono); font-size:0.72rem; color:var(--dim2); padding:14px 0; text-transform:uppercase; letter-spacing:0.04em;}
+  .workrow{display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:22px 2px; border-bottom:1px solid var(--line); text-decoration:none; color:var(--txt); position:relative; transition:padding-left .3s ease;}
+  .workrow:hover{padding-left:14px;}
+  .workrow .wr-left{display:flex; align-items:baseline; gap:18px; min-width:0;}
+  .workrow .wr-n{font-family:var(--mono); font-size:0.72rem; color:var(--dim2); flex-shrink:0;}
+  .workrow .wr-name{font-size:clamp(1.3rem,3.4vw,2.1rem); font-weight:700; letter-spacing:-0.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:color .25s;}
+  .workrow:hover .wr-name{color:var(--red2);}
+  .workrow .wr-tags{font-family:var(--mono); font-size:0.78rem; color:var(--dim); white-space:nowrap; flex-shrink:0;}
+  .workrow .wr-status{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--dim2); flex-shrink:0; display:flex; align-items:center; gap:6px;}
+  .workrow .wr-status.live{color:#5FA86B;}
+  .workrow .wr-status .dot{width:5px; height:5px; border-radius:50%; background:currentColor;}
+  .workrow .wr-arrow{color:var(--dim2); font-size:1.1rem; flex-shrink:0; transition:transform .25s, color .25s;}
+  .workrow:hover .wr-arrow{transform:translate(3px,-3px); color:var(--red);}
+  .workrow.no-link{cursor:default;}
+  .workrow.no-link:hover{padding-left:2px;}
+  .workrow.no-link:hover .wr-name{color:var(--txt);}
+  @media (max-width:760px){
+    .workrow{flex-wrap:wrap; gap:6px 16px;}
+    .workrow .wr-name{white-space:normal; font-size:1.3rem;}
+    .workrow .wr-tags{display:none;}
+  }
+  /* preview de imagem que segue o cursor — some em telas sem hover/touo e reduced motion */
+  .hover-preview{position:fixed; top:0; left:0; width:230px; height:150px; pointer-events:none; z-index:200; opacity:0; transform:translate(-50%,-50%) scale(0.92); transition:opacity .2s ease, transform .2s ease; border:1px solid var(--line2); background:#000 center/cover no-repeat; box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+  .hover-preview.visible{opacity:1; transform:translate(-50%,-50%) scale(1);}
+  @media (max-width:860px), (hover:none){ .hover-preview{display:none;} }
+  @media (prefers-reduced-motion:reduce){ .workrow, .workrow .wr-name, .workrow .wr-arrow, .hover-preview{transition:none !important;} }
 
   /* ---------- DEPOIMENTOS: como recibo, não card de citação genérico ---------- */
   .receipts{padding:70px 0; border-bottom:1px solid var(--line);}
@@ -340,54 +356,53 @@
       <h2>Negócio local que virou presença digital de verdade.</h2>
       <p>Site que o cliente abre no celular e mostra pro amigo. Sistema que resolve a dor do dia a dia dele, não só "institucional bonitinho".</p>
     </div>
-    <div class="grid">
-      <a class="card" data-tag="entregue" href="https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo validada</span><span class="card-arrow">↗</span></div>
-        <h3>Clínica Piú Bella</h3>
-        <p>Landing page premium para clínica de estética — antes/depois interativo, protocolo de tratamento, prova social.</p>
-        <div class="card-tags"><span>Estética</span><span>Mogi das Cruzes</span></div>
+    <div class="workcount">01 — 08 · PROJETOS ENTREGUES</div>
+    <div class="worklist">
+      <a class="workrow" data-tag="entregue" data-preview="https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html" href="https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">01</span><span class="wr-name">Clínica Piú Bella</span></div>
+        <span class="wr-tags">Estética · Mogi das Cruzes</span>
+        <span class="wr-status live"><span class="dot"></span>Demo validada</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="entregue" href="./projetos/ivanov-barbearia/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
-        <h3>Ivanov Barbearia</h3>
-        <p>Site institucional com paleta greige/verde-pinho/latão e fluxo de agendamento direto pelo WhatsApp.</p>
-        <div class="card-tags"><span>Barbearia</span><span>Brás Cubas</span></div>
+      <a class="workrow" data-tag="entregue" href="./projetos/ivanov-barbearia/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">02</span><span class="wr-name">Ivanov Barbearia</span></div>
+        <span class="wr-tags">Barbearia · Brás Cubas</span>
+        <span class="wr-status">Entregue</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="entregue" href="./projetos/dra-ursinho/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
-        <h3>Dra. Anna Ursulino — Odontopediatria</h3>
-        <p>Site one-page vibrante e lúdico, transformando a visita ao dentista numa aventura mágica para crianças.</p>
-        <div class="card-tags"><span>Odontopediatria</span><span>Infantil</span></div>
+      <a class="workrow" data-tag="entregue" href="./projetos/dra-ursinho/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">03</span><span class="wr-name">Dra. Anna Ursulino</span></div>
+        <span class="wr-tags">Odontopediatria · Infantil</span>
+        <span class="wr-status">Entregue</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="entregue" href="./projetos/sistema-agendamento/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
-        <h3>Sistema de Agendamento — Salão de Beleza</h3>
-        <p>Sistema de agendamento sofisticado com visões separadas para clientes e administração e bloqueio de horários.</p>
-        <div class="card-tags"><span>Beleza &amp; estética</span><span>Agendamento</span></div>
+      <a class="workrow" data-tag="entregue" href="./projetos/sistema-agendamento/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">04</span><span class="wr-name">Sistema de Agendamento</span></div>
+        <span class="wr-tags">Beleza &amp; estética · Agendamento</span>
+        <span class="wr-status">Entregue</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="entregue" href="./projetos/studio-belissima/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo validada</span><span class="card-arrow">↗</span></div>
-        <h3>Stephany Hair &amp; Studio Roberto Belíssima</h3>
-        <p>Demo com ilustração editorial e navegação por âncoras — identidade quente em papel/caramelo/terracota.</p>
-        <div class="card-tags"><span>Salão de beleza</span><span>Editorial</span></div>
+      <a class="workrow" data-tag="entregue" href="./projetos/studio-belissima/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">05</span><span class="wr-name">Studio Belíssima</span></div>
+        <span class="wr-tags">Salão de beleza · Editorial</span>
+        <span class="wr-status live"><span class="dot"></span>Demo validada</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <div class="card no-link" data-tag="entregue">
-        <div class="card-top"><span class="card-badge">Identidade &amp; Web</span></div>
-        <h3>Kelli Karina Estética</h3>
-        <p>Reconstrução de marca e identidade visual — aquarela verde, traços dourados, posicionamento definido.</p>
-        <div class="card-tags"><span>Estética</span><span>Branding</span></div>
+      <div class="workrow no-link" data-tag="entregue">
+        <div class="wr-left"><span class="wr-n">06</span><span class="wr-name">Kelli Karina Estética</span></div>
+        <span class="wr-tags">Estética · Branding</span>
+        <span class="wr-status">Identidade &amp; Web</span>
       </div>
-      <div class="card no-link" data-tag="entregue">
-        <div class="card-top"><span class="card-badge">Identidade &amp; Web</span></div>
-        <h3>Centro Odontológico Ipiranga</h3>
-        <p>Site com paleta ciano/dourado, depoimentos reais de pacientes e galeria de fotos integrada.</p>
-        <div class="card-tags"><span>Odontologia</span><span>Mogi das Cruzes</span></div>
+      <div class="workrow no-link" data-tag="entregue">
+        <div class="wr-left"><span class="wr-n">07</span><span class="wr-name">Centro Odontológico Ipiranga</span></div>
+        <span class="wr-tags">Odontologia · Mogi das Cruzes</span>
+        <span class="wr-status">Identidade &amp; Web</span>
       </div>
-      <a class="card" data-tag="entregue" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Em produção real</span><span class="card-arrow">↗</span></div>
-        <h3>Encantaria Lay Art</h3>
-        <p>Estúdio de tatuagem — primeira implantação em produção do PigmaCore, o sistema de gestão da Voltrum.</p>
-        <div class="card-tags"><span>Tatuagem</span><span>Sistema de gestão</span></div>
+      <a class="workrow" data-tag="entregue" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">08</span><span class="wr-name">Encantaria Lay Art</span></div>
+        <span class="wr-tags">Tatuagem · Sistema de gestão</span>
+        <span class="wr-status live"><span class="dot"></span>Em produção real</span>
+        <span class="wr-arrow">↗</span>
       </a>
     </div>
   </div>
@@ -421,144 +436,145 @@
       <h2>Produto próprio. Ninguém pediu, eu quis construir.</h2>
       <p>Alguns pagam conta hoje. Outros ainda são aposta. Todos navegáveis agora — clica e entra.</p>
     </div>
-    <div class="grid">
-      <a class="card" data-tag="produto" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Em produção</span><span class="card-arrow">↗</span></div>
-        <h3>Sniper — Arbitragem</h3>
-        <p>Monitora portais de classificados em segundo plano e notifica oportunidades de arbitragem, com dashboard próprio e automação via WhatsApp.</p>
-        <div class="card-tags"><span>Node · PostgreSQL</span><span>Playwright · Scraping</span></div>
+    <div class="workcount">01 — 23 · ECOSSISTEMA VOLTRUM</div>
+    <div class="worklist">
+      <a class="workrow" data-tag="produto" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">01</span><span class="wr-name">Sniper — Arbitragem</span></div>
+        <span class="wr-tags">Node · PostgreSQL · Scraping</span>
+        <span class="wr-status live"><span class="dot"></span>Em produção</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Em produção</span><span class="card-arrow">↗</span></div>
-        <h3>PigmaCore</h3>
-        <p>"Studio Operating System" para estúdios de tatuagem: clientes, agenda, financeiro, funil de vendas, galeria e estoque num só painel.</p>
-        <div class="card-tags"><span>TanStack · Supabase</span><span>WhatsApp integrado</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">02</span><span class="wr-name">PigmaCore</span></div>
+        <span class="wr-tags">TanStack · Supabase · WhatsApp</span>
+        <span class="wr-status live"><span class="dot"></span>Em produção</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">App pessoal</span><span class="card-arrow">↗</span></div>
-        <h3>Voltrum</h3>
-        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA.</p>
-        <div class="card-tags"><span>PWA · Supabase</span><span>Autoconhecimento</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">03</span><span class="wr-name">Voltrum (app pessoal)</span></div>
+        <span class="wr-tags">PWA · Supabase</span>
+        <span class="wr-status live"><span class="dot"></span>App pessoal</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Trust Security Engine</h3>
-        <p>Camada de confiança para compras online: analisa domínios, reputação de lojas e detecta padrões de golpe com IA.</p>
-        <div class="card-tags"><span>Anti-fraude</span><span>Extensão de browser</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">04</span><span class="wr-name">Trust Security Engine</span></div>
+        <span class="wr-tags">Anti-fraude · Extensão browser</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/click-guard/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Click Guard</h3>
-        <p>Rastreamento de cliques e detecção de fraude para campanhas de Google Ads, com bloqueio automático de IPs suspeitos.</p>
-        <div class="card-tags"><span>Ad-tech</span><span>Anti-fraude</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/click-guard/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">05</span><span class="wr-name">Click Guard</span></div>
+        <span class="wr-tags">Ad-tech · Anti-fraude</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/abissal-studio/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Abissal Studio</h3>
-        <p>Gerador de carrosséis para Instagram: extrator de identidade de marca, 6 formatos de saída e exportação em alta qualidade.</p>
-        <div class="card-tags"><span>Geração de conteúdo</span><span>Integração com Sniper</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/abissal-studio/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">06</span><span class="wr-name">Abissal Studio</span></div>
+        <span class="wr-tags">Geração de conteúdo</span>
+        <span class="wr-status">Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/admin-vendas-vitrine/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Vitrine de afiliados</span><span class="card-arrow">↗</span></div>
-        <h3>Admin Vendas &amp; Vitrine</h3>
-        <p>Painel administrativo para gestão de vendas e produtos de afiliados, com vitrine pública de materiais e autenticação própria.</p>
-        <div class="card-tags"><span>Afiliados</span><span>Painel admin</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/admin-vendas-vitrine/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">07</span><span class="wr-name">Admin Vendas &amp; Vitrine</span></div>
+        <span class="wr-tags">Afiliados · Painel admin</span>
+        <span class="wr-status">Vitrine de afiliados</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/gestao-mei/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Gestão MEI</h3>
-        <p>ERP-lite financeiro para MEI — notas fiscais, recibos, clientes, orçamentos e despesas num só painel.</p>
-        <div class="card-tags"><span>ERP-lite</span><span>Financeiro</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/gestao-mei/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">08</span><span class="wr-name">Gestão MEI</span></div>
+        <span class="wr-tags">ERP-lite · Financeiro</span>
+        <span class="wr-status live"><span class="dot"></span>Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/fechador/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Fechador</h3>
-        <p>Ecossistema de ferramentas para afiliados e infoprodutores — gerador de pré-venda, recuperador de carrinho e quebrador de barreira.</p>
-        <div class="card-tags"><span>Afiliados</span><span>Pré-venda</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/fechador/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">09</span><span class="wr-name">Fechador</span></div>
+        <span class="wr-tags">Afiliados · Pré-venda</span>
+        <span class="wr-status live"><span class="dot"></span>Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/impacto-tributario/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Impacto Tributário</h3>
-        <p>Simulador da Reforma Tributária Brasileira (IBS/CBS 2026–2033) para empresas e pessoas físicas, com linha do tempo da transição.</p>
-        <div class="card-tags"><span>Reforma tributária</span><span>Simulador</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/impacto-tributario/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">10</span><span class="wr-name">Impacto Tributário</span></div>
+        <span class="wr-tags">Reforma tributária</span>
+        <span class="wr-status live"><span class="dot"></span>Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/homehealth-connect/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>HomeHealth Connect</h3>
-        <p>Marketplace de cuidado domiciliar — conecta famílias a cuidadores verificados, com preço transparente.</p>
-        <div class="card-tags"><span>Saúde</span><span>Marketplace</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/homehealth-connect/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">11</span><span class="wr-name">HomeHealth Connect</span></div>
+        <span class="wr-tags">Saúde · Marketplace</span>
+        <span class="wr-status live"><span class="dot"></span>Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/cade-o-dinheiro/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Cadê o Dinheiro</h3>
-        <p>Ferramenta de transparência de gastos públicos — cruza contratos, emendas parlamentares, sanções e dados de empresas.</p>
-        <div class="card-tags"><span>Dados públicos</span><span>Transparência</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/cade-o-dinheiro/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">12</span><span class="wr-name">Cadê o Dinheiro</span></div>
+        <span class="wr-tags">Dados públicos</span>
+        <span class="wr-status live"><span class="dot"></span>Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/lifetrans/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Lifetrans</h3>
-        <p>Aplicativo completo para homens trans — treinos, nutrição estratégica, hidratação, suplementação e jornada.</p>
-        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/lifetrans/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">13</span><span class="wr-name">Lifetrans</span></div>
+        <span class="wr-tags">Saúde &amp; bem-estar · React</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/sistema-notas-fiscal/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Sistema de Notas &amp; Controle Fiscal</h3>
-        <p>Controle de notas fiscais, agentes, produtos e pagamentos, com upload de PDFs e dashboard financeiro.</p>
-        <div class="card-tags"><span>Gestão fiscal</span><span>Dashboard</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/sistema-notas-fiscal/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">14</span><span class="wr-name">Notas &amp; Controle Fiscal</span></div>
+        <span class="wr-tags">Gestão fiscal</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/fluencyflow/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>FluencyFlow</h3>
-        <p>Curso de inglês do A1 ao C2 pensado para alunos neurodivergentes, com progressão estruturada por nível.</p>
-        <div class="card-tags"><span>Educação</span><span>Neurodivergência</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/fluencyflow/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">15</span><span class="wr-name">FluencyFlow</span></div>
+        <span class="wr-tags">Educação · Neurodivergência</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/anamnese-estetica/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>FichaFácil — Gerador de Anamnese</h3>
-        <p>Gerador de fichas de anamnese para estética, com formulário estruturado por tipo de procedimento.</p>
-        <div class="card-tags"><span>Estética</span><span>Formulário clínico</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/anamnese-estetica/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">16</span><span class="wr-name">FichaFácil</span></div>
+        <span class="wr-tags">Estética · Formulário clínico</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/pos-tattoo-auto/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Pós-Tattoo Auto</h3>
-        <p>Automação de orientações de cuidados pós-tatuagem, ligado ao ecossistema PigmaCore.</p>
-        <div class="card-tags"><span>Tatuagem</span><span>Automação</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/pos-tattoo-auto/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">17</span><span class="wr-name">Pós-Tattoo Auto</span></div>
+        <span class="wr-tags">Tatuagem · Automação</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/pautas-jornalisticas/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Dashboard de Pautas Jornalísticas</h3>
-        <p>Painel para organizar e acompanhar pautas de redação, do levantamento até a publicação.</p>
-        <div class="card-tags"><span>Jornalismo</span><span>Painel editorial</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/pautas-jornalisticas/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">18</span><span class="wr-name">Pautas Jornalísticas</span></div>
+        <span class="wr-tags">Jornalismo · Painel editorial</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/escritor-profissional/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Escritor Profissional</h3>
-        <p>Ferramenta para gerar documentos formais profissionais com foco em clareza e confiança.</p>
-        <div class="card-tags"><span>Documentos</span><span>Produtividade</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/escritor-profissional/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">19</span><span class="wr-name">Escritor Profissional</span></div>
+        <span class="wr-tags">Documentos · Produtividade</span>
+        <span class="wr-status">Em desenvolvimento</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/gerador-recibos/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Gerador de Recibos</h3>
-        <p>Aplicação simples para gerar recibos em PDF a partir de formulário, com download automático.</p>
-        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/gerador-recibos/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">20</span><span class="wr-name">Gerador de Recibos</span></div>
+        <span class="wr-tags">PDF · Lead magnet</span>
+        <span class="wr-status">Micro-SaaS</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/gerador-curriculo/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Gerador de Currículo</h3>
-        <p>Plataforma para gerar currículos profissionais focados no mercado brasileiro, com exportação em PDF.</p>
-        <div class="card-tags"><span>Carreira</span><span>Monetização integrada</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/gerador-curriculo/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">21</span><span class="wr-name">Gerador de Currículo</span></div>
+        <span class="wr-tags">Carreira · Monetização</span>
+        <span class="wr-status">Micro-SaaS</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/gerador-contratos/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Gerador de Contratos Pro</h3>
-        <p>Geração e download de contratos de prestação de serviços com preview em tempo real e exportação em PDF.</p>
-        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/gerador-contratos/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">22</span><span class="wr-name">Gerador de Contratos Pro</span></div>
+        <span class="wr-tags">PDF · Lead magnet</span>
+        <span class="wr-status">Micro-SaaS</span>
+        <span class="wr-arrow">↗</span>
       </a>
-      <a class="card" data-tag="produto" href="./projetos/simulador-amortizacao/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Simulador de Amortização</h3>
-        <p>Simulador de financiamento imobiliário, veicular e pessoal com tabelas SAC e PRICE, comparador de bancos.</p>
-        <div class="card-tags"><span>Finanças</span><span>SAC · PRICE</span></div>
+      <a class="workrow" data-tag="produto" href="./projetos/simulador-amortizacao/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">23</span><span class="wr-name">Simulador de Amortização</span></div>
+        <span class="wr-tags">SAC · PRICE</span>
+        <span class="wr-status">Micro-SaaS</span>
+        <span class="wr-arrow">↗</span>
       </a>
     </div>
   </div>
@@ -571,12 +587,13 @@
       <h2>O que ainda tá em teste.</h2>
       <p>Protótipo e material de prospecção — não é produto comercial fechado.</p>
     </div>
-    <div class="grid">
-      <a class="card" data-tag="experimento" href="./projetos/lead-compass-ai/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Lead Compass AI</h3>
-        <p>Qualificação e direcionamento de leads com apoio de IA — identifica quem está pronto pra comprar.</p>
-        <div class="card-tags"><span>IA</span><span>Leads</span></div>
+    <div class="workcount">01 — 01 · CONCEITOS</div>
+    <div class="worklist">
+      <a class="workrow" data-tag="experimento" href="./projetos/lead-compass-ai/index.html" target="_blank" rel="noopener">
+        <div class="wr-left"><span class="wr-n">01</span><span class="wr-name">Lead Compass AI</span></div>
+        <span class="wr-tags">IA · Leads</span>
+        <span class="wr-status">Demo de interface</span>
+        <span class="wr-arrow">↗</span>
       </a>
     </div>
   </div>
@@ -718,13 +735,13 @@ if(hasGsap){
     });
   });
 
-  gsap.utils.toArray('.grid').forEach(function(grid){
-    var items = gsap.utils.toArray(grid.children);
+  gsap.utils.toArray('.worklist').forEach(function(list){
+    var items = gsap.utils.toArray(list.children);
     if(!items.length) return;
     gsap.fromTo(items,
-      { opacity:0, y:40 },
-      { opacity:1, y:0, duration:0.8, ease:'power3.out', stagger:{ each:0.06, from:'start' },
-        scrollTrigger:{ trigger: grid, start:'top 92%', end:'top 60%', scrub:0.8 } }
+      { opacity:0, x:-24 },
+      { opacity:1, x:0, duration:0.7, ease:'power3.out', stagger:{ each:0.05, from:'start' },
+        scrollTrigger:{ trigger: list, start:'top 92%', end:'top 55%', scrub:0.8 } }
     );
   });
 
@@ -755,12 +772,12 @@ if(hasGsap){
     }, { passive:true });
   }
 
-  // Tilt 3D leve nos cards + no screen-block, seguindo o cursor de verdade
+  // Tilt 3D leve no screen-block (prints de produto), seguindo o cursor de verdade
   if(window.matchMedia('(hover:hover)').matches && !prefersReduced){
-    gsap.utils.toArray('.card, .screen-visual').forEach(function(card){
+    gsap.utils.toArray('.screen-visual').forEach(function(card){
       var bounds;
       card.style.transformStyle = 'preserve-3d';
-      card.closest('.grid, .screen-block').style.perspective = '1200px';
+      if(card.closest('.screen-block')) card.closest('.screen-block').style.perspective = '1200px';
       card.addEventListener('pointerenter', function(){ bounds = card.getBoundingClientRect(); });
       card.addEventListener('pointermove', function(e){
         if(!bounds) bounds = card.getBoundingClientRect();
@@ -774,6 +791,38 @@ if(hasGsap){
     });
   }
 }
+
+// Preview de imagem seguindo o cursor sobre a lista de projetos — padrão visto
+// ao vivo em lainagency.com/works: cada linha de texto mostra uma prévia
+// flutuante que acompanha o mouse, em vez de thumbnail fixa num card.
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches || window.matchMedia('(max-width:860px)').matches) return;
+  var preview = document.createElement('div');
+  preview.className = 'hover-preview';
+  document.body.appendChild(preview);
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.workrow'));
+  var shots = {
+    'Encantaria Lay Art': './assets/produto-shots/pigmacore-dashboard.jpg',
+    'PigmaCore': './assets/produto-shots/pigmacore-dashboard.jpg'
+  };
+  rows.forEach(function(row){
+    var nameEl = row.querySelector('.wr-name');
+    var name = nameEl ? nameEl.textContent.trim() : '';
+    var img = shots[name];
+    row.addEventListener('mouseenter', function(){
+      if(img){ preview.style.backgroundImage = 'url(' + img + ')'; }
+      else { preview.style.backgroundImage = 'none'; preview.style.background = 'linear-gradient(135deg,#1a1a1a,#0a0a0a)'; }
+      preview.classList.add('visible');
+    });
+    row.addEventListener('mousemove', function(e){
+      preview.style.top = e.clientY + 'px';
+      preview.style.left = e.clientX + 'px';
+    });
+    row.addEventListener('mouseleave', function(){
+      preview.classList.remove('visible');
+    });
+  });
+})();
 
 (function(){
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
