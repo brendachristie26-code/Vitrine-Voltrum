@@ -31,9 +31,9 @@ export default function Overlay() {
         </h1>
         <p className="ov-lede">
           Sem equipe comercial, sem proposta de 40 slides. <strong>Christie</strong> projeta, programa e sobe o
-          sistema — role a página e atravesse a estrutura onde cada sistema vive.
+          sistema — role a página e atravesse o santuário onde cada sistema vive.
         </p>
-        <div className="ov-scrolldown">↓ role para entrar</div>
+        <div className="ov-scrolldown">↓ role para entrar — tem algo observando</div>
       </section>
 
       <section className="ov-block ov-right" data-zone="prova">

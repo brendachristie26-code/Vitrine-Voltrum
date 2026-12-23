@@ -3,6 +3,7 @@ import { Suspense } from 'react'
 import * as THREE from 'three'
 import Monument from './Monument'
 import StatsField from './StatsField'
+import Guardian from './Guardian'
 import ScrollRig from './ScrollRig'
 import { TOTAL_DEPTH } from '../data/sections'
 
@@ -31,6 +32,7 @@ export default function Scene({ progressRef }) {
 
         <Monument />
         <StatsField />
+        <Guardian />
         <ScrollRig progressRef={progressRef} />
       </Suspense>
     </Canvas>
