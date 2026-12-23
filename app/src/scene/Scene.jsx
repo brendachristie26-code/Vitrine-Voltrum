@@ -52,7 +52,16 @@ export default function Scene({ joystickRef, posRef, onEnterPortal }) {
         <StatsField />
         <Guardian />
         <Portal />
-        <RuneStones />
+        {/* Suspense próprio: RuneStones carrega ~50 instâncias de <Text> (2-3 por
+            runa x 20 runas), todas pedindo a mesma fonte local via rede. Se uma só
+            dessas requisições for lenta ou falhar numa rede ruim, o Suspense PAI
+            nunca resolve e a cena inteira some (tela preta) — mesmo bug já visto
+            com o avatar (ver comentário abaixo) e com StatsField (ver seu arquivo),
+            mas aqui agravado pelo volume de textos simultâneos. Isolando aqui,
+            o pior caso é só as runas "piscarem" ausentes por um instante. */}
+        <Suspense fallback={null}>
+          <RuneStones />
+        </Suspense>
         {/* Suspense próprio: o avatar (.glb de ~3.6MB) não pode derrubar a cena
             inteira pro fallback enquanto carrega — isso deixava a tela toda preta
             (sem ruínas, sem luzes aparentes) até o modelo terminar de baixar. Com
