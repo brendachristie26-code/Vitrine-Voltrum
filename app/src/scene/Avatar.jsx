@@ -5,9 +5,16 @@ import { useGLTF, useAnimations } from '@react-three/drei'
 // kaylousberg.com), encapuzado, combina com o clima de culto/santuário.
 // Recebe de ExploreController a animação a tocar ('Idle' parado, 'Walking_A' andando)
 // e troca com crossfade suave entre clips.
+// O site é publicado em base relativa (vite.config.js: base: './'), não na raiz do
+// domínio — https://brendachristie26-code.github.io/Vitrine-Voltrum/. Um caminho
+// começando com "/" (ex: '/models/x.glb') ignora esse base e tenta buscar na raiz do
+// domínio (.../models/x.glb, 404). import.meta.env.BASE_URL é o jeito correto: o Vite
+// preenche com o base configurado, resolvendo pro path certo em qualquer ambiente.
+const MODEL_URL = `${import.meta.env.BASE_URL}models/guardian-avatar.glb`
+
 export default function Avatar({ moveState }) {
   const group = useRef()
-  const { scene, animations } = useGLTF('/models/guardian-avatar.glb')
+  const { scene, animations } = useGLTF(MODEL_URL)
   const { actions } = useAnimations(animations, group)
   const current = useRef(null)
 
@@ -39,4 +46,4 @@ export default function Avatar({ moveState }) {
   return <primitive ref={group} object={scene} scale={1.1} />
 }
 
-useGLTF.preload('/models/guardian-avatar.glb')
+useGLTF.preload(MODEL_URL)
