@@ -6,7 +6,10 @@ export default function Overlay() {
       <nav className="ov-nav">
         <div className="ov-brand"><span className="ov-mark" />VOLTRUM</div>
         <div className="ov-nav-links">
-          <a className="ov-nav-link" href="./trabalhos.html">Ver todos os trabalhos ↗</a>
+          <a className="ov-nav-link" href="./trabalhos.html">
+            <span className="ov-eye" aria-hidden="true" />
+            Ver todos os trabalhos ↗
+          </a>
         </div>
         <a className="ov-btn" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">
           Chama no WhatsApp
