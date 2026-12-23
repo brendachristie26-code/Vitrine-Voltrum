@@ -81,9 +81,10 @@ export default function ExploreController({ joystickRef }) {
 
     if (avatarGroup.current) {
       avatarGroup.current.position.copy(pos.current)
-      // o modelo olha por padrão para +Z, então soma meia-volta pra ele encarar a
-      // direção de movimento (heading já está no referencial da câmera, ver acima)
-      avatarGroup.current.rotation.y = heading.current + Math.PI
+      // Christie confirmou por vídeo que com "+ Math.PI" o boneco andava de costas —
+      // o modelo já olha por padrão na mesma direção que "heading" representa, sem
+      // precisar de meia-volta extra.
+      avatarGroup.current.rotation.y = heading.current
     }
 
     // câmera em 3ª pessoa: atrás e acima, seguindo com suavização
