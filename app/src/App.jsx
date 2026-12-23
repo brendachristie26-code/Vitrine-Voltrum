@@ -29,11 +29,29 @@ function App() {
       const vh = window.innerHeight
       const center = vh / 2
       const fadeRange = vh * FADE_RANGE_RATIO
-      blocks.forEach((el) => {
+
+      // Primeiro acha qual bloco está mais perto do centro da viewport — só ELE pode
+      // ficar com opacidade plena. Isso evita que dois blocos vizinhos fiquem ambos
+      // legíveis ao mesmo tempo quando um deles é mais alto que 100vh (texto longo
+      // empurra o centro do bloco pra fora da janela normal de fade do vizinho,
+      // mas sem essa exclusividade os dois podiam cruzar o limiar juntos e sobrepor
+      // o texto na tela — bug visto ao vivo pela Christie).
+      let closest = null
+      let closestDist = Infinity
+      const dists = blocks.map((el) => {
         const rect = el.getBoundingClientRect()
         const blockCenter = rect.top + rect.height / 2
         const dist = Math.abs(blockCenter - center)
-        const t = Math.min(1, Math.max(0, (dist - fadeRange) / (vh * 0.5)))
+        if (dist < closestDist) {
+          closestDist = dist
+          closest = el
+        }
+        return { el, blockCenter, dist }
+      })
+
+      dists.forEach(({ el, blockCenter, dist }) => {
+        const effectiveDist = el === closest ? dist : Math.max(dist, fadeRange)
+        const t = Math.min(1, Math.max(0, (effectiveDist - fadeRange) / (vh * 0.5)))
         const opacity = 1 - t
         el.style.opacity = opacity.toFixed(3)
         el.style.transform = `translateY(${(blockCenter > center ? 1 : -1) * t * 18}px)`
