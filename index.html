@@ -3,28 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voltrum — Agência de Sites e Produtos Digitais | Mogi das Cruzes, SP</title>
-<meta name="description" content="Agência e laboratório de produtos digitais: sites institucionais, landing pages e SaaS sob medida para negócios locais e produtos próprios. Veja o portfólio completo.">
-<meta property="og:title" content="Voltrum — Agência de Sites e Produtos Digitais">
-<meta property="og:description" content="Sites, sistemas e produtos próprios. Da landing page que gera cliente ao SaaS que roda sozinho.">
+<title>Voltrum — Engenharia de software, produtos digitais e automação</title>
+<meta name="description" content="Voltrum é uma empresa de tecnologia: engenharia de software, produtos SaaS, automação e cibersegurança. Transformamos possibilidades em tecnologia real.">
+<meta property="og:title" content="Voltrum — Transformamos possibilidades em tecnologia real">
+<meta property="og:description" content="Engenharia de software, produtos digitais, automação e cibersegurança. Veja o portfólio completo.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brendachristie26-code.github.io/Vitrine-Voltrum/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230A0A0F'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23C8F751'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://brendachristie26-code.github.io/Vitrine-Voltrum/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230A0A0C'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23E6352B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Voltrum",
+  "url": "https://brendachristie26-code.github.io/Vitrine-Voltrum/",
+  "description": "Empresa de tecnologia: engenharia de software, produtos digitais, automação e cibersegurança.",
+  "areaServed": "BR",
+  "sameAs": ["https://wa.me/5511927390383"]
+}
+</script>
 <style>
   :root{
-    --ink:#0A0A0F;
-    --ink2:#111118;
-    --ink3:#17171F;
-    --indigo:#4B3BC4;
-    --indigo-bright:#7B64F0;
-    --lime:#C8F751;
-    --txt:#F3F2F8;
-    --dim:#938FA6;
-    --line:rgba(243,242,248,0.1);
+    --ink:#0A0A0C;
+    --ink2:#121214;
+    --ink3:#1A1A1D;
+    --ink4:#222225;
+    --red:#E6352B;
+    --red-bright:#FF4433;
+    --red-dim:#7A1F1A;
+    --txt:#F2F1EF;
+    --dim:#8E8D92;
+    --dim2:#56555B;
+    --line:rgba(242,241,239,0.09);
+    --line2:rgba(242,241,239,0.16);
+    --mono:'JetBrains Mono', monospace;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -35,398 +51,492 @@
   }
   h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em;}
   a{color:inherit;} img,svg{display:block;}
-  ::selection{background:var(--lime); color:var(--ink);}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--red); color:#fff;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 24px;}
+  .eyebrow-mono{font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--red); display:inline-flex; align-items:center; gap:10px;}
+  .eyebrow-mono .bar{width:22px; height:1px; background:var(--red);}
+  section{position:relative;}
+  .section-num{position:absolute; top:0; right:24px; font-family:var(--mono); font-size:0.72rem; color:var(--dim2); writing-mode:vertical-rl; letter-spacing:0.1em;}
 
-  nav{position:sticky; top:0; z-index:50; background:rgba(10,10,15,0.8); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
-  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:18px 24px;}
-  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.15rem; display:flex; align-items:center; gap:8px;}
-  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--lime); box-shadow:0 0 12px var(--lime);}
-  nav .links{display:flex; gap:26px; font-size:0.86rem; color:var(--dim);}
-  nav .links a{text-decoration:none; transition:color .2s;}
+  /* NAV */
+  nav{position:sticky; top:0; z-index:100; background:rgba(10,10,12,0.78); backdrop-filter:blur(16px); border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:1.1rem; display:flex; align-items:center; gap:9px; letter-spacing:0.01em; text-decoration:none;}
+  .brand .mark{width:9px; height:9px; background:var(--red); box-shadow:0 0 14px var(--red); transform:rotate(45deg);}
+  nav .links{display:flex; gap:28px; font-size:0.82rem; color:var(--dim);}
+  nav .links a{text-decoration:none; transition:color .2s; position:relative;}
   nav .links a:hover{color:var(--txt);}
-  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--lime); color:var(--ink); text-decoration:none; padding:12px 22px; border-radius:999px; font-size:0.84rem; font-weight:700; transition:transform .2s, box-shadow .2s; border:none; cursor:pointer;}
-  .btn:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(200,247,81,0.25);}
-  .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--txt);}
-  .btn.ghost:hover{border-color:var(--indigo-bright); box-shadow:none;}
+  nav .links a::after{content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:var(--red); transition:width .25s;}
+  nav .links a:hover::after{width:100%;}
+  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff; text-decoration:none; padding:11px 20px; border-radius:2px; font-size:0.82rem; font-weight:600; transition:transform .2s, box-shadow .2s, background .2s; border:none; cursor:pointer;}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 10px 28px rgba(230,53,43,0.3); background:var(--red-bright);}
+  .btn.ghost{background:transparent; border:1px solid var(--line2); color:var(--txt);}
+  .btn.ghost:hover{border-color:var(--red); box-shadow:none; background:rgba(230,53,43,0.06);}
+  .btn.sm{padding:9px 16px; font-size:0.78rem;}
+  @media (max-width:860px){ nav .links{display:none;} }
 
   /* HERO */
-  .hero{position:relative; padding:100px 0 60px; min-height:80vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden;}
+  .hero{position:relative; padding:140px 0 100px; min-height:92vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden; border-bottom:1px solid var(--line);}
   .hero-canvas{position:absolute; inset:0; z-index:0;}
-  .hero-glow{position:absolute; top:-20%; right:-10%; width:70vw; height:70vw; max-width:900px; max-height:900px; background:radial-gradient(circle, rgba(75,59,196,0.35) 0%, transparent 65%); z-index:0; pointer-events:none;}
+  .hero-grid{position:absolute; inset:0; z-index:0; opacity:0.5;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px; mask-image:radial-gradient(ellipse 70% 60% at 60% 30%, black, transparent);}
+  .hero-glow{position:absolute; top:-15%; right:-12%; width:65vw; height:65vw; max-width:820px; max-height:820px; background:radial-gradient(circle, rgba(230,53,43,0.22) 0%, transparent 68%); z-index:0; pointer-events:none;}
   .hero-content{position:relative; z-index:1;}
-  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--lime); font-weight:600; margin-bottom:24px;}
-  .eyebrow .line{width:28px; height:1px; background:var(--lime);}
-  h1.headline{font-size:clamp(2.6rem, 7vw, 5.2rem); line-height:0.98; margin:0 0 28px; max-width:900px;}
+  h1.headline{font-size:clamp(2.6rem, 7.2vw, 5.6rem); line-height:0.97; margin:0 0 30px; max-width:980px; font-weight:800;}
   h1.headline .ln{display:block; overflow:hidden;}
   h1.headline .w-dim{color:var(--dim); font-weight:500;}
-  h1.headline .w-bright{font-weight:700;}
-  h1.headline .w-accent{color:var(--indigo-bright); font-style:normal;}
-  .hero p.lede{font-size:1.1rem; color:var(--dim); max-width:520px; margin:0 0 36px;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:60px;}
-  .stat-row{display:flex; gap:48px; flex-wrap:wrap;}
-  .stat .n{font-family:'Space Grotesk',sans-serif; font-size:2.1rem; font-weight:700; color:var(--txt);}
-  .stat .l{font-size:0.8rem; color:var(--dim); margin-top:2px;}
+  h1.headline .w-bright{font-weight:800; color:var(--txt);}
+  h1.headline .w-accent{color:var(--red); font-style:normal;}
+  .hero p.lede{font-size:1.14rem; color:var(--dim); max-width:560px; margin:0 0 40px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px;}
+  .stat-row{display:flex; gap:52px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:28px;}
+  .stat .n{font-family:var(--mono); font-size:2rem; font-weight:500; color:var(--txt);}
+  .stat .l{font-size:0.78rem; color:var(--dim); margin-top:4px; font-family:var(--mono);}
+
+  /* GENERIC SECTION HEAD */
+  .sec-head{padding:0 0 56px; max-width:720px;}
+  .sec-head h2{font-size:clamp(1.8rem, 3.6vw, 2.6rem); margin:0 0 16px; font-weight:700;}
+  .sec-head p{color:var(--dim); font-size:1.02rem; margin:0;}
+
+  /* O QUE FAZEMOS — units */
+  .units{padding:120px 0; border-bottom:1px solid var(--line);}
+  .unit-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .unit{background:var(--ink); padding:40px 36px; transition:background .3s;}
+  .unit:hover{background:var(--ink2);}
+  .unit .idx{font-family:var(--mono); color:var(--red); font-size:0.78rem; margin-bottom:22px; display:block;}
+  .unit h3{font-size:1.3rem; margin:0 0 12px;}
+  .unit p{color:var(--dim); font-size:0.92rem; margin:0; max-width:420px;}
+  @media (max-width:760px){ .unit-grid{grid-template-columns:1fr;} }
 
   /* FILTER */
-  .filter-bar{position:sticky; top:65px; z-index:40; background:rgba(10,10,15,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:16px 0;}
+  .filter-bar{position:sticky; top:65px; z-index:40; background:rgba(10,10,12,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:18px 0;}
   .filter-row{display:flex; gap:10px; overflow-x:auto; scrollbar-width:none;}
   .filter-row::-webkit-scrollbar{display:none;}
-  .chip{flex-shrink:0; background:var(--ink3); border:1px solid var(--line); color:var(--dim); padding:9px 18px; border-radius:999px; font-size:0.84rem; cursor:pointer; transition:all .25s; white-space:nowrap;}
-  .chip.active{background:var(--indigo); border-color:var(--indigo-bright); color:var(--txt);}
+  .chip{flex-shrink:0; background:var(--ink3); border:1px solid var(--line2); color:var(--dim); padding:9px 18px; border-radius:2px; font-size:0.8rem; cursor:pointer; transition:all .25s; white-space:nowrap; font-family:var(--mono);}
+  .chip.active{background:var(--red); border-color:var(--red); color:#fff;}
   .chip:hover:not(.active){border-color:var(--dim); color:var(--txt);}
 
-  /* SECTIONS */
-  section.cat{padding:70px 0 20px;}
-  .cat-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:10px;}
-  .cat-head h2{font-size:1.6rem; margin:0; font-weight:600;}
-  .cat-head .cat-sub{color:var(--dim); font-size:0.92rem; margin:0 0 34px;}
+  /* PROJECT SECTIONS */
+  section.cat{padding:90px 0 20px;}
+  .cat-head{margin-bottom:44px;}
+  .cat-head .eyebrow-mono{margin-bottom:14px;}
+  .cat-head h2{font-size:1.7rem; margin:0 0 10px; font-weight:700;}
+  .cat-head .cat-sub{color:var(--dim); font-size:0.95rem; margin:0; max-width:600px;}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:18px; margin-bottom:10px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:10px;}
 
-  .card{position:relative; background:var(--ink2); border:1px solid var(--line); border-radius:16px; padding:26px; overflow:hidden; transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s; text-decoration:none; color:var(--txt); display:flex; flex-direction:column; min-height:220px;}
-  .card:hover{transform:translateY(-6px); border-color:var(--indigo-bright);}
-  .card::before{content:''; position:absolute; inset:0; background:radial-gradient(circle at 85% 0%, rgba(123,100,240,0.18), transparent 55%); opacity:0; transition:opacity .35s;}
-  .card:hover::before{opacity:1;}
-  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px; position:relative; z-index:1;}
-  .card-badge{font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--indigo-bright); background:rgba(123,100,240,0.12); border:1px solid rgba(123,100,240,0.3); padding:4px 10px; border-radius:999px; font-weight:600;}
-  .card-badge.live{color:var(--lime); background:rgba(200,247,81,0.1); border-color:rgba(200,247,81,0.3);}
-  .card-arrow{color:var(--dim); font-size:1.1rem; transition:transform .3s, color .3s;}
-  .card:hover .card-arrow{transform:translate(3px,-3px); color:var(--lime);}
-  .card h3{font-size:1.2rem; margin:0 0 8px; position:relative; z-index:1;}
-  .card p{font-size:0.9rem; color:var(--dim); margin:0; flex:1; position:relative; z-index:1;}
-  .card-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px; position:relative; z-index:1;}
-  .card-tags span{font-size:0.72rem; color:var(--dim); background:var(--ink3); padding:3px 9px; border-radius:6px;}
+  .card{position:relative; background:var(--ink); padding:28px; overflow:hidden; transition:background .3s; text-decoration:none; color:var(--txt); display:flex; flex-direction:column; min-height:230px;}
+  .card:hover{background:var(--ink2);}
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; position:relative; z-index:1;}
+  .card-badge{font-family:var(--mono); font-size:0.66rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--dim); background:var(--ink3); border:1px solid var(--line2); padding:4px 9px;}
+  .card-badge.live{color:var(--red); border-color:rgba(230,53,43,0.35); background:rgba(230,53,43,0.08);}
+  .card-arrow{color:var(--dim2); font-size:1.1rem; transition:transform .3s, color .3s;}
+  .card:hover .card-arrow{transform:translate(3px,-3px); color:var(--red);}
+  .card h3{font-size:1.18rem; margin:0 0 9px; position:relative; z-index:1; font-weight:600;}
+  .card p{font-size:0.88rem; color:var(--dim); margin:0; flex:1; position:relative; z-index:1;}
+  .card-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; position:relative; z-index:1;}
+  .card-tags span{font-family:var(--mono); font-size:0.68rem; color:var(--dim); background:var(--ink3); padding:3px 9px;}
   .card.no-link{cursor:default;}
-  .card.no-link:hover{transform:none; border-color:var(--line);}
-  .card.no-link:hover .card-arrow{transform:none; color:var(--dim);}
-  .card.no-link:hover::before{opacity:0;}
+  .card.no-link:hover{background:var(--ink);}
+  .card.no-link:hover .card-arrow{color:var(--dim2);}
+  .card.featured{background:linear-gradient(160deg, var(--ink2) 0%, #17100f 100%);}
+  .card.featured:hover{background:linear-gradient(160deg, var(--ink3) 0%, #1c1210 100%);}
 
-  /* FEATURED (SaaS) variant — slightly larger, gradient edge */
-  .card.featured{background:linear-gradient(145deg, var(--ink2) 0%, #151320 100%); border-color:rgba(123,100,240,0.25);}
+  /* LAB */
+  .lab{padding:110px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:linear-gradient(180deg, var(--ink) 0%, #0d0d0f 100%);}
+  .lab-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:50px;}
+  .lab-head h2{font-size:clamp(1.8rem,3.6vw,2.4rem); margin:0; font-weight:700;}
+  .lab-head .lab-tag{font-family:var(--mono); font-size:0.78rem; color:var(--dim);}
 
-  .cta-section{padding:80px 0; text-align:center; border-top:1px solid var(--line); margin-top:40px;}
+  /* DIFERENCIAL */
+  .proof{padding:120px 0; border-bottom:1px solid var(--line);}
+  .proof-head{max-width:760px; margin-bottom:54px;}
+  .proof-head h2{font-size:clamp(1.9rem,4vw,2.7rem); margin:0; font-weight:700; line-height:1.15;}
+  .proof-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .proof-item{background:var(--ink); padding:26px 24px; font-family:var(--mono); font-size:0.84rem; color:var(--dim); display:flex; align-items:center; gap:12px;}
+  .proof-item::before{content:'→'; color:var(--red);}
+
+  /* COMMERCIAL */
+  .commercial{padding:120px 0; border-bottom:1px solid var(--line);}
+  .commercial-inner{max-width:760px;}
+  .commercial h2{font-size:clamp(1.9rem,4vw,2.6rem); margin:0 0 20px; font-weight:700;}
+  .commercial p.lede2{color:var(--dim); font-size:1.05rem; margin:0 0 44px; max-width:620px;}
+  .paths{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:56px;}
+  .path{background:var(--ink); padding:26px 22px; cursor:pointer; transition:background .25s; text-align:left; border:none; color:var(--txt); font-family:inherit;}
+  .path:hover, .path.active{background:var(--ink2);}
+  .path .path-n{font-family:var(--mono); font-size:0.72rem; color:var(--red); display:block; margin-bottom:10px;}
+  .path .path-t{font-size:0.92rem; font-weight:600;}
+  @media (max-width:760px){ .paths{grid-template-columns:1fr;} }
+
+  .form-box{background:var(--ink2); border:1px solid var(--line2); padding:40px; max-width:620px;}
+  .form-row{margin-bottom:20px;}
+  .form-row label{display:block; font-family:var(--mono); font-size:0.72rem; color:var(--dim); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;}
+  .form-row input, .form-row textarea, .form-row select{width:100%; background:var(--ink); border:1px solid var(--line2); color:var(--txt); padding:12px 14px; font-family:inherit; font-size:0.92rem; border-radius:2px;}
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus{outline:none; border-color:var(--red);}
+  .form-row textarea{resize:vertical; min-height:90px;}
+  .form-note{font-size:0.78rem; color:var(--dim2); margin-top:18px;}
+
+  /* MANIFESTO */
+  .manifesto{padding:140px 0; text-align:left; position:relative; overflow:hidden;}
+  .manifesto-glow{position:absolute; top:10%; left:50%; transform:translateX(-50%); width:120vw; height:420px; background:radial-gradient(ellipse, rgba(230,53,43,0.12) 0%, transparent 70%); pointer-events:none;}
+  .manifesto h2{font-size:clamp(1.9rem,4.4vw,3.1rem); max-width:880px; margin:0 0 40px; font-weight:700; line-height:1.2; position:relative; z-index:1;}
+  .manifesto p{color:var(--dim); font-size:1.05rem; max-width:620px; margin:0 0 18px; position:relative; z-index:1;}
+  .manifesto strong{color:var(--txt); font-weight:600;}
+
+  .cta-section{padding:90px 0; text-align:center; border-top:1px solid var(--line);}
   .cta-section h2{font-size:clamp(1.6rem, 4vw, 2.4rem); margin:0 0 16px;}
   .cta-section p{color:var(--dim); font-size:1rem; max-width:480px; margin:0 auto 32px;}
   .cta-buttons{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
 
-  footer{border-top:1px solid var(--line); padding:40px 0;}
+  footer{border-top:1px solid var(--line); padding:44px 0;}
   footer .f-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
-  footer .f-brand{font-family:'Space Grotesk',sans-serif; font-weight:700;}
-  footer .f-note{color:var(--dim); font-size:0.85rem;}
-  footer .f-links{display:flex; gap:18px; font-size:0.85rem;}
+  footer .f-brand{font-family:'Space Grotesk',sans-serif; font-weight:800;}
+  footer .f-note{color:var(--dim); font-size:0.84rem;}
+  footer .f-links{display:flex; gap:18px; font-size:0.84rem;}
   footer .f-links a{color:var(--dim); text-decoration:none; transition:color .2s;}
   footer .f-links a:hover{color:var(--txt);}
 
   @media (max-width:720px){
-    .hero{padding:80px 0 40px;}
-    nav .links{display:none;}
-    .stat-row{gap:28px;}
+    .hero{padding:110px 0 60px;}
+    .stat-row{gap:30px;}
+    .section-num{display:none;}
   }
-  :focus-visible{outline:2px solid var(--lime); outline-offset:3px;}
+  :focus-visible{outline:2px solid var(--red); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;} }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <div class="brand"><span class="dot"></span>Voltrum</div>
+    <a class="brand" href="#inicio"><span class="mark"></span>VOLTRUM</a>
     <div class="links">
-      <a href="#clientes">Clientes</a>
-      <a href="#saas">Produtos</a>
-      <a href="#demos">Demos</a>
+      <a href="#fazemos">O que fazemos</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#lab">Laboratório</a>
+      <a href="#sobre">Sobre</a>
     </div>
-    <a class="btn" href="https://wa.me/5511927390383" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <a class="btn sm" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">Vamos construir algo?</a>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="inicio">
   <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="wrap hero-content">
-    <div class="eyebrow"><span class="line"></span>Portfólio Voltrum</div>
-    <h1 class="headline">
-      <span class="ln"><span class="w-dim">Sites, sistemas</span></span>
-      <span class="ln"><span class="w-bright">e produtos</span> <span class="w-accent">próprios.</span></span>
+    <div class="eyebrow-mono"><span class="bar"></span>VOLTRUM — TECNOLOGIA</div>
+    <h1 class="headline" style="margin-top:22px;">
+      <span class="ln"><span class="w-dim">O futuro não se espera.</span></span>
+      <span class="ln"><span class="w-bright">Se </span><span class="w-accent">constrói.</span></span>
     </h1>
-    <p class="lede">Agência e laboratório de produtos digitais. Da landing page que gera cliente ao SaaS que roda sozinho.</p>
+    <p class="lede">Desenvolvemos tecnologia, sistemas e experiências digitais para transformar ideias ambiciosas em realidade.</p>
     <div class="hero-ctas">
-      <a class="btn" href="#clientes">Ver trabalhos</a>
-      <a class="btn ghost" href="#saas">Produtos próprios</a>
+      <a class="btn" href="#produtos">Conheça nossas soluções</a>
+      <a class="btn ghost" href="#contato">Vamos construir algo extraordinário</a>
     </div>
     <div class="stat-row">
-      <div class="stat"><div class="n" data-count="8">0</div><div class="l">sites de clientes</div></div>
-      <div class="stat"><div class="n" data-count="22">0</div><div class="l">demos de prospecção</div></div>
-      <div class="stat"><div class="n" data-count="28">0</div><div class="l">produtos próprios</div></div>
+      <div class="stat"><div class="n" data-count="4">0</div><div class="l">FRENTES DE ATUAÇÃO</div></div>
+      <div class="stat"><div class="n" data-count="8">0</div><div class="l">PROJETOS ENTREGUES</div></div>
+      <div class="stat"><div class="n" data-count="22">0</div><div class="l">PRODUTOS PRÓPRIOS</div></div>
+      <div class="stat"><div class="n" data-count="22">0</div><div class="l">EXPERIMENTOS NO LAB</div></div>
     </div>
   </div>
 </header>
 
+<section class="units" id="fazemos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow-mono" style="margin-bottom:18px;"><span class="bar"></span>O QUE FAZEMOS</div>
+      <h2>Quatro frentes, uma engenharia.</h2>
+      <p>Não vendemos apenas código. Construímos soluções, produtos e experiências que transformam negócios.</p>
+    </div>
+    <div class="unit-grid">
+      <div class="unit">
+        <span class="idx">01 / ENGINEERING</span>
+        <h3>Engineering</h3>
+        <p>Desenvolvimento de sistemas, plataformas e aplicações personalizadas — do front-end ao backend, com arquitetura pensada para durar.</p>
+      </div>
+      <div class="unit">
+        <span class="idx">02 / DIGITAL PRODUCTS</span>
+        <h3>Digital Products</h3>
+        <p>Criação de produtos digitais, SaaS e soluções escaláveis — da ideia ao produto que roda sozinho, como o Sniper e o PigmaCore.</p>
+      </div>
+      <div class="unit">
+        <span class="idx">03 / AUTOMATION</span>
+        <h3>Automation</h3>
+        <p>Automação de processos, integrações, APIs e inteligência artificial aplicada a fluxos reais de negócio.</p>
+      </div>
+      <div class="unit">
+        <span class="idx">04 / SECURITY</span>
+        <h3>Security</h3>
+        <p>Ferramentas, monitoramento e análise relacionados à segurança digital — como o Trust Security Engine e o Click Guard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="filter-bar">
   <div class="wrap filter-row" id="filterRow">
     <button class="chip active" data-filter="all">Tudo</button>
-    <button class="chip" data-filter="cliente">Clientes</button>
-    <button class="chip" data-filter="saas">Produtos próprios</button>
-    <button class="chip" data-filter="demo">Demos de prospecção</button>
+    <button class="chip" data-filter="entregue">Projetos entregues</button>
+    <button class="chip" data-filter="produto">Produtos próprios</button>
+    <button class="chip" data-filter="experimento">Conceitos &amp; experimentos</button>
     <button class="chip" data-filter="infra">Infraestrutura</button>
   </div>
 </div>
 
-<section class="cat" id="clientes" data-cat="cliente">
+<section class="cat" id="projetos" data-cat="entregue">
   <div class="wrap">
-    <div class="cat-head"><h2>Sites de clientes</h2></div>
-    <p class="cat-sub">Projetos entregues sob a marca Voltrum para negócios locais.</p>
+    <div class="cat-head">
+      <div class="eyebrow-mono"><span class="bar"></span>PROJETOS ENTREGUES</div>
+      <h2>Projetos efetivamente concluídos para clientes.</h2>
+      <p class="cat-sub">Negócios locais que ganharam presença digital real sob a marca Voltrum.</p>
+    </div>
     <div class="grid">
-      <a class="card" data-tag="cliente" href="https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="entregue" href="https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo validada</span><span class="card-arrow">↗</span></div>
         <h3>Clínica Piú Bella</h3>
         <p>Landing page premium para clínica de estética — antes/depois interativo, protocolo de tratamento, prova social.</p>
         <div class="card-tags"><span>Estética</span><span>Mogi das Cruzes</span></div>
       </a>
-      <a class="card" data-tag="cliente" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Encantaria Lay Art</h3>
-        <p>Estúdio de tatuagem — primeira implantação em produção do PigmaCore, o sistema de gestão da Voltrum para estúdios. Build corrigido e recompilado para rodar como demo estática.</p>
-        <div class="card-tags"><span>Tatuagem</span><span>Sistema de gestão</span></div>
-      </a>
-      <div class="card no-link" data-tag="cliente">
-        <div class="card-top"><span class="card-badge">Código não versionado</span></div>
-        <h3>Kelli Karina Estética</h3>
-        <p>Reconstrução de marca e identidade visual — aquarela verde, traços dourados, público-alvo e posicionamento definidos.</p>
-        <div class="card-tags"><span>Estética</span><span>Branding</span></div>
-      </div>
-      <a class="card" data-tag="cliente" href="./projetos/ivanov-barbearia/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="entregue" href="./projetos/ivanov-barbearia/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
         <h3>Ivanov Barbearia</h3>
         <p>Site institucional com paleta greige/verde-pinho/latão e fluxo de agendamento direto pelo WhatsApp.</p>
         <div class="card-tags"><span>Barbearia</span><span>Brás Cubas</span></div>
       </a>
-      <div class="card no-link" data-tag="cliente">
-        <div class="card-top"><span class="card-badge">Código não versionado</span></div>
-        <h3>Centro Odontológico Ipiranga</h3>
-        <p>Site com paleta ciano/dourado, depoimentos reais de pacientes e galeria de fotos integrada.</p>
-        <div class="card-tags"><span>Odontologia</span><span>Mogi das Cruzes</span></div>
-      </div>
-      <a class="card" data-tag="cliente" href="./projetos/studio-belissima/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo validada</span><span class="card-arrow">↗</span></div>
-        <h3>Stephany Hair &amp; Studio Roberto Belíssima</h3>
-        <p>Demo com ilustração editorial e navegação por âncoras — identidade quente em papel/caramelo/terracota pro salão.</p>
-        <div class="card-tags"><span>Salão de beleza</span><span>Editorial</span></div>
-      </a>
-      <a class="card" data-tag="cliente" href="./projetos/dra-ursinho/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="entregue" href="./projetos/dra-ursinho/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
         <h3>Dra. Anna Ursulino — Odontopediatria</h3>
         <p>Site one-page vibrante e lúdico para consultório de odontopediatria, transformando a visita ao dentista numa aventura mágica para crianças.</p>
         <div class="card-tags"><span>Odontopediatria</span><span>Infantil</span></div>
       </a>
-      <a class="card" data-tag="cliente" href="./projetos/sistema-agendamento/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="entregue" href="./projetos/sistema-agendamento/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
         <h3>Sistema de Agendamento — Salão de Beleza</h3>
         <p>Sistema de agendamento sofisticado para salões e clínicas de estética, com visões separadas para clientes e administração e bloqueio de horários.</p>
         <div class="card-tags"><span>Beleza &amp; estética</span><span>Agendamento</span></div>
       </a>
+      <a class="card" data-tag="entregue" href="./projetos/studio-belissima/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge live">Demo validada</span><span class="card-arrow">↗</span></div>
+        <h3>Stephany Hair &amp; Studio Roberto Belíssima</h3>
+        <p>Demo com ilustração editorial e navegação por âncoras — identidade quente em papel/caramelo/terracota pro salão.</p>
+        <div class="card-tags"><span>Salão de beleza</span><span>Editorial</span></div>
+      </a>
+      <div class="card no-link" data-tag="entregue">
+        <div class="card-top"><span class="card-badge">Código não versionado</span></div>
+        <h3>Kelli Karina Estética</h3>
+        <p>Reconstrução de marca e identidade visual — aquarela verde, traços dourados, público-alvo e posicionamento definidos.</p>
+        <div class="card-tags"><span>Estética</span><span>Branding</span></div>
+      </div>
+      <div class="card no-link" data-tag="entregue">
+        <div class="card-top"><span class="card-badge">Código não versionado</span></div>
+        <h3>Centro Odontológico Ipiranga</h3>
+        <p>Site com paleta ciano/dourado, depoimentos reais de pacientes e galeria de fotos integrada.</p>
+        <div class="card-tags"><span>Odontologia</span><span>Mogi das Cruzes</span></div>
+      </div>
+      <a class="card" data-tag="entregue" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge live">Em produção real</span><span class="card-arrow">↗</span></div>
+        <h3>Encantaria Lay Art</h3>
+        <p>Estúdio de tatuagem — primeira implantação em produção do PigmaCore, o sistema de gestão da Voltrum para estúdios.</p>
+        <div class="card-tags"><span>Tatuagem</span><span>Sistema de gestão</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="cat" id="saas" data-cat="saas">
+<section class="cat" id="produtos" data-cat="produto">
   <div class="wrap">
-    <div class="cat-head"><h2>Produtos próprios</h2></div>
-    <p class="cat-sub">SaaS desenvolvidos e operados pela Voltrum. Clique para navegar pela interface de cada produto.</p>
+    <div class="cat-head">
+      <div class="eyebrow-mono"><span class="bar"></span>ECOSSISTEMA VOLTRUM</div>
+      <h2>Produtos desenvolvidos pela Voltrum.</h2>
+      <p class="cat-sub">Soluções tecnológicas próprias — algumas em produção real, outras em desenvolvimento ativo. Clique para navegar pela interface de cada uma.</p>
+    </div>
     <div class="grid">
-      <a class="card featured" data-tag="saas" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">App pessoal</span><span class="card-arrow">↗</span></div>
-        <h3>Voltrum</h3>
-        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA. Projeto pessoal, não um produto para clientes; a tela de login protege os dados reais.</p>
-        <div class="card-tags"><span>PWA · Supabase</span><span>Autoconhecimento</span></div>
-      </a>
-      <a class="card featured" data-tag="saas" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>PigmaCore</h3>
-        <p>"Studio Operating System" para estúdios de tatuagem: clientes, agenda, financeiro, funil de vendas, galeria de mídia, termo de responsabilidade digital e estoque — tudo num só painel. Roda em produção real para a Encantaria; o build desta demo foi corrigido para rodar sem o backend original.</p>
-        <div class="card-tags"><span>TanStack · Supabase</span><span>WhatsApp integrado</span></div>
-      </a>
-      <a class="card featured" data-tag="saas" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">
+      <a class="card featured" data-tag="produto" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Em produção</span><span class="card-arrow">↗</span></div>
         <h3>Sniper — Arbitragem</h3>
         <p>Sistema full-stack que monitora portais de classificados em segundo plano e notifica oportunidades de arbitragem, com dashboard próprio e automação via WhatsApp.</p>
         <div class="card-tags"><span>Node · PostgreSQL</span><span>Playwright · Scraping</span></div>
       </a>
-      <a class="card featured" data-tag="saas" href="./projetos/abissal-studio/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Abissal Studio</h3>
-        <p>Gerador de carrosséis para Instagram: extrator de identidade de marca, 6 formatos de saída e exportação em alta qualidade. Build recompilado do código-fonte real para rodar como demo estática.</p>
-        <div class="card-tags"><span>Geração de conteúdo</span><span>Integração com Sniper</span></div>
+      <a class="card featured" data-tag="produto" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge live">Em produção</span><span class="card-arrow">↗</span></div>
+        <h3>PigmaCore</h3>
+        <p>"Studio Operating System" para estúdios de tatuagem: clientes, agenda, financeiro, funil de vendas, galeria de mídia, termo de responsabilidade digital e estoque — tudo num só painel.</p>
+        <div class="card-tags"><span>TanStack · Supabase</span><span>WhatsApp integrado</span></div>
       </a>
-      <a class="card featured" data-tag="saas" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
+      <a class="card featured" data-tag="produto" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge live">App pessoal</span><span class="card-arrow">↗</span></div>
+        <h3>Voltrum</h3>
+        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA. Projeto pessoal; a tela de login protege os dados reais.</p>
+        <div class="card-tags"><span>PWA · Supabase</span><span>Autoconhecimento</span></div>
+      </a>
+      <a class="card featured" data-tag="produto" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
         <h3>Trust Security Engine</h3>
         <p>Camada de confiança para compras online: analisa domínios, reputação de lojas e detecta padrões de golpe com IA, com score de 0 a 10 e extensão de navegador.</p>
         <div class="card-tags"><span>Anti-fraude</span><span>Extensão de browser</span></div>
       </a>
-      <a class="card featured" data-tag="saas" href="./projetos/click-guard/index.html" target="_blank" rel="noopener">
+      <a class="card featured" data-tag="produto" href="./projetos/click-guard/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
         <h3>Click Guard</h3>
         <p>Rastreamento de cliques e detecção de fraude para campanhas de Google Ads, com bloqueio automático de IPs suspeitos e dashboard administrativo.</p>
         <div class="card-tags"><span>Ad-tech</span><span>Anti-fraude</span></div>
       </a>
-      <a class="card featured" data-tag="saas" href="./projetos/admin-vendas-vitrine/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/abissal-studio/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
+        <h3>Abissal Studio</h3>
+        <p>Gerador de carrosséis para Instagram: extrator de identidade de marca, 6 formatos de saída e exportação em alta qualidade.</p>
+        <div class="card-tags"><span>Geração de conteúdo</span><span>Integração com Sniper</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/admin-vendas-vitrine/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Vitrine de afiliados</span><span class="card-arrow">↗</span></div>
         <h3>Admin Vendas &amp; Vitrine</h3>
         <p>Painel administrativo para gestão de vendas e produtos de afiliados, com vitrine pública de materiais e autenticação própria.</p>
         <div class="card-tags"><span>Afiliados</span><span>Painel admin</span></div>
       </a>
-      <a class="card featured" data-tag="saas" href="./projetos/lifetrans/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Lifetrans</h3>
-        <p>Aplicativo completo para homens trans — treinos personalizados, nutrição estratégica, hidratação, suplementação e acompanhamento da jornada transmasculina.</p>
-        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/lifetrans-home-v3/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Variante v3</span><span class="card-arrow">↗</span></div>
-        <h3>Lifetrans — Home v3</h3>
-        <p>Outra versão da tela inicial do Lifetrans, com mais módulos (financeiro, dashboard com IA, modo zen) e troca de tema claro/escuro/verde/azul.</p>
-        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/gerador-recibos/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Gerador de Recibos</h3>
-        <p>Aplicação simples para gerar recibos em PDF a partir de formulário, com download automático após o preenchimento.</p>
-        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/gerador-curriculo/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Gerador de Currículo</h3>
-        <p>Plataforma para gerar currículos profissionais focados no mercado brasileiro, com modelos para primeiro emprego, TI, saúde e home office, e exportação em PDF.</p>
-        <div class="card-tags"><span>Carreira</span><span>Monetização integrada</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/simulador-amortizacao/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Simulador de Amortização</h3>
-        <p>Simulador de financiamento imobiliário, veicular e pessoal com tabelas SAC e PRICE, comparador de bancos e calculadora de antecipação.</p>
-        <div class="card-tags"><span>Finanças</span><span>SAC · PRICE</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/simulador-pro/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Variante PRO</span><span class="card-arrow">↗</span></div>
-        <h3>SimuladorPRO — Amortização</h3>
-        <p>Outra versão do simulador, com gráficos de evolução (linha/área) e comparador visual entre bancos usando Recharts.</p>
-        <div class="card-tags"><span>Finanças</span><span>Gráficos</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/sistema-notas-fiscal/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Sistema de Notas &amp; Controle Fiscal</h3>
-        <p>Controle de notas fiscais, agentes, produtos e pagamentos, com upload de PDFs e dashboard financeiro.</p>
-        <div class="card-tags"><span>Gestão fiscal</span><span>Dashboard</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/lead-compass-ai/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
-        <h3>Lead Compass AI</h3>
-        <p>Ferramenta de qualificação e direcionamento de leads com apoio de IA. App full-stack (TanStack Start/SSR) — abaixo, a tela de acesso em modo demonstração visual.</p>
-        <div class="card-tags"><span>IA</span><span>Leads</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/gerador-contratos/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
-        <h3>Gerador de Contratos Pro</h3>
-        <p>Geração e download de contratos de prestação de serviços com preview em tempo real, exportação em PDF e liberação mediante e-mail.</p>
-        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/escritor-profissional/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Escritor Profissional</h3>
-        <p>Ferramenta para gerar documentos formais profissionais com foco em clareza e confiança — interface em desenvolvimento ativo de design.</p>
-        <div class="card-tags"><span>Documentos</span><span>Produtividade</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/fluencyflow/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>FluencyFlow</h3>
-        <p>Curso de inglês do A1 ao C2 pensado para alunos neurodivergentes, com progressão estruturada por nível.</p>
-        <div class="card-tags"><span>Educação</span><span>Neurodivergência</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/movida-escalation/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Portal de Escalonamento — Movida</h3>
-        <p>Painel para abertura e acompanhamento de escalonamentos de atendimento, com fluxo próprio de priorização.</p>
-        <div class="card-tags"><span>Atendimento</span><span>Painel interno</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/anamnese-estetica/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>FichaFácil — Gerador de Anamnese</h3>
-        <p>Gerador de fichas de anamnese para estética, com formulário estruturado por tipo de procedimento.</p>
-        <div class="card-tags"><span>Estética</span><span>Formulário clínico</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/pos-tattoo-auto/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Pós-Tattoo Auto</h3>
-        <p>Automação de orientações de cuidados pós-tatuagem para clientes de estúdio, ligado ao ecossistema PigmaCore.</p>
-        <div class="card-tags"><span>Tatuagem</span><span>Automação</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/pautas-jornalisticas/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
-        <h3>Dashboard de Pautas Jornalísticas</h3>
-        <p>Painel para organizar e acompanhar pautas de redação, do levantamento até a publicação.</p>
-        <div class="card-tags"><span>Jornalismo</span><span>Painel editorial</span></div>
-      </a>
-      <a class="card" data-tag="saas" href="./projetos/gestao-mei/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/gestao-mei/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Gestão MEI</h3>
-        <p>ERP-lite financeiro para MEI — notas fiscais, recibos, clientes, orçamentos e despesas num só painel. Demo com dados de exemplo simulando o backend real.</p>
+        <p>ERP-lite financeiro para MEI — notas fiscais, recibos, clientes, orçamentos e despesas num só painel.</p>
         <div class="card-tags"><span>ERP-lite</span><span>Financeiro</span></div>
       </a>
-      <a class="card" data-tag="saas" href="./projetos/fechador/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/fechador/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Fechador</h3>
         <p>Ecossistema de ferramentas para afiliados e infoprodutores — gerador de páginas de pré-venda, recuperador de carrinho e quebrador de barreira.</p>
         <div class="card-tags"><span>Afiliados</span><span>Pré-venda</span></div>
       </a>
-      <a class="card" data-tag="saas" href="./projetos/impacto-tributario/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/impacto-tributario/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Impacto Tributário</h3>
         <p>Simulador da Reforma Tributária Brasileira (IBS/CBS 2026–2033) para empresas e pessoas físicas, com linha do tempo da transição.</p>
         <div class="card-tags"><span>Reforma tributária</span><span>Simulador</span></div>
       </a>
-      <a class="card" data-tag="saas" href="./projetos/homehealth-connect/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/homehealth-connect/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>HomeHealth Connect</h3>
         <p>Marketplace de cuidado domiciliar — conecta famílias a cuidadores verificados, com preço transparente e sem taxa de adesão.</p>
         <div class="card-tags"><span>Saúde</span><span>Marketplace</span></div>
       </a>
-      <a class="card" data-tag="saas" href="./projetos/cade-o-dinheiro/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/cade-o-dinheiro/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Cadê o Dinheiro</h3>
         <p>Ferramenta de transparência de gastos públicos — cruza contratos, emendas parlamentares, sanções e dados de empresas para apontar possíveis irregularidades.</p>
         <div class="card-tags"><span>Dados públicos</span><span>Transparência</span></div>
       </a>
+      <a class="card" data-tag="produto" href="./projetos/lifetrans/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>Lifetrans</h3>
+        <p>Aplicativo completo para homens trans — treinos personalizados, nutrição estratégica, hidratação, suplementação e acompanhamento da jornada transmasculina.</p>
+        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/sistema-notas-fiscal/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>Sistema de Notas &amp; Controle Fiscal</h3>
+        <p>Controle de notas fiscais, agentes, produtos e pagamentos, com upload de PDFs e dashboard financeiro.</p>
+        <div class="card-tags"><span>Gestão fiscal</span><span>Dashboard</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/fluencyflow/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>FluencyFlow</h3>
+        <p>Curso de inglês do A1 ao C2 pensado para alunos neurodivergentes, com progressão estruturada por nível.</p>
+        <div class="card-tags"><span>Educação</span><span>Neurodivergência</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/movida-escalation/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>Portal de Escalonamento — Movida</h3>
+        <p>Painel para abertura e acompanhamento de escalonamentos de atendimento, com fluxo próprio de priorização.</p>
+        <div class="card-tags"><span>Atendimento</span><span>Painel interno</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/anamnese-estetica/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>FichaFácil — Gerador de Anamnese</h3>
+        <p>Gerador de fichas de anamnese para estética, com formulário estruturado por tipo de procedimento.</p>
+        <div class="card-tags"><span>Estética</span><span>Formulário clínico</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/pos-tattoo-auto/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>Pós-Tattoo Auto</h3>
+        <p>Automação de orientações de cuidados pós-tatuagem para clientes de estúdio, ligado ao ecossistema PigmaCore.</p>
+        <div class="card-tags"><span>Tatuagem</span><span>Automação</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/pautas-jornalisticas/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>Dashboard de Pautas Jornalísticas</h3>
+        <p>Painel para organizar e acompanhar pautas de redação, do levantamento até a publicação.</p>
+        <div class="card-tags"><span>Jornalismo</span><span>Painel editorial</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/escritor-profissional/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
+        <h3>Escritor Profissional</h3>
+        <p>Ferramenta para gerar documentos formais profissionais com foco em clareza e confiança.</p>
+        <div class="card-tags"><span>Documentos</span><span>Produtividade</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/gerador-recibos/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
+        <h3>Gerador de Recibos</h3>
+        <p>Aplicação simples para gerar recibos em PDF a partir de formulário, com download automático após o preenchimento.</p>
+        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/gerador-curriculo/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
+        <h3>Gerador de Currículo</h3>
+        <p>Plataforma para gerar currículos profissionais focados no mercado brasileiro, com modelos por área e exportação em PDF.</p>
+        <div class="card-tags"><span>Carreira</span><span>Monetização integrada</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/gerador-contratos/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
+        <h3>Gerador de Contratos Pro</h3>
+        <p>Geração e download de contratos de prestação de serviços com preview em tempo real, exportação em PDF e liberação mediante e-mail.</p>
+        <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
+      </a>
+      <a class="card" data-tag="produto" href="./projetos/simulador-amortizacao/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
+        <h3>Simulador de Amortização</h3>
+        <p>Simulador de financiamento imobiliário, veicular e pessoal com tabelas SAC e PRICE, comparador de bancos e calculadora de antecipação.</p>
+        <div class="card-tags"><span>Finanças</span><span>SAC · PRICE</span></div>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="cat" id="infra" data-cat="infra">
+<section class="cat" data-cat="experimento">
   <div class="wrap">
-    <div class="cat-head"><h2>Infraestrutura &amp; backups</h2></div>
-    <p class="cat-sub">Material técnico interno — não são produtos navegáveis, só para registro.</p>
-    <div class="grid">
-      <div class="card no-link" data-tag="infra">
-        <div class="card-top"><span class="card-badge">Backup interno</span></div>
-        <h3>Manus Data Recovery</h3>
-        <p>6 pacotes de recuperação de conta e sessão da plataforma Manus (.manusaccount / .manustask), guardados no OneDrive. Formato proprietário, sem interface própria — não é um produto ou site, apenas arquivo de segurança.</p>
-        <div class="card-tags"><span>Backup</span><span>OneDrive</span></div>
-      </div>
+    <div class="cat-head">
+      <div class="eyebrow-mono"><span class="bar"></span>CONCEITOS E EXPERIMENTOS</div>
+      <h2>Demonstrações, protótipos e pesquisas.</h2>
+      <p class="cat-sub">Variantes, provas de conceito e material de prospecção — não são produtos comerciais fechados.</p>
     </div>
-  </div>
-</section>
-
-<section class="cat" id="demos" data-cat="demo">
-  <div class="wrap">
-    <div class="cat-head"><h2>Demos de prospecção</h2></div>
-    <p class="cat-sub">Landing pages criadas para negócios locais sem site próprio, usadas como material de abordagem.</p>
     <div class="grid">
-      <a class="card" data-tag="demo" href="https://brendachristie26-code.github.io/demonstrativos/" target="_blank" rel="noopener">
+      <a class="card" data-tag="experimento" href="./projetos/lifetrans-home-v3/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Variante v3</span><span class="card-arrow">↗</span></div>
+        <h3>Lifetrans — Home v3</h3>
+        <p>Outra versão da tela inicial do Lifetrans, com mais módulos (financeiro, dashboard com IA, modo zen) e troca de tema claro/escuro/verde/azul.</p>
+        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
+      </a>
+      <a class="card" data-tag="experimento" href="./projetos/simulador-pro/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Variante PRO</span><span class="card-arrow">↗</span></div>
+        <h3>SimuladorPRO — Amortização</h3>
+        <p>Outra versão do simulador de amortização, com gráficos de evolução (linha/área) e comparador visual entre bancos usando Recharts.</p>
+        <div class="card-tags"><span>Finanças</span><span>Gráficos</span></div>
+      </a>
+      <a class="card" data-tag="experimento" href="./projetos/lead-compass-ai/index.html" target="_blank" rel="noopener">
+        <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
+        <h3>Lead Compass AI</h3>
+        <p>Ferramenta de qualificação e direcionamento de leads com apoio de IA. App full-stack (TanStack Start/SSR) — a tela de acesso roda em modo demonstração visual.</p>
+        <div class="card-tags"><span>IA</span><span>Leads</span></div>
+      </a>
+      <a class="card" data-tag="experimento" href="https://brendachristie26-code.github.io/demonstrativos/" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">22 demos</span><span class="card-arrow">↗</span></div>
         <h3>Barbearias — Mogi das Cruzes</h3>
         <p>Catálogo completo de landing pages construídas para barbearias locais sem presença digital, com link individual para cada uma.</p>
         <div class="card-tags"><span>Barbearia</span><span>Prospecção</span></div>
       </a>
-      <a class="card" data-tag="demo" href="https://brendachristie26-code.github.io/demonstrativos/dashboard-estetica.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="experimento" href="https://brendachristie26-code.github.io/demonstrativos/dashboard-estetica.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">42 leads</span><span class="card-arrow">↗</span></div>
         <h3>Clínicas de estética — Mogi das Cruzes</h3>
         <p>Dashboard de leads qualificados por presença digital, usado para priorizar a prospecção do nicho de estética.</p>
@@ -436,10 +546,114 @@
   </div>
 </section>
 
+<section class="cat" data-cat="infra">
+  <div class="wrap">
+    <div class="cat-head">
+      <div class="eyebrow-mono"><span class="bar"></span>INFRAESTRUTURA</div>
+      <h2>Material técnico interno.</h2>
+      <p class="cat-sub">Não são produtos navegáveis — apenas registro.</p>
+    </div>
+    <div class="grid">
+      <div class="card no-link" data-tag="infra">
+        <div class="card-top"><span class="card-badge">Backup interno</span></div>
+        <h3>Manus Data Recovery</h3>
+        <p>6 pacotes de recuperação de conta e sessão da plataforma Manus (.manusaccount / .manustask), guardados no OneDrive. Formato proprietário, sem interface própria.</p>
+        <div class="card-tags"><span>Backup</span><span>OneDrive</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lab" id="lab">
+  <div class="wrap">
+    <div class="lab-head">
+      <div>
+        <div class="eyebrow-mono" style="margin-bottom:14px;"><span class="bar"></span>VOLTRUM LAB</div>
+        <h2>Onde a gente testa o que ainda não existe.</h2>
+      </div>
+      <span class="lab-tag">22 experimentos ativos no portfólio acima</span>
+    </div>
+    <p style="color:var(--dim); max-width:640px; font-size:1rem; margin:-24px 0 0;">A Voltrum está constantemente construindo e experimentando. O Lab reúne os protótipos e provas de conceito listados nas categorias "Produtos próprios" e "Conceitos e experimentos" — de automações anti-fraude a simuladores fiscais, cada um nasceu de uma pergunta técnica real.</p>
+  </div>
+</section>
+
+<section class="proof" id="prova">
+  <div class="wrap">
+    <div class="proof-head">
+      <div class="eyebrow-mono" style="margin-bottom:18px;"><span class="bar"></span>DIFERENCIAL</div>
+      <h2>Não falamos apenas sobre tecnologia. Nós construímos.</h2>
+    </div>
+    <div class="proof-list">
+      <div class="proof-item">Interfaces reais, navegáveis agora</div>
+      <div class="proof-item">Sistemas em produção (Sniper, PigmaCore)</div>
+      <div class="proof-item">Integrações via WhatsApp, Supabase, APIs</div>
+      <div class="proof-item">Arquiteturas documentadas por projeto</div>
+      <div class="proof-item">Produtos em desenvolvimento contínuo</div>
+      <div class="proof-item">Stack moderna: TanStack, Node, PostgreSQL</div>
+    </div>
+  </div>
+</section>
+
+<section class="commercial" id="contato">
+  <div class="wrap">
+    <div class="commercial-inner">
+      <div class="eyebrow-mono" style="margin-bottom:18px;"><span class="bar"></span>EXPERIÊNCIA COMERCIAL</div>
+      <h2>Talvez você ainda não saiba o que é possível construir.</h2>
+      <p class="lede2">Às vezes, uma ideia começa como um problema operacional. Outras vezes, como uma oportunidade que ninguém explorou. Nosso trabalho é entender essas possibilidades e transformá-las em soluções tecnológicas.</p>
+    </div>
+    <div class="paths" id="pathRow">
+      <button class="path active" data-path="problema">
+        <span class="path-n">01</span>
+        <span class="path-t">Tenho um problema para resolver.</span>
+      </button>
+      <button class="path" data-path="ideia">
+        <span class="path-n">02</span>
+        <span class="path-t">Tenho uma ideia para desenvolver.</span>
+      </button>
+      <button class="path" data-path="explorar">
+        <span class="path-n">03</span>
+        <span class="path-t">Quero explorar possibilidades com a Voltrum.</span>
+      </button>
+    </div>
+    <form class="form-box" id="contactForm" action="https://wa.me/5511927390383" target="_blank">
+      <div class="form-row">
+        <label for="f-nome">Nome</label>
+        <input type="text" id="f-nome" name="nome" required>
+      </div>
+      <div class="form-row">
+        <label for="f-empresa">Empresa (opcional)</label>
+        <input type="text" id="f-empresa" name="empresa">
+      </div>
+      <div class="form-row">
+        <label for="f-contato">E-mail ou WhatsApp</label>
+        <input type="text" id="f-contato" name="contato" required>
+      </div>
+      <div class="form-row">
+        <label for="f-descricao">Descreva sua ideia ou problema, do seu jeito</label>
+        <textarea id="f-descricao" name="descricao" placeholder="Não precisa saber especificar tecnicamente — conta com suas palavras."></textarea>
+      </div>
+      <button type="submit" class="btn" style="width:100%; justify-content:center;">Enviar pelo WhatsApp</button>
+      <p class="form-note">Ao enviar, você será direcionado ao WhatsApp da Voltrum com sua mensagem pré-preenchida.</p>
+    </form>
+  </div>
+</section>
+
+<section class="manifesto" id="sobre">
+  <div class="manifesto-glow"></div>
+  <div class="wrap">
+    <div class="eyebrow-mono" style="margin-bottom:22px;"><span class="bar"></span>MANIFESTO</div>
+    <h2>A tecnologia não é o destino. É o que torna o impossível executável.</h2>
+    <p>Acreditamos que boas ideias não deveriam morrer por falta de execução.</p>
+    <p>Existem problemas que podem ser resolvidos com software. Processos que podem ser automatizados. Produtos que ainda não existem. Oportunidades escondidas em operações que parecem impossíveis de transformar.</p>
+    <p><strong>É nesse espaço que a Voltrum atua.</strong></p>
+    <p>Pensamos, projetamos, desenvolvemos e transformamos possibilidades em tecnologia real.</p>
+  </div>
+</section>
+
 <section class="cta-section">
   <div class="wrap">
-    <h2>Precisa de um site ou sistema assim?</h2>
-    <p>Atendo negócios locais e empresas que querem um produto digital sob medida — do institucional simples ao SaaS completo.</p>
+    <h2>Ainda não tenho uma ideia definida.</h2>
+    <p>Sem problema. Chama no WhatsApp — a conversa começa de onde você estiver.</p>
     <div class="cta-buttons">
       <a class="btn" href="https://wa.me/5511927390383" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
@@ -448,11 +662,11 @@
 
 <footer>
   <div class="wrap f-row">
-    <div class="f-brand">Voltrum</div>
-    <div class="f-note">Agência e laboratório de produtos digitais · Mogi das Cruzes, SP</div>
+    <div class="f-brand">VOLTRUM</div>
+    <div class="f-note">Engenharia de software · Produtos digitais · Automação · Mogi das Cruzes, SP</div>
     <div class="f-links">
       <a href="https://wa.me/5511927390383" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="#clientes">Portfólio</a>
+      <a href="#projetos">Portfólio</a>
     </div>
   </div>
 </footer>
@@ -463,15 +677,12 @@
 { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
 </script>
 <script type="module">
-/* Isolated Three.js module — if this CDN fails, only the hero's background network of
-   points is lost; the GSAP script below (plain, non-module) keeps working independently. */
 (async function(){
   try{
     const THREE = await import('three');
     const canvas = document.getElementById('heroCanvas');
     if(!canvas) return;
-    let motionPaused = (typeof window.__voltrumMotionPaused === 'boolean') ? window.__voltrumMotionPaused : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.addEventListener('voltrum:motion-change', function(e){ motionPaused = e.detail.paused; });
+    let motionPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -479,38 +690,32 @@
     const camera = new THREE.PerspectiveCamera(50, canvas.clientWidth/Math.max(canvas.clientHeight,1), 0.1, 100);
     camera.position.set(0, 0, 9);
 
-    // A loose network of connected points/nodes — represents "projects/products connected
-    // under one brand", fitting the portfolio concept rather than being decoration alone.
-    const COUNT = 46;
+    const COUNT = 40;
     const positions = new Float32Array(COUNT * 3);
-    const nodeData = [];
     for(let i=0;i<COUNT;i++){
-      const x = (Math.random()-0.5)*11;
-      const y = (Math.random()-0.5)*7;
-      const z = (Math.random()-0.5)*5;
-      positions[i*3]=x; positions[i*3+1]=y; positions[i*3+2]=z;
-      nodeData.push({ x,y,z, speed: 0.1+Math.random()*0.15, phase: Math.random()*Math.PI*2 });
+      positions[i*3]=(Math.random()-0.5)*11;
+      positions[i*3+1]=(Math.random()-0.5)*7;
+      positions[i*3+2]=(Math.random()-0.5)*5;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const mat = new THREE.PointsMaterial({ color: 0x7B64F0, size: 0.09, transparent:true, opacity:0.85 });
+    const mat = new THREE.PointsMaterial({ color: 0xE6352B, size: 0.075, transparent:true, opacity:0.8 });
     const points = new THREE.Points(geo, mat);
     scene.add(points);
 
-    // Connect nearby points with thin lines (a "network" feel)
     const lineGeo = new THREE.BufferGeometry();
     const linePositions = [];
     for(let i=0;i<COUNT;i++){
       for(let j=i+1;j<COUNT;j++){
         const dx=positions[i*3]-positions[j*3], dy=positions[i*3+1]-positions[j*3+1], dz=positions[i*3+2]-positions[j*3+2];
         const d = Math.sqrt(dx*dx+dy*dy+dz*dz);
-        if(d < 2.3){
+        if(d < 2.2){
           linePositions.push(positions[i*3],positions[i*3+1],positions[i*3+2], positions[j*3],positions[j*3+1],positions[j*3+2]);
         }
       }
     }
     lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x4B3BC4, transparent:true, opacity:0.18 });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x7A1F1A, transparent:true, opacity:0.22 });
     const lines = new THREE.LineSegments(lineGeo, lineMat);
     scene.add(lines);
 
@@ -546,25 +751,26 @@ var hasGsap = (typeof window.gsap !== 'undefined');
 if(hasGsap){
   try{ gsap.registerPlugin(ScrollTrigger); } catch(e){ hasGsap = false; }
 }
-if(!hasGsap){ document.documentElement.classList.add('no-gsap'); }
 
-/* Hero reveal */
 if(hasGsap){
   gsap.from('.headline .ln', { yPercent:110, duration:1, ease:'power4.out', stagger:0.12, delay:0.1 });
-  gsap.from('.eyebrow, .hero p.lede, .hero-ctas, .stat-row', { opacity:0, y:18, duration:0.8, ease:'power3.out', stagger:0.1, delay:0.25 });
+  gsap.from('.eyebrow-mono, .hero p.lede, .hero-ctas, .stat-row', { opacity:0, y:18, duration:0.8, ease:'power3.out', stagger:0.1, delay:0.25 });
 
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ ScrollTrigger.refresh(); }); }
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
 
-  gsap.utils.toArray('.card').forEach(function(card, i){
+  gsap.utils.toArray('.card, .unit, .proof-item').forEach(function(card){
     gsap.from(card, {
-      opacity:0, y:24, duration:0.6, ease:'power3.out',
-      scrollTrigger: { trigger: card, start:'top 92%' }
+      opacity:0, y:20, duration:0.55, ease:'power3.out',
+      scrollTrigger: { trigger: card, start:'top 94%' }
     });
+  });
+
+  gsap.utils.toArray('.sec-head, .lab-head, .proof-head, .commercial-inner, .manifesto h2, .manifesto p').forEach(function(el){
+    gsap.from(el, { opacity:0, y:24, duration:0.7, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 90%' } });
   });
 }
 
-/* Count-up stats (works with or without GSAP) */
 (function(){
   function animateCount(el){
     var target = parseFloat(el.getAttribute('data-count'));
@@ -583,7 +789,6 @@ if(hasGsap){
   document.querySelectorAll('[data-count]').forEach(function(el){ io.observe(el); });
 })();
 
-/* Filter chips */
 (function(){
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var sections = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
@@ -593,14 +798,46 @@ if(hasGsap){
       chip.classList.add('active');
       var f = chip.getAttribute('data-filter');
       sections.forEach(function(sec){
-        if(f === 'all' || sec.getAttribute('data-cat') === f){
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
+        sec.style.display = (f === 'all' || sec.getAttribute('data-cat') === f) ? '' : 'none';
       });
     });
   });
+})();
+
+(function(){
+  var paths = {
+    problema: 'Olá! Tenho um problema operacional para resolver e gostaria de conversar com a Voltrum sobre uma solução tecnológica.',
+    ideia: 'Olá! Tenho uma ideia que gostaria de desenvolver e queria entender como a Voltrum pode ajudar a tirá-la do papel.',
+    explorar: 'Olá! Ainda não tenho um projeto definido, mas quero explorar possibilidades com a Voltrum.'
+  };
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.path'));
+  var form = document.getElementById('contactForm');
+  var descField = document.getElementById('f-descricao');
+  function setActive(btn){
+    buttons.forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var key = btn.getAttribute('data-path');
+    if(descField && !descField.value){ descField.placeholder = paths[key] || descField.placeholder; }
+  }
+  buttons.forEach(function(btn){ btn.addEventListener('click', function(){ setActive(btn); }); });
+
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nome = document.getElementById('f-nome').value.trim();
+      var empresa = document.getElementById('f-empresa').value.trim();
+      var contato = document.getElementById('f-contato').value.trim();
+      var descricao = document.getElementById('f-descricao').value.trim();
+      var activeBtn = document.querySelector('.path.active');
+      var intro = activeBtn ? paths[activeBtn.getAttribute('data-path')] : 'Olá! Quero conversar com a Voltrum.';
+      var msg = intro + '\n\nNome: ' + nome;
+      if(empresa){ msg += '\nEmpresa: ' + empresa; }
+      msg += '\nContato: ' + contato;
+      if(descricao){ msg += '\n\n' + descricao; }
+      var url = 'https://wa.me/5511927390383?text=' + encodeURIComponent(msg);
+      window.open(url, '_blank', 'noopener');
+    });
+  }
 })();
 </script>
 </body>

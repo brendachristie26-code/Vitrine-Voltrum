@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://brendachristie26-code.github.io/Vitrine-Voltrum/sitemap.xml
