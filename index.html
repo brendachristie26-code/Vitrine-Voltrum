@@ -166,7 +166,11 @@
     .workrow .wr-tags{display:none;}
   }
   /* preview de imagem que segue o cursor — some em telas sem hover/touo e reduced motion */
-  .hover-preview{position:fixed; top:0; left:0; width:230px; height:150px; pointer-events:none; z-index:200; opacity:0; transform:translate(-50%,-50%) scale(0.92); transition:opacity .2s ease, transform .2s ease; border:1px solid var(--line2); background-color:#000; background-position:center; background-size:cover; background-repeat:no-repeat; box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+  .hover-preview{position:fixed; top:0; left:0; width:230px; height:150px; pointer-events:none; z-index:200; opacity:0; transform:translate(-50%,-50%) scale(0.92); transition:opacity .2s ease, transform .2s ease; border:1px solid var(--line2); background-color:#111; background-position:center; background-size:cover; background-repeat:no-repeat; box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+  .hover-preview.is-text{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; text-align:center; background-color:#141414; border-width:1px;}
+  .hover-preview .hp-n{font-family:var(--mono); font-size:0.7rem;}
+  .hover-preview .hp-name{font-weight:700; font-size:1.02rem; color:#fff; line-height:1.2;}
+  .hover-preview .hp-tag{font-family:var(--mono); font-size:0.64rem; color:var(--dim); text-transform:uppercase; letter-spacing:0.03em;}
   .hover-preview.visible{opacity:1; transform:translate(-50%,-50%) scale(1);}
   @media (max-width:860px), (hover:none){ .hover-preview{display:none;} }
   @media (prefers-reduced-motion:reduce){ .workrow, .workrow .wr-name, .workrow .wr-arrow, .hover-preview{transition:none !important;} }
@@ -792,9 +796,11 @@ if(hasGsap){
   }
 }
 
-// Preview de imagem seguindo o cursor sobre a lista de projetos — padrão visto
-// ao vivo em lainagency.com/works: cada linha de texto mostra uma prévia
-// flutuante que acompanha o mouse, em vez de thumbnail fixa num card.
+// Preview seguindo o cursor sobre a lista de projetos — padrão visto ao vivo
+// em lainagency.com/works: cada linha de texto mostra uma prévia flutuante
+// que acompanha o mouse, em vez de thumbnail fixa num card. Onde há print
+// real (PigmaCore), mostra a imagem; nos demais, uma prévia tipográfica
+// visível (não um retângulo escuro que some no fundo).
 (function(){
   if(!window.matchMedia('(hover:hover)').matches || window.matchMedia('(max-width:860px)').matches) return;
   var preview = document.createElement('div');
@@ -805,15 +811,29 @@ if(hasGsap){
     'Encantaria Lay Art': './assets/produto-shots/pigmacore-dashboard.jpg',
     'PigmaCore': './assets/produto-shots/pigmacore-dashboard.jpg'
   };
+  var tagColors = { entregue:'#5FA86B', produto:'#D4291C', experimento:'#C9A227' };
   rows.forEach(function(row){
     var nameEl = row.querySelector('.wr-name');
+    var numEl = row.querySelector('.wr-n');
+    var tagsEl = row.querySelector('.wr-tags');
     var name = nameEl ? nameEl.textContent.trim() : '';
+    var num = numEl ? numEl.textContent.trim() : '';
+    var tagline = tagsEl ? tagsEl.textContent.trim() : '';
+    var tag = row.getAttribute('data-tag') || 'produto';
+    var accent = tagColors[tag] || '#D4291C';
     var img = shots[name];
     row.addEventListener('mouseenter', function(){
       if(img){
+        preview.classList.remove('is-text');
         preview.style.backgroundImage = 'url(' + img + ')';
+        preview.innerHTML = '';
       } else {
-        preview.style.backgroundImage = 'linear-gradient(135deg,#1a1a1a,#0a0a0a)';
+        preview.classList.add('is-text');
+        preview.style.backgroundImage = 'none';
+        preview.style.borderColor = accent;
+        preview.innerHTML = '<span class="hp-n" style="color:' + accent + '">' + num + '</span>' +
+          '<span class="hp-name">' + name + '</span>' +
+          '<span class="hp-tag">' + tagline + '</span>';
       }
       preview.classList.add('visible');
     });
