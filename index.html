@@ -3,261 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voltrum — Engenharia de software, produtos digitais e automação</title>
-<meta name="description" content="Voltrum é uma empresa de tecnologia: engenharia de software, produtos SaaS, automação e cibersegurança. Transformamos possibilidades em tecnologia real.">
-<meta property="og:title" content="Voltrum — Transformamos possibilidades em tecnologia real">
-<meta property="og:description" content="Engenharia de software, produtos digitais, automação e cibersegurança. Veja o portfólio completo.">
+<title>Voltrum — Christie constrói o software que sua agência só promete</title>
+<meta name="description" content="Voltrum é a operação de uma pessoa só: Christie projeta, programa e sobe sistemas que rodam de verdade — de dashboards de estúdio a scrapers de arbitragem. Sem equipe de vendas, sem slide bonito. Só o código rodando.">
+<meta property="og:title" content="Voltrum — o código roda. O resto é detalhe.">
+<meta property="og:description" content="24 sistemas construídos por uma pessoa só. Alguns em produção real, pagando conta. Veja rodando antes de decidir.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brendachristie26-code.github.io/Vitrine-Voltrum/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://brendachristie26-code.github.io/Vitrine-Voltrum/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230A0A0C'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23E6352B'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230A0A0A'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23D4291C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Voltrum",
+  "@type": "Person",
+  "name": "Christie",
+  "jobTitle": "Desenvolvedora full-stack e fundadora",
   "url": "https://brendachristie26-code.github.io/Vitrine-Voltrum/",
-  "description": "Empresa de tecnologia: engenharia de software, produtos digitais, automação e cibersegurança.",
-  "areaServed": "BR",
+  "description": "Desenvolvedora solo por trás da Voltrum — sistemas reais em produção para negócios locais e produtos SaaS próprios.",
   "sameAs": ["https://wa.me/5511927390383"]
 }
 </script>
 <style>
   :root{
-    --ink:#0A0A0C;
-    --ink2:#121214;
-    --ink3:#1A1A1D;
-    --ink4:#222225;
-    --red:#FF3B2E;
-    --red-bright:#FF6A3D;
-    --red-dim:#7A1F1A;
-    --mag:#FF2E8A;
-    --amb:#FFB020;
-    --txt:#F2F1EF;
-    --dim:#8E8D92;
-    --dim2:#56555B;
-    --line:rgba(242,241,239,0.09);
-    --line2:rgba(242,241,239,0.16);
+    --bg:#0A0A0A;
+    --bg2:#121110;
+    --bg3:#1B1917;
+    --panel:#151312;
+    --red:#D4291C;
+    --red2:#FF4631;
+    --paper:#F5F0E8;
+    --txt:#EDEAE3;
+    --dim:#9C968A;
+    --dim2:#5C564C;
+    --line:rgba(237,234,227,0.10);
+    --line2:rgba(237,234,227,0.18);
     --mono:'JetBrains Mono', monospace;
+    --serif:'Fraunces', serif;
+    --sans:'Archivo', sans-serif;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0; background:var(--ink); color:var(--txt);
-    font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.02em;}
+  h1,h2,h3{font-family:var(--sans); letter-spacing:-0.01em; margin:0;}
   a{color:inherit;} img,svg{display:block;}
   ::selection{background:var(--red); color:#fff;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .mono{font-family:var(--mono);}
+  .serif{font-family:var(--serif);}
 
-  @keyframes auroraShift{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-  }
-  .aurora-bg{
-    background:linear-gradient(115deg, var(--red) 0%, var(--mag) 28%, var(--amb) 55%, var(--red) 78%, var(--mag) 100%);
-    background-size:300% 300%;
-    animation:auroraShift 14s ease-in-out infinite;
-  }
-  @media (prefers-reduced-motion:reduce){ .aurora-bg{animation:none;} }
+  /* ---------- TERMINAL TICKER (assinatura: log real, não marquee decorativo) ---------- */
+  .ticker{overflow:hidden; white-space:nowrap; background:var(--bg2); border-bottom:1px solid var(--line); padding:9px 0;}
+  .ticker-track{display:inline-flex; animation:tickerScroll 34s linear infinite;}
+  @keyframes tickerScroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .ticker-track span{font-family:var(--mono); font-size:0.74rem; padding:0 26px; color:var(--dim2); display:inline-flex; align-items:center; gap:10px; border-right:1px solid var(--line);}
+  .ticker-track span.ok{color:#5FA86B;}
+  .ticker-track span .dot{width:5px; height:5px; border-radius:50%; background:currentColor;}
+  @media (prefers-reduced-motion:reduce){ .ticker-track{animation:none;} }
 
-  @keyframes marqueeScroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-  .marquee{overflow:hidden; white-space:nowrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--ink2); padding:14px 0;}
-  .marquee-track{display:inline-flex; animation:marqueeScroll 26s linear infinite;}
-  .marquee-track span{font-family:var(--mono); font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; padding:0 28px; color:var(--dim); display:inline-flex; align-items:center; gap:14px;}
-  .marquee-track span::before{content:'✦'; color:var(--red);}
-  @media (prefers-reduced-motion:reduce){ .marquee-track{animation:none;} }
-  .wrap{max-width:1240px; margin:0 auto; padding:0 24px;}
-  .eyebrow-mono{font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--red); display:inline-flex; align-items:center; gap:10px;}
-  .eyebrow-mono .bar{width:22px; height:1px; background:var(--red);}
-  section{position:relative;}
-  .section-num{position:absolute; top:0; right:24px; font-family:var(--mono); font-size:0.72rem; color:var(--dim2); writing-mode:vertical-rl; letter-spacing:0.1em;}
-
-  /* NAV */
-  nav{position:sticky; top:0; z-index:100; background:rgba(10,10,12,0.78); backdrop-filter:blur(16px); border-bottom:1px solid var(--line);}
+  /* ---------- NAV ---------- */
+  nav{position:sticky; top:0; z-index:100; background:rgba(10,10,10,0.86); backdrop-filter:blur(14px); border-bottom:1px solid var(--line);}
   nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px;}
-  .brand{font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:1.1rem; display:flex; align-items:center; gap:9px; letter-spacing:0.01em; text-decoration:none;}
-  .brand .mark{width:9px; height:9px; background:var(--red); box-shadow:0 0 14px var(--red); transform:rotate(45deg);}
-  nav .links{display:flex; gap:28px; font-size:0.82rem; color:var(--dim);}
-  nav .links a{text-decoration:none; transition:color .2s; position:relative;}
+  .brand{font-weight:900; font-size:1.05rem; display:flex; align-items:center; gap:9px; text-decoration:none; letter-spacing:-0.01em;}
+  .brand .mark{width:8px; height:8px; background:var(--red); transform:rotate(45deg);}
+  nav .links{display:flex; gap:26px; font-size:0.82rem; color:var(--dim);}
+  nav .links a{text-decoration:none; transition:color .2s;}
   nav .links a:hover{color:var(--txt);}
-  nav .links a::after{content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:var(--red); transition:width .25s;}
-  nav .links a:hover::after{width:100%;}
-  .btn{display:inline-flex; align-items:center; gap:8px; background:linear-gradient(100deg, var(--red), var(--mag)); background-size:200% 100%; background-position:0% 0%; color:#fff; text-decoration:none; padding:11px 20px; border-radius:2px; font-size:0.82rem; font-weight:600; transition:transform .25s, box-shadow .25s, background-position .4s; border:none; cursor:pointer;}
-  .btn:hover{transform:translateY(-2px) scale(1.02); box-shadow:0 10px 30px rgba(255,46,138,0.35); background-position:100% 0%;}
+  .btn{display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff; text-decoration:none; padding:11px 20px; border-radius:3px; font-size:0.84rem; font-weight:700; transition:transform .2s, background .2s; border:none; cursor:pointer;}
+  .btn:hover{background:var(--red2); transform:translateY(-1px);}
   .btn.ghost{background:transparent; border:1px solid var(--line2); color:var(--txt);}
-  .btn.ghost:hover{border-color:var(--red); box-shadow:none; background:rgba(230,53,43,0.06);}
+  .btn.ghost:hover{border-color:var(--red); background:rgba(212,41,28,0.08);}
   .btn.sm{padding:9px 16px; font-size:0.78rem;}
   @media (max-width:860px){ nav .links{display:none;} }
 
-  /* HERO */
-  .hero{position:relative; padding:140px 0 100px; min-height:92vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden; border-bottom:1px solid var(--line);}
-  .hero-canvas{position:absolute; inset:0; z-index:0;}
-  .hero-grid{position:absolute; inset:0; z-index:0; opacity:0.5;
-    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size:64px 64px; mask-image:radial-gradient(ellipse 70% 60% at 60% 30%, black, transparent);}
-  .hero-glow{position:absolute; top:-15%; right:-12%; width:65vw; height:65vw; max-width:820px; max-height:820px; background:radial-gradient(circle, rgba(255,59,46,0.3) 0%, rgba(255,46,138,0.14) 45%, transparent 70%); z-index:0; pointer-events:none; filter:blur(4px);}
-  .hero-particles{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
-  .hero-particles span{position:absolute; border-radius:50%; filter:blur(0.5px); animation:floatParticle linear infinite;}
-  @keyframes floatParticle{
-    0%{ transform:translate3d(0,110%,0) scale(0.6); opacity:0; }
-    8%{ opacity:var(--op,0.7); }
-    92%{ opacity:var(--op,0.7); }
-    100%{ transform:translate3d(var(--dx,20px),-20%,0) scale(1.1); opacity:0; }
-  }
-  @media (prefers-reduced-motion:reduce){ .hero-particles{display:none;} }
-  h1.headline .w-accent{display:inline-block; transform:rotate(-2deg); background:linear-gradient(90deg, var(--red), var(--mag)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .hero-content{position:relative; z-index:1;}
-  h1.headline{font-size:clamp(2.6rem, 7.2vw, 5.6rem); line-height:0.97; margin:0 0 30px; max-width:980px; font-weight:800;}
-  h1.headline .ln{display:block; overflow:hidden;}
-  h1.headline .w-dim{color:var(--dim); font-weight:500;}
-  h1.headline .w-bright{font-weight:800; color:var(--txt);}
-  .hero p.lede{font-size:1.14rem; color:var(--dim); max-width:560px; margin:0 0 40px;}
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px;}
-  .stat-row{display:flex; gap:52px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:28px;}
-  .stat .n{font-family:var(--mono); font-size:2rem; font-weight:500; color:var(--txt);}
-  .stat .l{font-size:0.78rem; color:var(--dim); margin-top:4px; font-family:var(--mono);}
+  /* ---------- HERO: tipografia como elemento gráfico, sem canvas decorativo vazio ---------- */
+  .hero{position:relative; padding:72px 0 0; border-bottom:1px solid var(--line); overflow:hidden;}
+  .hero-top{padding:56px 0 40px;}
+  .hero-eyebrow{font-family:var(--mono); font-size:0.76rem; color:var(--red); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:26px; display:flex; align-items:center; gap:10px;}
+  .hero-eyebrow .line{width:24px; height:1px; background:var(--red);}
+  .hero h1{font-size:clamp(2.6rem,8vw,6.4rem); line-height:0.94; font-weight:800;}
+  .hero h1 .l1{display:block; color:var(--dim); font-weight:500; font-size:0.42em; margin-bottom:4px;}
+  .hero h1 .l2{display:block;}
+  .hero h1 .l3{display:block; font-family:var(--serif); font-style:italic; font-weight:500; color:var(--red); font-size:1.08em; letter-spacing:0;}
+  .hero-sub{display:flex; gap:48px; flex-wrap:wrap; margin-top:44px; padding-top:30px; border-top:1px solid var(--line); align-items:flex-start;}
+  .hero-sub .lede{max-width:420px; font-size:1.02rem; color:var(--dim);}
+  .hero-sub .lede strong{color:var(--txt); font-weight:600;}
+  .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;}
 
-  /* GENERIC SECTION HEAD */
-  .sec-head{padding:0 0 56px; max-width:720px;}
-  .sec-head h2{font-size:clamp(1.8rem, 3.6vw, 2.6rem); margin:0 0 16px; font-weight:700;}
-  .sec-head p{color:var(--dim); font-size:1.02rem; margin:0;}
+  /* proof strip: números reais, sem ícone genérico */
+  .proof-strip{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line);}
+  .proof-strip div{padding:26px 24px; border-right:1px solid var(--line);}
+  .proof-strip div:last-child{border-right:none;}
+  .proof-strip .n{font-family:var(--mono); font-size:1.7rem; font-weight:700; color:var(--txt);}
+  .proof-strip .l{font-size:0.72rem; color:var(--dim2); margin-top:4px; text-transform:uppercase; letter-spacing:0.04em;}
+  @media (max-width:720px){ .proof-strip{grid-template-columns:repeat(2,1fr);} .proof-strip div{border-bottom:1px solid var(--line);} }
 
-  /* O QUE FAZEMOS — units */
-  .units{padding:120px 0; border-bottom:1px solid var(--line);}
-  .unit-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
-  .unit{background:var(--ink); padding:40px 36px; transition:background .3s, transform .3s;}
-  .unit:hover{background:var(--ink2); transform:translateX(4px);}
-  .unit .idx{font-family:var(--mono); font-size:0.78rem; margin-bottom:22px; display:block; background:linear-gradient(90deg, var(--red), var(--mag)); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700;}
-  .unit h3{font-size:1.3rem; margin:0 0 12px;}
-  .unit p{color:var(--dim); font-size:0.92rem; margin:0; max-width:420px;}
-  @media (max-width:760px){ .unit-grid{grid-template-columns:1fr;} }
+  /* ---------- SCREEN SHOWCASE: o produto como protagonista, não card descritivo ---------- */
+  .showcase{padding:100px 0; border-bottom:1px solid var(--line);}
+  .showcase-head{max-width:680px; margin-bottom:50px;}
+  .kicker{font-family:var(--mono); font-size:0.74rem; color:var(--red); text-transform:uppercase; letter-spacing:0.08em; display:flex; align-items:center; gap:10px; margin-bottom:16px;}
+  .kicker .line{width:20px; height:1px; background:var(--red);}
+  .showcase-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:700; margin-bottom:14px; line-height:1.15;}
+  .showcase-head p{color:var(--dim); font-size:1rem; margin:0;}
 
-  /* FILTER */
-  .filter-bar{position:sticky; top:65px; z-index:40; background:rgba(10,10,12,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:18px 0;}
-  .filter-row{display:flex; gap:10px; overflow-x:auto; scrollbar-width:none;}
+  .screen-block{display:grid; grid-template-columns:1.1fr 0.9fr; gap:0; border:1px solid var(--line); background:var(--panel);}
+  .screen-visual{position:relative; overflow:hidden; background:#000; border-right:1px solid var(--line); min-height:380px;}
+  .screen-visual img{width:100%; height:100%; object-fit:cover; object-position:top left; display:block; transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .screen-block:hover .screen-visual img{transform:scale(1.03);}
+  .screen-visual .chrome{position:absolute; top:0; left:0; right:0; padding:10px 14px; background:rgba(0,0,0,0.55); backdrop-filter:blur(6px); display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:0.7rem; color:var(--dim); z-index:2;}
+  .screen-visual .chrome .dot{width:8px; height:8px; border-radius:50%; background:var(--dim2);}
+  .screen-info{padding:40px 36px; display:flex; flex-direction:column;}
+  .screen-info .status{font-family:var(--mono); font-size:0.72rem; color:#5FA86B; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:18px; display:flex; align-items:center; gap:7px;}
+  .screen-info .status .dot{width:6px; height:6px; border-radius:50%; background:#5FA86B; box-shadow:0 0 8px #5FA86B;}
+  .screen-info h3{font-size:1.7rem; font-weight:700; margin-bottom:14px;}
+  .screen-info p{color:var(--dim); font-size:0.96rem; margin:0 0 22px; flex:1;}
+  .screen-info .specs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px;}
+  .screen-info .specs span{font-family:var(--mono); font-size:0.7rem; color:var(--dim); border:1px solid var(--line2); padding:4px 10px;}
+  @media (max-width:860px){ .screen-block{grid-template-columns:1fr;} .screen-visual{min-height:260px;} }
+
+  /* ---------- GRID DE PROJETOS: assimétrico, não cards idênticos ---------- */
+  .filter-bar{position:sticky; top:65px; z-index:40; background:rgba(10,10,10,0.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:16px 0;}
+  .filter-row{display:flex; gap:9px; overflow-x:auto; scrollbar-width:none;}
   .filter-row::-webkit-scrollbar{display:none;}
-  .chip{flex-shrink:0; background:var(--ink3); border:1px solid var(--line2); color:var(--dim); padding:9px 18px; border-radius:2px; font-size:0.8rem; cursor:pointer; transition:all .25s; white-space:nowrap; font-family:var(--mono);}
+  .chip{flex-shrink:0; background:var(--bg3); border:1px solid var(--line2); color:var(--dim); padding:8px 16px; border-radius:2px; font-size:0.78rem; cursor:pointer; transition:all .2s; white-space:nowrap; font-family:var(--mono);}
   .chip.active{background:var(--red); border-color:var(--red); color:#fff;}
   .chip:hover:not(.active){border-color:var(--dim); color:var(--txt);}
 
-  /* PROJECT SECTIONS */
-  section.cat{padding:90px 0 20px;}
-  .cat-head{margin-bottom:44px;}
-  .cat-head .eyebrow-mono{margin-bottom:14px;}
-  .cat-head h2{font-size:1.7rem; margin:0 0 10px; font-weight:700;}
-  .cat-head .cat-sub{color:var(--dim); font-size:0.95rem; margin:0; max-width:600px;}
+  section.cat{padding:84px 0 16px;}
+  .cat-head{margin-bottom:40px; max-width:620px;}
+  .cat-head h2{font-size:1.6rem; margin:0 0 10px; font-weight:700;}
+  .cat-head p{color:var(--dim); font-size:0.94rem; margin:0;}
 
-  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:10px; perspective:1200px;}
-
-  .card{position:relative; background:var(--ink); padding:28px; overflow:hidden; transition:background .3s, transform .35s cubic-bezier(.2,.9,.3,1.3), box-shadow .35s; text-decoration:none; color:var(--txt); display:flex; flex-direction:column; min-height:230px; border:1px solid transparent;}
-  .card::before{content:''; position:absolute; inset:0; padding:1px; border-radius:inherit; background:linear-gradient(120deg, var(--red), var(--mag), var(--amb)); -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:0; transition:opacity .35s; pointer-events:none;}
-  .card:hover{background:var(--ink2); transform:translateY(-6px) rotate(-0.4deg); box-shadow:0 22px 44px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,59,46,0.1);}
-  .card:hover::before{opacity:1;}
-  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px; position:relative; z-index:1;}
-  .card-badge{font-family:var(--mono); font-size:0.66rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--dim); background:var(--ink3); border:1px solid var(--line2); padding:4px 9px;}
-  .card-badge.live{color:var(--red); border-color:rgba(230,53,43,0.35); background:rgba(230,53,43,0.08);}
-  .card-arrow{color:var(--dim2); font-size:1.1rem; transition:transform .3s, color .3s;}
-  .card:hover .card-arrow{transform:translate(4px,-4px) rotate(8deg); color:var(--mag);}
-  @media (prefers-reduced-motion:reduce){ .card, .card-arrow{transition:background .2s !important; transform:none !important;} }
-  .card h3{font-size:1.18rem; margin:0 0 9px; position:relative; z-index:1; font-weight:600;}
-  .card p{font-size:0.88rem; color:var(--dim); margin:0; flex:1; position:relative; z-index:1;}
-  .card-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:18px; position:relative; z-index:1;}
-  .card-tags span{font-family:var(--mono); font-size:0.68rem; color:var(--dim); background:var(--ink3); padding:3px 9px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:10px; perspective:1100px;}
+  .card{position:relative; background:var(--bg); padding:26px; overflow:hidden; transition:background .3s, transform .3s; text-decoration:none; color:var(--txt); display:flex; flex-direction:column; min-height:210px;}
+  .card:hover{background:var(--bg2); transform:translateY(-4px);}
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+  .card-badge{font-family:var(--mono); font-size:0.64rem; letter-spacing:0.03em; text-transform:uppercase; color:var(--dim); background:var(--bg3); border:1px solid var(--line2); padding:4px 9px;}
+  .card-badge.live{color:#5FA86B; border-color:rgba(95,168,107,0.3); background:rgba(95,168,107,0.08);}
+  .card-arrow{color:var(--dim2); font-size:1.05rem; transition:transform .25s, color .25s;}
+  .card:hover .card-arrow{transform:translate(3px,-3px); color:var(--red);}
+  .card h3{font-size:1.1rem; margin:0 0 8px; font-weight:600;}
+  .card p{font-size:0.86rem; color:var(--dim); margin:0; flex:1;}
+  .card-tags{display:flex; gap:6px; flex-wrap:wrap; margin-top:16px;}
+  .card-tags span{font-family:var(--mono); font-size:0.66rem; color:var(--dim); background:var(--bg3); padding:3px 8px;}
   .card.no-link{cursor:default;}
-  .card.no-link:hover{background:var(--ink);}
-  .card.no-link:hover .card-arrow{color:var(--dim2);}
-  .card.featured{background:linear-gradient(160deg, var(--ink2) 0%, #17100f 100%);}
-  .card.featured:hover{background:linear-gradient(160deg, var(--ink3) 0%, #1c1210 100%);}
+  @media (prefers-reduced-motion:reduce){ .card, .card-arrow{transition:none !important; transform:none !important;} }
 
-  /* LAB */
-  .lab{padding:110px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:linear-gradient(180deg, var(--ink) 0%, #0d0d0f 100%);}
-  .lab-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:50px;}
-  .lab-head h2{font-size:clamp(1.8rem,3.6vw,2.4rem); margin:0; font-weight:700;}
-  .lab-head .lab-tag{font-family:var(--mono); font-size:0.78rem; color:var(--dim);}
+  /* ---------- DEPOIMENTOS: como recibo, não card de citação genérico ---------- */
+  .receipts{padding:70px 0; border-bottom:1px solid var(--line);}
+  .receipts .wrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .receipt{background:var(--bg); padding:26px 24px;}
+  .receipt .from{font-family:var(--mono); font-size:0.68rem; color:var(--dim2); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:10px; display:flex; justify-content:space-between;}
+  .receipt .msg{font-size:0.98rem; color:var(--txt); line-height:1.5;}
+  .receipt .msg::before{content:'"'; color:var(--red); font-family:var(--serif);}
+  .receipt .msg::after{content:'"'; color:var(--red); font-family:var(--serif);}
 
-  /* DIFERENCIAL */
-  .proof{padding:120px 0; border-bottom:1px solid var(--line);}
-  .proof-head{max-width:760px; margin-bottom:54px;}
-  .proof-head h2{font-size:clamp(1.9rem,4vw,2.7rem); margin:0; font-weight:700; line-height:1.15;}
-  .proof-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
-  .proof-item{background:var(--ink); padding:26px 24px; font-family:var(--mono); font-size:0.84rem; color:var(--dim); display:flex; align-items:center; gap:12px;}
-  .proof-item::before{content:'→'; color:var(--red);}
-
-  /* COMMERCIAL */
-  .commercial{padding:120px 0; border-bottom:1px solid var(--line);}
-  .commercial-inner{max-width:760px;}
-  .commercial h2{font-size:clamp(1.9rem,4vw,2.6rem); margin:0 0 20px; font-weight:700;}
-  .commercial p.lede2{color:var(--dim); font-size:1.05rem; margin:0 0 44px; max-width:620px;}
-  .paths{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:56px;}
-  .path{background:var(--ink); padding:26px 22px; cursor:pointer; transition:background .25s; text-align:left; border:none; color:var(--txt); font-family:inherit;}
-  .path:hover, .path.active{background:var(--ink2);}
-  .path .path-n{font-family:var(--mono); font-size:0.72rem; color:var(--red); display:block; margin-bottom:10px;}
-  .path .path-t{font-size:0.92rem; font-weight:600;}
-  @media (max-width:760px){ .paths{grid-template-columns:1fr;} }
-
-  .form-box{background:var(--ink2); border:1px solid var(--line2); padding:40px; max-width:620px;}
-  .form-row{margin-bottom:20px;}
-  .form-row label{display:block; font-family:var(--mono); font-size:0.72rem; color:var(--dim); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;}
-  .form-row input, .form-row textarea, .form-row select{width:100%; background:var(--ink); border:1px solid var(--line2); color:var(--txt); padding:12px 14px; font-family:inherit; font-size:0.92rem; border-radius:2px;}
-  .form-row input:focus, .form-row textarea:focus, .form-row select:focus{outline:none; border-color:var(--red);}
-  .form-row textarea{resize:vertical; min-height:90px;}
-  .form-note{font-size:0.78rem; color:var(--dim2); margin-top:18px;}
-
-  /* MANIFESTO */
-  .manifesto{padding:140px 0; text-align:left; position:relative; overflow:hidden;}
-  .manifesto-glow{position:absolute; top:10%; left:50%; transform:translateX(-50%); width:120vw; height:420px; background:radial-gradient(ellipse, rgba(230,53,43,0.12) 0%, transparent 70%); pointer-events:none;}
-  .manifesto h2{font-size:clamp(1.9rem,4.4vw,3.1rem); max-width:880px; margin:0 0 40px; font-weight:700; line-height:1.2; position:relative; z-index:1;}
-  .manifesto p{color:var(--dim); font-size:1.05rem; max-width:620px; margin:0 0 18px; position:relative; z-index:1;}
-  .manifesto strong{color:var(--txt); font-weight:600;}
-
-  .mid-cta{padding:36px 0; text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-  .mid-cta a{display:inline-flex; align-items:center; gap:10px; color:var(--txt); font-family:var(--mono); font-size:.85rem; letter-spacing:.02em; text-decoration:none; border:1px solid var(--line2); padding:12px 22px; border-radius:999px; transition:border-color .2s, background .2s;}
-  .mid-cta a:hover{border-color:var(--red); background:rgba(230,53,43,0.08);}
+  .mid-cta{padding:30px 0; text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .mid-cta a{display:inline-flex; align-items:center; gap:10px; color:var(--txt); font-family:var(--mono); font-size:.82rem; text-decoration:none; border:1px solid var(--line2); padding:11px 20px; border-radius:999px; transition:border-color .2s, background .2s;}
+  .mid-cta a:hover{border-color:var(--red); background:rgba(212,41,28,0.08);}
   .mid-cta a span{color:var(--red);}
 
-  .testimonials{padding:70px 0; border-bottom:1px solid var(--line);}
-  .testimonials .wrap{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
-  .t-card{background:var(--ink); padding:30px 26px; display:flex; flex-direction:column; gap:16px;}
-  .t-quote{font-size:1.02rem; line-height:1.55; color:var(--txt); position:relative; padding-left:22px;}
-  .t-quote::before{content:'"'; position:absolute; left:-2px; top:-6px; font-family:'Space Grotesk',sans-serif; font-size:2rem; color:var(--red); line-height:1;}
-  .t-author{font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; color:var(--dim); text-transform:uppercase;}
+  /* ---------- LAB ---------- */
+  .lab{padding:90px 0; border-bottom:1px solid var(--line); background:var(--bg2);}
+  .lab-head{display:flex; align-items:baseline; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:30px;}
+  .lab-head h2{font-size:clamp(1.6rem,3.2vw,2.1rem); font-weight:700;}
+  .lab-head .tag{font-family:var(--mono); font-size:0.76rem; color:var(--dim);}
+  .lab p{color:var(--dim); max-width:620px; font-size:0.96rem; margin:0;}
 
-  .comments{padding:100px 0; border-bottom:1px solid var(--line);}
-  .comments-head{max-width:640px; margin-bottom:40px;}
-  .comments-head h2{font-size:clamp(1.7rem,3.8vw,2.4rem); margin:0 0 12px; font-weight:700;}
-  .comments-head p{color:var(--dim); font-size:1rem; margin:0;}
-  .comment-form{background:var(--ink2); border:1px solid var(--line2); padding:32px; max-width:620px; display:flex; flex-direction:column; gap:16px;}
-  .comment-form .form-row{display:flex; flex-direction:column; gap:7px;}
-  .comment-form label{font-family:var(--mono); font-size:.76rem; letter-spacing:.03em; color:var(--dim); text-transform:uppercase;}
-  .comment-form input, .comment-form textarea{background:var(--ink); border:1px solid var(--line2); color:var(--txt); padding:12px 14px; font-family:inherit; font-size:.95rem; resize:vertical;}
+  /* ---------- MANIFESTO / VOZ PRÓPRIA ---------- */
+  .voice{padding:120px 0; border-bottom:1px solid var(--line); position:relative;}
+  .voice h2{font-size:clamp(1.8rem,4vw,2.9rem); max-width:820px; font-weight:700; line-height:1.22; margin-bottom:36px;}
+  .voice h2 em{font-style:italic; font-family:var(--serif); color:var(--red); font-weight:500;}
+  .voice p{color:var(--dim); font-size:1.04rem; max-width:580px; margin:0 0 16px;}
+  .voice p strong{color:var(--txt); font-weight:600;}
+  .voice-sig{margin-top:40px; font-family:var(--serif); font-style:italic; font-size:1.3rem; color:var(--txt);}
+  .voice-sig span{display:block; font-family:var(--mono); font-style:normal; font-size:0.74rem; color:var(--dim2); margin-top:6px; text-transform:uppercase; letter-spacing:0.05em;}
+
+  /* ---------- CONTATO ---------- */
+  .commercial{padding:100px 0; border-bottom:1px solid var(--line);}
+  .commercial-inner{max-width:680px; margin-bottom:46px;}
+  .commercial h2{font-size:clamp(1.8rem,3.8vw,2.5rem); margin:0 0 18px; font-weight:700;}
+  .commercial p.lede2{color:var(--dim); font-size:1.02rem; margin:0; max-width:580px;}
+  .paths{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-bottom:46px;}
+  .path{background:var(--bg); padding:24px 20px; cursor:pointer; transition:background .25s; text-align:left; border:none; color:var(--txt); font-family:inherit;}
+  .path:hover, .path.active{background:var(--bg2);}
+  .path .path-n{font-family:var(--mono); font-size:0.7rem; color:var(--red); display:block; margin-bottom:9px;}
+  .path .path-t{font-size:0.9rem; font-weight:600;}
+  @media (max-width:760px){ .paths{grid-template-columns:1fr;} }
+
+  .form-box{background:var(--panel); border:1px solid var(--line2); padding:36px; max-width:600px;}
+  .form-row{margin-bottom:18px;}
+  .form-row label{display:block; font-family:var(--mono); font-size:0.7rem; color:var(--dim); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:8px;}
+  .form-row input, .form-row textarea{width:100%; background:var(--bg); border:1px solid var(--line2); color:var(--txt); padding:12px 14px; font-family:inherit; font-size:0.92rem; border-radius:2px;}
+  .form-row input:focus, .form-row textarea:focus{outline:none; border-color:var(--red);}
+  .form-row textarea{resize:vertical; min-height:88px;}
+  .form-note{font-size:0.78rem; color:var(--dim2); margin-top:16px;}
+
+  .comments{padding:90px 0; border-bottom:1px solid var(--line);}
+  .comments-head{max-width:600px; margin-bottom:36px;}
+  .comments-head h2{font-size:clamp(1.6rem,3.4vw,2.2rem); margin:0 0 12px; font-weight:700;}
+  .comments-head p{color:var(--dim); font-size:0.98rem; margin:0;}
+  .comment-form{background:var(--panel); border:1px solid var(--line2); padding:30px; max-width:600px; display:flex; flex-direction:column; gap:15px;}
+  .comment-form .form-row{display:flex; flex-direction:column; gap:7px; margin:0;}
+  .comment-form label{font-family:var(--mono); font-size:.72rem; letter-spacing:.03em; color:var(--dim); text-transform:uppercase;}
+  .comment-form input, .comment-form textarea{background:var(--bg); border:1px solid var(--line2); color:var(--txt); padding:12px 14px; font-family:inherit; font-size:.92rem; resize:vertical; border-radius:2px;}
   .comment-form input:focus, .comment-form textarea:focus{outline:none; border-color:var(--red);}
-  .comment-note{color:var(--dim); font-size:.8rem; margin:0;}
+  .comment-note{color:var(--dim); font-size:.78rem; margin:0;}
 
-  .cta-section{padding:90px 0; text-align:center; border-top:1px solid var(--line);}
-  .cta-section h2{font-size:clamp(1.6rem, 4vw, 2.4rem); margin:0 0 16px;}
-  .cta-section p{color:var(--dim); font-size:1rem; max-width:480px; margin:0 auto 32px;}
-  .cta-buttons{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .cta-section{padding:80px 0; text-align:center; border-top:1px solid var(--line);}
+  .cta-section h2{font-size:clamp(1.5rem, 3.6vw, 2.1rem); margin:0 0 14px;}
+  .cta-section p{color:var(--dim); font-size:0.96rem; max-width:440px; margin:0 auto 28px;}
 
-  footer{border-top:1px solid var(--line); padding:44px 0;}
+  footer{border-top:1px solid var(--line); padding:38px 0;}
   footer .f-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
-  footer .f-brand{font-family:'Space Grotesk',sans-serif; font-weight:800;}
-  footer .f-note{color:var(--dim); font-size:0.84rem;}
-  footer .f-links{display:flex; gap:18px; font-size:0.84rem;}
+  footer .f-brand{font-weight:900;}
+  footer .f-note{color:var(--dim); font-size:0.82rem;}
+  footer .f-links{display:flex; gap:18px; font-size:0.82rem;}
   footer .f-links a{color:var(--dim); text-decoration:none; transition:color .2s;}
   footer .f-links a:hover{color:var(--txt);}
 
-  @media (max-width:720px){
-    .hero{padding:110px 0 60px;}
-    .stat-row{gap:30px;}
-    .section-num{display:none;}
-  }
   :focus-visible{outline:2px solid var(--red); outline-offset:3px;}
   @media (prefers-reduced-motion: reduce){ *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;} }
 </style>
@@ -268,75 +238,87 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><span class="mark"></span>VOLTRUM</a>
     <div class="links">
-      <a href="#fazemos">O que fazemos</a>
+      <a href="#roda">O que roda</a>
       <a href="#projetos">Projetos</a>
       <a href="#produtos">Produtos</a>
-      <a href="#lab">Laboratório</a>
-      <a href="#sobre">Sobre</a>
+      <a href="#sobre">Quem faz</a>
     </div>
-    <a class="btn sm" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">Vamos construir algo?</a>
+    <a class="btn sm" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">Chama no WhatsApp</a>
   </div>
 </nav>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>ENGENHARIA DE SOFTWARE</span><span>PRODUTOS DIGITAIS</span><span>AUTOMAÇÃO</span><span>CIBERSEGURANÇA</span><span>SNIPER</span><span>PIGMACORE</span><span>CLICK GUARD</span><span>TRUST SECURITY ENGINE</span>
-    <span>ENGENHARIA DE SOFTWARE</span><span>PRODUTOS DIGITAIS</span><span>AUTOMAÇÃO</span><span>CIBERSEGURANÇA</span><span>SNIPER</span><span>PIGMACORE</span><span>CLICK GUARD</span><span>TRUST SECURITY ENGINE</span>
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ok"><span class="dot"></span>deploy sniper-scraper... ok</span><span>cron pigmacore-backup 03:00</span><span class="ok"><span class="dot"></span>build click-guard... ok</span><span>webhook whatsapp conectado</span><span class="ok"><span class="dot"></span>sync supabase... ok</span><span>24 sistemas no ar</span>
+    <span class="ok"><span class="dot"></span>deploy sniper-scraper... ok</span><span>cron pigmacore-backup 03:00</span><span class="ok"><span class="dot"></span>build click-guard... ok</span><span>webhook whatsapp conectado</span><span class="ok"><span class="dot"></span>sync supabase... ok</span><span>24 sistemas no ar</span>
   </div>
 </div>
 
 <header class="hero" id="inicio">
-  <canvas class="hero-canvas" id="heroCanvas"></canvas>
-  <div class="hero-grid"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
-  <div class="wrap hero-content">
-    <div class="eyebrow-mono"><span class="bar"></span>VOLTRUM — TECNOLOGIA</div>
-    <h1 class="headline" style="margin-top:22px;">
-      <span class="ln"><span class="w-dim">O futuro não se espera.</span></span>
-      <span class="ln"><span class="w-bright">Se </span><span class="w-accent">constrói.</span></span>
+  <div class="wrap hero-top">
+    <div class="hero-eyebrow"><span class="line"></span>VOLTRUM — UMA PESSOA, VÁRIOS SISTEMAS</div>
+    <h1>
+      <span class="l1">A maioria promete tecnologia.</span>
+      <span class="l2">Eu <em class="serif" style="font-style:italic;color:var(--red)">entrego</em> o código</span>
+      <span class="l3">rodando.</span>
     </h1>
-    <p class="lede">Desenvolvemos tecnologia, sistemas e experiências digitais para transformar ideias ambiciosas em realidade.</p>
-    <div class="hero-ctas">
-      <a class="btn" href="#produtos">Conheça nossas soluções</a>
-      <a class="btn ghost" href="#contato">Vamos construir algo extraordinário</a>
+    <div class="hero-sub">
+      <p class="lede">Sem equipe comercial, sem proposta de 40 slides. <strong>Christie</strong> projeta, programa e sobe o sistema — e você clica e testa antes de decidir qualquer coisa.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#produtos">Ver sistemas em produção</a>
+        <a class="btn ghost" href="#contato">Descrever meu problema</a>
+      </div>
     </div>
-    <div class="stat-row">
-      <div class="stat"><div class="n" data-count="4">4</div><div class="l">FRENTES DE ATUAÇÃO</div></div>
-      <div class="stat"><div class="n" data-count="8">8</div><div class="l">PROJETOS ENTREGUES</div></div>
-      <div class="stat"><div class="n" data-count="23">23</div><div class="l">PRODUTOS PRÓPRIOS</div></div>
-      <div class="stat"><div class="n" data-count="24">24</div><div class="l">EXPERIMENTOS NO LAB</div></div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="proof-strip">
+      <div><div class="n">24</div><div class="l">sistemas construídos</div></div>
+      <div><div class="n">8</div><div class="l">clientes reais atendidos</div></div>
+      <div><div class="n">3</div><div class="l">em produção, cobrando</div></div>
+      <div><div class="n">1</div><div class="l">pessoa escrevendo tudo</div></div>
     </div>
   </div>
 </header>
 
-<section class="units" id="fazemos">
+<section class="showcase" id="roda">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow-mono" style="margin-bottom:18px;"><span class="bar"></span>O QUE FAZEMOS</div>
-      <h2>Quatro frentes, uma engenharia.</h2>
-      <p>Não vendemos apenas código. Construímos soluções, produtos e experiências que transformam negócios.</p>
+    <div class="showcase-head">
+      <div class="kicker"><span class="line"></span>PROVA, NÃO PROMESSA</div>
+      <h2>Isso não é um mockup. É a tela de produção, agora.</h2>
+      <p>Print tirado direto do sistema rodando — mesmos dados, mesma interface que o cliente usa todo dia. Clica no link e entra na demonstração você mesma.</p>
     </div>
-    <div class="unit-grid">
-      <div class="unit">
-        <span class="idx">01 / ENGINEERING</span>
-        <h3>Engineering</h3>
-        <p>Desenvolvimento de sistemas, plataformas e aplicações personalizadas — do front-end ao backend, com arquitetura pensada para durar.</p>
+
+    <div class="screen-block" style="margin-bottom:1px;">
+      <a class="screen-visual" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>ateliehelena.pigmacore.app</div>
+        <img src="./assets/produto-shots/pigmacore-dashboard.jpg" alt="Dashboard real do PigmaCore mostrando receita do mês, agendamentos e agenda do dia de um estúdio de tatuagem" loading="lazy">
+      </a>
+      <div class="screen-info">
+        <div class="status"><span class="dot"></span>Em produção real</div>
+        <h3>PigmaCore</h3>
+        <p>Sistema de gestão completo pra estúdio de tatuagem: agenda, financeiro, clientes, estoque e termo de responsabilidade digital. É o painel que a Encantaria Lay Art usa pra fechar o mês — não uma maquete.</p>
+        <div class="specs"><span>TanStack</span><span>Supabase</span><span>WhatsApp integrado</span></div>
+        <a class="btn ghost sm" style="align-self:flex-start;" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">Entrar na demonstração ↗</a>
       </div>
-      <div class="unit">
-        <span class="idx">02 / DIGITAL PRODUCTS</span>
-        <h3>Digital Products</h3>
-        <p>Criação de produtos digitais, SaaS e soluções escaláveis — da ideia ao produto que roda sozinho, como o Sniper e o PigmaCore.</p>
-      </div>
-      <div class="unit">
-        <span class="idx">03 / AUTOMATION</span>
-        <h3>Automation</h3>
-        <p>Automação de processos, integrações, APIs e inteligência artificial aplicada a fluxos reais de negócio.</p>
-      </div>
-      <div class="unit">
-        <span class="idx">04 / SECURITY</span>
-        <h3>Security</h3>
-        <p>Ferramentas, monitoramento e análise relacionados à segurança digital — como o Trust Security Engine e o Click Guard.</p>
+    </div>
+
+    <div class="screen-block">
+      <a class="screen-visual" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener" style="background:#0d0d0d;">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>sniper_ops // terminal</div>
+        <div style="padding:46px 24px 24px; font-family:'JetBrains Mono',monospace; color:#e8a33d; font-size:0.84rem; line-height:1.9;">
+          <div style="color:#5FA86B;">&gt; system active_</div>
+          <div>&gt; scanning OLX, MercadoLibre, Amazon...</div>
+          <div>&gt; 3 targets ativos · 0 novos nas últimas 24h</div>
+          <div style="color:#6b6b6b;">&gt; aguardando oportunidade de arbitragem...</div>
+          <div style="margin-top:14px; color:#9c968a;">[ Overview · Search Targets · Found Assets · Central de Disparos ]</div>
+        </div>
+      </a>
+      <div class="screen-info">
+        <div class="status"><span class="dot"></span>Em produção</div>
+        <h3>Sniper — Arbitragem</h3>
+        <p>Fica rodando sozinho em segundo plano, vigiando classificados pra achar diferença de preço que vira lucro. Quando acha, dispara no WhatsApp. Interface terminal porque é ferramenta de trabalho, não vitrine.</p>
+        <div class="specs"><span>Node</span><span>PostgreSQL</span><span>Playwright · Scraping</span></div>
+        <a class="btn ghost sm" style="align-self:flex-start;" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">Ver o terminal ↗</a>
       </div>
     </div>
   </div>
@@ -354,9 +336,9 @@
 <section class="cat" id="projetos" data-cat="entregue">
   <div class="wrap">
     <div class="cat-head">
-      <div class="eyebrow-mono"><span class="bar"></span>PROJETOS ENTREGUES</div>
-      <h2>Projetos efetivamente concluídos para clientes.</h2>
-      <p class="cat-sub">Negócios locais que ganharam presença digital real sob a marca Voltrum.</p>
+      <div class="kicker"><span class="line"></span>PROJETOS ENTREGUES</div>
+      <h2>Negócio local que virou presença digital de verdade.</h2>
+      <p>Site que o cliente abre no celular e mostra pro amigo. Sistema que resolve a dor do dia a dia dele, não só "institucional bonitinho".</p>
     </div>
     <div class="grid">
       <a class="card" data-tag="entregue" href="https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html" target="_blank" rel="noopener">
@@ -374,29 +356,29 @@
       <a class="card" data-tag="entregue" href="./projetos/dra-ursinho/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
         <h3>Dra. Anna Ursulino — Odontopediatria</h3>
-        <p>Site one-page vibrante e lúdico para consultório de odontopediatria, transformando a visita ao dentista numa aventura mágica para crianças.</p>
+        <p>Site one-page vibrante e lúdico, transformando a visita ao dentista numa aventura mágica para crianças.</p>
         <div class="card-tags"><span>Odontopediatria</span><span>Infantil</span></div>
       </a>
       <a class="card" data-tag="entregue" href="./projetos/sistema-agendamento/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Entregue</span><span class="card-arrow">↗</span></div>
         <h3>Sistema de Agendamento — Salão de Beleza</h3>
-        <p>Sistema de agendamento sofisticado para salões e clínicas de estética, com visões separadas para clientes e administração e bloqueio de horários.</p>
+        <p>Sistema de agendamento sofisticado com visões separadas para clientes e administração e bloqueio de horários.</p>
         <div class="card-tags"><span>Beleza &amp; estética</span><span>Agendamento</span></div>
       </a>
       <a class="card" data-tag="entregue" href="./projetos/studio-belissima/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo validada</span><span class="card-arrow">↗</span></div>
         <h3>Stephany Hair &amp; Studio Roberto Belíssima</h3>
-        <p>Demo com ilustração editorial e navegação por âncoras — identidade quente em papel/caramelo/terracota pro salão.</p>
+        <p>Demo com ilustração editorial e navegação por âncoras — identidade quente em papel/caramelo/terracota.</p>
         <div class="card-tags"><span>Salão de beleza</span><span>Editorial</span></div>
       </a>
       <div class="card no-link" data-tag="entregue">
-        <div class="card-top"><span class="card-badge">Identidade & Web</span></div>
+        <div class="card-top"><span class="card-badge">Identidade &amp; Web</span></div>
         <h3>Kelli Karina Estética</h3>
-        <p>Reconstrução de marca e identidade visual — aquarela verde, traços dourados, público-alvo e posicionamento definidos.</p>
+        <p>Reconstrução de marca e identidade visual — aquarela verde, traços dourados, posicionamento definido.</p>
         <div class="card-tags"><span>Estética</span><span>Branding</span></div>
       </div>
       <div class="card no-link" data-tag="entregue">
-        <div class="card-top"><span class="card-badge">Identidade & Web</span></div>
+        <div class="card-top"><span class="card-badge">Identidade &amp; Web</span></div>
         <h3>Centro Odontológico Ipiranga</h3>
         <p>Site com paleta ciano/dourado, depoimentos reais de pacientes e galeria de fotos integrada.</p>
         <div class="card-tags"><span>Odontologia</span><span>Mogi das Cruzes</span></div>
@@ -404,70 +386,70 @@
       <a class="card" data-tag="entregue" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Em produção real</span><span class="card-arrow">↗</span></div>
         <h3>Encantaria Lay Art</h3>
-        <p>Estúdio de tatuagem — primeira implantação em produção do PigmaCore, o sistema de gestão da Voltrum para estúdios.</p>
+        <p>Estúdio de tatuagem — primeira implantação em produção do PigmaCore, o sistema de gestão da Voltrum.</p>
         <div class="card-tags"><span>Tatuagem</span><span>Sistema de gestão</span></div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="testimonials">
+<section class="receipts">
   <div class="wrap">
-    <div class="t-card">
-      <p class="t-quote">Ta incrível esse app/site que mandou pra agendamento/automação.</p>
-      <div class="t-author">Lay — Encantaria Lay Art</div>
+    <div class="receipt">
+      <div class="from"><span>Lay — Encantaria Lay Art</span><span>WhatsApp</span></div>
+      <div class="msg">Ta incrível esse app/site que mandou pra agendamento/automação.</div>
     </div>
-    <div class="t-card">
-      <p class="t-quote">É perfeito esse app. Não vi ninguém que fez um assim pra tatuadores.</p>
-      <div class="t-author">Lay — Encantaria Lay Art</div>
+    <div class="receipt">
+      <div class="from"><span>Lay — Encantaria Lay Art</span><span>WhatsApp</span></div>
+      <div class="msg">É perfeito esse app. Não vi ninguém que fez um assim pra tatuadores.</div>
     </div>
-    <div class="t-card">
-      <p class="t-quote">Acho que nunca fui tão organizada quanto agora.</p>
-      <div class="t-author">Lay — Encantaria Lay Art</div>
+    <div class="receipt">
+      <div class="from"><span>Lay — Encantaria Lay Art</span><span>WhatsApp</span></div>
+      <div class="msg">Acho que nunca fui tão organizada quanto agora.</div>
     </div>
   </div>
 </section>
 
 <div class="mid-cta">
-  <a href="https://wa.me/5511927390383?text=Vi%20um%20projeto%20entregue%20e%20quero%20conversar" target="_blank" rel="noopener">Já se convenceu? <span>Fale com a Voltrum no WhatsApp ↗</span></a>
+  <a href="https://wa.me/5511927390383?text=Vi%20um%20projeto%20entregue%20e%20quero%20conversar" target="_blank" rel="noopener">Já viu o suficiente? <span>Chama no WhatsApp ↗</span></a>
 </div>
 
 <section class="cat" id="produtos" data-cat="produto">
   <div class="wrap">
     <div class="cat-head">
-      <div class="eyebrow-mono"><span class="bar"></span>ECOSSISTEMA VOLTRUM</div>
-      <h2>Produtos desenvolvidos pela Voltrum.</h2>
-      <p class="cat-sub">Soluções tecnológicas próprias — algumas em produção real, outras em desenvolvimento ativo. Clique para navegar pela interface de cada uma.</p>
+      <div class="kicker"><span class="line"></span>ECOSSISTEMA VOLTRUM</div>
+      <h2>Produto próprio. Ninguém pediu, eu quis construir.</h2>
+      <p>Alguns pagam conta hoje. Outros ainda são aposta. Todos navegáveis agora — clica e entra.</p>
     </div>
     <div class="grid">
-      <a class="card featured" data-tag="produto" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/sniper-dashboard/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Em produção</span><span class="card-arrow">↗</span></div>
         <h3>Sniper — Arbitragem</h3>
-        <p>Sistema full-stack que monitora portais de classificados em segundo plano e notifica oportunidades de arbitragem, com dashboard próprio e automação via WhatsApp.</p>
+        <p>Monitora portais de classificados em segundo plano e notifica oportunidades de arbitragem, com dashboard próprio e automação via WhatsApp.</p>
         <div class="card-tags"><span>Node · PostgreSQL</span><span>Playwright · Scraping</span></div>
       </a>
-      <a class="card featured" data-tag="produto" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/pigmacore/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Em produção</span><span class="card-arrow">↗</span></div>
         <h3>PigmaCore</h3>
-        <p>"Studio Operating System" para estúdios de tatuagem: clientes, agenda, financeiro, funil de vendas, galeria de mídia, termo de responsabilidade digital e estoque — tudo num só painel.</p>
+        <p>"Studio Operating System" para estúdios de tatuagem: clientes, agenda, financeiro, funil de vendas, galeria e estoque num só painel.</p>
         <div class="card-tags"><span>TanStack · Supabase</span><span>WhatsApp integrado</span></div>
       </a>
-      <a class="card featured" data-tag="produto" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">App pessoal</span><span class="card-arrow">↗</span></div>
         <h3>Voltrum</h3>
-        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA. App em uso privado · Solicite demonstração guiada.</p>
+        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA.</p>
         <div class="card-tags"><span>PWA · Supabase</span><span>Autoconhecimento</span></div>
       </a>
-      <a class="card featured" data-tag="produto" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
         <h3>Trust Security Engine</h3>
-        <p>Camada de confiança para compras online: analisa domínios, reputação de lojas e detecta padrões de golpe com IA, com score de 0 a 10 e extensão de navegador.</p>
+        <p>Camada de confiança para compras online: analisa domínios, reputação de lojas e detecta padrões de golpe com IA.</p>
         <div class="card-tags"><span>Anti-fraude</span><span>Extensão de browser</span></div>
       </a>
-      <a class="card featured" data-tag="produto" href="./projetos/click-guard/index.html" target="_blank" rel="noopener">
+      <a class="card" data-tag="produto" href="./projetos/click-guard/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
         <h3>Click Guard</h3>
-        <p>Rastreamento de cliques e detecção de fraude para campanhas de Google Ads, com bloqueio automático de IPs suspeitos e dashboard administrativo.</p>
+        <p>Rastreamento de cliques e detecção de fraude para campanhas de Google Ads, com bloqueio automático de IPs suspeitos.</p>
         <div class="card-tags"><span>Ad-tech</span><span>Anti-fraude</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/abissal-studio/index.html" target="_blank" rel="noopener">
@@ -491,7 +473,7 @@
       <a class="card" data-tag="produto" href="./projetos/fechador/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Fechador</h3>
-        <p>Ecossistema de ferramentas para afiliados e infoprodutores — gerador de páginas de pré-venda, recuperador de carrinho e quebrador de barreira.</p>
+        <p>Ecossistema de ferramentas para afiliados e infoprodutores — gerador de pré-venda, recuperador de carrinho e quebrador de barreira.</p>
         <div class="card-tags"><span>Afiliados</span><span>Pré-venda</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/impacto-tributario/index.html" target="_blank" rel="noopener">
@@ -503,19 +485,19 @@
       <a class="card" data-tag="produto" href="./projetos/homehealth-connect/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>HomeHealth Connect</h3>
-        <p>Marketplace de cuidado domiciliar — conecta famílias a cuidadores verificados, com preço transparente e sem taxa de adesão.</p>
+        <p>Marketplace de cuidado domiciliar — conecta famílias a cuidadores verificados, com preço transparente.</p>
         <div class="card-tags"><span>Saúde</span><span>Marketplace</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/cade-o-dinheiro/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Cadê o Dinheiro</h3>
-        <p>Ferramenta de transparência de gastos públicos — cruza contratos, emendas parlamentares, sanções e dados de empresas para apontar possíveis irregularidades.</p>
+        <p>Ferramenta de transparência de gastos públicos — cruza contratos, emendas parlamentares, sanções e dados de empresas.</p>
         <div class="card-tags"><span>Dados públicos</span><span>Transparência</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/lifetrans/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
         <h3>Lifetrans</h3>
-        <p>Aplicativo completo para homens trans — treinos personalizados, nutrição estratégica, hidratação, suplementação e acompanhamento da jornada transmasculina.</p>
+        <p>Aplicativo completo para homens trans — treinos, nutrição estratégica, hidratação, suplementação e jornada.</p>
         <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/sistema-notas-fiscal/index.html" target="_blank" rel="noopener">
@@ -539,7 +521,7 @@
       <a class="card" data-tag="produto" href="./projetos/pos-tattoo-auto/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Em desenvolvimento</span><span class="card-arrow">↗</span></div>
         <h3>Pós-Tattoo Auto</h3>
-        <p>Automação de orientações de cuidados pós-tatuagem para clientes de estúdio, ligado ao ecossistema PigmaCore.</p>
+        <p>Automação de orientações de cuidados pós-tatuagem, ligado ao ecossistema PigmaCore.</p>
         <div class="card-tags"><span>Tatuagem</span><span>Automação</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/pautas-jornalisticas/index.html" target="_blank" rel="noopener">
@@ -557,25 +539,25 @@
       <a class="card" data-tag="produto" href="./projetos/gerador-recibos/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
         <h3>Gerador de Recibos</h3>
-        <p>Aplicação simples para gerar recibos em PDF a partir de formulário, com download automático após o preenchimento.</p>
+        <p>Aplicação simples para gerar recibos em PDF a partir de formulário, com download automático.</p>
         <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/gerador-curriculo/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
         <h3>Gerador de Currículo</h3>
-        <p>Plataforma para gerar currículos profissionais focados no mercado brasileiro, com modelos por área e exportação em PDF.</p>
+        <p>Plataforma para gerar currículos profissionais focados no mercado brasileiro, com exportação em PDF.</p>
         <div class="card-tags"><span>Carreira</span><span>Monetização integrada</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/gerador-contratos/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
         <h3>Gerador de Contratos Pro</h3>
-        <p>Geração e download de contratos de prestação de serviços com preview em tempo real, exportação em PDF e liberação mediante e-mail.</p>
+        <p>Geração e download de contratos de prestação de serviços com preview em tempo real e exportação em PDF.</p>
         <div class="card-tags"><span>PDF</span><span>Lead magnet</span></div>
       </a>
       <a class="card" data-tag="produto" href="./projetos/simulador-amortizacao/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Micro-SaaS</span><span class="card-arrow">↗</span></div>
         <h3>Simulador de Amortização</h3>
-        <p>Simulador de financiamento imobiliário, veicular e pessoal com tabelas SAC e PRICE, comparador de bancos e calculadora de antecipação.</p>
+        <p>Simulador de financiamento imobiliário, veicular e pessoal com tabelas SAC e PRICE, comparador de bancos.</p>
         <div class="card-tags"><span>Finanças</span><span>SAC · PRICE</span></div>
       </a>
     </div>
@@ -585,15 +567,15 @@
 <section class="cat" data-cat="experimento">
   <div class="wrap">
     <div class="cat-head">
-      <div class="eyebrow-mono"><span class="bar"></span>CONCEITOS E EXPERIMENTOS</div>
-      <h2>Demonstrações, protótipos e pesquisas.</h2>
-      <p class="cat-sub">Variantes, provas de conceito e material de prospecção — não são produtos comerciais fechados.</p>
+      <div class="kicker"><span class="line"></span>CONCEITOS E EXPERIMENTOS</div>
+      <h2>O que ainda tá em teste.</h2>
+      <p>Protótipo e material de prospecção — não é produto comercial fechado.</p>
     </div>
     <div class="grid">
       <a class="card" data-tag="experimento" href="./projetos/lead-compass-ai/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Lead Compass AI</h3>
-        <p>Ferramenta de qualificação e direcionamento de leads com apoio de IA — identifica quem está pronto para comprar e direciona automaticamente para o time certo. Demo interativa disponível ↗.</p>
+        <p>Qualificação e direcionamento de leads com apoio de IA — identifica quem está pronto pra comprar.</p>
         <div class="card-tags"><span>IA</span><span>Leads</span></div>
       </a>
     </div>
@@ -604,51 +586,44 @@
   <div class="wrap">
     <div class="lab-head">
       <div>
-        <div class="eyebrow-mono" style="margin-bottom:14px;"><span class="bar"></span>VOLTRUM LAB</div>
-        <h2>Onde a gente testa o que ainda não existe.</h2>
+        <div class="kicker" style="margin-bottom:12px;"><span class="line"></span>VOLTRUM LAB</div>
+        <h2>24 perguntas técnicas que eu quis responder.</h2>
       </div>
-      <span class="lab-tag">24 experimentos ativos no portfólio acima</span>
+      <span class="tag mono">não é roadmap, é curiosidade aplicada</span>
     </div>
-    <p style="color:var(--dim); max-width:640px; font-size:1rem; margin:-24px 0 0;">A Voltrum está constantemente construindo e experimentando. O Lab reúne os protótipos e provas de conceito listados nas categorias "Produtos próprios" e "Conceitos e experimentos" — de automações anti-fraude a simuladores fiscais, cada um nasceu de uma pergunta técnica real.</p>
+    <p>Cada protótipo acima nasceu de um "será que dá pra fazer isso rodar?" — de automação anti-fraude a simulador fiscal. Alguns viraram produto. Outros ficam no lab até alguém precisar.</p>
   </div>
 </section>
 
-<section class="proof" id="prova">
+<section class="voice" id="sobre">
   <div class="wrap">
-    <div class="proof-head">
-      <div class="eyebrow-mono" style="margin-bottom:18px;"><span class="bar"></span>DIFERENCIAL</div>
-      <h2>Não falamos apenas sobre tecnologia. Nós construímos.</h2>
-    </div>
-    <div class="proof-list">
-      <div class="proof-item">Interfaces reais, navegáveis agora</div>
-      <div class="proof-item">Sistemas em produção (Sniper, PigmaCore)</div>
-      <div class="proof-item">Integrações via WhatsApp, Supabase, APIs</div>
-      <div class="proof-item">Arquiteturas documentadas por projeto</div>
-      <div class="proof-item">Produtos em desenvolvimento contínuo</div>
-      <div class="proof-item">Stack moderna: TanStack, Node, PostgreSQL</div>
-    </div>
+    <div class="kicker" style="margin-bottom:20px;"><span class="line"></span>QUEM FAZ ISSO</div>
+    <h2>Não tem agência atrás disso. Sou <em>eu</em>, escrevendo o código, de São Paulo.</h2>
+    <p>Vim do monitoramento — 5 anos olhando Zabbix, Datadog, Grafana, vendo sistema quebrar e tendo que descobrir por quê, em tempo real, sem desculpa. Isso ensina uma coisa que agência nenhuma ensina: <strong>o que importa é o sistema rodar quando alguém depende dele.</strong></p>
+    <p>Hoje escrevo o backend, desenho a tela, subo no servidor e ainda respondo no WhatsApp quando dá problema. Não tem "time de sucesso do cliente" — tem eu.</p>
+    <div class="voice-sig">Christie<span>Voltrum · Mogi das Cruzes / São Paulo</span></div>
   </div>
 </section>
 
 <section class="commercial" id="contato">
   <div class="wrap">
     <div class="commercial-inner">
-      <div class="eyebrow-mono" style="margin-bottom:18px;"><span class="bar"></span>EXPERIÊNCIA COMERCIAL</div>
-      <h2>Talvez você ainda não saiba o que é possível construir.</h2>
-      <p class="lede2">Às vezes, uma ideia começa como um problema operacional. Outras vezes, como uma oportunidade que ninguém explorou. Nosso trabalho é entender essas possibilidades e transformá-las em soluções tecnológicas.</p>
+      <div class="kicker" style="margin-bottom:16px;"><span class="line"></span>FALA COMIGO</div>
+      <h2>Você provavelmente não sabe ainda o que dá pra automatizar no seu negócio.</h2>
+      <p class="lede2">A maioria dos meus clientes chegou com um problema chato do dia a dia, não com um "projeto de tecnologia". A conversa começa aí — sem jargão.</p>
     </div>
     <div class="paths" id="pathRow">
       <button class="path active" data-path="problema">
         <span class="path-n">01</span>
-        <span class="path-t">Tenho um problema para resolver.</span>
+        <span class="path-t">Tenho um problema pra resolver.</span>
       </button>
       <button class="path" data-path="ideia">
         <span class="path-n">02</span>
-        <span class="path-t">Tenho uma ideia para desenvolver.</span>
+        <span class="path-t">Tenho uma ideia pra tirar do papel.</span>
       </button>
       <button class="path" data-path="explorar">
         <span class="path-n">03</span>
-        <span class="path-t">Quero explorar possibilidades com a Voltrum.</span>
+        <span class="path-t">Quero só entender o que é possível.</span>
       </button>
     </div>
     <form class="form-box" id="contactForm" action="https://wa.me/5511927390383" target="_blank">
@@ -665,8 +640,8 @@
         <input type="text" id="f-contato" name="contato" required>
       </div>
       <div class="form-row">
-        <label for="f-descricao">Descreva sua ideia ou problema, do seu jeito</label>
-        <textarea id="f-descricao" name="descricao" placeholder="Não precisa saber especificar tecnicamente — conta com suas palavras."></textarea>
+        <label for="f-descricao">Descreva do seu jeito</label>
+        <textarea id="f-descricao" name="descricao" placeholder="Não precisa saber especificar tecnicamente — conta como se tivesse me explicando numa conversa."></textarea>
       </div>
       <button type="submit" class="btn" style="width:100%; justify-content:center;">Enviar pelo WhatsApp</button>
       <p class="form-note">Ao enviar, você será direcionado ao WhatsApp da Voltrum com sua mensagem pré-preenchida.</p>
@@ -677,9 +652,9 @@
 <section class="comments">
   <div class="wrap">
     <div class="comments-head">
-      <div class="eyebrow-mono" style="margin-bottom:14px;"><span class="bar"></span>COMENTÁRIOS</div>
-      <h2>Trabalhou com a Voltrum? Deixa seu comentário.</h2>
-      <p>Seu comentário vai direto pro WhatsApp da Voltrum — se topar, a gente publica aqui na vitrine com seu nome.</p>
+      <div class="kicker" style="margin-bottom:12px;"><span class="line"></span>COMENTÁRIOS</div>
+      <h2>Trabalhou comigo? Deixa seu comentário.</h2>
+      <p>Vai direto pro meu WhatsApp — se topar, eu publico aqui com seu nome.</p>
     </div>
     <form class="comment-form" id="commentForm">
       <div class="form-row">
@@ -700,32 +675,18 @@
   </div>
 </section>
 
-<section class="manifesto" id="sobre">
-  <div class="manifesto-glow"></div>
-  <div class="wrap">
-    <div class="eyebrow-mono" style="margin-bottom:22px;"><span class="bar"></span>MANIFESTO</div>
-    <h2>A tecnologia não é o destino. É o que torna o impossível executável.</h2>
-    <p>Acreditamos que boas ideias não deveriam morrer por falta de execução.</p>
-    <p>Existem problemas que podem ser resolvidos com software. Processos que podem ser automatizados. Produtos que ainda não existem. Oportunidades escondidas em operações que parecem impossíveis de transformar.</p>
-    <p><strong>É nesse espaço que a Voltrum atua.</strong></p>
-    <p>Pensamos, projetamos, desenvolvemos e transformamos possibilidades em tecnologia real.</p>
-  </div>
-</section>
-
 <section class="cta-section">
   <div class="wrap">
-    <h2>Ainda não tenho uma ideia definida.</h2>
+    <h2>Ainda sem ideia definida?</h2>
     <p>Sem problema. Chama no WhatsApp — a conversa começa de onde você estiver.</p>
-    <div class="cta-buttons">
-      <a class="btn" href="https://wa.me/5511927390383" target="_blank" rel="noopener">Chamar no WhatsApp</a>
-    </div>
+    <a class="btn" href="https://wa.me/5511927390383" target="_blank" rel="noopener">Chamar no WhatsApp</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap f-row">
     <div class="f-brand">VOLTRUM</div>
-    <div class="f-note">Engenharia de software · Produtos digitais · Automação · Mogi das Cruzes, SP</div>
+    <div class="f-note">Christie · Engenharia de software e produtos digitais · Mogi das Cruzes / São Paulo</div>
     <div class="f-links">
       <a href="https://wa.me/5511927390383" target="_blank" rel="noopener">WhatsApp</a>
       <a href="#projetos">Portfólio</a>
@@ -735,278 +696,77 @@
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
-</script>
-<script type="module">
-(async function(){
-  try{
-    const THREE = await import('three');
-    const canvas = document.getElementById('heroCanvas');
-    if(!canvas) return;
-    let motionPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth/Math.max(canvas.clientHeight,1), 0.1, 100);
-    camera.position.set(0, 0, 6.4);
-
-    // Blob orgânico deformado por ruído simplex em tempo real — a "profundidade real"
-    // que substitui o antigo grid CSS decorativo. Reage ao mouse: segue o cursor e
-    // intensifica a deformação perto dele.
-    const geometry = new THREE.IcosahedronGeometry(2, 64);
-    const basePositions = geometry.attributes.position.array.slice();
-
-    const noiseGLSL = `
-      vec3 mod289(vec3 x){return x - floor(x * (1.0/289.0)) * 289.0;}
-      vec4 mod289(vec4 x){return x - floor(x * (1.0/289.0)) * 289.0;}
-      vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
-      vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
-      float snoise(vec3 v){
-        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
-        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
-        vec3 i  = floor(v + dot(v, C.yyy));
-        vec3 x0 = v - i + dot(i, C.xxx);
-        vec3 g = step(x0.yzx, x0.xyz);
-        vec3 l = 1.0 - g;
-        vec3 i1 = min(g.xyz, l.zxy);
-        vec3 i2 = max(g.xyz, l.zxy);
-        vec3 x1 = x0 - i1 + C.xxx;
-        vec3 x2 = x0 - i2 + C.yyy;
-        vec3 x3 = x0 - D.yyy;
-        i = mod289(i);
-        vec4 p = permute(permute(permute(
-                  i.z + vec4(0.0, i1.z, i2.z, 1.0))
-                + i.y + vec4(0.0, i1.y, i2.y, 1.0))
-                + i.x + vec4(0.0, i1.x, i2.x, 1.0));
-        float n_ = 0.142857142857;
-        vec3 ns = n_ * D.wyz - D.xzx;
-        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
-        vec4 x_ = floor(j * ns.z);
-        vec4 y_ = floor(j - 7.0 * x_);
-        vec4 x = x_ *ns.x + ns.yyyy;
-        vec4 y = y_ *ns.x + ns.yyyy;
-        vec4 h = 1.0 - abs(x) - abs(y);
-        vec4 b0 = vec4(x.xy, y.xy);
-        vec4 b1 = vec4(x.zw, y.zw);
-        vec4 s0 = floor(b0)*2.0 + 1.0;
-        vec4 s1 = floor(b1)*2.0 + 1.0;
-        vec4 sh = -step(h, vec4(0.0));
-        vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
-        vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
-        vec3 p0 = vec3(a0.xy, h.x);
-        vec3 p1 = vec3(a0.zw, h.y);
-        vec3 p2 = vec3(a1.xy, h.z);
-        vec3 p3 = vec3(a1.zw, h.w);
-        vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
-        p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
-        vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
-        m = m * m;
-        return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
-      }
-    `;
-
-    const mat = new THREE.ShaderMaterial({
-      uniforms:{
-        uTime:{ value:0 },
-        uMouse:{ value:new THREE.Vector3(10,10,10) },
-        uColorA:{ value:new THREE.Color(0xFF3B2E) },
-        uColorB:{ value:new THREE.Color(0xFF2E8A) },
-        uColorC:{ value:new THREE.Color(0xFFB020) }
-      },
-      vertexShader: `
-        uniform float uTime;
-        uniform vec3 uMouse;
-        varying float vNoise;
-        varying vec3 vPos;
-        ${noiseGLSL}
-        void main(){
-          float n = snoise(position * 0.6 + uTime * 0.18);
-          float distToMouse = distance(position, uMouse);
-          float mouseBoost = smoothstep(2.6, 0.0, distToMouse) * 0.9;
-          float displacement = n * (0.45 + mouseBoost) + mouseBoost * 0.3;
-          vec3 newPos = position + normal * displacement;
-          vNoise = n * 0.5 + 0.5;
-          vPos = newPos;
-          vec4 mvPosition = modelViewMatrix * vec4(newPos, 1.0);
-          gl_Position = projectionMatrix * mvPosition;
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uColorA; uniform vec3 uColorB; uniform vec3 uColorC;
-        varying float vNoise; varying vec3 vPos;
-        void main(){
-          vec3 col = mix(uColorA, uColorB, smoothstep(-1.0, 1.0, vPos.y*0.5));
-          col = mix(col, uColorC, vNoise*0.4);
-          float fres = pow(1.0 - abs(normalize(vPos).z), 2.0);
-          col += fres * 0.25;
-          gl_FragColor = vec4(col, 0.85);
-        }
-      `,
-      wireframe:true,
-      transparent:true
-    });
-
-    const blob = new THREE.Mesh(geometry, mat);
-    blob.position.set(1.6, 0.4, 0);
-    scene.add(blob);
-
-    function resize(){
-      const w = canvas.clientWidth, h = canvas.clientHeight;
-      if(!w || !h) return;
-      renderer.setSize(w, h, false);
-      camera.aspect = w/h;
-      camera.updateProjectionMatrix();
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    // Mouse/touch em tempo real: converte posição do cursor em coordenada do mundo 3D
-    // perto do blob, usada no shader pra "empurrar" a superfície perto do cursor.
-    const raycaster = new THREE.Raycaster();
-    const mouseNDC = new THREE.Vector2(10,10);
-    const mousePlane = new THREE.Plane(new THREE.Vector3(0,0,1), 0);
-    let targetRotY = 0, targetRotX = 0, curRotY = 0, curRotX = 0;
-
-    function updatePointer(clientX, clientY){
-      const rect = canvas.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      const y = -((clientY - rect.top) / rect.height) * 2 + 1;
-      mouseNDC.set(x, y);
-      targetRotY = x * 0.5;
-      targetRotX = y * 0.3;
-      raycaster.setFromCamera(mouseNDC, camera);
-      const hit = new THREE.Vector3();
-      raycaster.ray.intersectPlane(mousePlane, hit);
-      if(hit) mat.uniforms.uMouse.value.copy(hit.sub(blob.position));
-    }
-    canvas.addEventListener('pointermove', function(e){ updatePointer(e.clientX, e.clientY); });
-    canvas.addEventListener('pointerleave', function(){ mat.uniforms.uMouse.value.set(10,10,10); });
-    window.addEventListener('touchmove', function(e){
-      if(e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive:true });
-
-    let t = 0;
-    (function loop(){
-      requestAnimationFrame(loop);
-      if(!motionPaused){
-        t += 0.012;
-        mat.uniforms.uTime.value = t;
-        curRotY += (targetRotY - curRotY) * 0.04;
-        curRotX += (targetRotX - curRotX) * 0.04;
-        blob.rotation.y = t * 0.15 + curRotY;
-        blob.rotation.x = Math.sin(t*0.2)*0.15 + curRotX;
-      }
-      renderer.render(scene, camera);
-    })();
-  } catch(e){
-    console.warn('Three.js blob background skipped (CDN unavailable):', e);
-  }
-})();
-</script>
 <script>
 var hasGsap = (typeof window.gsap !== 'undefined');
 if(hasGsap){
   try{ gsap.registerPlugin(ScrollTrigger); } catch(e){ hasGsap = false; }
 }
-
-// Camada de partículas em CSS puro: fundo com movimento contínuo garantido mesmo se
-// o WebGL do blob 3D não estiver disponível no navegador. Reage ao mouse com parallax leve.
-(function(){
-  var field = document.getElementById('heroParticles');
-  if(!field) return;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced) return;
-  var colors = ['#FF3B2E','#FF2E8A','#FFB020'];
-  var N = 26;
-  for(var i=0;i<N;i++){
-    var s = document.createElement('span');
-    var size = 2 + Math.random()*5;
-    var left = Math.random()*100;
-    var dur = 9 + Math.random()*10;
-    var delay = -Math.random()*dur;
-    var dx = (Math.random()*80 - 40).toFixed(0) + 'px';
-    var op = (0.25 + Math.random()*0.45).toFixed(2);
-    var color = colors[i % colors.length];
-    s.style.cssText = 'left:'+left+'%; width:'+size+'px; height:'+size+'px; background:'+color+'; box-shadow:0 0 '+(size*2)+'px '+color+'; animation-duration:'+dur+'s; animation-delay:'+delay+'s; --dx:'+dx+'; --op:'+op+';';
-    field.appendChild(s);
-  }
-  window.addEventListener('pointermove', function(e){
-    var px = (e.clientX / window.innerWidth - 0.5) * 2;
-    var py = (e.clientY / window.innerHeight - 0.5) * 2;
-    field.style.transform = 'translate3d(' + (px*10) + 'px,' + (py*8) + 'px,0)';
-  }, { passive:true });
-})();
+var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if(hasGsap){
-  gsap.from('.headline .ln', { yPercent:110, duration:1, ease:'power4.out', stagger:0.12, delay:0.1 });
-  gsap.from('.eyebrow-mono, .hero p.lede, .hero-ctas, .stat-row', { opacity:0, y:18, duration:0.8, ease:'power3.out', stagger:0.1, delay:0.25 });
+  gsap.from('.hero h1 .l1, .hero h1 .l2, .hero h1 .l3', { opacity:0, y:26, duration:0.9, ease:'power3.out', stagger:0.1 });
+  gsap.from('.hero-eyebrow, .hero-sub', { opacity:0, y:16, duration:0.8, ease:'power3.out', stagger:0.1, delay:0.25 });
 
   if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ ScrollTrigger.refresh(); }); }
   window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
 
-  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Parallax real do hero: canvas 3D e glow se movem em velocidades diferentes conforme
-  // a página rola, ligados ao próprio scroll (scrub), não a um fade genérico.
-  if(!prefersReduced){
-    gsap.to('.hero-canvas', { yPercent: 22, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:0.6 } });
-    gsap.to('.hero-glow', { yPercent: -18, xPercent: 8, scale:1.15, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:0.6 } });
-    gsap.to('.hero-content', { yPercent: 14, opacity:0.4, ease:'none', scrollTrigger:{ trigger:'.hero', start:'top top', end:'bottom top', scrub:0.6 } });
-  }
-
-  // Cards: entram com leitura escalonada por posição na grade (não todos iguais) e
-  // ficam presos ao scrub da própria rolagem do bloco, não só "fade ao entrar".
-  gsap.utils.toArray('.unit-grid, .grid').forEach(function(grid){
-    var items = gsap.utils.toArray(grid.children);
-    if(!items.length) return;
-    gsap.fromTo(items,
-      { opacity:0, y:46, rotate: function(i){ return (i % 2 === 0) ? -2.5 : 2.5; }, scale:0.94 },
-      { opacity:1, y:0, rotate:0, scale:1, duration:0.9, ease:'power3.out', stagger:{ each:0.08, from:'start' },
-        scrollTrigger:{ trigger: grid, start:'top 92%', end:'top 55%', scrub:0.8 } }
-    );
-  });
-
-  gsap.utils.toArray('.proof-item').forEach(function(card, i){
-    gsap.fromTo(card, { opacity:0, y:30, rotate: i%2? 1.5 : -1.5 }, {
-      opacity:1, y:0, rotate:0, duration:0.7, ease:'power3.out',
-      scrollTrigger:{ trigger: card, start:'top 92%', end:'top 60%', scrub:0.7 }
+  // Reveal real ligado ao scroll (scrub), não fade genérico
+  gsap.utils.toArray('.screen-block').forEach(function(block, i){
+    gsap.fromTo(block, { opacity:0, y:50 }, {
+      opacity:1, y:0, duration:1, ease:'power3.out',
+      scrollTrigger:{ trigger:block, start:'top 88%', end:'top 50%', scrub:0.8 }
     });
   });
 
-  gsap.utils.toArray('.sec-head, .proof-head, .commercial-inner, .manifesto h2, .manifesto p').forEach(function(el){
-    gsap.fromTo(el, { opacity:0, y:34 }, { opacity:1, y:0, duration:0.8, ease:'power3.out',
-      scrollTrigger:{ trigger:el, start:'top 90%', end:'top 55%', scrub:0.8 } });
+  gsap.utils.toArray('.grid').forEach(function(grid){
+    var items = gsap.utils.toArray(grid.children);
+    if(!items.length) return;
+    gsap.fromTo(items,
+      { opacity:0, y:40 },
+      { opacity:1, y:0, duration:0.8, ease:'power3.out', stagger:{ each:0.06, from:'start' },
+        scrollTrigger:{ trigger: grid, start:'top 92%', end:'top 60%', scrub:0.8 } }
+    );
   });
 
-  // Marquee acelera/inverte sutilmente com a velocidade do scroll — reage ao gesto
-  // do usuário em vez de só girar sozinho num ritmo fixo.
-  var marqueeTrack = document.querySelector('.marquee-track');
-  if(marqueeTrack && !prefersReduced){
-    var marqueeTween = gsap.to(marqueeTrack, { xPercent:-50, ease:'none', duration:26, repeat:-1 });
-    var lastScrollY = window.scrollY, scrollVel = 0;
+  gsap.utils.toArray('.receipt').forEach(function(card, i){
+    gsap.fromTo(card, { opacity:0, y:26 }, {
+      opacity:1, y:0, duration:0.7, ease:'power3.out',
+      scrollTrigger:{ trigger: card, start:'top 92%', end:'top 65%', scrub:0.7 }
+    });
+  });
+
+  gsap.utils.toArray('.cat-head, .showcase-head, .commercial-inner, .voice h2, .voice p').forEach(function(el){
+    gsap.fromTo(el, { opacity:0, y:30 }, { opacity:1, y:0, duration:0.8, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 90%', end:'top 60%', scrub:0.8 } });
+  });
+
+  // Ticker acelera com a velocidade real do scroll
+  var tickerTrack = document.getElementById('tickerTrack');
+  if(tickerTrack && !prefersReduced){
+    var tickerTween = gsap.to(tickerTrack, { xPercent:-50, ease:'none', duration:34, repeat:-1 });
+    var lastY = window.scrollY;
     window.addEventListener('scroll', function(){
-      var dy = window.scrollY - lastScrollY;
-      lastScrollY = window.scrollY;
-      scrollVel = gsap.utils.clamp(-6, 6, dy * 0.35);
-      gsap.to(marqueeTween, { timeScale: 1 + Math.abs(scrollVel)*0.6 * (dy < 0 ? -1 : 1), duration:0.3, overwrite:true });
-      clearTimeout(window.__marqueeResetT);
-      window.__marqueeResetT = setTimeout(function(){ gsap.to(marqueeTween, { timeScale:1, duration:0.6 }); }, 220);
+      var dy = window.scrollY - lastY;
+      lastY = window.scrollY;
+      var vel = gsap.utils.clamp(-5, 5, dy * 0.3);
+      gsap.to(tickerTween, { timeScale: 1 + Math.abs(vel)*0.5 * (dy < 0 ? -1 : 1), duration:0.3, overwrite:true });
+      clearTimeout(window.__tickerResetT);
+      window.__tickerResetT = setTimeout(function(){ gsap.to(tickerTween, { timeScale:1, duration:0.6 }); }, 220);
     }, { passive:true });
   }
 
-  // Tilt 3D em tempo real nos cards ao mover o mouse — a interação "ao vivo" que
-  // faltava: a inclinação segue o cursor dentro do próprio card.
+  // Tilt 3D leve nos cards + no screen-block, seguindo o cursor de verdade
   if(window.matchMedia('(hover:hover)').matches && !prefersReduced){
-    gsap.utils.toArray('.card').forEach(function(card){
+    gsap.utils.toArray('.card, .screen-visual').forEach(function(card){
       var bounds;
-      card.addEventListener('pointerenter', function(){ bounds = card.getBoundingClientRect(); card.style.transformStyle='preserve-3d'; });
+      card.style.transformStyle = 'preserve-3d';
+      card.closest('.grid, .screen-block').style.perspective = '1200px';
+      card.addEventListener('pointerenter', function(){ bounds = card.getBoundingClientRect(); });
       card.addEventListener('pointermove', function(e){
         if(!bounds) bounds = card.getBoundingClientRect();
         var px = (e.clientX - bounds.left) / bounds.width - 0.5;
         var py = (e.clientY - bounds.top) / bounds.height - 0.5;
-        gsap.to(card, { rotateY: px*10, rotateX: -py*10, duration:0.4, ease:'power2.out', overwrite:true });
+        gsap.to(card, { rotateY: px*6, rotateX: -py*6, duration:0.4, ease:'power2.out', overwrite:true });
       });
       card.addEventListener('pointerleave', function(){
         gsap.to(card, { rotateY:0, rotateX:0, duration:0.6, ease:'elastic.out(1,0.6)' });
@@ -1014,25 +774,6 @@ if(hasGsap){
     });
   }
 }
-
-(function(){
-  function animateCount(el){
-    var target = parseFloat(el.getAttribute('data-count'));
-    el.textContent = '0';
-    if(hasGsap){
-      var obj = { v: 0 };
-      gsap.to(obj, { v: target, duration: 1.2, ease:'power3.out', onUpdate: function(){ el.textContent = Math.round(obj.v); } });
-    } else {
-      var start=null, dur=900;
-      function step(ts){ if(start===null) start=ts; var p=Math.min(1,(ts-start)/dur); el.textContent = Math.round(target*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); }
-      requestAnimationFrame(step);
-    }
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){ if(entry.isIntersecting){ io.unobserve(entry.target); animateCount(entry.target); } });
-  }, { threshold:0.4 });
-  document.querySelectorAll('[data-count]').forEach(function(el){ io.observe(el); });
-})();
 
 (function(){
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
