@@ -745,6 +745,15 @@
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if(window.matchMedia('(max-width:980px)').matches) return;
 
+  // checa WebGL antes de carregar o Three.js — sem isso, alguns navegadores (headless,
+  // hardware antigo, GPU desativada) não conseguem criar o contexto e o elemento deve
+  // simplesmente não aparecer, mantendo só o corner-cross como detalhe discreto.
+  try{
+    var testCanvas = document.createElement('canvas');
+    var gl = testCanvas.getContext('webgl2') || testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl');
+    if(!gl) return;
+  } catch(e){ return; }
+
   var THREE;
   try{
   THREE = await import('three');
@@ -803,8 +812,9 @@
     renderer.setSize(w2, h2);
   });
   } catch(e){
-    host.style.cssText='position:absolute;top:4px;right:0;z-index:50;background:red;color:#fff;font:10px monospace;padding:4px;opacity:1;max-width:260px;';
-    host.textContent='MARK3D FAIL: ' + (e && (e.message || e.toString()) || e);
+    // falhou por qualquer motivo (CDN, contexto perdido, etc.) — some silenciosamente,
+    // o corner-cross sozinho já é um detalhe estrutural válido.
+    host.remove();
   }
 })();
 </script>
