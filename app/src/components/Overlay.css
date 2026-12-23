@@ -18,8 +18,13 @@
 .ov-brand { font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; gap: 9px; letter-spacing: -0.01em; }
 .ov-mark { width: 8px; height: 8px; background: #D4291C; transform: rotate(45deg); display: inline-block; }
 .ov-nav-links { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.ov-nav-link { color: #9C968A; transition: color .15s; }
-.ov-nav-link:hover { color: #EDEAE3; }
+.ov-nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: #EDEAE3; text-decoration: none;
+  padding: 9px 16px; border: 1px solid rgba(237,234,227,0.22); border-radius: 3px;
+  transition: border-color .15s, background .15s;
+}
+.ov-nav-link:hover { border-color: #D4291C; background: rgba(212,41,28,0.08); }
 .ov-link-arrow {
   display: inline-block; margin-top: 24px; pointer-events: auto;
   font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #D4291C;
