@@ -7,7 +7,11 @@ export default function Overlay() {
         <div className="ov-brand"><span className="ov-mark" />VOLTRUM</div>
         <div className="ov-nav-links">
           <a className="ov-nav-link" href="./trabalhos.html">
-            <span className="ov-eye" aria-hidden="true" />
+            <span className="ov-critter" aria-hidden="true">
+              <span className="ov-critter-eye" />
+              <span className="ov-critter-eye" />
+              <span className="ov-critter-mouth" />
+            </span>
             Ver todos os trabalhos ↗
           </a>
         </div>
