@@ -184,6 +184,11 @@
   .manifesto p{color:var(--dim); font-size:1.05rem; max-width:620px; margin:0 0 18px; position:relative; z-index:1;}
   .manifesto strong{color:var(--txt); font-weight:600;}
 
+  .mid-cta{padding:36px 0; text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .mid-cta a{display:inline-flex; align-items:center; gap:10px; color:var(--txt); font-family:var(--mono); font-size:.85rem; letter-spacing:.02em; text-decoration:none; border:1px solid var(--line2); padding:12px 22px; border-radius:999px; transition:border-color .2s, background .2s;}
+  .mid-cta a:hover{border-color:var(--red); background:rgba(230,53,43,0.08);}
+  .mid-cta a span{color:var(--red);}
+
   .cta-section{padding:90px 0; text-align:center; border-top:1px solid var(--line);}
   .cta-section h2{font-size:clamp(1.6rem, 4vw, 2.4rem); margin:0 0 16px;}
   .cta-section p{color:var(--dim); font-size:1rem; max-width:480px; margin:0 auto 32px;}
@@ -238,10 +243,10 @@
       <a class="btn ghost" href="#contato">Vamos construir algo extraordinário</a>
     </div>
     <div class="stat-row">
-      <div class="stat"><div class="n" data-count="4">0</div><div class="l">FRENTES DE ATUAÇÃO</div></div>
-      <div class="stat"><div class="n" data-count="8">0</div><div class="l">PROJETOS ENTREGUES</div></div>
-      <div class="stat"><div class="n" data-count="22">0</div><div class="l">PRODUTOS PRÓPRIOS</div></div>
-      <div class="stat"><div class="n" data-count="22">0</div><div class="l">EXPERIMENTOS NO LAB</div></div>
+      <div class="stat"><div class="n" data-count="4">4</div><div class="l">FRENTES DE ATUAÇÃO</div></div>
+      <div class="stat"><div class="n" data-count="8">8</div><div class="l">PROJETOS ENTREGUES</div></div>
+      <div class="stat"><div class="n" data-count="24">24</div><div class="l">PRODUTOS PRÓPRIOS</div></div>
+      <div class="stat"><div class="n" data-count="27">27</div><div class="l">EXPERIMENTOS NO LAB</div></div>
     </div>
   </div>
 </header>
@@ -284,7 +289,6 @@
     <button class="chip" data-filter="entregue">Projetos entregues</button>
     <button class="chip" data-filter="produto">Produtos próprios</button>
     <button class="chip" data-filter="experimento">Conceitos &amp; experimentos</button>
-    <button class="chip" data-filter="infra">Infraestrutura</button>
   </div>
 </div>
 
@@ -327,13 +331,13 @@
         <div class="card-tags"><span>Salão de beleza</span><span>Editorial</span></div>
       </a>
       <div class="card no-link" data-tag="entregue">
-        <div class="card-top"><span class="card-badge">Código não versionado</span></div>
+        <div class="card-top"><span class="card-badge">Identidade & Web</span></div>
         <h3>Kelli Karina Estética</h3>
         <p>Reconstrução de marca e identidade visual — aquarela verde, traços dourados, público-alvo e posicionamento definidos.</p>
         <div class="card-tags"><span>Estética</span><span>Branding</span></div>
       </div>
       <div class="card no-link" data-tag="entregue">
-        <div class="card-top"><span class="card-badge">Código não versionado</span></div>
+        <div class="card-top"><span class="card-badge">Identidade & Web</span></div>
         <h3>Centro Odontológico Ipiranga</h3>
         <p>Site com paleta ciano/dourado, depoimentos reais de pacientes e galeria de fotos integrada.</p>
         <div class="card-tags"><span>Odontologia</span><span>Mogi das Cruzes</span></div>
@@ -347,6 +351,10 @@
     </div>
   </div>
 </section>
+
+<div class="mid-cta">
+  <a href="https://wa.me/5511927390383?text=Vi%20um%20projeto%20entregue%20e%20quero%20conversar" target="_blank" rel="noopener">Já se convenceu? <span>Fale com a Voltrum no WhatsApp ↗</span></a>
+</div>
 
 <section class="cat" id="produtos" data-cat="produto">
   <div class="wrap">
@@ -371,7 +379,7 @@
       <a class="card featured" data-tag="produto" href="./projetos/voltrum/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge live">App pessoal</span><span class="card-arrow">↗</span></div>
         <h3>Voltrum</h3>
-        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA. Projeto pessoal; a tela de login protege os dados reais.</p>
+        <p>Plataforma de autoconhecimento baseada em dados da própria vida — saúde, sono, finanças, hábitos e diário, com coach de IA. App em uso privado · Solicite demonstração guiada.</p>
         <div class="card-tags"><span>PWA · Supabase</span><span>Autoconhecimento</span></div>
       </a>
       <a class="card featured" data-tag="produto" href="./projetos/trust-security-engine/index.html" target="_blank" rel="noopener">
@@ -512,22 +520,10 @@
       <p class="cat-sub">Variantes, provas de conceito e material de prospecção — não são produtos comerciais fechados.</p>
     </div>
     <div class="grid">
-      <a class="card" data-tag="experimento" href="./projetos/lifetrans-home-v3/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Variante v3</span><span class="card-arrow">↗</span></div>
-        <h3>Lifetrans — Home v3</h3>
-        <p>Outra versão da tela inicial do Lifetrans, com mais módulos (financeiro, dashboard com IA, modo zen) e troca de tema claro/escuro/verde/azul.</p>
-        <div class="card-tags"><span>Saúde &amp; bem-estar</span><span>React</span></div>
-      </a>
-      <a class="card" data-tag="experimento" href="./projetos/simulador-pro/index.html" target="_blank" rel="noopener">
-        <div class="card-top"><span class="card-badge">Variante PRO</span><span class="card-arrow">↗</span></div>
-        <h3>SimuladorPRO — Amortização</h3>
-        <p>Outra versão do simulador de amortização, com gráficos de evolução (linha/área) e comparador visual entre bancos usando Recharts.</p>
-        <div class="card-tags"><span>Finanças</span><span>Gráficos</span></div>
-      </a>
       <a class="card" data-tag="experimento" href="./projetos/lead-compass-ai/index.html" target="_blank" rel="noopener">
         <div class="card-top"><span class="card-badge">Demo de interface</span><span class="card-arrow">↗</span></div>
         <h3>Lead Compass AI</h3>
-        <p>Ferramenta de qualificação e direcionamento de leads com apoio de IA. App full-stack (TanStack Start/SSR) — a tela de acesso roda em modo demonstração visual.</p>
+        <p>Ferramenta de qualificação e direcionamento de leads com apoio de IA — identifica quem está pronto para comprar e direciona automaticamente para o time certo. Demo interativa disponível ↗.</p>
         <div class="card-tags"><span>IA</span><span>Leads</span></div>
       </a>
       <a class="card" data-tag="experimento" href="https://brendachristie26-code.github.io/demonstrativos/" target="_blank" rel="noopener">
@@ -546,24 +542,6 @@
   </div>
 </section>
 
-<section class="cat" data-cat="infra">
-  <div class="wrap">
-    <div class="cat-head">
-      <div class="eyebrow-mono"><span class="bar"></span>INFRAESTRUTURA</div>
-      <h2>Material técnico interno.</h2>
-      <p class="cat-sub">Não são produtos navegáveis — apenas registro.</p>
-    </div>
-    <div class="grid">
-      <div class="card no-link" data-tag="infra">
-        <div class="card-top"><span class="card-badge">Backup interno</span></div>
-        <h3>Manus Data Recovery</h3>
-        <p>6 pacotes de recuperação de conta e sessão da plataforma Manus (.manusaccount / .manustask), guardados no OneDrive. Formato proprietário, sem interface própria.</p>
-        <div class="card-tags"><span>Backup</span><span>OneDrive</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="lab" id="lab">
   <div class="wrap">
     <div class="lab-head">
@@ -571,7 +549,7 @@
         <div class="eyebrow-mono" style="margin-bottom:14px;"><span class="bar"></span>VOLTRUM LAB</div>
         <h2>Onde a gente testa o que ainda não existe.</h2>
       </div>
-      <span class="lab-tag">22 experimentos ativos no portfólio acima</span>
+      <span class="lab-tag">27 experimentos ativos no portfólio acima</span>
     </div>
     <p style="color:var(--dim); max-width:640px; font-size:1rem; margin:-24px 0 0;">A Voltrum está constantemente construindo e experimentando. O Lab reúne os protótipos e provas de conceito listados nas categorias "Produtos próprios" e "Conceitos e experimentos" — de automações anti-fraude a simuladores fiscais, cada um nasceu de uma pergunta técnica real.</p>
   </div>
@@ -774,6 +752,7 @@ if(hasGsap){
 (function(){
   function animateCount(el){
     var target = parseFloat(el.getAttribute('data-count'));
+    el.textContent = '0';
     if(hasGsap){
       var obj = { v: 0 };
       gsap.to(obj, { v: target, duration: 1.2, ease:'power3.out', onUpdate: function(){ el.textContent = Math.round(obj.v); } });
