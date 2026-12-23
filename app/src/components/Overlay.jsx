@@ -6,7 +6,7 @@ export default function Overlay() {
       <nav className="ov-nav">
         <div className="ov-brand"><span className="ov-mark" />VOLTRUM</div>
         <div className="ov-nav-links">
-          <span>Role para explorar</span>
+          <a className="ov-nav-link" href="./trabalhos.html">Ver todos os trabalhos ↗</a>
         </div>
         <a className="ov-btn" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">
           Chama no WhatsApp
@@ -31,6 +31,7 @@ export default function Overlay() {
         <div className="ov-kicker"><span className="ov-line" />PROVA, NÃO PROMESSA</div>
         <h2>Isso não é um mockup. É a tela de produção, agora.</h2>
         <p>Cada plataforma suspensa à sua frente é um sistema real. Clica e entra na demonstração.</p>
+        <a className="ov-link-arrow" href="./trabalhos.html">ou vê a lista completa dos 32 →</a>
       </section>
 
       <section className="ov-block ov-left" data-zone="entregues">
