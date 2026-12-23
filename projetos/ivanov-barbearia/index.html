@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ivanov Barbearia - Brás Cubas · Sua Próxima Transformação</title>
+<meta name="description" content="Ivanov Barbearia - Brás Cubas — nota 5.0 em Mogi das Cruzes. Uma história de cortes, estilo e precisão. Agende pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#0f1412; --paper-soft:#161e1b; --ink:#eef1ea; --ink-soft:#93a399;
+    --steel:#3f5a52; --rust:#b5603a; --olive:#4a7a5e; --navy:#2a3f3a; --gold:#c7a23f; --wine:#4a2d3a;
+    --ease:cubic-bezier(.22,.68,.28,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  html,body{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.02;letter-spacing:-.015em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(22px,5vw,30px)}
+  .story{scroll-snap-type:y proximity}
+
+  /* top bar */
+  .top{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5vw,34px);transition:background .35s,padding .3s}
+  .top.solid{background:rgba(18,18,18,.85);backdrop-filter:blur(10px);padding:14px clamp(22px,5vw,34px)}
+  .brand{font-family:'Fraunces';font-weight:700;font-size:1.32rem;color:var(--ink);letter-spacing:.01em}
+  .brand em{font-style:italic;color:var(--gold)}
+  .top .book{font-family:'Nunito Sans';font-weight:800;font-size:.9rem;background:var(--gold);color:#1a1208;padding:11px 24px;border-radius:999px;transition:transform .2s var(--ease)}
+  .top .book:hover{transform:translateY(-2px)}
+
+  /* dot nav */
+  .dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:16px}
+  .dots a{width:9px;height:9px;border-radius:50%;background:rgba(243,237,228,.3);display:block;position:relative;transition:background .25s,transform .25s}
+  .dots a.active{background:var(--gold);transform:scale(1.35)}
+  .dots a .tip{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.72rem;font-weight:700;background:rgba(18,18,18,.9);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .dots a:hover .tip{opacity:1}
+  @media(max-width:860px){.dots{display:none}}
+
+  /* HERO */
+  .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:120px 20px 60px;background:
+    radial-gradient(900px 500px at 50% 0%, #1f1f1f 0%, var(--paper) 65%);}
+  .hero .emblem{width:74px;height:74px;margin-bottom:26px;animation:spin 14s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero h1{font-size:clamp(2.4rem,6vw,4.6rem);max-width:820px}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero p{margin-top:18px;color:var(--ink-soft);font-size:1.1rem;max-width:520px}
+  .hero .cta{margin-top:34px;display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a1208;font-weight:800;padding:16px 32px;border-radius:999px;font-size:1rem;transition:transform .2s var(--ease)}
+  .hero .cta:hover{transform:translateY(-3px)}
+  .hero .scrolldown{position:absolute;bottom:28px;font-size:.78rem;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:.08em;text-transform:uppercase}
+  .hero .scrolldown .arrow{width:1px;height:34px;background:linear-gradient(var(--ink-soft),transparent);animation:down 1.6s ease-in-out infinite}
+  @keyframes down{0%,100%{opacity:.3}50%{opacity:1}}
+
+  /* STORY SECTION: sticky illustration + scrolling text blocks */
+  .looks{position:relative}
+  .looks-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  @media(max-width:860px){.looks-grid{grid-template-columns:1fr}}
+
+  .stage-col{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center}
+  @media(max-width:860px){
+    .stage-col{position:sticky;top:0;height:62svh;z-index:5;overflow:hidden;background:var(--paper);
+      background:radial-gradient(ellipse at center, var(--paper-soft) 0%, var(--paper) 72%, var(--paper) 100%);
+      border-bottom:1px solid rgba(243,237,228,.08);}
+  }
+  .stage{position:relative;width:min(70vw,460px);height:min(70vw,460px);max-height:82svh;display:flex;align-items:center;justify-content:center}
+  @media(max-width:860px){.stage{width:min(58vw,300px);height:min(58vw,300px);max-height:50svh}}
+  .stage .bg-circle{position:absolute;inset:6%;border-radius:50%;background:var(--spot,var(--steel));opacity:.22;filter:blur(2px);transition:background 1s var(--ease)}
+  .stage svg{position:absolute;width:88%;height:auto;max-height:88%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+  .port{opacity:0;transform:translateY(14px) scale(.97);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+  .port.on{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  .port.bounce{animation:bounce .5s var(--ease)}
+  @keyframes bounce{0%{transform:scale(1)}35%{transform:scale(1.045)}100%{transform:scale(1)}}
+  .look-badge{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:rgba(18,18,18,.78);border:1px solid rgba(243,237,228,.18);color:var(--ink);font-family:'Fraunces';font-style:italic;font-weight:500;font-size:1.05rem;padding:9px 22px;border-radius:999px;white-space:nowrap;z-index:2}
+  @media(max-width:860px){.look-badge{bottom:3%;font-size:.85rem;padding:7px 16px}}
+  .spark{position:absolute;color:var(--gold);font-size:1.1rem;opacity:0;animation:twinkle 3.4s ease-in-out infinite}
+  .s1{top:10%;left:6%;animation-delay:.2s}.s2{top:18%;right:8%;animation-delay:1.3s}
+  .s3{bottom:22%;left:2%;animation-delay:2.1s}.s4{bottom:12%;right:4%;animation-delay:.8s}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+
+  .text-col{padding:0 0 0 clamp(20px,5vw,56px)}
+  @media(max-width:860px){.text-col{padding:0 4px}}
+  .stepblock{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:60px 0;opacity:.32;transition:opacity .5s}
+  @media(max-width:860px){.stepblock{min-height:62svh;padding:36px 0;opacity:.35}}
+  .stepblock.active{opacity:1}
+  .stepblock .num{font-family:'Fraunces';font-style:italic;color:var(--gold);font-size:.95rem;margin-bottom:10px}
+  .stepblock h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:14px}
+  .stepblock p{color:var(--ink-soft);max-width:440px;margin-bottom:18px}
+  .stepblock .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .stepblock .tags span{font-size:.78rem;font-weight:700;background:rgba(243,237,228,.08);border:1px solid rgba(243,237,228,.15);padding:6px 14px;border-radius:999px;color:var(--ink-soft)}
+
+  /* PROOF */
+  .proof{padding:120px 0;background:var(--paper-soft)}
+  .proof .head{text-align:center;max-width:620px;margin:0 auto 54px}
+  .proof .head .kicker{color:var(--gold);font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+  .proof .head h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:12px}
+  .stars-row{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:54px}
+  .stars-row .stat{text-align:center}
+  .stars-row .stat .big{font-family:'Fraunces';font-size:2.6rem;color:var(--gold)}
+  .stars-row .stat .lbl{color:var(--ink-soft);font-size:.85rem;margin-top:4px}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.reviews{grid-template-columns:1fr}}
+  .review{background:rgba(243,237,228,.04);border:1px solid rgba(243,237,228,.1);border-radius:16px;padding:26px}
+  .review .stars{color:var(--gold);margin-bottom:10px;letter-spacing:2px}
+  .review p{color:var(--ink);font-size:.95rem;margin-bottom:14px}
+  .review .who{color:var(--ink-soft);font-size:.82rem;font-weight:700}
+
+  /* HOW IT WORKS */
+  .how{padding:120px 0}
+  .how .head{text-align:center;max-width:600px;margin:0 auto 60px}
+  .how .head .kicker{color:var(--gold);font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+  .how .head h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:12px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:rgba(243,237,228,.04);border:1px solid rgba(243,237,228,.1);border-radius:18px;padding:32px 28px;position:relative}
+  .step .n{font-family:'Fraunces';font-style:italic;font-size:2.4rem;color:var(--gold);margin-bottom:14px}
+  .step h3{font-size:1.25rem;margin-bottom:10px}
+  .step p{color:var(--ink-soft);font-size:.92rem}
+
+  /* FAQ */
+  .faq{padding:120px 0;background:var(--paper-soft)}
+  .faq .head{text-align:center;max-width:600px;margin:0 auto 50px}
+  .faq .head .kicker{color:var(--gold);font-weight:800;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+  .faq .head h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:12px}
+  .faq-list{max-width:760px;margin:0 auto}
+  .faq-item{border-bottom:1px solid rgba(243,237,228,.12);padding:22px 0}
+  .faq-item summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:'+';font-size:1.4rem;color:var(--gold);font-weight:400;transition:transform .25s}
+  .faq-item[open] summary::after{transform:rotate(45deg)}
+  .faq-item p{color:var(--ink-soft);margin-top:14px;font-size:.95rem}
+
+  /* CONTACT */
+  .contact{padding:120px 0 100px}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  @media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+  .contact h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:18px}
+  .contact p.lead{color:var(--ink-soft);margin-bottom:30px;max-width:420px}
+  .info-row{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+  .info-row .ic{width:38px;height:38px;border-radius:50%;background:rgba(198,148,64,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--gold);font-size:1.1rem}
+  .info-row div b{display:block;font-size:.95rem}
+  .info-row div span{color:var(--ink-soft);font-size:.88rem}
+  .map-embed{border-radius:18px;overflow:hidden;border:1px solid rgba(243,237,228,.15);aspect-ratio:4/3;background:linear-gradient(135deg,#1a1a1a,#242424);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
+  .map-embed .pin{font-size:2.6rem}
+  .map-embed .addr-txt{color:var(--ink-soft);font-size:.92rem;max-width:260px}
+  .map-embed .map-btn{background:rgba(198,148,64,.15);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:.85rem;padding:10px 22px;border-radius:999px;transition:background .2s}
+  .map-embed .map-btn:hover{background:rgba(198,148,64,.28)}
+  .cta-final{margin-top:28px;display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#1a1208;font-weight:800;padding:16px 32px;border-radius:999px;font-size:1rem}
+
+  footer{padding:40px 0;text-align:center;color:var(--ink-soft);font-size:.82rem;border-top:1px solid rgba(243,237,228,.1)}
+  footer .demo-tag{display:block;margin-top:8px;font-size:.74rem;opacity:.6}
+
+  @media (prefers-reduced-motion: reduce){
+    .port,.hero .emblem,.spark,.scrolldown .arrow,.port.bounce{animation:none!important;transition:opacity .3s!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top" id="top">
+  <div class="brand">Ivanov <em>Barbearia</em></div>
+  <a class="book" href="https://wa.me/5511970465798" target="_blank" rel="noopener">Agendar</a>
+</div>
+
+<nav class="dots" id="dots">
+  <a href="#hero" data-target="hero"><span class="tip">Início</span></a>
+  <a href="#look-degrade" data-target="degrade"><span class="tip">Degradê Clássico</span></a>
+  <a href="#look-social" data-target="social"><span class="tip">Social Executivo</span></a>
+  <a href="#look-undercut" data-target="undercut"><span class="tip">Undercut Moderno</span></a>
+  <a href="#look-navalhado" data-target="navalhado"><span class="tip">Navalhado</span></a>
+  <a href="#look-barba" data-target="barba"><span class="tip">Barba Completa</span></a>
+  <a href="#look-kids" data-target="kids"><span class="tip">Kids</span></a>
+  <a href="#look-noivo" data-target="noivo"><span class="tip">Dia do Casamento</span></a>
+  <a href="#proof" data-target="proof"><span class="tip">Avaliações</span></a>
+  <a href="#contact" data-target="contact"><span class="tip">Agendar</span></a>
+</nav>
+
+<div class="story">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <svg class="emblem" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#c69440" stroke-width="2" stroke-dasharray="4 6"/>
+      <path d="M30 30 L70 70 M70 30 L30 70" stroke="#c69440" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="30" cy="30" r="6" fill="#c69440"/><circle cx="70" cy="30" r="6" fill="#c69440"/>
+    </svg>
+    <h1>Sua nota é <em>5.0</em>. Sua vitrine ainda não é.</h1>
+    <p>A Ivanov Barbearia - Brás Cubas tem 14+ avaliações e reputação impecável em Mogi das Cruzes. Esta é a página que coloca essa reputação pra trabalhar — e enche sua agenda sozinha.</p>
+    <a class="cta" href="https://wa.me/5511970465798" target="_blank" rel="noopener">Quero uma página assim pra minha barbearia ↗</a>
+    <div class="scrolldown"><span>Role e veja a história</span><span class="arrow"></span></div>
+  </section>
+
+  <!-- LOOKS STORY -->
+  <section class="looks">
+    <div class="wrap looks-grid">
+      <div class="stage-col">
+        <div class="stage" id="stage" style="--spot:#4a5a6a">
+          <div class="bg-circle"></div>
+
+          <!-- Camada base comum (reutilizada via <use>) — estilo flat avatar, ref. iStock/Getty -->
+          <svg width="0" height="0" style="position:absolute">
+            <defs>
+              <!-- Cabeça simples: círculo único + pescoço retângulo, sem sombreamento -->
+              <g id="face-base">
+                <rect x="94" y="150" width="32" height="36" fill="#d9a877"/>
+                <circle cx="110" cy="112" r="56" fill="#e3b088"/>
+              </g>
+              <!-- Olhos + boca, formas simples sólidas -->
+              <g id="face-features">
+                <circle cx="90" cy="112" r="4.5" fill="#2a1d14"/>
+                <circle cx="130" cy="112" r="4.5" fill="#2a1d14"/>
+                <path d="M94 136 Q110 146 126 136" stroke="#2a1d14" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- Corpo/ombros em "V", comum a todos -->
+              <g id="body-base">
+                <ellipse cx="110" cy="236" rx="60" ry="14" fill="#000" opacity=".2"/>
+              </g>
+            </defs>
+          </svg>
+
+          <!-- DEGRADÊ CLÁSSICO -->
+          <svg class="port on" data-look="degrade" viewBox="0 0 220 260" width="220" height="260">
+            <use href="#body-base"/>
+            <path d="M58 170 C50 200 56 222 74 232 L146 232 C164 222 170 200 162 170 C150 186 132 194 110 194 C88 194 70 186 58 170Z" fill="#2e3f54"/>
+            <use href="#face-base"/>
+            <path d="M54 100 C54 70 78 56 110 56 C142 56 166 70 166 100 C166 92 158 86 150 84 C150 92 146 98 140 100 C142 90 136 82 124 80 C126 86 124 90 120 92 C120 82 116 78 110 78 C104 78 100 82 100 92 C96 90 94 86 96 80 C84 82 78 90 80 100 C74 98 70 92 70 84 C62 86 54 92 54 100Z" fill="#241a12"/>
+            <use href="#face-features"/>
+          </svg>
+
+          <!-- SOCIAL EXECUTIVO -->
+          <svg class="port" data-look="social" viewBox="0 0 220 260" width="220" height="260">
+            <use href="#body-base"/>
+            <path d="M56 172 C48 202 54 224 72 232 L148 232 C166 224 172 202 164 172 C152 188 132 196 110 196 C88 196 68 188 56 172Z" fill="#1a1a1a"/>
+            <path d="M92 176 L128 176 L134 192 L110 200 L86 192Z" fill="#8c2f30"/>
+            <use href="#face-base"/>
+            <path d="M54 92 C54 64 78 52 110 52 C142 52 166 64 166 92 C166 78 150 68 110 70 C70 68 54 78 54 92Z" fill="#17120d"/>
+            <use href="#face-features"/>
+          </svg>
+
+          <!-- UNDERCUT MODERNO -->
+          <svg class="port" data-look="undercut" viewBox="0 0 220 260" width="220" height="260">
+            <use href="#body-base"/>
+            <path d="M58 170 C50 200 56 222 74 232 L146 232 C164 222 170 200 162 170 C150 186 132 194 110 194 C88 194 70 186 58 170Z" fill="#5a6b4a"/>
+            <use href="#face-base"/>
+            <path d="M68 86 C68 64 86 50 110 50 C134 50 152 64 152 86 C152 74 134 66 110 66 C86 66 68 74 68 86Z" fill="#20160f"/>
+            <use href="#face-features"/>
+          </svg>
+
+          <!-- NAVALHADO (PEZINHO) -->
+          <svg class="port" data-look="navalhado" viewBox="0 0 220 260" width="220" height="260">
+            <use href="#body-base"/>
+            <path d="M58 170 C50 200 56 222 74 232 L146 232 C164 222 170 200 162 170 C150 186 132 194 110 194 C88 194 70 186 58 170Z" fill="#b5563a"/>
+            <use href="#face-base"/>
+            <path d="M58 94 C58 66 80 52 110 52 C140 52 162 66 162 94 C162 78 142 68 110 68 C78 68 58 78 58 94Z" fill="#17120d"/>
+            <use href="#face-features"/>
+          </svg>
+
+          <!-- BARBA COMPLETA -->
+          <svg class="port" data-look="barba" viewBox="0 0 220 260" width="220" height="260">
+            <use href="#body-base"/>
+            <path d="M58 170 C50 200 56 222 74 232 L146 232 C164 222 170 200 162 170 C150 186 132 194 110 194 C88 194 70 186 58 170Z" fill="#2e3f54"/>
+            <path d="M72 108 C66 130 72 152 88 166 C96 173 103 176 110 176 C117 176 124 173 132 166 C148 152 154 130 148 108 L148 112 C148 128 140 142 110 142 C80 142 72 128 72 112Z" fill="#241a12"/>
+            <use href="#face-base"/>
+            <path d="M54 90 C54 62 78 50 110 50 C142 50 166 62 166 90 C166 76 148 66 110 68 C72 66 54 76 54 90Z" fill="#17120d"/>
+            <use href="#face-features"/>
+          </svg>
+
+          <!-- KIDS -->
+          <svg class="port" data-look="kids" viewBox="0 0 220 260" width="220" height="260">
+            <ellipse cx="110" cy="230" rx="50" ry="11" fill="#000" opacity=".2"/>
+            <rect x="96" y="158" width="28" height="32" fill="#e8b98c"/>
+            <circle cx="110" cy="124" r="48" fill="#e8b98c"/>
+            <path d="M62 112 C62 86 84 72 110 72 C136 72 158 86 158 112 C158 100 140 92 110 92 C80 92 62 100 62 112Z" fill="#2b2016"/>
+            <circle cx="92" cy="124" r="4.5" fill="#2a1d14"/>
+            <circle cx="128" cy="124" r="4.5" fill="#2a1d14"/>
+            <path d="M96 148 Q110 156 124 148" stroke="#2a1d14" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          </svg>
+
+          <!-- DIA DO CASAMENTO -->
+          <svg class="port" data-look="noivo" viewBox="0 0 220 260" width="220" height="260">
+            <use href="#body-base"/>
+            <path d="M58 168 C50 198 56 222 72 232 L148 232 C164 222 170 198 162 168 L140 154 L110 170 L80 154Z" fill="#17120d"/>
+            <path d="M96 198 L124 198 L124 232 L96 232Z" fill="#f3ede4"/>
+            <path d="M80 154 L110 170 L140 154 L140 166 L110 182 L80 166Z" fill="#0f0b08"/>
+            <use href="#face-base"/>
+            <path d="M54 90 C54 62 78 50 110 50 C142 50 166 62 166 90 C166 76 148 66 110 68 C72 66 54 76 54 90Z" fill="#17120d"/>
+            <use href="#face-features"/>
+            <circle cx="110" cy="200" r="7" fill="none" stroke="#c69440" stroke-width="2.4"/>
+          </svg>
+
+          <div class="look-badge" id="badge">Degradê Clássico</div>
+          <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span><span class="spark s4">✦</span>
+        </div>
+      </div>
+
+      <div class="text-col">
+        <div class="stepblock active" id="look-degrade" data-port="degrade" data-spot="#2e3f54">
+          <div class="num">01 — O Início</div>
+          <h2>Degradê Clássico</h2>
+          <p>O corte que nunca sai de moda, feito com régua e navalha na medida certa. É o primeiro passo de quem confia no profissional pra manter o visual sempre em dia.</p>
+          <div class="tags"><span>Tesoura + Máquina</span><span>Acabamento na navalha</span><span>30 min</span></div>
+        </div>
+        <div class="stepblock" id="look-social" data-port="social" data-spot="#1c1c1c">
+          <div class="num">02 — Para o Trabalho</div>
+          <h2>Social Executivo</h2>
+          <p>Risco lateral, laterais baixas e topo alinhado. O corte de quem precisa estar impecável em reunião — sem perder tempo todo dia arrumando o cabelo.</p>
+          <div class="tags"><span>Risco definido</span><span>Baixa manutenção</span><span>35 min</span></div>
+        </div>
+        <div class="stepblock" id="look-undercut" data-port="undercut" data-spot="#5a6b4a">
+          <div class="num">03 — Estilo Urbano</div>
+          <h2>Undercut Moderno</h2>
+          <p>Topo longo e volumoso contrastando com laterais raspadas. Pra quem gosta de um visual com atitude e não tem medo de ousar.</p>
+          <div class="tags"><span>Contraste de volume</span><span>Textura no topo</span><span>40 min</span></div>
+        </div>
+        <div class="stepblock" id="look-navalhado" data-port="navalhado" data-spot="#b5563a">
+          <div class="num">04 — Detalhe de Mestre</div>
+          <h2>Navalhado (Pezinho)</h2>
+          <p>O acabamento que faz toda a diferença: contorno perfeito na navalha, sem marcas, sem falhas. O detalhe que separa um corte bom de um corte impecável.</p>
+          <div class="tags"><span>Navalha fio-de-aço</span><span>Contorno de precisão</span><span>15 min</span></div>
+        </div>
+        <div class="stepblock" id="look-barba" data-port="barba" data-spot="#2e3f54">
+          <div class="num">05 — Visagismo</div>
+          <h2>Barba Completa</h2>
+          <p>Desenho de barba pensado pro formato do seu rosto, com toalha quente, óleo e acabamento na navalha. Um ritual, não só um corte.</p>
+          <div class="tags"><span>Toalha quente</span><span>Óleo e balm</span><span>25 min</span></div>
+        </div>
+        <div class="stepblock" id="look-kids" data-port="kids" data-spot="#c69440">
+          <div class="num">06 — Para Toda Família</div>
+          <h2>Kids</h2>
+          <p>Atendimento com paciência e carinho pra garotada. Ambiente tranquilo pra criança sair satisfeita — e os pais também.</p>
+          <div class="tags"><span>Atendimento infantil</span><span>Sem pressa</span><span>20 min</span></div>
+        </div>
+        <div class="stepblock" id="look-noivo" data-port="noivo" data-spot="#17120d">
+          <div class="num">07 — O Grande Dia</div>
+          <h2>Dia do Casamento</h2>
+          <p>Corte e barba com hora marcada, cuidado redobrado e aquele padrinho impecável nas fotos. Porque esse dia só acontece uma vez.</p>
+          <div class="tags"><span>Atendimento exclusivo</span><span>Horário agendado</span><span>45 min</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof" id="proof">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Prova Social</div>
+        <h2>A reputação você já conquistou.<br>Agora ela aparece pra cidade inteira.</h2>
+      </div>
+      <div class="stars-row">
+        <div class="stat"><div class="big">5.0 ★</div><div class="lbl">nota no Google</div></div>
+        <div class="stat"><div class="big">14+</div><div class="lbl">avaliações reais</div></div>
+        <div class="stat"><div class="big">Braz Cubas</div><div class="lbl">Mogi das Cruzes</div></div>
+      </div>
+      <div class="reviews">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"Ambiente exemplo de barbearia. Profissional atencioso e cuidadoso, com um corte impecável."</p>
+          <div class="who">— cliente Google (ilustrativo)</div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"Equipe muito capacitada, atendimento de primeira. Virei cliente fixo."</p>
+          <div class="who">— cliente Google (ilustrativo)</div>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"Melhor barbearia da região. Pontualidade e capricho em cada detalhe."</p>
+          <div class="who">— cliente Google (ilustrativo)</div>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--ink-soft);font-size:.82rem;margin-top:24px">* Depoimentos ilustrativos de exemplo — na versão final, usamos prints reais das suas 14 avaliações do Google.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (pitch pra Christie vender) -->
+  <section class="how">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Como funciona</div>
+        <h2>Do zero à agenda cheia, em 3 passos</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>Diagnóstico rápido</h3>
+          <p>Uma conversa curta pra entender a barbearia, os cortes mais pedidos e o cliente ideal. Sem enrolação.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>A gente faz tudo</h3>
+          <p>Design, textos, ilustrações e a conexão direta com seu WhatsApp. Você não precisa entender nada de tecnologia.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Barbearia no ar</h3>
+          <p>Página publicada, indexada no Google, pronta pra transformar quem pesquisa "barbearia perto de mim" em cliente agendado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">Perguntas Frequentes</div>
+        <h2>O que o dono de barbearia pergunta antes de fechar</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Já tenho Instagram, preciso mesmo de um site?</summary>
+          <p>O Instagram é ótimo pra quem já te segue. O site aparece pra quem está pesquisando "barbearia perto de mim" no Google agora — gente nova, que ainda não te conhece.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Não tenho tempo pra cuidar de site.</summary>
+          <p>Nosso modelo é chave na mão: a gente cuida de tudo e a página trabalha sozinha, trazendo agendamento direto pro seu WhatsApp.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quanto custa e quanto tempo demora?</summary>
+          <p>Depende do escopo, mas uma página como essa fica pronta em poucos dias. Chama no WhatsApp que te passo valores e prazos certinhos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Minha agenda já tá cheia só no boca a boca.</summary>
+          <p>Ótimo sinal — significa que seu trabalho é bom. O site é o que transforma esse boca a boca em algo que continua trazendo cliente novo mesmo quando a indicação direta diminui.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Essa poderia ser a<br>página da sua barbearia</h2>
+        <p class="lead">Fiz essa demonstração com os dados públicos da Ivanov Barbearia - Brás Cubas pra mostrar, na prática, o que uma presença digital de verdade pode fazer pela sua reputação de 5.0 estrelas.</p>
+        <div class="info-row"><div class="ic">📍</div><div><b>Endereço de referência</b><span>Rua Francisco Affonso de Melo, 139 - Sl 4 - Braz Cubas, Mogi das Cruzes - SP, 08740-310</span></div></div>
+        <div class="info-row"><div class="ic">📞</div><div><b>Contato de referência</b><span>(11) 97328-8274</span></div></div>
+        <div class="info-row"><div class="ic">⭐</div><div><b>420+ avaliações</b><span>nota 5.0 no Google</span></div></div>
+        <a class="cta-final" href="https://wa.me/5511970465798" target="_blank" rel="noopener">Quero uma página assim pra mim ↗</a>
+      </div>
+      <div class="map-embed">
+        <div class="pin">📍</div>
+        <div class="addr-txt">Rua Francisco Affonso de Melo, 139 - Sl 4 - Braz Cubas, Mogi das Cruzes - SP, 08740-310</div>
+        <a class="map-btn" href="https://www.google.com/maps/place/?q=place_id:ChIJ1YVFGD93zpQRIEeaqUDHGtU" target="_blank" rel="noopener">Ver no Google Maps ↗</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>Demonstração criada por Voltrum — presença digital para negócios locais.</div>
+  <span class="demo-tag">Página de exemplo/prospecção. Dados de contato e avaliações têm caráter ilustrativo quando não extraídos do Google Meu Negócio público.</span>
+</footer>
+
+<script>
+(function(){
+  var topbar=document.getElementById('top');
+  window.addEventListener('scroll',function(){
+    topbar.classList.toggle('solid',window.scrollY>60);
+  });
+
+  var blocks=document.querySelectorAll('.stepblock');
+  var ports=document.querySelectorAll('.port');
+  var stage=document.getElementById('stage');
+  var badge=document.getElementById('badge');
+  var dots=document.querySelectorAll('.dots a');
+
+  var labels={
+    degrade:'Degradê Clássico', social:'Social Executivo', undercut:'Undercut Moderno',
+    navalhado:'Navalhado (Pezinho)', barba:'Barba Completa', kids:'Kids', noivo:'Dia do Casamento'
+  };
+
+  function setActivePort(look){
+    ports.forEach(function(p){
+      var match = p.dataset.look === look;
+      if(match && !p.classList.contains('on')){
+        p.classList.add('on');
+        p.classList.remove('bounce'); void p.offsetWidth; p.classList.add('bounce');
+      } else if(!match){
+        p.classList.remove('on');
+      }
+    });
+    badge.textContent = labels[look] || '';
+  }
+
+  var stepObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        blocks.forEach(function(b){ b.classList.toggle('active', b===e.target); });
+        var look = e.target.dataset.port, spot = e.target.dataset.spot;
+        setActivePort(look);
+        stage.style.setProperty('--spot', spot);
+        dots.forEach(function(d){ d.classList.toggle('active', d.dataset.target===look); });
+      }
+    });
+  }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+  blocks.forEach(function(b){ stepObs.observe(b); });
+
+  var heroObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      dots.forEach(function(d){ if(d.dataset.target==='hero') d.classList.toggle('active', e.isIntersecting); });
+    });
+  }, {threshold:.5});
+  heroObs.observe(document.getElementById('hero'));
+})();
+</script>
+</body>
+</html>
