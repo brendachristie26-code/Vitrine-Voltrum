@@ -7,9 +7,10 @@ import StatsField from './StatsField'
 import Guardian from './Guardian'
 import Atmosphere from './Atmosphere'
 import ScrollRig from './ScrollRig'
+import ExploreController from './ExploreController'
 import { TOTAL_DEPTH } from '../data/sections'
 
-export default function Scene({ progressRef }) {
+export default function Scene({ progressRef, exploring, joystickRef }) {
   return (
     <Canvas
       shadows
@@ -40,7 +41,11 @@ export default function Scene({ progressRef }) {
         <Atmosphere />
         <StatsField />
         <Guardian />
-        <ScrollRig progressRef={progressRef} />
+        {exploring ? (
+          <ExploreController joystickRef={joystickRef} />
+        ) : (
+          <ScrollRig progressRef={progressRef} />
+        )}
 
         <EffectComposer multisampling={0}>
           <Bloom luminanceThreshold={0.18} luminanceSmoothing={0.9} intensity={0.9} height={300} mipmapBlur />

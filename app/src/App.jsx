@@ -3,19 +3,24 @@ import Lenis from 'lenis'
 import Scene from './scene/Scene'
 import SceneBoundary, { hasWebGL } from './scene/SceneBoundary'
 import Overlay from './components/Overlay'
+import ExploreUI from './components/ExploreUI'
 
 function App() {
   const progressRef = useRef(0)
+  const joystickRef = useRef({ x: 0, y: 0 })
+  const lenisRef = useRef(null)
   const [webglOk] = useState(() => {
     if (typeof window === 'undefined') return false
     return hasWebGL()
   })
+  const [exploring, setExploring] = useState(false)
 
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.1,
       smoothWheel: true,
     })
+    lenisRef.current = lenis
 
     // Sem isso, o texto de cada seção (.ov-block, 100vh, centralizado) fica fixo na
     // tela durante toda a travessia da zona 3D correspondente — zonas com muitas
@@ -71,18 +76,37 @@ function App() {
     return () => lenis.destroy()
   }, [])
 
+  function toggleExplore() {
+    setExploring((prev) => {
+      const next = !prev
+      // No modo Explorar a página não deve rolar (o avatar anda livremente, não o
+      // scroll) — trava o Lenis e o próprio documento; ao sair, destrava e devolve
+      // o controle ao fluxo normal de scroll-trilho.
+      if (lenisRef.current) {
+        if (next) lenisRef.current.stop()
+        else lenisRef.current.start()
+      }
+      document.body.style.overflow = next ? 'hidden' : ''
+      if (next) joystickRef.current = { x: 0, y: 0 }
+      return next
+    })
+  }
+
   return (
     <div className="app-root">
       {webglOk && (
         <div className="canvas-fixed">
           <SceneBoundary>
-            <Scene progressRef={progressRef} />
+            <Scene progressRef={progressRef} exploring={exploring} joystickRef={joystickRef} />
           </SceneBoundary>
         </div>
       )}
-      <div className="scroll-spacer">
+      <div className="scroll-spacer" style={{ visibility: exploring ? 'hidden' : 'visible' }}>
         <Overlay />
       </div>
+      {webglOk && (
+        <ExploreUI exploring={exploring} onToggle={toggleExplore} joystickRef={joystickRef} />
+      )}
     </div>
   )
 }
