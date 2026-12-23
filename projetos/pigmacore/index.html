@@ -12,6 +12,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+    <script>
+      // Demo estática: não há backend real por trás deste build.
+      // Simula respostas "não autenticado" para chamadas de API em vez de deixar a rede falhar,
+      // assim o app cai na tela de login/estado vazio normalmente, em vez de travar a renderização.
+      (function () {
+        var realFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          var url = typeof input === "string" ? input : (input && input.url) || "";
+          if (url.indexOf("/api/") !== -1) {
+            return Promise.resolve(
+              new Response(JSON.stringify({ error: { message: "Not authenticated (demo estática)" } }), {
+                status: 401,
+                headers: { "Content-Type": "application/json" },
+              })
+            );
+          }
+          return realFetch(input, init);
+        };
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-3hhjeP55.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vendor-trpc-uCghDI2N.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-C_-y2tzR.js">
