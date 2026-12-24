@@ -168,7 +168,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
                   vertexCount: mesh.geometry?.attributes?.position?.count ?? null,
                   instanceCount: mesh.geometry?.instanceCount ?? null,
                   glyphIndexCount: mesh.geometry?.attributes?.aTroikaGlyphIndex?.count ?? null,
-                  worldPos: mesh.getWorldPosition ? mesh.getWorldPosition(new window.THREE_DEBUG_VEC || {x:0,y:0,z:0}) : null,
+                  worldPos: mesh.getWorldPosition ? mesh.getWorldPosition(new THREE.Vector3()).toArray() : null,
                   boundingSphere: mesh.geometry?.boundingSphere ? {
                     radius: mesh.geometry.boundingSphere.radius,
                     center: mesh.geometry.boundingSphere.center.toArray(),
