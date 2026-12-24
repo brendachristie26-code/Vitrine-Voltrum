@@ -55,6 +55,10 @@ SLAB_GEOMETRY.computeVertexNormals()
 
 const Z = Object.fromEntries(SECTIONS.map((s) => [s.id, s.z]))
 
+const GLOW_LOW = new THREE.Color('#7A1710')
+const GLOW_HIGH = new THREE.Color('#FF5A45')
+const GLOW_TMP = new THREE.Color()
+
 function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
   const glowRef = useRef()
   const seed = seeded(index * 3.7)
@@ -73,11 +77,19 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
       wasNear.current = isNear
       setNear(isNear)
     }
-    // o ref de um <Text> do drei/troika aponta pro mesh de texto — o material
-    // emissivo (setado via "material-emissiveIntensity" abaixo) fica em .material
+    // O <Text> do drei/troika usa por padrão um MeshBasicMaterial — ele NÃO tem
+    // uniform "emissive"/"emissiveIntensity" (isso só existe em materiais PBR
+    // como MeshStandardMaterial). Setar material-emissiveIntensity nele fazia o
+    // Three.js lançar "Cannot read properties of undefined (reading 'value')"
+    // dentro de refreshMaterialUniforms EM TODO FRAME — e exceções repetidas a
+    // 60fps são catastroficamente caras, foi isso que travava a cena inteira
+    // (não era peso de geometria/luz). Em vez disso, anima a própria cor do
+    // material (suportada nativamente), interpolando entre um vermelho escuro
+    // e um vermelho vivo — mesmo efeito de "brasa pulsando", sem uniform extra.
     if (isNear && glowRef.current?.material) {
       const t = clock.getElapsedTime()
-      glowRef.current.material.emissiveIntensity = 0.45 + Math.sin(t * 0.9 + phase) * 0.22
+      const mix = 0.5 + Math.sin(t * 0.9 + phase) * 0.4
+      glowRef.current.material.color.copy(GLOW_TMP.lerpColors(GLOW_LOW, GLOW_HIGH, mix))
     }
   })
 
@@ -117,8 +129,6 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             anchorY="middle"
             textAlign="center"
             position={[0, kicker ? 0.28 : 0.45, 0.13]}
-            material-emissive="#D4291C"
-            material-emissiveIntensity={0.5}
           >
             {lines[0]}
           </Text>
