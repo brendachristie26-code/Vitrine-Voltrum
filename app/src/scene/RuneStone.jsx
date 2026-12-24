@@ -166,10 +166,16 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
                   font: FONT_BOLD,
                   visible: mesh.visible,
                   vertexCount: mesh.geometry?.attributes?.position?.count ?? null,
+                  instanceCount: mesh.geometry?.instanceCount ?? null,
+                  glyphIndexCount: mesh.geometry?.attributes?.aTroikaGlyphIndex?.count ?? null,
+                  worldPos: mesh.getWorldPosition ? mesh.getWorldPosition(new window.THREE_DEBUG_VEC || {x:0,y:0,z:0}) : null,
                   boundingSphere: mesh.geometry?.boundingSphere ? {
                     radius: mesh.geometry.boundingSphere.radius,
                     center: mesh.geometry.boundingSphere.center.toArray(),
                   } : null,
+                  scale: mesh.scale ? mesh.scale.toArray() : null,
+                  parentVisible: mesh.parent ? mesh.parent.visible : null,
+                  matrixWorld: mesh.matrixWorld ? mesh.matrixWorld.elements.slice(12,15) : null,
                 }
               }
             }}
