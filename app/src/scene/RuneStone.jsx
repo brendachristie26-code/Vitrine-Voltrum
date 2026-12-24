@@ -138,7 +138,15 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
         />
       </mesh>
       {/* texto (SDF, caro) só existe enquanto o avatar está perto — reduz de ~54
-          pra poucas instâncias ativas por frame, sem desmontar/remontar a runa */}
+          pra poucas instâncias ativas por frame, sem desmontar/remontar a runa.
+          z=0.2: 3a causa real por trás de "as runas não estão aparecendo" (as
+          duas primeiras eram de cor/contraste, corrigidas acima). O <Text>
+          renderizava perfeito (confirmado via debug: instanceCount batendo com
+          os glifos, visible=true) mas ficava OCLUSO DENTRO da própria pedra —
+          a face frontal da laje, depois do scale 1.35 do <mesh>, fica em
+          z≈0.1485 (metade da depth 0.22 do ExtrudeGeometry, já centrada), e o
+          texto estava em z=0.13, ligeiramente atrás dessa superfície. Empurrado
+          pra z=0.2, bem na frente da face real da pedra. */}
       {near && (
         <>
           {kicker && (
@@ -148,7 +156,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
               color="#C9A227"
               anchorX="center"
               anchorY="middle"
-              position={[0, 0.78, 0.13]}
+              position={[0, 0.78, 0.2]}
               letterSpacing={0.08}
             >
               {kicker}
@@ -164,7 +172,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             anchorX="center"
             anchorY="middle"
             textAlign="center"
-            position={[0, kicker ? 0.28 : 0.45, 0.13]}
+            position={[0, kicker ? 0.28 : 0.45, 0.2]}
           >
             {lines[0]}
           </Text>
@@ -177,7 +185,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             anchorX="center"
             anchorY="middle"
             textAlign="center"
-            position={[0, kicker ? -0.18 : -0.05, 0.13]}
+            position={[0, kicker ? -0.18 : -0.05, 0.2]}
           >
             {lines[1]}
           </Text>
