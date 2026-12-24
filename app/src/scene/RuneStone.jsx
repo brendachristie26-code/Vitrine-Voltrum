@@ -67,8 +67,16 @@ SLAB_GEOMETRY.computeVertexNormals()
 
 const Z = Object.fromEntries(SECTIONS.map((s) => [s.id, s.z]))
 
-const GLOW_LOW = new THREE.Color('#7A1710')
-const GLOW_HIGH = new THREE.Color('#FF5A45')
+// BUG REAL por trás da 2a parte de "as runas não estão aparecendo": o texto
+// em si renderizava perfeitamente (confirmado via onSync: instanceCount=10
+// batendo com os 10 glifos de "UMA PESSOA,", worldPos correto, visible=true)
+// — só que a cor do texto (#D4291C, um vermelho escuro) e a animação de glow
+// entre #7A1710/#FF5A45 (também vermelhos) se perdiam contra o fundo vermelho
+// saturado das pointLight da cena, pelo mesmo motivo que a pedra escura
+// também sumia. Troca pra âmbar/dourado (mesmo tom que resolveu a pedra),
+// que contrasta de verdade com o vermelho dominante.
+const GLOW_LOW = new THREE.Color('#8a5a1a')
+const GLOW_HIGH = new THREE.Color('#FFC266')
 const GLOW_TMP = new THREE.Color()
 
 function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
@@ -152,33 +160,11 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             fontSize={0.32}
             maxWidth={2.7}
             lineHeight={1.25}
-            color="#D4291C"
+            color="#E8A23A"
             anchorX="center"
             anchorY="middle"
             textAlign="center"
             position={[0, kicker ? 0.28 : 0.45, 0.13]}
-            onSync={(mesh) => {
-              if (index === 0 && typeof window !== 'undefined') {
-                window.__runeSyncCount = (window.__runeSyncCount || 0) + 1
-                window.__runeSyncInfo = {
-                  callNum: window.__runeSyncCount,
-                  text: mesh.text,
-                  font: FONT_BOLD,
-                  visible: mesh.visible,
-                  vertexCount: mesh.geometry?.attributes?.position?.count ?? null,
-                  instanceCount: mesh.geometry?.instanceCount ?? null,
-                  glyphIndexCount: mesh.geometry?.attributes?.aTroikaGlyphIndex?.count ?? null,
-                  worldPos: mesh.getWorldPosition ? mesh.getWorldPosition(new THREE.Vector3()).toArray() : null,
-                  boundingSphere: mesh.geometry?.boundingSphere ? {
-                    radius: mesh.geometry.boundingSphere.radius,
-                    center: mesh.geometry.boundingSphere.center.toArray(),
-                  } : null,
-                  scale: mesh.scale ? mesh.scale.toArray() : null,
-                  parentVisible: mesh.parent ? mesh.parent.visible : null,
-                  matrixWorld: mesh.matrixWorld ? mesh.matrixWorld.elements.slice(12,15) : null,
-                }
-              }
-            }}
           >
             {lines[0]}
           </Text>
@@ -187,7 +173,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             fontSize={0.32}
             maxWidth={2.7}
             lineHeight={1.25}
-            color="#D4291C"
+            color="#E8A23A"
             anchorX="center"
             anchorY="middle"
             textAlign="center"
