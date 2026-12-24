@@ -99,7 +99,19 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
           caro do frame em mobile, e aqui não acrescenta leitura — a pedra já lê
           por silhueta e luz emissiva própria */}
       <mesh geometry={SLAB_GEOMETRY} scale={1.35}>
-        <meshStandardMaterial color="#00FF00" roughness={0.88} metalness={0.12} />
+        {/* Cor mais clara que o preto original (#1b1611) + emissive fraco: a pedra
+            muito escura, no fog denso e longe das pointLight principais (que ficam
+            em y=-5, a pedra em y=-7.3), lia como invisível contra o fundo — "as
+            runas não aparecem" era isso, não um bug de posição/lógica (confirmado
+            trocando a cor por verde-teste e vendo a pedra aparecer certinha no
+            lugar esperado). */}
+        <meshStandardMaterial
+          color="#4a3a2e"
+          emissive="#2a1c14"
+          emissiveIntensity={0.5}
+          roughness={0.82}
+          metalness={0.1}
+        />
       </mesh>
       {/* texto (SDF, caro) só existe enquanto o avatar está perto — reduz de ~54
           pra poucas instâncias ativas por frame, sem desmontar/remontar a runa */}
