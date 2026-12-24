@@ -99,7 +99,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
           caro do frame em mobile, e aqui não acrescenta leitura — a pedra já lê
           por silhueta e luz emissiva própria */}
       <mesh geometry={SLAB_GEOMETRY} scale={1.35}>
-        <meshStandardMaterial color="#1b1611" roughness={0.88} metalness={0.12} />
+        <meshStandardMaterial color="#00FF00" roughness={0.88} metalness={0.12} />
       </mesh>
       {/* texto (SDF, caro) só existe enquanto o avatar está perto — reduz de ~54
           pra poucas instâncias ativas por frame, sem desmontar/remontar a runa */}
