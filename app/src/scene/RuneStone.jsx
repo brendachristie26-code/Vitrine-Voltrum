@@ -124,6 +124,7 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
           pra poucas instâncias ativas por frame, sem desmontar/remontar a runa */}
       {near && (
         <>
+          {index === 0 && typeof window !== 'undefined' && (window.__runeTextMounted = true)}
           {kicker && (
             <Text
               font={FONT_MEDIUM}
