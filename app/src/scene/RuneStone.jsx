@@ -21,8 +21,20 @@ const VISIBLE_RANGE = 14
 // (emissivo fraco, cor âmbar/dourada — como brasa, não holofote branco) e um brilho
 // pulsante sutil, como se a escrita "acordasse" perto de quem passa.
 
-const FONT_BOLD = `${import.meta.env.BASE_URL}fonts/archivo-800.woff`
-const FONT_MEDIUM = `${import.meta.env.BASE_URL}fonts/archivo-500.woff`
+// BUG REAL por trás de "as runas não estão aparecendo": o <Text> montava
+// certinho (confirmado via debug), a lógica de distância/culling também batia
+// (confirmado via debug) — mas a fonte NUNCA era requisitada (zero entradas em
+// performance.getEntriesByType('resource') pro arquivo .woff, mesmo com <Text>
+// montado). Causa: vite.config usa base: './' (relativo), então
+// import.meta.env.BASE_URL vira './' e a URL da fonte fica './fonts/...'.
+// troika-three-text carrega/faz layout de fonte dentro de um Web Worker — e
+// dentro do worker, uma URL relativa resolve contra a URL do próprio script do
+// worker (um blob: URL), não contra a página. Isso quebra silenciosamente: sem
+// erro de rede, sem exceção, só o texto nunca aparecendo. Fix: resolver sempre
+// uma URL absoluta em runtime (new URL contra location.href), que funciona
+// igual dentro e fora do worker.
+const FONT_BOLD = new URL(`${import.meta.env.BASE_URL}fonts/archivo-800.woff`, window.location.href).href
+const FONT_MEDIUM = new URL(`${import.meta.env.BASE_URL}fonts/archivo-500.woff`, window.location.href).href
 
 function seeded(i) {
   const x = Math.sin(i * 17.233) * 12398.233
@@ -73,9 +85,6 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
   useFrame(({ clock }) => {
     const avatarZ = posRef?.current?.z ?? 0
     const isNear = Math.abs(avatarZ - z) < VISIBLE_RANGE
-    if (index === 0 && typeof window !== 'undefined') {
-      window.__runeDebug = { avatarZ, z, isNear, posRefExists: !!posRef, posRefCurrentExists: !!posRef?.current }
-    }
     if (isNear !== wasNear.current) {
       wasNear.current = isNear
       setNear(isNear)
@@ -124,7 +133,6 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
           pra poucas instâncias ativas por frame, sem desmontar/remontar a runa */}
       {near && (
         <>
-          {index === 0 && typeof window !== 'undefined' && (window.__runeTextMounted = true)}
           {kicker && (
             <Text
               font={FONT_MEDIUM}
