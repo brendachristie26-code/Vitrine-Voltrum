@@ -104,13 +104,17 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             em y=-5, a pedra em y=-7.3), lia como invisível contra o fundo — "as
             runas não aparecem" era isso, não um bug de posição/lógica (confirmado
             trocando a cor por verde-teste e vendo a pedra aparecer certinha no
-            lugar esperado). */}
+            lugar esperado). Primeira correção (#4a3a2e + emissive 0.2) ainda se
+            perdia contra o vermelho saturado das pointLight da cena — subiu o
+            emissive e trocou o tom pra âmbar/dourado (combina com a escritura
+            "em brasa" das runas), bem mais forte que o resto da pedra pra
+            garantir leitura mesmo de longe/sem luz direta. */}
         <meshStandardMaterial
-          color="#4a3a2e"
-          emissive="#2a1c14"
-          emissiveIntensity={0.5}
-          roughness={0.82}
-          metalness={0.1}
+          color="#6b5440"
+          emissive="#8a5a2a"
+          emissiveIntensity={1.1}
+          roughness={0.78}
+          metalness={0.12}
         />
       </mesh>
       {/* texto (SDF, caro) só existe enquanto o avatar está perto — reduz de ~54
