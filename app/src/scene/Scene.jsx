@@ -9,6 +9,8 @@ import Atmosphere from './Atmosphere'
 import ExploreController from './ExploreController'
 import Portal from './Portal'
 import RuneStones from './RuneStone'
+import Torches from './Torches'
+import Creatures from './Creatures'
 import { TOTAL_DEPTH } from '../data/sections'
 
 // Detecção simples de mobile (tela estreita ou touch como entrada primária) —
@@ -67,6 +69,13 @@ export default function Scene({ joystickRef, posRef, onEnterPortal }) {
         <StatsField />
         <Guardian />
         <Portal />
+        {/* Vida ambiente: tochas acesas ao longo do percurso e bichinhos de brasa
+            voando/passando pelo chão — pedido pra dar mais presença ao mundo, sem
+            mexer no que já existia. Tochas acendem a luz própria só perto do
+            avatar (culling, mesma técnica das runas); Creatures usa InstancedMesh,
+            então dezenas de bichos custam o mesmo que 1 draw call cada tipo. */}
+        <Torches posRef={posRef} />
+        <Creatures />
         {/* Suspense próprio: RuneStones carrega ~50 instâncias de <Text> (2-3 por
             runa x 20 runas), todas pedindo a mesma fonte local via rede. Se uma só
             dessas requisições for lenta ou falhar numa rede ruim, o Suspense PAI
