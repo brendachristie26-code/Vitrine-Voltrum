@@ -73,6 +73,9 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
   useFrame(({ clock }) => {
     const avatarZ = posRef?.current?.z ?? 0
     const isNear = Math.abs(avatarZ - z) < VISIBLE_RANGE
+    if (index === 0 && typeof window !== 'undefined') {
+      window.__runeDebug = { avatarZ, z, isNear, posRefExists: !!posRef, posRefCurrentExists: !!posRef?.current }
+    }
     if (isNear !== wasNear.current) {
       wasNear.current = isNear
       setNear(isNear)
