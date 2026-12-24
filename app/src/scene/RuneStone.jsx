@@ -158,16 +158,18 @@ function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
             textAlign="center"
             position={[0, kicker ? 0.28 : 0.45, 0.13]}
             onSync={(mesh) => {
-              if (index === 0 && typeof window !== 'undefined' && !window.__runeSyncLogged) {
-                window.__runeSyncLogged = true
+              if (index === 0 && typeof window !== 'undefined') {
+                window.__runeSyncCount = (window.__runeSyncCount || 0) + 1
                 window.__runeSyncInfo = {
+                  callNum: window.__runeSyncCount,
+                  text: mesh.text,
                   font: FONT_BOLD,
                   visible: mesh.visible,
-                  hasGeometry: !!mesh.geometry,
-                  geomAttrs: mesh.geometry ? Object.keys(mesh.geometry.attributes || {}) : null,
                   vertexCount: mesh.geometry?.attributes?.position?.count ?? null,
-                  textRenderInfo: !!mesh.textRenderInfo,
-                  material: mesh.material?.type,
+                  boundingSphere: mesh.geometry?.boundingSphere ? {
+                    radius: mesh.geometry.boundingSphere.radius,
+                    center: mesh.geometry.boundingSphere.center.toArray(),
+                  } : null,
                 }
               }
             }}
