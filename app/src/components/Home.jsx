@@ -1,0 +1,228 @@
+import { useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
+import { useT, useLanguage } from '../i18n/LanguageContext'
+import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL } from '../i18n/translations'
+import LanguageSwitch from '../i18n/LanguageSwitch'
+import projectsData from '../data/projects.json'
+import './Home.css'
+
+// Home: substitui o antigo "modo Explorar" (React Three Fiber, avatar 3D controlável
+// andando por um santuário com runas gravadas em pedra). Christie pediu pra tirar
+// — "o jogo da página inicial está extremamente pesado" — e trocar por algo
+// interativo mas leve, sem motor 3D/WebGL. Mantém a mesma copy institucional e a
+// mesma estrutura de 7 zonas (entrada/prova/entregues/produtos/experimentos/
+// sobre/contato) que existia nas runas (ver i18n/translations.js FALLBACK),
+// só que como página normal com scroll, em vez de navegação 3D.
+//
+// "Elemento de profundidade real" + motion com propósito (em vez de 3D):
+// 1. Scroll real controla o parallax do hero (não é decoração CSS fixa) —
+//    translateY proporcional ao scroll, lido direto de window.scrollY.
+// 2. Reveal por IntersectionObserver com stagger real por item (cada linha/card
+//    de uma seção entra em tempos levemente diferentes, não um fade uniforme).
+// 3. Os 3 projetos-destaque reagem a hover/touch com tilt 3D via CSS transform
+//    (pointer real, não troca de classe) — é a única "interação" tátil da home,
+//    e aponta direto pra prova real (trabalhos.html).
+// 4. Lenis pra smooth-scroll leve (já era dependência do projeto).
+
+const FEATURED_NUMS = ['01', '08', '13'] // Piú Bella (entregue), Encantaria Lay Art (produção real), + 1 produto forte
+
+function useReveal() {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setVisible(true)
+      return
+    }
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true)
+          obs.disconnect()
+        }
+      },
+      { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+  return [ref, visible]
+}
+
+function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) {
+  const [ref, visible] = useReveal()
+  return (
+    <Tag
+      ref={ref}
+      className={`reveal${visible ? ' is-visible' : ''} ${className}`}
+      style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
+      {...rest}
+    >
+      {children}
+    </Tag>
+  )
+}
+
+function TiltCard({ project }) {
+  const ref = useRef(null)
+
+  function handleMove(e) {
+    const el = ref.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width - 0.5
+    const py = (e.clientY - rect.top) / rect.height - 0.5
+    el.style.transform = `perspective(700px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg) translateZ(0)`
+  }
+  function handleLeave() {
+    const el = ref.current
+    if (el) el.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg)'
+  }
+
+  return (
+    <a
+      ref={ref}
+      className="feat-card"
+      href={project.href || './trabalhos.html'}
+      target={project.href ? '_blank' : undefined}
+      rel="noopener"
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      <span className="feat-card-num">{project.num}</span>
+      <span className="feat-card-name">{project.name}</span>
+      <span className="feat-card-tags">{project.tags}</span>
+      {project.hook && <span className="feat-card-hook">{project.hook}</span>}
+      <span className="feat-card-arrow">↗</span>
+    </a>
+  )
+}
+
+export default function Home() {
+  const t = useT()
+  const { lang } = useLanguage()
+  const isPt = lang === 'pt'
+  const heroRef = useRef(null)
+  const [scrollY, setScrollY] = useState(0)
+
+  // smooth scroll leve (Lenis já era dependência do projeto) — melhora a
+  // sensação de "motion com propósito" no scroll sem nenhum custo de WebGL
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const lenis = new Lenis({ duration: 1.0, smoothWheel: true })
+    let raf
+    function loop(time) {
+      lenis.raf(time)
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => {
+      cancelAnimationFrame(raf)
+      lenis.destroy()
+    }
+  }, [])
+
+  // parallax real do hero: lido direto do scroll, não um CSS decorativo fixo
+  useEffect(() => {
+    function onScroll() {
+      setScrollY(window.scrollY)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const featured = FEATURED_NUMS.map((n) => projectsData.find((p) => p.num === n)).filter(Boolean)
+
+  return (
+    <div className="home-page">
+      <nav className="hm-nav">
+        <div className="hm-brand"><span className="hm-mark" />VOLTRUM</div>
+        <div className="hm-nav-links">
+          <a className="hm-nav-link" href="./trabalhos.html">{t(UI.seeAllWork)}</a>
+        </div>
+        <div className="hm-nav-right">
+          <LanguageSwitch />
+          {isPt ? (
+            <a className="hm-btn" href={WHATSAPP_URL} target="_blank" rel="noopener">{t(UI.callWhatsapp)}</a>
+          ) : (
+            <>
+              <a className="hm-btn" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
+              {PROFILE_URL && (
+                <a className="hm-btn hm-btn-ghost" href={PROFILE_URL} target="_blank" rel="noopener">{t(UI.hireOnPph)}</a>
+              )}
+            </>
+          )}
+        </div>
+      </nav>
+
+      <header className="hm-hero" ref={heroRef}>
+        <div className="hm-hero-bg" style={{ transform: `translateY(${scrollY * 0.18}px)` }} aria-hidden="true" />
+        <div className="hm-hero-content">
+          <div className="hm-eyebrow"><span className="hm-line" />{t(FALLBACK.eyebrow)}</div>
+          <h1>{t(FALLBACK.heroH1Before)}<em>{t(FALLBACK.heroH1Em)}</em>{t(FALLBACK.heroH1After)}</h1>
+          <p className="hm-lede">{t(FALLBACK.heroLede).split('**').map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))}</p>
+        </div>
+      </header>
+
+      <section className="hm-block">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.provaKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.provaH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.provaP)}</Reveal>
+      </section>
+
+      <section className="hm-block hm-featured">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.entreguesKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.entreguesH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.entreguesP)}</Reveal>
+        <div className="feat-grid">
+          {featured.map((p, i) => (
+            <Reveal as="div" key={p.num} delay={180 + i * 90} className="feat-grid-item">
+              <TiltCard project={p} />
+            </Reveal>
+          ))}
+        </div>
+        <Reveal as="a" delay={420} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see8Delivered)}</Reveal>
+      </section>
+
+      <section className="hm-block">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.produtoKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.produtoH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.produtoP)}</Reveal>
+        <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see23InDetail)}</Reveal>
+      </section>
+
+      <section className="hm-block">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.experimentosKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.experimentosH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.experimentosP)}</Reveal>
+      </section>
+
+      <section className="hm-block hm-center">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.sobreKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.sobreH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.sobreP)}</Reveal>
+        <Reveal as="div" delay={180} className="hm-sig">{t(FALLBACK.sigName)} <span>{t(FALLBACK.sigRole)}</span></Reveal>
+      </section>
+
+      <section className="hm-block hm-center hm-contact">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.contatoKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.contatoH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.contatoP)}</Reveal>
+        <Reveal as="div" delay={180}>
+          {isPt ? (
+            <a className="hm-btn hm-btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener">{t(UI.callWhatsappLg)}</a>
+          ) : (
+            <div className="hm-contact-actions">
+              <a className="hm-btn hm-btn-lg" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
+              {PROFILE_URL && (
+                <a className="hm-btn hm-btn-lg hm-btn-ghost" href={PROFILE_URL} target="_blank" rel="noopener">{t(UI.hireOnPph)}</a>
+              )}
+            </div>
+          )}
+        </Reveal>
+      </section>
+    </div>
+  )
+}
