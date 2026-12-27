@@ -217,7 +217,7 @@ a{{color:inherit;text-decoration:none}}
 .card-disabled{{cursor:default;opacity:.55}}
 .card-num{{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#5C564C;min-width:22px}}
 .card-body{{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}}
-.card-name{{font-weight:700;font-size:1rem;color:#EDEAE3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+.card-name{{font-weight:700;font-size:1rem;color:#EDEAE3;line-height:1.25;overflow-wrap:break-word;word-break:break-word}}
 .card-tags{{font-size:.8rem;color:#9C968A}}
 .card-status{{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace}}
 .badge-live{{color:#5FA86B;margin-left:6px}}
