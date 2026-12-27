@@ -4,6 +4,7 @@ import SceneBoundary, { hasWebGL } from './scene/SceneBoundary'
 import Overlay from './components/Overlay'
 import ExploreUI from './components/ExploreUI'
 import StaticFallback from './components/StaticFallback'
+import { LanguageProvider } from './i18n/LanguageContext'
 
 // App: a experiência é o personagem andando pelo santuário desde o carregamento —
 // não há mais scroll-trilho nem botão para "ativar" a exploração (ver histórico:
@@ -31,19 +32,25 @@ function App() {
   // mostra a mesma copy institucional como página estática simples, com link direto
   // pros trabalhos, em vez de uma experiência quebrada.
   if (!webglOk) {
-    return <StaticFallback />
+    return (
+      <LanguageProvider>
+        <StaticFallback />
+      </LanguageProvider>
+    )
   }
 
   return (
-    <div className="app-root">
-      <div className={`canvas-fixed${leaving ? ' ov-portal-fade' : ''}`}>
-        <SceneBoundary>
-          <Scene joystickRef={joystickRef} posRef={posRef} onEnterPortal={handleEnterPortal} />
-        </SceneBoundary>
+    <LanguageProvider>
+      <div className="app-root">
+        <div className={`canvas-fixed${leaving ? ' ov-portal-fade' : ''}`}>
+          <SceneBoundary>
+            <Scene joystickRef={joystickRef} posRef={posRef} onEnterPortal={handleEnterPortal} />
+          </SceneBoundary>
+        </div>
+        <Overlay />
+        <ExploreUI joystickRef={joystickRef} />
       </div>
-      <Overlay />
-      <ExploreUI joystickRef={joystickRef} />
-    </div>
+    </LanguageProvider>
   )
 }
 

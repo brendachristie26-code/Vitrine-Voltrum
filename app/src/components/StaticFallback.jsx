@@ -1,3 +1,6 @@
+import { useT, useLanguage } from '../i18n/LanguageContext'
+import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL } from '../i18n/translations'
+import LanguageSwitch from '../i18n/LanguageSwitch'
 import './StaticFallback.css'
 
 // StaticFallback: mesma copy institucional da experiência 3D, em página normal com
@@ -5,73 +8,103 @@ import './StaticFallback.css'
 // navegadores corporativos antigos, contexto indisponível). Sem isso, quem cai aqui
 // via App.jsx (hasWebGL() === false) não teria como "andar" e ficaria numa tela
 // vazia/quebrada.
+//
+// Pequeno helper pra renderizar **negrito** vindo do dicionário sem precisar de
+// markdown completo — só o caso usado em FALLBACK.heroLede.
+function withBold(text) {
+  const parts = text.split('**')
+  return parts.map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))
+}
+
 export default function StaticFallback() {
+  const t = useT()
+  const { lang } = useLanguage()
+  const isPt = lang === 'pt'
+
   return (
     <div className="sf-page">
       <nav className="sf-nav">
         <div className="sf-brand"><span className="sf-mark" />VOLTRUM</div>
         <div className="sf-nav-links">
-          <a className="sf-nav-link" href="./trabalhos.html">Ver todos os trabalhos ↗</a>
+          <a className="sf-nav-link" href="./trabalhos.html">{t(UI.seeAllWork)}</a>
         </div>
-        <a className="sf-btn" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">
-          Chama no WhatsApp
-        </a>
+        <div className="sf-nav-right">
+          <LanguageSwitch />
+          {isPt ? (
+            <a className="sf-btn" href={WHATSAPP_URL} target="_blank" rel="noopener">
+              {t(UI.callWhatsapp)}
+            </a>
+          ) : (
+            <>
+              <a className="sf-btn" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
+              {PROFILE_URL && (
+                <a className="sf-btn sf-btn-ghost" href={PROFILE_URL} target="_blank" rel="noopener">
+                  {t(UI.hireOnPph)}
+                </a>
+              )}
+            </>
+          )}
+        </div>
       </nav>
 
       <section className="sf-block sf-hero">
-        <div className="sf-eyebrow"><span className="sf-line" />VOLTRUM — UMA PESSOA, VÁRIOS SISTEMAS</div>
-        <h1>A maioria promete tecnologia. Eu <em>entrego</em> o código rodando.</h1>
-        <p className="sf-lede">
-          Sem equipe comercial, sem proposta de 40 slides. <strong>Christie</strong> projeta, programa e sobe o
-          sistema.
-        </p>
+        <div className="sf-eyebrow"><span className="sf-line" />{t(FALLBACK.eyebrow)}</div>
+        <h1>{t(FALLBACK.heroH1Before)}<em>{t(FALLBACK.heroH1Em)}</em>{t(FALLBACK.heroH1After)}</h1>
+        <p className="sf-lede">{withBold(t(FALLBACK.heroLede))}</p>
       </section>
 
       <section className="sf-block">
-        <div className="sf-kicker"><span className="sf-line" />PROVA, NÃO PROMESSA</div>
-        <h2>Isso não é um mockup. São 32 sistemas de verdade, no ar.</h2>
-        <p>Cada número que você vai ver daqui pra frente é um sistema real, rodando — não protótipo de slide.</p>
-        <a className="sf-link-arrow" href="./trabalhos.html">ver a lista completa, com link de cada um →</a>
+        <div className="sf-kicker"><span className="sf-line" />{t(FALLBACK.provaKicker)}</div>
+        <h2>{t(FALLBACK.provaH2)}</h2>
+        <p>{t(FALLBACK.provaP)}</p>
+        <a className="sf-link-arrow" href="./trabalhos.html">{t(UI.seeFullList)}</a>
       </section>
 
       <section className="sf-block">
-        <div className="sf-kicker"><span className="sf-line" />PROJETOS ENTREGUES</div>
-        <h2>Negócio local que virou presença digital de verdade.</h2>
-        <p>Site que o cliente abre no celular e mostra pro amigo.</p>
-        <a className="sf-link-arrow" href="./trabalhos.html">ver os 8 entregues →</a>
+        <div className="sf-kicker"><span className="sf-line" />{t(FALLBACK.entreguesKicker)}</div>
+        <h2>{t(FALLBACK.entreguesH2)}</h2>
+        <p>{t(FALLBACK.entreguesP)}</p>
+        <a className="sf-link-arrow" href="./trabalhos.html">{t(UI.see8Delivered)}</a>
       </section>
 
       <section className="sf-block">
-        <div className="sf-kicker"><span className="sf-line" />ECOSSISTEMA VOLTRUM</div>
-        <h2>Produto próprio. Ninguém pediu, eu quis construir.</h2>
-        <p>23 sistemas de uso diário, nascidos de problema real — meu ou de quem eu atendo.</p>
-        <a className="sf-link-arrow" href="./trabalhos.html">ver os 23 em detalhe →</a>
+        <div className="sf-kicker"><span className="sf-line" />{t(FALLBACK.produtoKicker)}</div>
+        <h2>{t(FALLBACK.produtoH2)}</h2>
+        <p>{t(FALLBACK.produtoP)}</p>
+        <a className="sf-link-arrow" href="./trabalhos.html">{t(UI.see23InDetail)}</a>
       </section>
 
       <section className="sf-block">
-        <div className="sf-kicker"><span className="sf-line" />CONCEITOS & EXPERIMENTOS</div>
-        <h2>O que ainda tá em teste.</h2>
-        <p>Protótipo e material de prospecção — não é produto comercial fechado.</p>
+        <div className="sf-kicker"><span className="sf-line" />{t(FALLBACK.experimentosKicker)}</div>
+        <h2>{t(FALLBACK.experimentosH2)}</h2>
+        <p>{t(FALLBACK.experimentosP)}</p>
       </section>
 
       <section className="sf-block sf-center">
-        <div className="sf-kicker"><span className="sf-line" />QUEM FAZ ISSO</div>
-        <h2>Não tem agência atrás disso. Sou eu, escrevendo o código, de São Paulo.</h2>
-        <p>
-          Vim do monitoramento — 5 anos olhando Zabbix, Datadog, Grafana, vendo sistema quebrar e tendo que
-          descobrir por quê, em tempo real, sem desculpa. Hoje escrevo o backend, desenho a tela, subo no
-          servidor e ainda respondo no WhatsApp quando dá problema.
-        </p>
-        <div className="sf-sig">Christie <span>Voltrum · Mogi das Cruzes / São Paulo</span></div>
+        <div className="sf-kicker"><span className="sf-line" />{t(FALLBACK.sobreKicker)}</div>
+        <h2>{t(FALLBACK.sobreH2)}</h2>
+        <p>{t(FALLBACK.sobreP)}</p>
+        <div className="sf-sig">{t(FALLBACK.sigName)} <span>{t(FALLBACK.sigRole)}</span></div>
       </section>
 
       <section className="sf-block sf-center sf-contact">
-        <div className="sf-kicker"><span className="sf-line" />FALA COMIGO</div>
-        <h2>Você provavelmente não sabe ainda o que dá pra automatizar no seu negócio.</h2>
-        <p>A conversa começa aí — sem jargão.</p>
-        <a className="sf-btn sf-btn-lg" href="https://wa.me/5511927390383" target="_blank" rel="noopener">
-          Chamar no WhatsApp ↗
-        </a>
+        <div className="sf-kicker"><span className="sf-line" />{t(FALLBACK.contatoKicker)}</div>
+        <h2>{t(FALLBACK.contatoH2)}</h2>
+        <p>{t(FALLBACK.contatoP)}</p>
+        {isPt ? (
+          <a className="sf-btn sf-btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener">
+            {t(UI.callWhatsappLg)}
+          </a>
+        ) : (
+          <div className="sf-contact-actions">
+            <a className="sf-btn sf-btn-lg" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
+            {PROFILE_URL && (
+              <a className="sf-btn sf-btn-lg sf-btn-ghost" href={PROFILE_URL} target="_blank" rel="noopener">
+                {t(UI.hireOnPph)}
+              </a>
+            )}
+          </div>
+        )}
       </section>
     </div>
   )

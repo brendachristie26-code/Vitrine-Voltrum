@@ -63,10 +63,29 @@
 @media (prefers-reduced-motion: reduce) {
   .ov-critter-eye { animation: none; }
 }
+.ov-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
 .ov-btn {
   display: inline-flex; align-items: center; gap: 8px;
   background: #D4291C; color: #fff; text-decoration: none;
   padding: 11px 20px; border-radius: 3px; font-size: 0.84rem; font-weight: 700;
   transition: transform .2s, background .2s;
+  white-space: nowrap;
 }
 .ov-btn:hover { background: #FF4631; transform: translateY(-1px); }
+.ov-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(212, 41, 28, 0.55);
+  color: #EDEAE3;
+}
+.ov-btn-ghost:hover { background: rgba(212, 41, 28, 0.12); }
+
+@media (max-width: 720px) {
+  .ov-nav { flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+  .ov-nav-links { order: 3; width: 100%; }
+  .ov-btn-ghost { display: none; }
+}

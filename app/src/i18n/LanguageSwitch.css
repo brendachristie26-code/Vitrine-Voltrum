@@ -1,0 +1,29 @@
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(237, 234, 227, 0.22);
+  border-radius: 3px;
+  pointer-events: auto;
+}
+.lang-switch-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #9C968A;
+  background: transparent;
+  border: none;
+  border-radius: 2px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.lang-switch-btn:hover {
+  color: #EDEAE3;
+}
+.lang-switch-btn.is-active {
+  color: #fff;
+  background: #D4291C;
+}

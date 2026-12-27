@@ -35,6 +35,21 @@
 }
 .sf-btn:hover { background: #FF4631; }
 .sf-btn-lg { padding: 16px 30px; font-size: 1rem; margin-top: 20px; }
+.sf-btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(212, 41, 28, 0.55);
+  color: #EDEAE3;
+}
+.sf-btn-ghost:hover { background: rgba(212, 41, 28, 0.12); }
+
+.sf-nav-right { display: flex; align-items: center; gap: 12px; }
+.sf-contact-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.sf-contact-actions .sf-btn-lg { margin-top: 0; }
+
+@media (max-width: 640px) {
+  .sf-nav { flex-wrap: wrap; gap: 10px; }
+  .sf-nav-link { order: 3; width: 100%; }
+}
 
 .sf-block {
   padding: 90px 7vw;

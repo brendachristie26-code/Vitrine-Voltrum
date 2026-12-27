@@ -4,6 +4,8 @@ import * as THREE from 'three'
 import { Text } from '@react-three/drei'
 import { SECTIONS } from '../data/sections'
 import { RUNES } from '../data/runes'
+import { RUNE_TEXT } from '../i18n/translations'
+import { useLanguage } from '../i18n/LanguageContext'
 
 // Mobile não aguenta ~54 instâncias de <Text> (SDF, caro) + sombras simultâneas —
 // ficava pesadíssimo e derrubava o frame rate a ponto do personagem "não andar"
@@ -79,8 +81,14 @@ const GLOW_LOW = new THREE.Color('#8a5a1a')
 const GLOW_HIGH = new THREE.Color('#FFC266')
 const GLOW_TMP = new THREE.Color()
 
-function Rune({ index, zoneZ, offset, side, kicker, lines, posRef }) {
+function Rune({ index, zoneZ, offset, side, posRef }) {
   const glowRef = useRef()
+  const { lang } = useLanguage()
+  // conteúdo textual vem do dicionário de tradução (i18n/translations.js), indexado
+  // pela mesma posição no array — posição/geometria continuam vindo de data/runes.js
+  const runeText = RUNE_TEXT[index]
+  const kicker = runeText?.kicker ? runeText.kicker[lang] ?? runeText.kicker.pt : null
+  const lines = runeText ? (runeText.lines[lang] ?? runeText.lines.pt) : ['', '']
   const seed = seeded(index * 3.7)
   const x = side === 0 ? 0 : side * (3.4 + seeded(index * 5.1) * 1.4)
   const z = zoneZ + offset
@@ -215,8 +223,6 @@ export default function RuneStones({ posRef }) {
           zoneZ={r.zoneZ}
           offset={r.offset}
           side={r.side}
-          kicker={r.kicker}
-          lines={r.lines}
           posRef={posRef}
         />
       ))}

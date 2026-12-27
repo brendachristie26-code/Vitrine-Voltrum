@@ -7,6 +7,11 @@
 // offset: deslocamento em Z relativo ao z da seção (data/sections.js), negativo =
 // mais adiante no percurso. side: -1 esquerda, 1 direita, 0 centro (no eixo da
 // trilha, mais perto do caminho do avatar).
+//
+// IMPORTANTE (suporte a PT/EN/ES): os campos kicker/lines abaixo NÃO são mais usados
+// pra renderizar — ficam só como referência/histórico de qual era o texto original.
+// O texto real vem de i18n/translations.js (RUNE_TEXT), indexado pela MESMA posição
+// neste array. Editou o texto de uma runa? Edite lá, nos 3 idiomas, não aqui.
 export const RUNES = [
   // entrada (z=0) — link no critter CSS da nav já diz "WASD pra andar"; aqui só o
   // essencial do hero, fatiado
