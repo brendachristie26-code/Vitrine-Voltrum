@@ -2,9 +2,9 @@
   display: none;
   position: fixed;
   top: 50%;
-  right: 7vw;
+  right: 6vw;
   transform: translateY(-50%);
-  width: 320px;
+  width: 440px;
   pointer-events: none;
   z-index: 1;
 }
@@ -32,18 +32,18 @@
 .float-stat-value {
   font-family: 'Fraunces', serif;
   font-weight: 600;
-  font-size: 3.2rem;
+  font-size: 6.4rem;
   line-height: 1;
   color: #D4291C;
   font-variant-numeric: tabular-nums;
 }
 .float-stat-label {
-  margin-top: 8px;
+  margin-top: 14px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: 1.05rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #5C564C;
+  letter-spacing: 0.07em;
+  color: #807A6D;
 }
 
 /* gatilho invisível plantado dentro de cada seção — não ocupa espaço visual */
