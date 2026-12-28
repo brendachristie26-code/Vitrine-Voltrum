@@ -1,11 +1,12 @@
 .float-stats {
   display: none;
-  position: absolute;
+  position: fixed;
   top: 50%;
   right: 7vw;
   transform: translateY(-50%);
   width: 320px;
   pointer-events: none;
+  z-index: 1;
 }
 
 /* só aparece quando realmente sobra espaço à direita da coluna de texto
@@ -20,34 +21,38 @@
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
-  margin-bottom: 36px;
-  opacity: 0.85;
-  /* cada stat se move numa velocidade um pouco diferente (--depth), como
-     camadas num parallax raso — nunca mais que ~14px de deslocamento, é um
-     detalhe ambiente, não um efeito chamativo */
-  transform: translate(
-    calc(var(--px, 0) * var(--depth, 1) * 7px),
-    calc(var(--py, 0) * var(--depth, 1) * 7px)
-  );
-  transition: transform 0.15s ease-out;
+  animation: fs-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.float-stat:last-child { margin-bottom: 0; }
+
+@keyframes fs-enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 0.85; transform: translateY(0); }
+}
 
 .float-stat-value {
   font-family: 'Fraunces', serif;
   font-weight: 600;
-  font-size: 2.6rem;
+  font-size: 3.2rem;
   line-height: 1;
   color: #D4291C;
   font-variant-numeric: tabular-nums;
 }
 .float-stat-label {
-  margin-top: 6px;
+  margin-top: 8px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #5C564C;
+}
+
+/* gatilho invisível plantado dentro de cada seção — não ocupa espaço visual */
+.fs-trigger {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL } from '../i18n/translat
 import LanguageSwitch from '../i18n/LanguageSwitch'
 import CustomCursor from './CustomCursor'
 import AmbientField from './AmbientField'
-import FloatStats from './FloatStats'
+import FloatStats, { FloatStatTrigger } from './FloatStats'
 import projectsData from '../data/projects.json'
 import './Home.css'
 
@@ -181,6 +181,7 @@ export default function Home() {
     <div className="home-page">
       <CustomCursor />
       <AmbientField />
+      <FloatStats />
       <div className="hm-grain" aria-hidden="true" />
       <nav className="hm-nav">
         <div className="hm-brand"><span className="hm-mark" />VOLTRUM</div>
@@ -212,7 +213,7 @@ export default function Home() {
       </header>
 
       <section className="hm-block hm-prova">
-        <FloatStats />
+        <FloatStatTrigger index={0} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.provaKicker)}</Reveal>
         <Reveal as="h2" delay={60}>
           {t(FALLBACK.provaH2Before)}
@@ -223,6 +224,7 @@ export default function Home() {
       </section>
 
       <section className="hm-block hm-featured">
+        <FloatStatTrigger index={1} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.entreguesKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.entreguesH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.entreguesP)}</Reveal>
@@ -237,6 +239,7 @@ export default function Home() {
       </section>
 
       <section className="hm-block">
+        <FloatStatTrigger index={2} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.produtoKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.produtoH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.produtoP)}</Reveal>
@@ -250,6 +253,7 @@ export default function Home() {
       </section>
 
       <section className="hm-block hm-center">
+        <FloatStatTrigger index={3} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.sobreKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.sobreH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.sobreP)}</Reveal>
