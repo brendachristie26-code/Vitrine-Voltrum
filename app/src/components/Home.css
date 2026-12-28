@@ -6,6 +6,35 @@
   color: #EDEAE3;
 }
 
+/* grain sutil: textura fixa sobre toda a página (não rola com o conteúdo),
+   SVG inline via data-uri — zero requisição extra, zero custo de rede.
+   Opacidade bem baixa: dá profundidade/material ao fundo chapado sem
+   chamar atenção pra si mesma. */
+.hm-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* destaque de palavra-chave no hero: o mesmo <em> itálico já usado, com um
+   glow sutil por baixo — reforça que "entrego/deliver" é a palavra que
+   carrega a frase, sem precisar de mais nenhum elemento novo */
+.hm-glow {
+  position: relative;
+  text-shadow: 0 0 28px rgba(212, 41, 28, 0.45);
+}
+
+/* número animado (contador) — mesma tipografia do texto ao redor, só
+   tabular-nums pra não "dançar" de largura enquanto conta */
+.hm-count {
+  font-variant-numeric: tabular-nums;
+  color: #D4291C;
+}
+
 .hm-nav {
   position: sticky;
   top: 0;
@@ -83,7 +112,7 @@
 .hm-lede strong { color: #EDEAE3; font-weight: 600; }
 
 /* ---------- blocos de conteúdo ---------- */
-.hm-block { padding: 80px 7vw; max-width: 760px; }
+.hm-block { position: relative; z-index: 1; padding: 80px 7vw; max-width: 760px; }
 .hm-center { max-width: 640px; margin: 0 auto; text-align: center; }
 .hm-kicker {
   font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #D4291C;

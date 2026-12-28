@@ -191,10 +191,18 @@ export const FALLBACK = {
     es: 'Sin equipo comercial, sin propuesta de 40 diapositivas. **Christie** diseña, programa y sube el sistema.',
   },
   provaKicker: { pt: 'PROVA, NÃO PROMESSA', en: 'PROOF, NOT PROMISES', es: 'PRUEBA, NO PROMESA' },
-  provaH2: {
-    pt: 'Isso não é um mockup. São 32 sistemas de verdade, no ar.',
-    en: "This isn't a mockup. It's 32 real systems, live right now.",
-    es: 'Esto no es un mockup. Son 32 sistemas reales, en funcionamiento.',
+  // Quebrado em 3 partes (em vez de uma frase única) pra poder animar o número
+  // isoladamente (contador subindo até 32) sem mexer no resto da frase — ver
+  // Home.jsx useCountUp.
+  provaH2Before: {
+    pt: 'Isso não é um mockup. São ',
+    en: "This isn't a mockup. It's ",
+    es: 'Esto no es un mockup. Son ',
+  },
+  provaH2After: {
+    pt: ' sistemas de verdade, no ar.',
+    en: ' real systems, live right now.',
+    es: ' sistemas reales, en funcionamiento.',
   },
   provaP: {
     pt: 'Cada número que você vai ver daqui pra frente é um sistema real, rodando — não protótipo de slide.',

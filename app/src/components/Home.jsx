@@ -3,8 +3,20 @@ import Lenis from 'lenis'
 import { useT, useLanguage } from '../i18n/LanguageContext'
 import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL } from '../i18n/translations'
 import LanguageSwitch from '../i18n/LanguageSwitch'
+import CustomCursor from './CustomCursor'
 import projectsData from '../data/projects.json'
 import './Home.css'
+
+// Assinatura no console pra quem for espiar o código (dev curioso, recrutador,
+// cliente técnico) — mostra cuidado mesmo onde quase ninguém olha.
+if (typeof window !== 'undefined' && !window.__voltrumSigned) {
+  window.__voltrumSigned = true
+  console.log(
+    '%cVOLTRUM%c\nconstruído à mão por Christie — github.com/brendachristie26-code',
+    'color:#D4291C;font-weight:900;font-size:20px;font-family:monospace;letter-spacing:2px',
+    'color:#9C968A;font-size:12px;font-family:monospace'
+  )
+}
 
 // Home: substitui o antigo "modo Explorar" (React Three Fiber, avatar 3D controlável
 // andando por um santuário com runas gravadas em pedra). Christie pediu pra tirar
@@ -49,6 +61,33 @@ function useReveal() {
     return () => obs.disconnect()
   }, [])
   return [ref, visible]
+}
+
+// useCountUp: sobe de 0 até `target` só quando o elemento entra na tela, com
+// easing (desacelera no fim) — não é um timer linear genérico. Respeita
+// prefers-reduced-motion (mostra o valor final direto).
+function useCountUp(target, duration = 1100) {
+  const [ref, visible] = useReveal()
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    if (!visible) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(target)
+      return
+    }
+    let raf
+    const start = performance.now()
+    function tick(now) {
+      const elapsed = now - start
+      const p = Math.min(1, elapsed / duration)
+      const eased = 1 - Math.pow(1 - p, 3) // ease-out cubic
+      setValue(Math.round(eased * target))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [visible, target, duration])
+  return [ref, value]
 }
 
 function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest }) {
@@ -134,9 +173,12 @@ export default function Home() {
   }, [])
 
   const featured = FEATURED_NUMS.map((n) => projectsData.find((p) => p.num === n)).filter(Boolean)
+  const [countRef, countValue] = useCountUp(projectsData.length)
 
   return (
     <div className="home-page">
+      <CustomCursor />
+      <div className="hm-grain" aria-hidden="true" />
       <nav className="hm-nav">
         <div className="hm-brand"><span className="hm-mark" />VOLTRUM</div>
         <div className="hm-nav-links">
@@ -161,14 +203,18 @@ export default function Home() {
         <div className="hm-hero-bg" style={{ transform: `translateY(${scrollY * 0.18}px)` }} aria-hidden="true" />
         <div className="hm-hero-content">
           <div className="hm-eyebrow"><span className="hm-line" />{t(FALLBACK.eyebrow)}</div>
-          <h1>{t(FALLBACK.heroH1Before)}<em>{t(FALLBACK.heroH1Em)}</em>{t(FALLBACK.heroH1After)}</h1>
+          <h1>{t(FALLBACK.heroH1Before)}<em className="hm-glow">{t(FALLBACK.heroH1Em)}</em>{t(FALLBACK.heroH1After)}</h1>
           <p className="hm-lede">{t(FALLBACK.heroLede).split('**').map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))}</p>
         </div>
       </header>
 
       <section className="hm-block">
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.provaKicker)}</Reveal>
-        <Reveal as="h2" delay={60}>{t(FALLBACK.provaH2)}</Reveal>
+        <Reveal as="h2" delay={60}>
+          {t(FALLBACK.provaH2Before)}
+          <span className="hm-count" ref={countRef}>{countValue}</span>
+          {t(FALLBACK.provaH2After)}
+        </Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.provaP)}</Reveal>
       </section>
 
