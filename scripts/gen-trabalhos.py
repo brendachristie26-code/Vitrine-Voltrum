@@ -127,11 +127,19 @@ def card_html(p, cat):
     tags = p.get("tags") or ""
     status_json = json.dumps(status_i18n_json(p.get("status")), ensure_ascii=False)
     clickable = bool(href)
-    tag = "a" if clickable else "div"
-    href_attr = f' href="{href}" target="_blank" rel="noopener"' if clickable else ""
     live_badge = '<span class="badge-live" data-i18n="liveBadge"></span>' if p.get("live") else ""
     arrow = '<span class="arrow">↗</span>' if clickable else '<span class="arrow soon" data-i18n="comingSoon"></span>'
     tags_line = f'<span class="card-tags">{tags}</span>' if tags else ""
+    # Link principal do card: nunca um <a> envolvendo o card inteiro (precisamos de
+    # um 2º link — "quero um sistema assim" — dentro, e <a> dentro de <a> é inválido
+    # em HTML; o browser quebra o aninhamento e bagunça o grid). Em vez disso, um
+    # <div class="card"> com um link "stretched" (position:absolute;inset:0) cobrindo
+    # toda a área — clique em qualquer lugar do card abre a demo — e o CTA por cima,
+    # como link real e independente, com seu próprio z-index.
+    main_link = (
+        f'<a class="card-stretch-link" href="{href}" target="_blank" rel="noopener" aria-label="{p["name"]}"></a>'
+        if clickable else ""
+    )
     # CTA "quero um sistema assim" — só nos projetos entregues, prova social direta
     # virando pedido de orçamento sem o visitante ter que voltar pra home.
     want_one = ""
@@ -141,10 +149,11 @@ def card_html(p, cat):
         wa_href = f"{WHATSAPP_URL.split('?')[0]}?text={msg}"
         want_one = (
             f'<a class="card-want-one" href="{wa_href}" target="_blank" rel="noopener" '
-            f'data-i18n="wantOne" onclick="event.stopPropagation()"></a>'
+            f'data-i18n="wantOne"></a>'
         )
     return f"""
-        <{tag} class="card{'' if clickable else ' card-disabled'}" data-cat="{cat}"{href_attr}>
+        <div class="card{'' if clickable else ' card-disabled'}" data-cat="{cat}">
+          {main_link}
           <span class="card-num">{p['num']}</span>
           <span class="card-body">
             <span class="card-name">{p['name']}</span>
@@ -153,7 +162,7 @@ def card_html(p, cat):
             {want_one}
           </span>
           {arrow}
-        </{tag}>"""
+        </div>"""
 
 
 def section_html(cat, items):
@@ -242,17 +251,18 @@ a{{color:inherit;text-decoration:none}}
 .zone-head p{{margin:10px 0 0;color:#9C968A;font-size:.95rem;max-width:520px}}
 
 .card-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1px;background:#17150f}}
-.card{{display:flex;align-items:center;gap:16px;background:#0A0A0A;padding:20px 18px;transition:background .15s;cursor:pointer}}
-.card:hover{{background:#111}}
-.card-disabled{{cursor:default;opacity:.55}}
+.card{{position:relative;display:flex;align-items:center;gap:16px;background:#0A0A0A;padding:20px 18px;transition:background .15s}}
+.card:has(.card-stretch-link):hover{{background:#111;cursor:pointer}}
+.card-disabled{{opacity:.55}}
+.card-stretch-link{{position:absolute;inset:0;z-index:1}}
 .card-num{{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#5C564C;min-width:22px}}
 .card-body{{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}}
 .card-name{{font-weight:700;font-size:1rem;color:#EDEAE3;line-height:1.25;overflow-wrap:break-word;word-break:break-word}}
 .card-tags{{font-size:.8rem;color:#9C968A}}
 .card-status{{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace}}
 .badge-live{{color:#5FA86B;margin-left:6px}}
-.card-want-one{{display:inline-block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:.72rem;
-  font-weight:700;color:#D4291C;letter-spacing:.02em}}
+.card-want-one{{position:relative;z-index:2;display:inline-block;margin-top:6px;font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;font-weight:700;color:#D4291C;letter-spacing:.02em}}
 .card-want-one:hover{{color:#FF4631;text-decoration:underline}}
 .arrow{{font-size:1.1rem;color:var(--accent);flex-shrink:0}}
 .arrow.soon{{font-size:.68rem;font-family:'JetBrains Mono',monospace;color:#5C564C;text-transform:uppercase;letter-spacing:.04em}}
