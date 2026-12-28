@@ -3,6 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // GitHub Pages / compartilhamento de link frequentemente aponta direto
+      // para ".../index.html" (em vez de ".../"). O roteador client-side trata
+      // "index.html" como um segmento de rota de verdade e não acha nada —
+      // então normaliza a URL pra raiz da pasta antes do React montar.
+      (function () {
+        if (/\/index\.html$/.test(location.pathname)) {
+          var clean = location.pathname.replace(/index\.html$/, "");
+          history.replaceState(null, "", clean + location.search + location.hash);
+        }
+      })();
+    </script>
     <title>Ink Tattoo — CRM</title>
     <meta name="description" content="CRM e automações do estúdio Ink Tattoo." />
     <meta name="theme-color" content="#A85A32" />
