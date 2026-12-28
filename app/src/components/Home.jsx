@@ -38,7 +38,7 @@ if (typeof window !== 'undefined' && !window.__voltrumSigned) {
 //    e aponta direto pra prova real (trabalhos.html).
 // 4. Lenis pra smooth-scroll leve (já era dependência do projeto).
 
-const FEATURED_NUMS = ['01', '08', '13'] // Piú Bella (entregue), Encantaria Lay Art (produção real), + 1 produto forte
+const FEATURED_NUMS = ['01', '05', '13'] // Piú Bella e Studio Belíssima (entregues), + 1 produto forte
 
 function useReveal() {
   const ref = useRef(null)
@@ -235,7 +235,7 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
-        <Reveal as="a" delay={420} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see8Delivered)}</Reveal>
+        <Reveal as="a" delay={420} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see7Delivered)}</Reveal>
       </section>
 
       <section className="hm-block">

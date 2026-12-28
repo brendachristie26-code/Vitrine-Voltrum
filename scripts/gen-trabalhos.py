@@ -93,6 +93,7 @@ WANT_ONE_TEMPLATE = "Quero conversar com a Voltrum. Vi o projeto \"{name}\" e qu
 STATUS_MAP = {
     "App pessoal": {"en": "Personal app", "es": "App personal"},
     "Demo de interface": {"en": "Interface demo", "es": "Demo de interfaz"},
+    "Demo de prospecção": {"en": "Pitch demo", "es": "Demo de prospección"},
     "Demo validada": {"en": "Validated demo", "es": "Demo validada"},
     "Em desenvolvimento": {"en": "In development", "es": "En desarrollo"},
     "Em produção": {"en": "In production", "es": "En producción"},
@@ -403,7 +404,7 @@ a{{color:inherit;text-decoration:none}}
     applyLang(detectLang());
 
     // Filtro por categoria: sem reload, esconde seções/cards que não batem —
-    // útil já com 32 itens catalogados, cresce junto com o catálogo.
+    // útil já com esse volume de itens catalogados, cresce junto com o catálogo.
     document.querySelectorAll('.filter-btn').forEach(function (btn) {{
       btn.addEventListener('click', function () {{
         var filter = btn.getAttribute('data-filter');

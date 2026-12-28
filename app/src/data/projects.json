@@ -70,16 +70,6 @@
     "hook": "Primeira impressão que fecha consulta"
   },
   {
-    "num": "08",
-    "name": "Encantaria Lay Art",
-    "tags": "Tatuagem · Sistema de gestão",
-    "status": "Em produção real",
-    "href": "./projetos/pigmacore/index.html",
-    "category": "entregue",
-    "live": true,
-    "hook": "Estúdio rodando sem planilha"
-  },
-  {
     "num": "01",
     "name": "Sniper — Arbitragem",
     "tags": "Node · PostgreSQL · Scraping",

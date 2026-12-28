@@ -65,10 +65,10 @@ export const UI = {
     en: 'see the full list, with a link to each one →',
     es: 'ver la lista completa, con enlace a cada uno →',
   },
-  see8Delivered: {
-    pt: 'ver os 8 entregues →',
-    en: 'see all 8 delivered →',
-    es: 'ver las 8 entregadas →',
+  see7Delivered: {
+    pt: 'ver os 7 entregues →',
+    en: 'see all 7 delivered →',
+    es: 'ver las 7 entregadas →',
   },
   see23InDetail: {
     pt: 'ver os 23 em detalhe →',
@@ -192,8 +192,8 @@ export const FALLBACK = {
   },
   provaKicker: { pt: 'PROVA, NÃO PROMESSA', en: 'PROOF, NOT PROMISES', es: 'PRUEBA, NO PROMESA' },
   // Quebrado em 3 partes (em vez de uma frase única) pra poder animar o número
-  // isoladamente (contador subindo até 32) sem mexer no resto da frase — ver
-  // Home.jsx useCountUp.
+  // isoladamente (contador subindo até o total de projetos.length) sem mexer no
+  // resto da frase — ver Home.jsx useCountUp.
   provaH2Before: {
     pt: 'Isso não é um mockup. São ',
     en: "This isn't a mockup. It's ",
@@ -274,11 +274,11 @@ export const FALLBACK = {
 
 // Mini-estatísticas reais, soltas no espaço vazio da seção "prova" na home
 // (components/FloatStats.jsx) — todos números já ditos em algum lugar da copy
-// (ver FALLBACK acima), nunca inventados: 32 sistemas totais, 8 entregues pra
+// (ver FALLBACK acima), nunca inventados: 31 sistemas totais, 7 entregues pra
 // clientes, 23 produtos próprios, 5 anos vindos do monitoramento.
 export const FLOAT_STATS = [
-  { value: '32', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
-  { value: '08', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
+  { value: '31', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
+  { value: '07', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
   { value: '23', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
   { value: '05', label: { pt: 'anos de monitoramento', en: 'years in monitoring', es: 'años en monitoreo' } },
 ]
