@@ -78,7 +78,16 @@ I18N = {
         "en": "Hire me on PeoplePerHour",
         "es": "Contrátame en PeoplePerHour",
     },
+    "filterAll": {"pt": "Todos", "en": "All", "es": "Todos"},
+    "filterLive": {"pt": "Entregues", "en": "Delivered", "es": "Entregados"},
+    "filterProduct": {"pt": "Produtos", "en": "Products", "es": "Productos"},
+    "filterExperiment": {"pt": "Experimentos", "en": "Experiments", "es": "Experimentos"},
+    "wantOne": {"pt": "quero um sistema assim ↗", "en": "I want one like this ↗", "es": "quiero un sistema así ↗"},
 }
+
+# Mensagem de WhatsApp pré-preenchida quando alguém clica "quero um sistema assim"
+# num card entregue — cita o projeto pelo nome, reduz fricção de conversão.
+WANT_ONE_TEMPLATE = "Quero conversar com a Voltrum. Vi o projeto \"{name}\" e quero algo parecido."
 
 # Tradução dos valores de "status" que aparecem em projects.json (texto livre em PT).
 STATUS_MAP = {
@@ -113,7 +122,7 @@ def status_i18n_json(status_pt):
     return {"pt": status_pt, "en": status_pt, "es": status_pt}
 
 
-def card_html(p):
+def card_html(p, cat):
     href = p.get("href") or ""
     tags = p.get("tags") or ""
     status_json = json.dumps(status_i18n_json(p.get("status")), ensure_ascii=False)
@@ -123,22 +132,34 @@ def card_html(p):
     live_badge = '<span class="badge-live" data-i18n="liveBadge"></span>' if p.get("live") else ""
     arrow = '<span class="arrow">↗</span>' if clickable else '<span class="arrow soon" data-i18n="comingSoon"></span>'
     tags_line = f'<span class="card-tags">{tags}</span>' if tags else ""
+    # CTA "quero um sistema assim" — só nos projetos entregues, prova social direta
+    # virando pedido de orçamento sem o visitante ter que voltar pra home.
+    want_one = ""
+    if cat == "entregue":
+        import urllib.parse
+        msg = urllib.parse.quote(WANT_ONE_TEMPLATE.format(name=p["name"]))
+        wa_href = f"{WHATSAPP_URL.split('?')[0]}?text={msg}"
+        want_one = (
+            f'<a class="card-want-one" href="{wa_href}" target="_blank" rel="noopener" '
+            f'data-i18n="wantOne" onclick="event.stopPropagation()"></a>'
+        )
     return f"""
-        <{tag} class="card{'' if clickable else ' card-disabled'}"{href_attr}>
+        <{tag} class="card{'' if clickable else ' card-disabled'}" data-cat="{cat}"{href_attr}>
           <span class="card-num">{p['num']}</span>
           <span class="card-body">
             <span class="card-name">{p['name']}</span>
             {tags_line}
             <span class="card-status" data-i18n-status='{status_json}'></span>{live_badge}
+            {want_one}
           </span>
           {arrow}
         </{tag}>"""
 
 
 def section_html(cat, items):
-    cards = "\n".join(card_html(p) for p in items)
+    cards = "\n".join(card_html(p, cat) for p in items)
     return f"""
-      <section class="zone" style="--accent:{CATEGORY_ACCENT[cat]}">
+      <section class="zone" data-zone="{cat}" style="--accent:{CATEGORY_ACCENT[cat]}">
         <div class="zone-head">
           <span class="zone-line"></span>
           <h2 data-i18n="catLabel.{cat}"></h2>
@@ -205,6 +226,15 @@ a{{color:inherit;text-decoration:none}}
 .hero p{{color:#9C968A;max-width:560px;font-size:1.02rem;line-height:1.6;margin:0}}
 .hero .count{{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#5C564C}}
 
+.filters{{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}}
+.filter-btn{{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;letter-spacing:.03em;
+  color:#9C968A;background:transparent;border:1px solid rgba(237,234,227,.18);border-radius:3px;
+  padding:9px 16px;cursor:pointer;transition:color .15s,background .15s,border-color .15s}}
+.filter-btn:hover{{color:#EDEAE3;border-color:rgba(237,234,227,.4)}}
+.filter-btn.is-active{{color:#fff;background:#D4291C;border-color:#D4291C}}
+.zone.is-hidden{{display:none}}
+.card.is-hidden{{display:none}}
+
 .zone{{padding:36px 7vw 56px;border-top:1px solid #16140f}}
 .zone-head{{margin-bottom:28px}}
 .zone-line{{width:24px;height:1px;background:var(--accent);display:inline-block;margin-right:10px}}
@@ -221,6 +251,9 @@ a{{color:inherit;text-decoration:none}}
 .card-tags{{font-size:.8rem;color:#9C968A}}
 .card-status{{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace}}
 .badge-live{{color:#5FA86B;margin-left:6px}}
+.card-want-one{{display:inline-block;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  font-weight:700;color:#D4291C;letter-spacing:.02em}}
+.card-want-one:hover{{color:#FF4631;text-decoration:underline}}
 .arrow{{font-size:1.1rem;color:var(--accent);flex-shrink:0}}
 .arrow.soon{{font-size:.68rem;font-family:'JetBrains Mono',monospace;color:#5C564C;text-transform:uppercase;letter-spacing:.04em}}
 
@@ -258,6 +291,12 @@ a{{color:inherit;text-decoration:none}}
     <h1><span data-i18n="h1Before"></span><em data-i18n="h1Em"></em><span data-i18n="h1After"></span></h1>
     <p data-i18n="lede"></p>
     <div class="count">{len(projects)} <span data-i18n="systemsCataloged"></span></div>
+    <div class="filters" role="group" aria-label="Filtrar por categoria">
+      <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filterAll"></button>
+      <button type="button" class="filter-btn" data-filter="entregue" data-i18n="filterLive"></button>
+      <button type="button" class="filter-btn" data-filter="produto" data-i18n="filterProduct"></button>
+      <button type="button" class="filter-btn" data-filter="experimento" data-i18n="filterExperiment"></button>
+    </div>
   </header>
 
   {sections}
@@ -331,6 +370,21 @@ a{{color:inherit;text-decoration:none}}
     }});
 
     applyLang(detectLang());
+
+    // Filtro por categoria: sem reload, esconde seções/cards que não batem —
+    // útil já com 32 itens catalogados, cresce junto com o catálogo.
+    document.querySelectorAll('.filter-btn').forEach(function (btn) {{
+      btn.addEventListener('click', function () {{
+        var filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(function (b) {{
+          b.classList.toggle('is-active', b === btn);
+        }});
+        document.querySelectorAll('.zone').forEach(function (zone) {{
+          var match = filter === 'all' || zone.getAttribute('data-zone') === filter;
+          zone.classList.toggle('is-hidden', !match);
+        }});
+      }});
+    }});
   </script>
 </body>
 </html>
