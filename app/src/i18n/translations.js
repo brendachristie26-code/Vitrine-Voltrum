@@ -271,3 +271,14 @@ export const FALLBACK = {
     es: 'La conversación empieza ahí — sin jerga.',
   },
 }
+
+// Mini-estatísticas reais, soltas no espaço vazio da seção "prova" na home
+// (components/FloatStats.jsx) — todos números já ditos em algum lugar da copy
+// (ver FALLBACK acima), nunca inventados: 32 sistemas totais, 8 entregues pra
+// clientes, 23 produtos próprios, 5 anos vindos do monitoramento.
+export const FLOAT_STATS = [
+  { value: '32', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
+  { value: '08', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
+  { value: '23', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
+  { value: '05', label: { pt: 'anos de monitoramento', en: 'years in monitoring', es: 'años en monitoreo' } },
+]

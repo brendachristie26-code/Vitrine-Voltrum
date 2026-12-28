@@ -1,0 +1,55 @@
+.float-stats {
+  display: none;
+  position: absolute;
+  top: 50%;
+  right: 7vw;
+  transform: translateY(-50%);
+  width: 320px;
+  pointer-events: none;
+}
+
+/* só aparece quando realmente sobra espaço à direita da coluna de texto
+   (max-width:760px + padding) — em telas estreitas essa área nem existe,
+   então nada a preencher ali */
+@media (min-width: 1140px) {
+  .float-stats { display: block; }
+}
+
+.float-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  margin-bottom: 36px;
+  opacity: 0.85;
+  /* cada stat se move numa velocidade um pouco diferente (--depth), como
+     camadas num parallax raso — nunca mais que ~14px de deslocamento, é um
+     detalhe ambiente, não um efeito chamativo */
+  transform: translate(
+    calc(var(--px, 0) * var(--depth, 1) * 7px),
+    calc(var(--py, 0) * var(--depth, 1) * 7px)
+  );
+  transition: transform 0.15s ease-out;
+}
+.float-stat:last-child { margin-bottom: 0; }
+
+.float-stat-value {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #D4291C;
+  font-variant-numeric: tabular-nums;
+}
+.float-stat-label {
+  margin-top: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5C564C;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-stats { display: none; }
+}

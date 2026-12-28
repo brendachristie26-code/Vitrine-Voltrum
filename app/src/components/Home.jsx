@@ -4,6 +4,8 @@ import { useT, useLanguage } from '../i18n/LanguageContext'
 import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL } from '../i18n/translations'
 import LanguageSwitch from '../i18n/LanguageSwitch'
 import CustomCursor from './CustomCursor'
+import AmbientField from './AmbientField'
+import FloatStats from './FloatStats'
 import projectsData from '../data/projects.json'
 import './Home.css'
 
@@ -178,6 +180,7 @@ export default function Home() {
   return (
     <div className="home-page">
       <CustomCursor />
+      <AmbientField />
       <div className="hm-grain" aria-hidden="true" />
       <nav className="hm-nav">
         <div className="hm-brand"><span className="hm-mark" />VOLTRUM</div>
@@ -208,7 +211,8 @@ export default function Home() {
         </div>
       </header>
 
-      <section className="hm-block">
+      <section className="hm-block hm-prova">
+        <FloatStats />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.provaKicker)}</Reveal>
         <Reveal as="h2" delay={60}>
           {t(FALLBACK.provaH2Before)}

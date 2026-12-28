@@ -120,6 +120,12 @@
   border-top: 1px solid #16140f;
 }
 .hm-block:first-of-type { border-top: none; }
+
+/* seção "prova": única com FloatStats (ver FloatStats.jsx) — precisa ocupar a
+   largura real da viewport (não só os 760px do texto) pra o posicionamento
+   absoluto do float-stats alcançar o espaço vazio à direita */
+.hm-prova { max-width: none; }
+.hm-prova > :not(.float-stats) { max-width: 760px; }
 .hm-center { max-width: 640px; margin: 0 auto; text-align: center; }
 .hm-kicker {
   font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #D4291C;
