@@ -79,8 +79,8 @@
 .hm-hero {
   position: relative;
   overflow: hidden;
-  padding: 96px 7vw 72px;
-  min-height: 72vh;
+  padding: 96px 7vw 56px;
+  min-height: 52vh;
   display: flex;
   align-items: center;
 }
@@ -112,7 +112,14 @@
 .hm-lede strong { color: #EDEAE3; font-weight: 600; }
 
 /* ---------- blocos de conteúdo ---------- */
-.hm-block { position: relative; z-index: 1; padding: 80px 7vw; max-width: 760px; }
+.hm-block {
+  position: relative;
+  z-index: 1;
+  padding: 44px 7vw;
+  max-width: 760px;
+  border-top: 1px solid #16140f;
+}
+.hm-block:first-of-type { border-top: none; }
 .hm-center { max-width: 640px; margin: 0 auto; text-align: center; }
 .hm-kicker {
   font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #D4291C;
