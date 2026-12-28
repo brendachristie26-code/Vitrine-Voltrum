@@ -1,0 +1,1 @@
+import{c as u}from"./useQuery-B1Dya8L4.js";import{F as n}from"./index-DaNmi1iR.js";function i(){return u({queryKey:["user-role"],queryFn:async()=>{const{data:e,error:s}=await n.from("user_roles").select("role");if(s)return null;const r=(e??[]).map(t=>t.role);return r.includes("admin")?"admin":r.includes("artist")?"artist":null},staleTime:300*1e3})}export{i as u};
