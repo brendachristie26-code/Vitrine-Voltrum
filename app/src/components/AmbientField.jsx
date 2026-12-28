@@ -8,9 +8,9 @@ import './AmbientField.css'
 // interação, sei lá" — o cursor sozinho num campo escuro enorme). Canvas 2D
 // puro, sem lib, ~60 pontos no máximo: leve o bastante pra não reintroduzir o
 // peso que a cena 3D tinha.
-const DOT_COLOR = 'rgba(237, 234, 227, 0.5)'
-const LINE_COLOR = 'rgba(212, 41, 28, 0.5)'
-const CURSOR_RADIUS = 160
+const DOT_COLOR = 'rgba(237, 234, 227, 0.85)'
+const LINE_COLOR = 'rgba(212, 41, 28, 1)'
+const CURSOR_RADIUS = 220
 const DOT_SPACING = 90 // px entre pontos da grade base (densidade)
 
 export default function AmbientField() {
@@ -89,8 +89,8 @@ export default function AmbientField() {
         const dist = Math.sqrt(dx * dx + dy * dy)
         if (dist < CURSOR_RADIUS) {
           const alpha = 1 - dist / CURSOR_RADIUS
-          ctx.strokeStyle = LINE_COLOR.replace('0.5', String(alpha * 0.5))
-          ctx.lineWidth = 1
+          ctx.strokeStyle = LINE_COLOR.replace('1)', `${alpha * 0.9})`)
+          ctx.lineWidth = 1.4
           ctx.beginPath()
           ctx.moveTo(mouse.x, mouse.y)
           ctx.lineTo(d.x, d.y)
@@ -100,8 +100,11 @@ export default function AmbientField() {
 
       ctx.fillStyle = DOT_COLOR
       for (const d of dots) {
+        const dx = d.x - mouse.x
+        const dy = d.y - mouse.y
+        const near = Math.sqrt(dx * dx + dy * dy) < CURSOR_RADIUS
         ctx.beginPath()
-        ctx.arc(d.x, d.y, 1.3, 0, Math.PI * 2)
+        ctx.arc(d.x, d.y, near ? 2.4 : 1.6, 0, Math.PI * 2)
         ctx.fill()
       }
 
