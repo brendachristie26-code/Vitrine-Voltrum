@@ -1,1 +1,0 @@
-import{r as o}from"./index-DaNmi1iR.js";function l({className:r}){return o.jsx("span",{role:"img","aria-label":"Ink Tattoo",className:`inline-block overflow-hidden rounded-[22%] bg-[#F7EEE1] ${r??""}`,children:o.jsx("img",{src:"/Vitrine-Voltrum/projetos/ink-tattoo/logo-mark.png",alt:"",className:"h-full w-full object-cover"})})}export{l as L};

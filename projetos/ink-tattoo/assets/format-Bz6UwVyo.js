@@ -1,1 +1,0 @@
-const n=t=>t.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}),o=t=>{const[e,r,a]=t.split("-").map(Number);return!e||!r||!a?t:new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(e,r-1,a)))};export{o as a,n as f};

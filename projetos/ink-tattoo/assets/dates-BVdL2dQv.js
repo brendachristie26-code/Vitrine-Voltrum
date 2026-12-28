@@ -1,1 +1,0 @@
-const n="America/Sao_Paulo";function t(e=new Date){return new Intl.DateTimeFormat("en-CA",{timeZone:n,year:"numeric",month:"2-digit",day:"2-digit"}).format(e)}function i(){return t(new Date)}function o(e,a=new Date){return t(new Date(a.getTime()+e*864e5))}export{o as a,t as i,i as t};
