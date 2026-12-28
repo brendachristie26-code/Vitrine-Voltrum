@@ -1,0 +1,1 @@
+function l(t,e){const n=(t??"").replace(/\D/g,"");return n.length<10?null:`https://wa.me/${n.length<=11?`55${n}`:n}?text=${encodeURIComponent(e)}`}function i(t,e){return t.replace(/\{(\w+)\}/g,(n,r)=>e[r]??`{${r}}`)}function s(t){return(t??"").trim().split(/\s+/)[0]||t}export{s as a,i as f,l as w};

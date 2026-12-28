@@ -300,6 +300,16 @@
     "hook": "Mostra quanto o banco cobra a mais"
   },
   {
+    "num": "24",
+    "name": "Ink Tattoo",
+    "tags": "Tatuagem · Sistema de gestão",
+    "status": "Demo de interface",
+    "href": "./projetos/ink-tattoo/index.html",
+    "category": "produto",
+    "live": true,
+    "hook": "Agenda, financeiro e clientes do estúdio num só lugar"
+  },
+  {
     "num": "01",
     "name": "Lead Compass AI",
     "tags": "IA · Leads",

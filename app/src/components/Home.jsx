@@ -243,7 +243,7 @@ export default function Home() {
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.produtoKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.produtoH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.produtoP)}</Reveal>
-        <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see23InDetail)}</Reveal>
+        <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see24InDetail)}</Reveal>
       </section>
 
       <section className="hm-block">

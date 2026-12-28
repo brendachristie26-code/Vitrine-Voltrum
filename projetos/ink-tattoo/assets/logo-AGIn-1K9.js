@@ -1,0 +1,1 @@
+import{r as o}from"./index-B_5Mcn4S.js";function a({className:r}){return o.jsx("span",{role:"img","aria-label":"Ink Tattoo",className:`inline-block overflow-hidden rounded-[22%] bg-[#F7EEE1] ${r??""}`,children:o.jsx("img",{src:"/logo-mark.png",alt:"",className:"h-full w-full object-cover"})})}export{a as L};

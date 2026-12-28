@@ -70,10 +70,10 @@ export const UI = {
     en: 'see all 7 delivered →',
     es: 'ver las 7 entregadas →',
   },
-  see23InDetail: {
-    pt: 'ver os 23 em detalhe →',
-    en: 'see all 23 in detail →',
-    es: 'ver las 23 en detalle →',
+  see24InDetail: {
+    pt: 'ver os 24 em detalhe →',
+    en: 'see all 24 in detail →',
+    es: 'ver las 24 en detalle →',
   },
   trabalhosTitle: {
     pt: 'Trabalhos — Voltrum',
@@ -227,9 +227,9 @@ export const FALLBACK = {
     es: 'Producto propio. Nadie lo pidió, yo quise construirlo.',
   },
   produtoP: {
-    pt: '23 sistemas de uso diário, nascidos de problema real — meu ou de quem eu atendo.',
-    en: '23 everyday-use systems, born out of real problems — mine or my clients\'.',
-    es: '23 sistemas de uso diario, nacidos de problemas reales — míos o de mis clientes.',
+    pt: '24 sistemas de uso diário, nascidos de problema real — meu ou de quem eu atendo.',
+    en: '24 everyday-use systems, born out of real problems — mine or my clients\'.',
+    es: '24 sistemas de uso diario, nacidos de problemas reales — míos o de mis clientes.',
   },
   experimentosKicker: { pt: 'CONCEITOS & EXPERIMENTOS', en: 'CONCEPTS & EXPERIMENTS', es: 'CONCEPTOS Y EXPERIMENTOS' },
   experimentosH2: {
@@ -274,11 +274,11 @@ export const FALLBACK = {
 
 // Mini-estatísticas reais, soltas no espaço vazio da seção "prova" na home
 // (components/FloatStats.jsx) — todos números já ditos em algum lugar da copy
-// (ver FALLBACK acima), nunca inventados: 31 sistemas totais, 7 entregues pra
-// clientes, 23 produtos próprios, 5 anos vindos do monitoramento.
+// (ver FALLBACK acima), nunca inventados: 32 sistemas totais, 7 entregues pra
+// clientes, 24 produtos próprios, 5 anos vindos do monitoramento.
 export const FLOAT_STATS = [
-  { value: '31', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
+  { value: '32', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
   { value: '07', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
-  { value: '23', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
+  { value: '24', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
   { value: '05', label: { pt: 'anos de monitoramento', en: 'years in monitoring', es: 'años en monitoreo' } },
 ]
