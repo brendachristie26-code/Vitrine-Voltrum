@@ -83,6 +83,46 @@ Error generating stack: `+l.message+`
       defer
       src="%VITE_ANALYTICS_ENDPOINT%/umami"
       data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
-  </body>
+  
+
+<!-- voltrum:no-copy -->
+<script>
+// Dificulta a cópia casual do HTML das demos (botão direito, DevTools, Ctrl+U,
+// seleção de texto, arrastar imagem). Não é — e não existe — proteção 100%
+// à prova de dev: quem sabe usar "view-source:" ou o DevTools já aberto
+// contorna isso fácil. O objetivo é só afastar o visitante casual que clica
+// com o botão direito pra "ver código-fonte".
+(function () {
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    // F12, Ctrl/Cmd+Shift+I (DevTools), Ctrl/Cmd+U (ver código-fonte),
+    // Ctrl/Cmd+Shift+J (console), Ctrl/Cmd+Shift+C (inspecionar elemento)
+    if (
+      e.key === 'F12' ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+      ((e.ctrlKey || e.metaKey) && k === 'u')
+    ) {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+})();
+</script>
+<style>
+/* seleção de texto desativada no conteúdo da página — mas nunca em campos de
+   formulário (input/textarea/[contenteditable]), senão quem preenche um form
+   de demo não consegue nem editar o que digitou. Cada demo pode liberar seleção
+   em outro elemento específico adicionando a classe .no-copy-allow-select. */
+*:not(.no-copy-allow-select):not(input):not(textarea):not([contenteditable]) {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+</style>
+<!-- /voltrum:no-copy -->
+</body>
 
 </html>
