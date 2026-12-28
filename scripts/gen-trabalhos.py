@@ -140,17 +140,6 @@ def card_html(p, cat):
         f'<a class="card-stretch-link" href="{href}" target="_blank" rel="noopener" aria-label="{p["name"]}"></a>'
         if clickable else ""
     )
-    # CTA "quero um sistema assim" — só nos projetos entregues, prova social direta
-    # virando pedido de orçamento sem o visitante ter que voltar pra home.
-    want_one = ""
-    if cat == "entregue":
-        import urllib.parse
-        msg = urllib.parse.quote(WANT_ONE_TEMPLATE.format(name=p["name"]))
-        wa_href = f"{WHATSAPP_URL.split('?')[0]}?text={msg}"
-        want_one = (
-            f'<a class="card-want-one" href="{wa_href}" target="_blank" rel="noopener" '
-            f'data-i18n="wantOne"></a>'
-        )
     return f"""
         <div class="card{'' if clickable else ' card-disabled'}" data-cat="{cat}">
           {main_link}
@@ -159,14 +148,38 @@ def card_html(p, cat):
             <span class="card-name">{p['name']}</span>
             {tags_line}
             <span class="card-status" data-i18n-status='{status_json}'></span>{live_badge}
-            {want_one}
           </span>
           {arrow}
         </div>"""
 
 
+def want_one_card_html(p):
+    """Card "quero um sistema assim" — intercalado como tabuleiro entre os cards de
+    projeto entregue (pedido da Christie: "sistema / quero um sistema / sistema /
+    quero um sistema"). Cita o projeto anterior na mensagem do WhatsApp, pra manter
+    o contexto de qual prova social motivou o clique."""
+    import urllib.parse
+    msg = urllib.parse.quote(WANT_ONE_TEMPLATE.format(name=p["name"]))
+    wa_href = f"{WHATSAPP_URL.split('?')[0]}?text={msg}"
+    return f"""
+        <a class="card card-cta" href="{wa_href}" target="_blank" rel="noopener">
+          <span class="card-cta-plus">+</span>
+          <span class="card-body">
+            <span class="card-cta-text" data-i18n="wantOne"></span>
+          </span>
+        </a>"""
+
+
 def section_html(cat, items):
-    cards = "\n".join(card_html(p, cat) for p in items)
+    if cat == "entregue":
+        # tabuleiro: projeto, CTA, projeto, CTA... (um CTA depois de cada projeto)
+        parts = []
+        for p in items:
+            parts.append(card_html(p, cat))
+            parts.append(want_one_card_html(p))
+        cards = "\n".join(parts)
+    else:
+        cards = "\n".join(card_html(p, cat) for p in items)
     return f"""
       <section class="zone" data-zone="{cat}" style="--accent:{CATEGORY_ACCENT[cat]}">
         <div class="zone-head">
@@ -261,10 +274,18 @@ a{{color:inherit;text-decoration:none}}
 .card-tags{{font-size:.8rem;color:#9C968A}}
 .card-status{{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace}}
 .badge-live{{color:#5FA86B;margin-left:6px}}
-.card-want-one{{position:relative;z-index:2;display:inline-block;margin-top:6px;font-family:'JetBrains Mono',monospace;
-  font-size:.72rem;font-weight:700;color:#D4291C;letter-spacing:.02em}}
-.card-want-one:hover{{color:#FF4631;text-decoration:underline}}
 .arrow{{font-size:1.1rem;color:var(--accent);flex-shrink:0}}
+
+/* card-cta: "quero um sistema assim" — intercalado tabuleiro (projeto/CTA/projeto/
+   CTA) na seção de entregues. Visual de convite, não de projeto: fundo com tom de
+   acento, texto centralizado, sem número — pra nunca ser confundido com mais um
+   item do catálogo. */
+.card-cta{{justify-content:center;text-align:center;background:rgba(212,41,28,.08);
+  border:1px dashed rgba(212,41,28,.4);gap:10px;transition:background .15s,border-color .15s}}
+.card-cta:hover{{background:rgba(212,41,28,.16);border-color:rgba(212,41,28,.7)}}
+.card-cta-plus{{font-family:'Fraunces',serif;font-size:1.3rem;color:#D4291C;line-height:1}}
+.card-cta-text{{font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;
+  color:#D4291C;letter-spacing:.02em;text-transform:uppercase}}
 .arrow.soon{{font-size:.68rem;font-family:'JetBrains Mono',monospace;color:#5C564C;text-transform:uppercase;letter-spacing:.04em}}
 
 .foot{{padding:48px 7vw 64px;border-top:1px solid #16140f;display:flex;flex-wrap:wrap;gap:20px;
