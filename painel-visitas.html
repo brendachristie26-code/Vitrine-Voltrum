@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel privado — Voltrum</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0A0A0A; color: #EDEAE3; font-family: 'Courier New', monospace; min-height: 100vh; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 1.3rem; margin: 0 0 6px; }
+  .sub { color: #9C968A; font-size: .85rem; margin: 0 0 28px; }
+  .login-box { max-width: 360px; margin: 80px auto; text-align: center; }
+  .login-box input { width: 100%; background: #120f0a; border: 1px solid #332b1e; border-radius: 4px; color: #EDEAE3;
+    padding: 12px 14px; font-family: inherit; font-size: .95rem; margin-bottom: 12px; }
+  .login-box button, .refresh-btn { background: #D4291C; color: #fff; border: none; border-radius: 4px; padding: 11px 20px;
+    font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+  .login-box button:hover, .refresh-btn:hover { background: #FF4631; }
+  .error-msg { color: #FF4631; font-size: .85rem; margin-top: 10px; min-height: 1.2em; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .84rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1c1a17; }
+  th { color: #9C968A; font-weight: 600; text-transform: uppercase; font-size: .72rem; letter-spacing: .04em; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: .7rem; text-transform: uppercase; }
+  .badge-card_click { background: rgba(95,168,107,.15); color: #5FA86B; }
+  .badge-whatsapp_cta { background: rgba(212,41,28,.15); color: #FF4631; }
+  .badge-detail_modal { background: rgba(201,162,39,.15); color: #C9A227; }
+  .stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+  .stat-card { background: #110e09; border: 1px solid #1c1a17; border-radius: 6px; padding: 16px 20px; min-width: 140px; }
+  .stat-card .n { font-size: 1.8rem; font-weight: 700; }
+  .stat-card .l { color: #9C968A; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+  .empty { color: #5C564C; text-align: center; padding: 40px 0; }
+  .hidden { display: none; }
+  .owner-link-box { background: #110e09; border: 1px dashed #332b1e; border-radius: 6px; padding: 14px 16px; margin-top: 30px; font-size: .78rem; color: #9C968A; line-height: 1.6; }
+  .owner-link-box code { color: #EDEAE3; word-break: break-all; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginView" class="login-box">
+      <h1>Painel de visitas — Voltrum</h1>
+      <p class="sub">Acesso restrito. Digite a senha.</p>
+      <input type="password" id="pwInput" placeholder="senha" autocomplete="off">
+      <br>
+      <button id="loginBtn">Entrar</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <div id="dashView" class="hidden">
+      <div class="top-bar">
+        <div>
+          <h1>Painel de visitas — Voltrum</h1>
+          <p class="sub">Cliques reais no site, excluindo seus próprios acessos em modo dono.</p>
+        </div>
+        <button class="refresh-btn" id="refreshBtn">Atualizar</button>
+      </div>
+
+      <div class="stat-row" id="statRow"></div>
+
+      <table>
+        <thead>
+          <tr><th>Evento</th><th>Projeto</th><th>Página</th><th class="num">Total</th><th class="num">7 dias</th><th>Último</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="empty hidden" id="emptyMsg">Nenhum clique registrado ainda.</div>
+
+      <div class="owner-link-box">
+        <strong>Seu link de "modo dono"</strong> (abre o site sem contar seus próprios cliques — use antes de testar o site você mesma):<br>
+        <code id="ownerLinkHome"></code><br><br>
+        <code id="ownerLinkTrabalhos"></code>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var SUPABASE_URL = 'https://edyrygddplqdgcbvhsfj.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_RXOhab9W0uRZEYXPF8NEnw_-VZh12Mp';
+  var OWNER_TOKEN = 'zjMvuavO01nbMPNzB6Vaq4ymK7Q'; // mesmo token usado no site, só pra gerar o link de cima
+  var SESSION_KEY = 'voltrum_dashboard_pw';
+
+  var loginView = document.getElementById('loginView');
+  var dashView = document.getElementById('dashView');
+  var errorMsg = document.getElementById('errorMsg');
+
+  function eventLabel(t) {
+    return { card_click: 'Clique no projeto', whatsapp_cta: 'CTA WhatsApp', detail_modal: 'Abriu detalhes', preview_hover: 'Preview (hover)' }[t] || t;
+  }
+
+  async function fetchSummary(password) {
+    var res = await fetch(SUPABASE_URL + '/rest/v1/rpc/vitrine_dashboard_summary', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY },
+      body: JSON.stringify({ pw: password }),
+    });
+    if (!res.ok) {
+      var errBody = await res.json().catch(function () { return {}; });
+      throw new Error(errBody.message || 'Senha incorreta ou erro de conexão.');
+    }
+    return res.json();
+  }
+
+  function render(rows) {
+    var statRow = document.getElementById('statRow');
+    var tableBody = document.getElementById('tableBody');
+    var emptyMsg = document.getElementById('emptyMsg');
+    tableBody.innerHTML = '';
+    statRow.innerHTML = '';
+
+    if (!rows.length) {
+      emptyMsg.classList.remove('hidden');
+      return;
+    }
+    emptyMsg.classList.add('hidden');
+
+    var totalAll = rows.reduce(function (s, r) { return s + Number(r.total); }, 0);
+    var total7d = rows.reduce(function (s, r) { return s + Number(r.last_7_days); }, 0);
+    var waTotal = rows.filter(function (r) { return r.event_type === 'whatsapp_cta'; }).reduce(function (s, r) { return s + Number(r.total); }, 0);
+
+    [
+      { n: totalAll, l: 'eventos no total' },
+      { n: total7d, l: 'últimos 7 dias' },
+      { n: waTotal, l: 'cliques em WhatsApp' },
+    ].forEach(function (s) {
+      var div = document.createElement('div');
+      div.className = 'stat-card';
+      div.innerHTML = '<div class="n">' + s.n + '</div><div class="l">' + s.l + '</div>';
+      statRow.appendChild(div);
+    });
+
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      var last = r.last_event ? new Date(r.last_event).toLocaleString('pt-BR') : '—';
+      tr.innerHTML =
+        '<td><span class="badge badge-' + r.event_type + '">' + eventLabel(r.event_type) + '</span></td>' +
+        '<td>' + (r.project_name || '—') + '</td>' +
+        '<td>' + (r.page || '—') + '</td>' +
+        '<td class="num">' + r.total + '</td>' +
+        '<td class="num">' + r.last_7_days + '</td>' +
+        '<td>' + last + '</td>';
+      tableBody.appendChild(tr);
+    });
+  }
+
+  async function tryLoad(password) {
+    errorMsg.textContent = '';
+    try {
+      var rows = await fetchSummary(password);
+      sessionStorage.setItem(SESSION_KEY, password);
+      loginView.classList.add('hidden');
+      dashView.classList.remove('hidden');
+      render(rows);
+      // base = pasta que contém este arquivo, cortando tudo após a última barra —
+      // mais robusto que .replace('painel-visitas.html', ''), que falha se o
+      // navegador normalizar a URL sem a extensão .html
+      var base = location.origin + location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
+      document.getElementById('ownerLinkHome').textContent = base + '?voltrum_owner=' + OWNER_TOKEN;
+      document.getElementById('ownerLinkTrabalhos').textContent = base + 'trabalhos.html?voltrum_owner=' + OWNER_TOKEN;
+    } catch (e) {
+      sessionStorage.removeItem(SESSION_KEY);
+      errorMsg.textContent = 'Senha incorreta.';
+    }
+  }
+
+  document.getElementById('loginBtn').addEventListener('click', function () {
+    tryLoad(document.getElementById('pwInput').value);
+  });
+  document.getElementById('pwInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') tryLoad(this.value);
+  });
+  document.getElementById('refreshBtn').addEventListener('click', function () {
+    var pw = sessionStorage.getItem(SESSION_KEY);
+    if (pw) tryLoad(pw);
+  });
+
+  // sessão só dura a aba aberta (sessionStorage, não localStorage) — ao fechar o
+  // navegador, precisa digitar a senha de novo
+  var savedPw = sessionStorage.getItem(SESSION_KEY);
+  if (savedPw) tryLoad(savedPw);
+</script>
+</body>
+</html>

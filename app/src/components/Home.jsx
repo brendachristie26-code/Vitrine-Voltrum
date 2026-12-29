@@ -7,6 +7,7 @@ import CustomCursor from './CustomCursor'
 import AmbientField from './AmbientField'
 import FloatStats, { FloatStatTrigger } from './FloatStats'
 import projectsData from '../data/projects.json'
+import { initOwnerModeFromUrl, trackEvent } from '../lib/tracking'
 import './Home.css'
 
 // Assinatura no console pra quem for espiar o código (dev curioso, recrutador,
@@ -128,7 +129,7 @@ function FaqItem({ q, a, defaultOpen, onToggle, isOpen }) {
   )
 }
 
-function TiltCard({ project }) {
+function TiltCard({ project, lang }) {
   const ref = useRef(null)
 
   function handleMove(e) {
@@ -143,6 +144,9 @@ function TiltCard({ project }) {
     const el = ref.current
     if (el) el.style.transform = 'perspective(700px) rotateY(0deg) rotateX(0deg)'
   }
+  function handleClick() {
+    trackEvent({ eventType: 'card_click', projectName: project.name, projectCategory: project.category, page: 'home', lang })
+  }
 
   return (
     <a
@@ -153,6 +157,7 @@ function TiltCard({ project }) {
       rel="noopener"
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      onClick={handleClick}
     >
       <span className="feat-card-num">{project.num}</span>
       <span className="feat-card-name">{project.name}</span>
@@ -169,6 +174,12 @@ export default function Home() {
   const isPt = lang === 'pt'
   const heroRef = useRef(null)
   const [scrollY, setScrollY] = useState(0)
+
+  // modo dono: lê ?voltrum_owner=<token> na URL e marca o navegador da Christie
+  // pra parar de contar os próprios cliques de teste no painel de visitas
+  useEffect(() => {
+    initOwnerModeFromUrl()
+  }, [])
 
   // smooth scroll leve (Lenis já era dependência do projeto) — melhora a
   // sensação de "motion com propósito" no scroll sem nenhum custo de WebGL
@@ -217,12 +228,12 @@ export default function Home() {
       <nav className="hm-nav">
         <div className="hm-brand"><span className="hm-mark" />VOLTRUM</div>
         <div className="hm-nav-links">
-          <a className="hm-nav-link" href="./trabalhos.html">{t(UI.seeAllWork)}</a>
+          <a className="hm-nav-link" href="./trabalhos.html" onClick={() => trackEvent({ eventType: 'card_click', projectName: 'ver_todos_trabalhos', page: 'home', lang })}>{t(UI.seeAllWork)}</a>
         </div>
         <div className="hm-nav-right">
           <LanguageSwitch />
           {isPt ? (
-            <a className="hm-btn" href={WHATSAPP_URL} target="_blank" rel="noopener">{t(UI.callWhatsapp)}</a>
+            <a className="hm-btn" href={WHATSAPP_URL} target="_blank" rel="noopener" onClick={() => trackEvent({ eventType: 'whatsapp_cta', page: 'home', lang })}>{t(UI.callWhatsapp)}</a>
           ) : (
             <>
               <a className="hm-btn" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
@@ -304,7 +315,7 @@ export default function Home() {
         <div className="feat-grid">
           {featured.map((p, i) => (
             <Reveal as="div" key={p.num} delay={180 + i * 90} className="feat-grid-item">
-              <TiltCard project={p} />
+              <TiltCard project={p} lang={lang} />
             </Reveal>
           ))}
         </div>
@@ -351,6 +362,7 @@ export default function Home() {
               href={`${WHATSAPP_URL.split('?')[0]}?text=${encodeURIComponent(t(card.msg))}`}
               target="_blank"
               rel="noopener"
+              onClick={() => trackEvent({ eventType: 'whatsapp_cta', projectName: t(card.title), page: 'home', lang })}
             >
               <h3>{t(card.title)}</h3>
               <p>{t(card.desc)}</p>
@@ -382,7 +394,7 @@ export default function Home() {
         <Reveal as="p" delay={120}>{t(FALLBACK.contatoP)}</Reveal>
         <Reveal as="div" delay={180}>
           {isPt ? (
-            <a className="hm-btn hm-btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener">{t(UI.callWhatsappLg)}</a>
+            <a className="hm-btn hm-btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener" onClick={() => trackEvent({ eventType: 'whatsapp_cta', page: 'home', lang })}>{t(UI.callWhatsappLg)}</a>
           ) : (
             <div className="hm-contact-actions">
               <a className="hm-btn hm-btn-lg" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>

@@ -47,6 +47,10 @@ jobs:
           cp -r assets public_site/assets
           # página estática de lista de todos os projetos — navegação alternativa à cena 3D
           cp trabalhos.html public_site/trabalhos.html
+          # painel privado de analytics (cliques) — não linkado em nenhum lugar do
+          # site público, protegido por senha (hash no Supabase); meta noindex evita
+          # indexação por buscadores, mas o link em si é acessível por quem o souber
+          cp painel-visitas.html public_site/painel-visitas.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

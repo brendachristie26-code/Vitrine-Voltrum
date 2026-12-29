@@ -460,6 +460,57 @@ a{{color:inherit;text-decoration:none}}
   </footer>
 
   <script>
+    // Tracking de cliques (mesma lógica/tabela do app/src/lib/tracking.js) —
+    // trabalhos.html é gerado fora do bundle React, então replica aqui em vanilla.
+    var TRACK_URL = 'https://edyrygddplqdgcbvhsfj.supabase.co/rest/v1/vitrine_click_events';
+    var TRACK_KEY = 'sb_publishable_RXOhab9W0uRZEYXPF8NEnw_-VZh12Mp';
+    var OWNER_FLAG_KEY = 'voltrum_owner_mode';
+    var OWNER_TOKEN_HASH = '73099dd5521c6894479e7d6dbbee07c6aa2b6f6bdc15d2ad86a30782622e45e7';
+
+    function sha256Hex(text) {{
+      var enc = new TextEncoder().encode(text);
+      return crypto.subtle.digest('SHA-256', enc).then(function (buf) {{
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {{ return b.toString(16).padStart(2, '0'); }}).join('');
+      }});
+    }}
+
+    function initOwnerModeFromUrl() {{
+      try {{
+        var params = new URLSearchParams(window.location.search);
+        var token = params.get('voltrum_owner');
+        if (!token) return;
+        sha256Hex(token).then(function (hash) {{
+          if (hash === OWNER_TOKEN_HASH) {{ try {{ localStorage.setItem(OWNER_FLAG_KEY, '1'); }} catch (e) {{}} }}
+          params.delete('voltrum_owner');
+          var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+          window.history.replaceState({{}}, '', clean);
+        }});
+      }} catch (e) {{}}
+    }}
+
+    function isOwnerMode() {{
+      try {{ return localStorage.getItem(OWNER_FLAG_KEY) === '1'; }} catch (e) {{ return false; }}
+    }}
+
+    function trackEvent(opts) {{
+      if (isOwnerMode()) return;
+      try {{
+        fetch(TRACK_URL, {{
+          method: 'POST',
+          headers: {{ 'Content-Type': 'application/json', apikey: TRACK_KEY, Authorization: 'Bearer ' + TRACK_KEY, Prefer: 'return=minimal' }},
+          keepalive: true,
+          body: JSON.stringify({{
+            event_type: opts.eventType, project_name: opts.projectName || null,
+            project_category: opts.projectCategory || null, page: 'trabalhos',
+            lang: document.documentElement.lang || null, referrer: document.referrer || null,
+            user_agent: navigator.userAgent,
+          }}),
+        }}).catch(function () {{}});
+      }} catch (e) {{}}
+    }}
+
+    initOwnerModeFromUrl();
+
     // i18n embutido: página estática (sem build por idioma), troca no cliente.
     // Mesma lógica de detecção/persistência do app React (localStorage +
     // navigator.language), pra manter o idioma coerente entre home e trabalhos.html.
@@ -698,6 +749,38 @@ a{{color:inherit;text-decoration:none}}
     document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) {{ if (e.target === modal) closeModal(); }});
     document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') closeModal(); }});
+
+    // tracking: clique no card (abre demo real), abertura do modal, CTA de
+    // WhatsApp (tanto o intercalado "quero um sistema assim" quanto os 2 do modal)
+    allCards.forEach(function (card) {{
+      var stretchLink = card.querySelector('.card-stretch-link');
+      if (stretchLink) {{
+        stretchLink.addEventListener('click', function () {{
+          var data = JSON.parse(card.getAttribute('data-card'));
+          trackEvent({{ eventType: 'card_click', projectName: data.name, projectCategory: card.getAttribute('data-cat') }});
+        }});
+      }}
+      var detailBtn = card.querySelector('.card-detail-btn');
+      if (detailBtn) {{
+        detailBtn.addEventListener('click', function () {{
+          var data = JSON.parse(card.getAttribute('data-card'));
+          trackEvent({{ eventType: 'detail_modal', projectName: data.name, projectCategory: card.getAttribute('data-cat') }});
+        }});
+      }}
+    }});
+    document.querySelectorAll('.card-cta').forEach(function (cta) {{
+      cta.addEventListener('click', function () {{ trackEvent({{ eventType: 'whatsapp_cta', projectName: 'quero_um_sistema_assim' }}); }});
+    }});
+    var footWaBtn = document.getElementById('ctaWhatsapp');
+    if (footWaBtn) footWaBtn.addEventListener('click', function () {{ trackEvent({{ eventType: 'whatsapp_cta', projectName: 'rodape_trabalhos' }}); }});
+    var footEmailBtn = document.getElementById('ctaEmail');
+    if (footEmailBtn) footEmailBtn.addEventListener('click', function () {{ trackEvent({{ eventType: 'whatsapp_cta', projectName: 'rodape_email_trabalhos' }}); }});
+    modalDemoLink.addEventListener('click', function () {{
+      trackEvent({{ eventType: 'card_click', projectName: modalName.textContent, projectCategory: 'via_modal' }});
+    }});
+    modalWantLink.addEventListener('click', function () {{
+      trackEvent({{ eventType: 'whatsapp_cta', projectName: modalName.textContent, projectCategory: 'via_modal' }});
+    }});
 
     applyFilters();
   </script>

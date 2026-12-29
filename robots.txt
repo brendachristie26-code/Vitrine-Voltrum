@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /painel-visitas.html
 
 Sitemap: https://brendachristie26-code.github.io/Vitrine-Voltrum/sitemap.xml
