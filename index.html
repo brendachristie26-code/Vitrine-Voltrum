@@ -120,6 +120,33 @@
   .proof-strip .l{font-size:0.72rem; color:var(--dim2); margin-top:4px; text-transform:uppercase; letter-spacing:0.04em;}
   @media (max-width:720px){ .proof-strip{grid-template-columns:repeat(2,1fr);} .proof-strip div{border-bottom:1px solid var(--line);} }
 
+  /* ---------- PROCESSO: 3 passos numerados, mesma linguagem de kicker/corner-cross ---------- */
+  .process{padding:100px 0; border-bottom:1px solid var(--line);}
+  .process-head{max-width:680px; margin-bottom:50px;}
+  .process-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:700; margin:0 0 14px; line-height:1.15;}
+  .process-head p{color:var(--dim); font-size:1rem; margin:0;}
+  .process-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .process-step{background:var(--bg); padding:34px 28px;}
+  .process-step .ps-n{font-family:var(--mono); font-size:0.78rem; color:var(--red); display:block; margin-bottom:18px;}
+  .process-step h3{font-size:1.2rem; font-weight:700; margin:0 0 10px;}
+  .process-step p{color:var(--dim); font-size:0.92rem; margin:0; line-height:1.55;}
+  @media (max-width:860px){ .process-grid{grid-template-columns:1fr;} }
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:100px 0; border-bottom:1px solid var(--line); background:var(--bg2);}
+  .faq-head{max-width:680px; margin-bottom:44px;}
+  .faq-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem); font-weight:700; margin:0 0 14px; line-height:1.15;}
+  .faq-head p{color:var(--dim); font-size:1rem; margin:0;}
+  .faq-list{max-width:780px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 2px; cursor:pointer; background:none; border:none; width:100%; text-align:left; color:var(--txt); font-family:inherit;}
+  .faq-q h3{font-size:1.02rem; font-weight:600; margin:0;}
+  .faq-q .faq-icon{font-family:var(--mono); color:var(--red); font-size:1.1rem; flex-shrink:0; transition:transform .25s;}
+  .faq-item.open .faq-q .faq-icon{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a p{color:var(--dim); font-size:0.94rem; line-height:1.6; margin:0 0 22px; max-width:640px;}
+  .faq-item.open .faq-a{max-height:240px;}
+
   /* ---------- SCREEN SHOWCASE: o produto como protagonista, não card descritivo ---------- */
   .showcase{padding:100px 0; border-bottom:1px solid var(--line);}
   .showcase-head{max-width:680px; margin-bottom:50px;}
@@ -274,10 +301,12 @@
   <div class="wrap">
     <a class="brand" href="#inicio"><span class="mark"></span>VOLTRUM</a>
     <div class="links">
+      <a href="#processo">Como funciona</a>
       <a href="#roda">O que roda</a>
       <a href="#projetos">Projetos</a>
       <a href="#produtos">Produtos</a>
       <a href="#sobre">Quem faz</a>
+      <a href="#faq">FAQ</a>
     </div>
     <a class="btn sm" href="https://wa.me/5511927390383?text=Quero%20conversar%20com%20a%20Voltrum" target="_blank" rel="noopener">Chama no WhatsApp</a>
   </div>
@@ -317,6 +346,33 @@
     </div>
   </div>
 </header>
+
+<section class="process" id="processo">
+  <div class="wrap">
+    <div class="process-head">
+      <div class="kicker"><span class="line"></span>COMO FUNCIONA</div>
+      <h2>Sem reunião de descoberta de duas semanas. Três passos, direto ao ponto.</h2>
+      <p>Nada de brief de 40 páginas antes de ver qualquer coisa rodando. Você descreve o problema, eu já mostro caminho.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <span class="ps-n mono">01 — Diagnóstico</span>
+        <h3>Você conta o problema do seu jeito</h3>
+        <p>Chama no WhatsApp, descreve a dor real do dia a dia — sem precisar saber termo técnico. Eu identifico o que já existe pronto que resolve rápido e o que precisa ser construído do zero.</p>
+      </div>
+      <div class="process-step">
+        <span class="ps-n mono">02 — Construção</span>
+        <h3>Eu programo, você acompanha rodando</h3>
+        <p>Projeto, código e deploy — tudo pela mesma pessoa, sem repasse entre equipes. Você recebe link de demonstração real conforme as partes ficam prontas, não só no final.</p>
+      </div>
+      <div class="process-step">
+        <span class="ps-n mono">03 — Domínio</span>
+        <h3>O sistema fica seu, e eu continuo por perto</h3>
+        <p>Entrega com o código rodando em produção. Ajuste, dúvida ou problema depois? Fala direto comigo no WhatsApp — sem central de atendimento, sem ticket.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="showcase" id="roda">
   <div class="wrap">
@@ -621,6 +677,38 @@
   </div>
 </section>
 
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-head">
+      <div class="kicker"><span class="line"></span>PERGUNTAS FREQUENTES</div>
+      <h2>Antes de chamar no WhatsApp, as dúvidas mais comuns.</h2>
+      <p>Se não responder a sua, é só perguntar direto — a conversa é sempre sem compromisso.</p>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q"><h3>Quanto custa?</h3><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Varia com o tamanho do problema — de uma landing page simples a um sistema de gestão completo. Não trabalho com tabela fechada: conto o que precisa ser feito, você recebe um valor fechado antes de qualquer compromisso.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><h3>Quanto tempo leva?</h3><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Um site institucional sai em dias. Um sistema de gestão (tipo o PigmaCore) leva semanas, mas você acompanha partes funcionando desde a primeira.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><h3>Funciona 100% remoto?</h3><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Sim. Todo atendimento é por WhatsApp — não importa a cidade. A maioria dos meus clientes nunca me viu pessoalmente.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><h3>E depois de entregue, quem dá manutenção?</h3><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Eu mesma. Sem repasse pra outra equipe nem central de suporte — quem programou é quem responde quando algo precisa de ajuste.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><h3>Preciso já ter um projeto definido?</h3><span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Não. Boa parte dos clientes chega só com um problema chato do dia a dia, sem saber ainda o que dá pra automatizar. A conversa começa daí.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="commercial" id="contato">
   <div class="wrap">
     <div class="commercial-inner">
@@ -837,7 +925,21 @@ if(hasGsap){
     });
   });
 
-  gsap.utils.toArray('.cat-head, .showcase-head, .commercial-inner, .voice h2, .voice p').forEach(function(el){
+  gsap.utils.toArray('.process-step').forEach(function(step, i){
+    gsap.fromTo(step, { opacity:0, y:26 }, {
+      opacity:1, y:0, duration:0.7, ease:'power3.out',
+      scrollTrigger:{ trigger: step, start:'top 90%', end:'top 65%', scrub:0.7 }
+    });
+  });
+
+  gsap.utils.toArray('.faq-item').forEach(function(item, i){
+    gsap.fromTo(item, { opacity:0, y:18 }, {
+      opacity:1, y:0, duration:0.6, ease:'power3.out',
+      scrollTrigger:{ trigger: item, start:'top 94%', end:'top 75%', scrub:0.7 }
+    });
+  });
+
+  gsap.utils.toArray('.cat-head, .showcase-head, .process-head, .faq-head, .commercial-inner, .voice h2, .voice p').forEach(function(el){
     gsap.fromTo(el, { opacity:0, y:30 }, { opacity:1, y:0, duration:0.8, ease:'power3.out',
       scrollTrigger:{ trigger:el, start:'top 90%', end:'top 60%', scrub:0.8 } });
   });
@@ -923,6 +1025,18 @@ if(hasGsap){
     });
     row.addEventListener('mouseleave', function(){
       preview.classList.remove('visible');
+    });
+  });
+})();
+
+(function(){
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var wasOpen = item.classList.contains('open');
+      faqItems.forEach(function(i){ i.classList.remove('open'); });
+      if(!wasOpen){ item.classList.add('open'); }
     });
   });
 })();
