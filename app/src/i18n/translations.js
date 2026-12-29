@@ -364,3 +364,84 @@ export const FLOAT_STATS = [
   { value: '24', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
   { value: '05', label: { pt: 'anos de monitoramento', en: 'years in monitoring', es: 'años en monitoreo' } },
 ]
+
+// Faixa rolante com a stack/especialidades reais (não decoração vazia) — mesmo
+// texto em qualquer idioma, são nomes próprios de tecnologia.
+export const MARQUEE_ITEMS = [
+  'React', 'TanStack', 'Supabase', 'Node.js', 'PostgreSQL', 'WhatsApp API',
+  'Docker', 'TypeScript', 'Scraping & automação', 'PWA',
+]
+
+export const MECH = {
+  kicker: { pt: 'COMO EU TRABALHO', en: 'HOW I WORK', es: 'CÓMO TRABAJO' },
+  h2: {
+    pt: 'Toda agência terceiriza um pedaço. Eu domino a operação inteira.',
+    en: 'Every agency outsources a piece. I own the entire operation.',
+    es: 'Toda agencia terceriza una parte. Yo domino la operación entera.',
+  },
+  colLeft: {
+    pt: 'A maioria terceiriza: um faz o design, outro programa o backend, um terceiro sobe no servidor. As pontas não se conversam, e quando quebra, ninguém sabe de quem é a culpa.',
+    en: "Most outsource it: one does the design, another codes the backend, a third deploys it. The pieces don't talk to each other, and when something breaks, nobody knows whose fault it is.",
+    es: 'La mayoría terceriza: uno hace el diseño, otro programa el backend, un tercero lo sube al servidor. Las partes no se comunican, y cuando algo falla, nadie sabe de quién es la culpa.',
+  },
+  colRight: {
+    pt: 'Aqui é diferente. Eu projeto a tela, escrevo o backend, configuro o servidor e ainda respondo no WhatsApp quando precisa de ajuste. **Uma única pessoa, do primeiro print ao deploy em produção.**',
+    en: "Here it's different. I design the screen, write the backend, set up the server, and still answer on WhatsApp when something needs adjusting. **One single person, from the first mockup to the production deploy.**",
+    es: 'Aquí es diferente. Yo diseño la pantalla, escribo el backend, configuro el servidor y todavía respondo por WhatsApp cuando algo necesita un ajuste. **Una sola persona, desde el primer boceto hasta el despliegue en producción.**',
+  },
+}
+
+export const SKILLS = [
+  { label: { pt: 'React & TanStack', en: 'React & TanStack', es: 'React & TanStack' }, pct: 92 },
+  { label: { pt: 'Supabase & PostgreSQL', en: 'Supabase & PostgreSQL', es: 'Supabase & PostgreSQL' }, pct: 90 },
+  { label: { pt: 'Node.js & APIs', en: 'Node.js & APIs', es: 'Node.js & APIs' }, pct: 88 },
+  { label: { pt: 'Automação & scraping', en: 'Automation & scraping', es: 'Automatización & scraping' }, pct: 85 },
+  { label: { pt: 'Deploy & infraestrutura', en: 'Deploy & infrastructure', es: 'Despliegue & infraestructura' }, pct: 80 },
+]
+
+export const NEXT_CARDS = {
+  kicker: { pt: 'PRÓXIMO PASSO', en: 'NEXT STEP', es: 'PRÓXIMO PASO' },
+  h2: {
+    pt: 'Qual desses é o seu caso agora?',
+    en: 'Which one of these is you, right now?',
+    es: '¿Cuál de estos es tu caso ahora?',
+  },
+  cards: [
+    {
+      title: { pt: 'Criar um site', en: 'Build a website', es: 'Crear un sitio' },
+      desc: { pt: 'Do conceito ao no ar, pronto pra divulgar.', en: 'From concept to live, ready to promote.', es: 'Del concepto al aire, listo para difundir.' },
+      msg: {
+        pt: 'Olá! Quero criar um site e gostaria de conversar com a Voltrum.',
+        en: "Hi! I'd like to build a website and would like to talk to Voltrum.",
+        es: '¡Hola! Quiero crear un sitio y me gustaría hablar con Voltrum.',
+      },
+    },
+    {
+      title: { pt: 'Construir um sistema', en: 'Build a system', es: 'Construir un sistema' },
+      desc: { pt: 'Gestão, agenda, financeiro — sob medida.', en: 'Management, scheduling, finance — custom-built.', es: 'Gestión, agenda, finanzas — a medida.' },
+      msg: {
+        pt: 'Olá! Preciso de um sistema de gestão sob medida e gostaria de conversar com a Voltrum.',
+        en: 'Hi! I need a custom management system and would like to talk to Voltrum.',
+        es: '¡Hola! Necesito un sistema de gestión a medida y me gustaría hablar con Voltrum.',
+      },
+    },
+    {
+      title: { pt: 'Automatizar um processo', en: 'Automate a process', es: 'Automatizar un proceso' },
+      desc: { pt: 'WhatsApp, planilha, rotina chata do dia a dia.', en: 'WhatsApp, spreadsheets, that annoying daily task.', es: 'WhatsApp, hojas de cálculo, esa tarea diaria molesta.' },
+      msg: {
+        pt: 'Olá! Tenho um processo manual que gostaria de automatizar — vim conversar com a Voltrum.',
+        en: "Hi! I have a manual process I'd like to automate — here to talk to Voltrum.",
+        es: '¡Hola! Tengo un proceso manual que me gustaría automatizar — vengo a hablar con Voltrum.',
+      },
+    },
+    {
+      title: { pt: 'Só bater um papo', en: 'Just want to chat', es: 'Solo charlar' },
+      desc: { pt: 'Sem compromisso. Só uma ideia pra começar.', en: 'No commitment. Just an idea to start from.', es: 'Sin compromiso. Solo una idea para empezar.' },
+      msg: {
+        pt: 'Olá! Ainda não tenho nada definido, só queria bater um papo com a Voltrum.',
+        en: "Hi! I don't have anything defined yet, just wanted to chat with Voltrum.",
+        es: '¡Hola! Todavía no tengo nada definido, solo quería charlar con Voltrum.',
+      },
+    },
+  ],
+}

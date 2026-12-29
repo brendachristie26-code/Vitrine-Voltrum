@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { useT, useLanguage } from '../i18n/LanguageContext'
-import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL } from '../i18n/translations'
+import { UI, FALLBACK, WHATSAPP_URL, EMAIL, PROFILE_URL, MARQUEE_ITEMS, MECH, SKILLS, NEXT_CARDS } from '../i18n/translations'
 import LanguageSwitch from '../i18n/LanguageSwitch'
 import CustomCursor from './CustomCursor'
 import AmbientField from './AmbientField'
@@ -103,6 +103,16 @@ function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest 
     >
       {children}
     </Tag>
+  )
+}
+
+function SkillRow({ label, pct }) {
+  const [ref, visible] = useReveal()
+  return (
+    <div ref={ref} className={`hm-skill-row${visible ? ' is-visible' : ''}`} style={{ '--pct': `${pct}%` }}>
+      <div className="hm-skill-label"><span>{label}</span><span>{pct}%</span></div>
+      <div className="hm-skill-bar"><div className="hm-skill-fill" /></div>
+    </div>
   )
 }
 
@@ -233,6 +243,14 @@ export default function Home() {
         </div>
       </header>
 
+      <div className="hm-marquee" aria-hidden="true">
+        <div className="hm-marquee-track">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span key={i}>{item}</span>
+          ))}
+        </div>
+      </div>
+
       <section className="hm-block hm-prova">
         <FloatStatTrigger index={0} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.provaKicker)}</Reveal>
@@ -263,6 +281,17 @@ export default function Home() {
             <span className="hm-ps-n">03 — {isPt ? 'Domínio' : lang === 'es' ? 'Dominio' : 'Ownership'}</span>
             <h3>{t(FALLBACK.processo3Title)}</h3>
             <p>{t(FALLBACK.processo3Desc)}</p>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="hm-mech">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(MECH.kicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(MECH.h2)}</Reveal>
+        <div className="hm-mech-cols">
+          <Reveal as="p" delay={120}>{t(MECH.colLeft)}</Reveal>
+          <Reveal as="p" delay={180}>
+            {t(MECH.colRight).split('**').map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))}
           </Reveal>
         </div>
       </section>
@@ -302,6 +331,32 @@ export default function Home() {
         <Reveal as="h2" delay={60}>{t(FALLBACK.sobreH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.sobreP)}</Reveal>
         <Reveal as="div" delay={180} className="hm-sig">{t(FALLBACK.sigName)} <span>{t(FALLBACK.sigRole)}</span></Reveal>
+        <div className="hm-skills">
+          {SKILLS.map((s, i) => (
+            <SkillRow key={i} label={t(s.label)} pct={s.pct} />
+          ))}
+        </div>
+      </section>
+
+      <section className="hm-block">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(NEXT_CARDS.kicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(NEXT_CARDS.h2)}</Reveal>
+        <div className="hm-next-grid">
+          {NEXT_CARDS.cards.map((card, i) => (
+            <Reveal
+              as="a"
+              key={i}
+              delay={120 + i * 70}
+              className="hm-next-card"
+              href={`${WHATSAPP_URL.split('?')[0]}?text=${encodeURIComponent(t(card.msg))}`}
+              target="_blank"
+              rel="noopener"
+            >
+              <h3>{t(card.title)}</h3>
+              <p>{t(card.desc)}</p>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       <section className="hm-block">
