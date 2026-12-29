@@ -83,6 +83,26 @@ I18N = {
     "filterProduct": {"pt": "Produtos", "en": "Products", "es": "Productos"},
     "filterExperiment": {"pt": "Experimentos", "en": "Experiments", "es": "Experimentos"},
     "wantOne": {"pt": "quero um sistema assim ↗", "en": "I want one like this ↗", "es": "quiero un sistema así ↗"},
+    "searchPlaceholder": {
+        "pt": "Buscar por nome, nicho ou tecnologia…",
+        "en": "Search by name, niche or technology…",
+        "es": "Buscar por nombre, nicho o tecnología…",
+    },
+    "searchEmpty": {
+        "pt": "Nada encontrado. Tenta outro termo ou fala direto comigo.",
+        "en": "Nothing found. Try another term, or just talk to me directly.",
+        "es": "No se encontró nada. Prueba otro término o habla directo conmigo.",
+    },
+    "modalOpenDemo": {"pt": "Ver demonstração ao vivo ↗", "en": "View live demo ↗", "es": "Ver demo en vivo ↗"},
+    "modalWantOne": {"pt": "Quero algo assim ↗", "en": "I want something like this ↗", "es": "Quiero algo así ↗"},
+    "modalClose": {"pt": "Fechar", "en": "Close", "es": "Cerrar"},
+    "modalCaseLabel": {"pt": "O QUE RESOLVE", "en": "WHAT IT SOLVES", "es": "QUÉ RESUELVE"},
+    "modalPreviewUnavailable": {
+        "pt": "Prévia ainda não disponível — fala comigo pra ver os detalhes.",
+        "en": "Preview not available yet — talk to me to see the details.",
+        "es": "Vista previa aún no disponible — habla conmigo para ver los detalles.",
+    },
+    "previewLoading": {"pt": "carregando prévia…", "en": "loading preview…", "es": "cargando vista previa…"},
 }
 
 # Mensagem de WhatsApp pré-preenchida quando alguém clica "quero um sistema assim"
@@ -126,11 +146,20 @@ def status_i18n_json(status_pt):
 def card_html(p, cat):
     href = p.get("href") or ""
     tags = p.get("tags") or ""
+    hook = p.get("hook") or ""
     status_json = json.dumps(status_i18n_json(p.get("status")), ensure_ascii=False)
     clickable = bool(href)
     live_badge = '<span class="badge-live" data-i18n="liveBadge"></span>' if p.get("live") else ""
     arrow = '<span class="arrow">↗</span>' if clickable else '<span class="arrow soon" data-i18n="comingSoon"></span>'
     tags_line = f'<span class="card-tags">{tags}</span>' if tags else ""
+    hook_line = f'<span class="card-hook">{hook}</span>' if hook else ""
+    # dado pro JS (busca client-side e modal de caso) — nome/tags/status/hook em
+    # texto plano minúsculo, pra filtrar sem precisar re-parsear o DOM
+    search_blob = " ".join([p["name"], tags, p.get("status") or "", hook]).lower().replace('"', "&quot;")
+    card_data = json.dumps({
+        "name": p["name"], "tags": tags, "hook": hook, "href": href,
+        "status": status_i18n_json(p.get("status")), "live": bool(p.get("live")),
+    }, ensure_ascii=False).replace('"', "&quot;")
     # Link principal do card: nunca um <a> envolvendo o card inteiro (precisamos de
     # um 2º link — "quero um sistema assim" — dentro, e <a> dentro de <a> é inválido
     # em HTML; o browser quebra o aninhamento e bagunça o grid). Em vez disso, um
@@ -141,15 +170,19 @@ def card_html(p, cat):
         f'<a class="card-stretch-link" href="{href}" target="_blank" rel="noopener" aria-label="{p["name"]}"></a>'
         if clickable else ""
     )
+    # Botão "detalhes" abre o modal de caso (não concorre com o stretch-link —
+    # fica acima dele em z-index e tem seu próprio handler de clique/stopPropagation)
     return f"""
-        <div class="card{'' if clickable else ' card-disabled'}" data-cat="{cat}">
+        <div class="card{'' if clickable else ' card-disabled'}" data-cat="{cat}" data-search="{search_blob}" data-card='{card_data}'>
           {main_link}
           <span class="card-num">{p['num']}</span>
           <span class="card-body">
             <span class="card-name">{p['name']}</span>
             {tags_line}
+            {hook_line}
             <span class="card-status" data-i18n-status='{status_json}'></span>{live_badge}
           </span>
+          <button type="button" class="card-detail-btn" aria-label="detalhes">···</button>
           {arrow}
         </div>"""
 
@@ -163,7 +196,7 @@ def want_one_card_html(p):
     msg = urllib.parse.quote(WANT_ONE_TEMPLATE.format(name=p["name"]))
     wa_href = f"{WHATSAPP_URL.split('?')[0]}?text={msg}"
     return f"""
-        <a class="card card-cta" href="{wa_href}" target="_blank" rel="noopener">
+        <a class="card card-cta" href="{wa_href}" target="_blank" rel="noopener" data-cta="1">
           <span class="card-cta-plus">+</span>
           <span class="card-body">
             <span class="card-cta-text" data-i18n="wantOne"></span>
@@ -276,6 +309,61 @@ a{{color:inherit;text-decoration:none}}
 .card-status{{font-size:.74rem;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;font-family:'JetBrains Mono',monospace}}
 .badge-live{{color:#5FA86B;margin-left:6px}}
 .arrow{{font-size:1.1rem;color:var(--accent);flex-shrink:0}}
+.card-hook{{font-size:.84rem;color:#D4A72C;font-family:'Fraunces',serif;font-style:italic;margin-top:1px;line-height:1.35}}
+.card-detail-btn{{position:relative;z-index:2;background:transparent;border:1px solid rgba(237,234,227,.18);
+  color:#9C968A;border-radius:3px;width:30px;height:26px;font-size:.9rem;line-height:1;cursor:pointer;
+  flex-shrink:0;transition:color .15s,border-color .15s}}
+.card-detail-btn:hover{{color:#EDEAE3;border-color:rgba(237,234,227,.5)}}
+
+/* busca */
+.search-row{{position:relative;margin-top:22px;max-width:420px}}
+.search-icon{{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#5C564C;pointer-events:none}}
+.search-input{{width:100%;background:#120f0a;border:1px solid rgba(237,234,227,.14);border-radius:4px;
+  padding:12px 14px 12px 38px;color:#EDEAE3;font-family:'Archivo',sans-serif;font-size:.92rem;outline:none;
+  transition:border-color .15s}}
+.search-input:focus{{border-color:rgba(212,41,28,.6)}}
+.search-input::placeholder{{color:#5C564C}}
+.search-empty{{display:none;text-align:center;color:#9C968A;font-size:.92rem;padding:40px 7vw;font-family:'JetBrains Mono',monospace}}
+.search-empty:not(.is-hidden){{display:block}}
+
+/* hover preview: tooltip com iframe escalado do site real, surge ao pairar/tocar o
+   card — mobile usa toque longo (touchstart) em vez de hover, que não existe lá */
+.card-preview-pop{{position:fixed;z-index:30;width:320px;height:210px;border-radius:6px;overflow:hidden;
+  border:1px solid rgba(237,234,227,.18);background:#050504;box-shadow:0 18px 50px rgba(0,0,0,.55);
+  pointer-events:none;opacity:0;transform:translateY(6px) scale(.98);transition:opacity .16s,transform .16s}}
+.card-preview-pop.is-visible{{opacity:1;transform:translateY(0) scale(1)}}
+.card-preview-pop iframe{{position:absolute;top:0;left:0;width:400%;height:400%;border:0;
+  transform:scale(.25);transform-origin:top left;background:#fff}}
+.card-preview-pop .preview-fallback{{display:flex;align-items:center;justify-content:center;height:100%;
+  padding:16px;text-align:center;font-size:.8rem;color:#9C968A;font-family:'JetBrains Mono',monospace}}
+.card-preview-pop .preview-loading{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:.74rem;color:#5C564C;font-family:'JetBrains Mono',monospace;background:#050504;z-index:1;
+  transition:opacity .2s}}
+.card-preview-pop.is-loaded .preview-loading{{opacity:0;pointer-events:none}}
+@media (hover:none){{.card-preview-pop{{display:none}}}}
+
+/* modal de caso */
+.modal-overlay{{position:fixed;inset:0;z-index:50;background:rgba(8,7,5,.78);backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .18s}}
+.modal-overlay.is-hidden{{display:none}}
+.modal-box{{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:#0d0b08;
+  border:1px solid #221d15;border-radius:8px;display:flex;flex-direction:column}}
+.modal-close{{position:absolute;top:14px;right:14px;z-index:2;background:rgba(10,10,10,.7);border:1px solid rgba(237,234,227,.2);
+  color:#EDEAE3;width:32px;height:32px;border-radius:50%;font-size:1.1rem;cursor:pointer;line-height:1}}
+.modal-close:hover{{border-color:rgba(237,234,227,.5)}}
+.modal-preview{{width:100%;height:240px;background:#050504;position:relative;overflow:hidden;flex-shrink:0}}
+.modal-preview iframe{{position:absolute;top:0;left:0;width:200%;height:200%;border:0;transform:scale(.5);transform-origin:top left;background:#fff}}
+.modal-preview .preview-fallback{{display:flex;align-items:center;justify-content:center;height:100%;
+  padding:24px;text-align:center;color:#9C968A;font-size:.88rem}}
+.modal-content{{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px}}
+.modal-tags{{font-size:.78rem;color:#9C968A;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.03em}}
+.modal-content h3{{margin:2px 0 0;font-size:1.5rem;font-weight:800;color:#EDEAE3}}
+.modal-status{{font-size:.76rem;color:#D4291C;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}}
+.modal-case{{margin-top:10px;padding-top:14px;border-top:1px solid #1c1a17}}
+.modal-case-label{{display:block;font-size:.7rem;color:#5C564C;font-family:'JetBrains Mono',monospace;
+  letter-spacing:.06em;margin-bottom:6px}}
+.modal-case p{{margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:#D4A72C;line-height:1.4}}
+.modal-actions{{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}}
 
 /* card-cta: "quero um sistema assim" — intercalado tabuleiro (projeto/CTA/projeto/
    CTA) na seção de entregues. Visual de convite, não de projeto: fundo com tom de
@@ -323,6 +411,13 @@ a{{color:inherit;text-decoration:none}}
     <h1><span data-i18n="h1Before"></span><em data-i18n="h1Em"></em><span data-i18n="h1After"></span></h1>
     <p data-i18n="lede"></p>
     <div class="count">{len(projects)} <span data-i18n="systemsCataloged"></span></div>
+    <div class="search-row">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M11.3 11.3L14.5 14.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" data-i18n-attr-placeholder="searchPlaceholder" autocomplete="off">
+    </div>
     <div class="filters" role="group" aria-label="Filtrar por categoria">
       <button type="button" class="filter-btn is-active" data-filter="all" data-i18n="filterAll"></button>
       <button type="button" class="filter-btn" data-filter="entregue" data-i18n="filterLive"></button>
@@ -332,6 +427,28 @@ a{{color:inherit;text-decoration:none}}
   </header>
 
   {sections}
+
+  <p id="searchEmptyMsg" class="search-empty is-hidden" data-i18n="searchEmpty"></p>
+
+  <div id="caseModal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseBtn" data-i18n-attr-aria-label="modalClose">×</button>
+      <div class="modal-preview" id="modalPreview"></div>
+      <div class="modal-content">
+        <span class="modal-tags" id="modalTags"></span>
+        <h3 id="modalName"></h3>
+        <span class="modal-status" id="modalStatus"></span>
+        <div class="modal-case">
+          <span class="modal-case-label" data-i18n="modalCaseLabel"></span>
+          <p id="modalHook"></p>
+        </div>
+        <div class="modal-actions">
+          <a id="modalDemoLink" class="btn" href="#" target="_blank" rel="noopener" data-i18n="modalOpenDemo"></a>
+          <a id="modalWantLink" class="btn btn-ghost" href="#" target="_blank" rel="noopener" data-i18n="modalWantOne"></a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="foot">
     <p data-i18n="footQuestion"></p>
@@ -373,6 +490,16 @@ a{{color:inherit;text-decoration:none}}
         var entry = I18N[key];
         if (entry) el.setAttribute('content', entry[lang] || entry.pt);
       }});
+      document.querySelectorAll('[data-i18n-attr-placeholder]').forEach(function (el) {{
+        var key = el.getAttribute('data-i18n-attr-placeholder');
+        var entry = I18N[key];
+        if (entry) el.setAttribute('placeholder', entry[lang] || entry.pt);
+      }});
+      document.querySelectorAll('[data-i18n-attr-aria-label]').forEach(function (el) {{
+        var key = el.getAttribute('data-i18n-attr-aria-label');
+        var entry = I18N[key];
+        if (entry) el.setAttribute('aria-label', entry[lang] || entry.pt);
+      }});
       document.querySelectorAll('[data-i18n-status]').forEach(function (el) {{
         var entry = JSON.parse(el.getAttribute('data-i18n-status'));
         el.textContent = entry[lang] || entry.pt;
@@ -403,20 +530,176 @@ a{{color:inherit;text-decoration:none}}
 
     applyLang(detectLang());
 
-    // Filtro por categoria: sem reload, esconde seções/cards que não batem —
-    // útil já com esse volume de itens catalogados, cresce junto com o catálogo.
+    // Filtro por categoria + busca: os dois atuam juntos sobre o mesmo conjunto de
+    // cards — um card só aparece se bater no filtro de categoria E no termo de
+    // busca (se houver termo). CTAs ("quero um sistema assim") somem durante a
+    // busca pra não poluir resultado, mas voltam quando o campo esvazia.
+    var currentFilter = 'all';
+    var currentQuery = '';
+    var allCards = Array.prototype.slice.call(document.querySelectorAll('.card[data-search]'));
+    var searchEmptyMsg = document.getElementById('searchEmptyMsg');
+
+    function applyFilters() {{
+      var visibleCount = 0;
+      document.querySelectorAll('.zone').forEach(function (zone) {{
+        var zoneCat = zone.getAttribute('data-zone');
+        var zoneCatMatches = currentFilter === 'all' || zoneCat === currentFilter;
+        var zoneHasVisible = false;
+
+        zone.querySelectorAll('.card[data-search]').forEach(function (card) {{
+          var searchMatch = !currentQuery || card.getAttribute('data-search').indexOf(currentQuery) > -1;
+          var show = zoneCatMatches && searchMatch;
+          card.classList.toggle('is-hidden', !show);
+          if (show) {{ zoneHasVisible = true; visibleCount++; }}
+        }});
+        zone.querySelectorAll('.card-cta').forEach(function (cta) {{
+          // CTA intercalado some durante busca ativa (não é resultado de busca,
+          // é convite) e respeita o filtro de categoria normalmente
+          cta.classList.toggle('is-hidden', !zoneCatMatches || !!currentQuery);
+        }});
+
+        zone.classList.toggle('is-hidden', !zoneCatMatches || (!!currentQuery && !zoneHasVisible));
+      }});
+      searchEmptyMsg.classList.toggle('is-hidden', !(currentQuery && visibleCount === 0));
+    }}
+
     document.querySelectorAll('.filter-btn').forEach(function (btn) {{
       btn.addEventListener('click', function () {{
-        var filter = btn.getAttribute('data-filter');
+        currentFilter = btn.getAttribute('data-filter');
         document.querySelectorAll('.filter-btn').forEach(function (b) {{
           b.classList.toggle('is-active', b === btn);
         }});
-        document.querySelectorAll('.zone').forEach(function (zone) {{
-          var match = filter === 'all' || zone.getAttribute('data-zone') === filter;
-          zone.classList.toggle('is-hidden', !match);
-        }});
+        applyFilters();
       }});
     }});
+
+    var searchInput = document.getElementById('searchInput');
+    var searchDebounce;
+    searchInput.addEventListener('input', function () {{
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(function () {{
+        currentQuery = searchInput.value.trim().toLowerCase();
+        applyFilters();
+      }}, 80);
+    }});
+
+    // Hover preview: ao pairar (desktop) ou tocar-e-segurar (mobile, via long-press
+    // simulado com delay curto) num card com link, mostra um iframe escalado do
+    // site real — sem bloquear a navegação normal do stretch-link.
+    var previewPop = document.createElement('div');
+    previewPop.className = 'card-preview-pop';
+    document.body.appendChild(previewPop);
+    var previewTimer, activePreviewHref = null;
+
+    function positionPreview(card) {{
+      var rect = card.getBoundingClientRect();
+      var popW = 320, popH = 210, margin = 10;
+      var left = Math.min(Math.max(rect.left, margin), window.innerWidth - popW - margin);
+      var top = rect.bottom + margin;
+      if (top + popH > window.innerHeight - margin) top = rect.top - popH - margin;
+      previewPop.style.left = left + 'px';
+      previewPop.style.top = Math.max(top, margin) + 'px';
+    }}
+
+    function showPreview(card) {{
+      var data = JSON.parse(card.getAttribute('data-card'));
+      if (activePreviewHref === data.href) {{ positionPreview(card); previewPop.classList.add('is-visible'); return; }}
+      activePreviewHref = data.href;
+      previewPop.classList.remove('is-loaded');
+      var isHttp = data.href && data.href.indexOf('http') === 0 || (data.href && data.href.indexOf('./') === 0);
+      if (data.href && isHttp) {{
+        previewPop.innerHTML = '<div class="preview-loading" data-i18n="previewLoading"></div><iframe src="' + data.href + '" loading="lazy"></iframe>';
+        var loadingEl = previewPop.querySelector('.preview-loading');
+        var entry = I18N['previewLoading'];
+        if (loadingEl && entry) loadingEl.textContent = entry[document.documentElement.lang.slice(0,2)] || entry.pt;
+        var frame = previewPop.querySelector('iframe');
+        frame.addEventListener('load', function () {{ previewPop.classList.add('is-loaded'); }});
+      }} else {{
+        var entry = I18N['modalPreviewUnavailable'];
+        var lang = document.documentElement.lang.slice(0, 2);
+        previewPop.innerHTML = '<div class="preview-fallback">' + ((entry && (entry[lang] || entry.pt)) || '') + '</div>';
+        previewPop.classList.add('is-loaded');
+      }}
+      positionPreview(card);
+      previewPop.classList.add('is-visible');
+    }}
+
+    function hidePreview() {{
+      previewPop.classList.remove('is-visible');
+      activePreviewHref = null;
+    }}
+
+    allCards.forEach(function (card) {{
+      card.addEventListener('mouseenter', function () {{
+        clearTimeout(previewTimer);
+        previewTimer = setTimeout(function () {{ showPreview(card); }}, 220);
+      }});
+      card.addEventListener('mouseleave', function () {{
+        clearTimeout(previewTimer);
+        hidePreview();
+      }});
+    }});
+    window.addEventListener('scroll', hidePreview, {{ passive: true }});
+
+    // Modal de caso: abre ao clicar no botão "···" de qualquer card (inclusive os
+    // sem link ainda, pra mostrar o hook mesmo sem demo pronta)
+    var modal = document.getElementById('caseModal');
+    var modalPreview = document.getElementById('modalPreview');
+    var modalTags = document.getElementById('modalTags');
+    var modalName = document.getElementById('modalName');
+    var modalStatus = document.getElementById('modalStatus');
+    var modalHook = document.getElementById('modalHook');
+    var modalDemoLink = document.getElementById('modalDemoLink');
+    var modalWantLink = document.getElementById('modalWantLink');
+
+    function openModal(card) {{
+      var data = JSON.parse(card.getAttribute('data-card'));
+      var lang = document.documentElement.lang.slice(0, 2);
+      modalTags.textContent = data.tags || '';
+      modalName.textContent = data.name;
+      modalStatus.textContent = (data.status && (data.status[lang] || data.status.pt)) || '';
+      modalHook.textContent = data.hook || '';
+
+      if (data.href) {{
+        modalPreview.innerHTML = '<iframe src="' + data.href + '" loading="lazy"></iframe>';
+        modalDemoLink.href = data.href;
+        modalDemoLink.style.display = 'inline-flex';
+      }} else {{
+        var entry = I18N['modalPreviewUnavailable'];
+        modalPreview.innerHTML = '<div class="preview-fallback">' + ((entry && (entry[lang] || entry.pt)) || '') + '</div>';
+        modalDemoLink.style.display = 'none';
+      }}
+      var waMsg = encodeURIComponent('Quero conversar com a Voltrum. Vi o projeto "' + data.name + '" e quero algo parecido.');
+      modalWantLink.href = '{WHATSAPP_URL.split('?')[0]}?text=' + waMsg;
+
+      modal.classList.remove('is-hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }}
+
+    function closeModal() {{
+      modal.classList.add('is-hidden');
+      modal.setAttribute('aria-hidden', 'true');
+      modalPreview.innerHTML = '';
+      document.body.style.overflow = '';
+    }}
+
+    allCards.forEach(function (card) {{
+      var btn = card.querySelector('.card-detail-btn');
+      if (btn) {{
+        btn.addEventListener('click', function (e) {{
+          e.preventDefault();
+          e.stopPropagation();
+          hidePreview();
+          openModal(card);
+        }});
+      }}
+    }});
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {{ if (e.target === modal) closeModal(); }});
+    document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') closeModal(); }});
+
+    applyFilters();
   </script>
 </body>
 </html>
