@@ -106,6 +106,18 @@ function Reveal({ as: Tag = 'div', className = '', delay = 0, children, ...rest 
   )
 }
 
+function FaqItem({ q, a, defaultOpen, onToggle, isOpen }) {
+  return (
+    <div className={`hm-faq-item${isOpen ? ' is-open' : ''}`}>
+      <button type="button" className="hm-faq-q" onClick={onToggle}>
+        <h3>{q}</h3>
+        <span className="hm-faq-icon">+</span>
+      </button>
+      <div className="hm-faq-a"><p>{a}</p></div>
+    </div>
+  )
+}
+
 function TiltCard({ project }) {
   const ref = useRef(null)
 
@@ -177,6 +189,15 @@ export default function Home() {
   const featured = FEATURED_NUMS.map((n) => projectsData.find((p) => p.num === n)).filter(Boolean)
   const [countRef, countValue] = useCountUp(projectsData.length)
 
+  const faqItems = [
+    { q: t(FALLBACK.faqQ1), a: t(FALLBACK.faqA1) },
+    { q: t(FALLBACK.faqQ2), a: t(FALLBACK.faqA2) },
+    { q: t(FALLBACK.faqQ3), a: t(FALLBACK.faqA3) },
+    { q: t(FALLBACK.faqQ4), a: t(FALLBACK.faqA4) },
+    { q: t(FALLBACK.faqQ5), a: t(FALLBACK.faqA5) },
+  ]
+  const [openFaq, setOpenFaq] = useState(0)
+
   return (
     <div className="home-page">
       <CustomCursor />
@@ -223,6 +244,29 @@ export default function Home() {
         <Reveal as="p" delay={120}>{t(FALLBACK.provaP)}</Reveal>
       </section>
 
+      <section className="hm-block">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.processoKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.processoH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.processoP)}</Reveal>
+        <div className="hm-process-grid">
+          <Reveal as="div" delay={180} className="hm-process-step">
+            <span className="hm-ps-n">01 — {isPt ? 'Diagnóstico' : lang === 'es' ? 'Diagnóstico' : 'Diagnosis'}</span>
+            <h3>{t(FALLBACK.processo1Title)}</h3>
+            <p>{t(FALLBACK.processo1Desc)}</p>
+          </Reveal>
+          <Reveal as="div" delay={260} className="hm-process-step">
+            <span className="hm-ps-n">02 — {isPt ? 'Construção' : lang === 'es' ? 'Construcción' : 'Build'}</span>
+            <h3>{t(FALLBACK.processo2Title)}</h3>
+            <p>{t(FALLBACK.processo2Desc)}</p>
+          </Reveal>
+          <Reveal as="div" delay={340} className="hm-process-step">
+            <span className="hm-ps-n">03 — {isPt ? 'Domínio' : lang === 'es' ? 'Dominio' : 'Ownership'}</span>
+            <h3>{t(FALLBACK.processo3Title)}</h3>
+            <p>{t(FALLBACK.processo3Desc)}</p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="hm-block hm-featured">
         <FloatStatTrigger index={1} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.entreguesKicker)}</Reveal>
@@ -258,6 +302,23 @@ export default function Home() {
         <Reveal as="h2" delay={60}>{t(FALLBACK.sobreH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.sobreP)}</Reveal>
         <Reveal as="div" delay={180} className="hm-sig">{t(FALLBACK.sigName)} <span>{t(FALLBACK.sigRole)}</span></Reveal>
+      </section>
+
+      <section className="hm-block">
+        <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.faqKicker)}</Reveal>
+        <Reveal as="h2" delay={60}>{t(FALLBACK.faqH2)}</Reveal>
+        <Reveal as="p" delay={120}>{t(FALLBACK.faqP)}</Reveal>
+        <Reveal as="div" delay={180} className="hm-faq-list">
+          {faqItems.map((item, i) => (
+            <FaqItem
+              key={i}
+              q={item.q}
+              a={item.a}
+              isOpen={openFaq === i}
+              onToggle={() => setOpenFaq(openFaq === i ? -1 : i)}
+            />
+          ))}
+        </Reveal>
       </section>
 
       <section className="hm-block hm-center hm-contact">

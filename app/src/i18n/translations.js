@@ -270,6 +270,88 @@ export const FALLBACK = {
     en: "That's where the conversation starts — no jargon.",
     es: 'La conversación empieza ahí — sin jerga.',
   },
+  processoKicker: { pt: 'COMO FUNCIONA', en: 'HOW IT WORKS', es: 'CÓMO FUNCIONA' },
+  processoH2: {
+    pt: 'Sem reunião de descoberta de duas semanas. Três passos, direto ao ponto.',
+    en: 'No two-week discovery meeting. Three steps, straight to the point.',
+    es: 'Sin reunión de descubrimiento de dos semanas. Tres pasos, directo al punto.',
+  },
+  processoP: {
+    pt: 'Nada de brief de 40 páginas antes de ver qualquer coisa rodando. Você descreve o problema, eu já mostro caminho.',
+    en: "No 40-page brief before you see anything running. You describe the problem, I show you the way forward.",
+    es: 'Nada de brief de 40 páginas antes de ver algo funcionando. Describes el problema, yo ya muestro el camino.',
+  },
+  processo1Title: {
+    pt: 'Você conta o problema do seu jeito',
+    en: 'You explain the problem your own way',
+    es: 'Cuentas el problema a tu manera',
+  },
+  processo1Desc: {
+    pt: 'Chama no WhatsApp, descreve a dor real do dia a dia — sem precisar saber termo técnico. Eu identifico o que já existe pronto que resolve rápido e o que precisa ser construído do zero.',
+    en: "Message me on WhatsApp, describe the real day-to-day pain — no technical terms needed. I figure out what already exists that solves it fast, and what needs to be built from scratch.",
+    es: 'Escribe por WhatsApp, describe el dolor real del día a día — sin necesidad de términos técnicos. Yo identifico qué ya existe y resuelve rápido, y qué hay que construir desde cero.',
+  },
+  processo2Title: {
+    pt: 'Eu programo, você acompanha rodando',
+    en: 'I build it, you watch it run',
+    es: 'Yo programo, tú ves funcionando',
+  },
+  processo2Desc: {
+    pt: 'Projeto, código e deploy — tudo pela mesma pessoa, sem repasse entre equipes. Você recebe link de demonstração real conforme as partes ficam prontas, não só no final.',
+    en: "Design, code and deploy — all by the same person, no handoffs between teams. You get a real demo link as each part gets ready, not just at the end.",
+    es: 'Diseño, código y despliegue — todo por la misma persona, sin traspasos entre equipos. Recibes el enlace de demostración real conforme las partes quedan listas, no solo al final.',
+  },
+  processo3Title: {
+    pt: 'O sistema fica seu, e eu continuo por perto',
+    en: 'The system is yours, and I stay close',
+    es: 'El sistema queda tuyo, y yo sigo cerca',
+  },
+  processo3Desc: {
+    pt: 'Entrega com o código rodando em produção. Ajuste, dúvida ou problema depois? Fala direto comigo no WhatsApp — sem central de atendimento, sem ticket.',
+    en: "Delivered with the code live in production. Need a tweak or run into an issue later? Talk to me directly on WhatsApp — no support desk, no ticket.",
+    es: 'Entrega con el código funcionando en producción. ¿Ajuste, duda o problema después? Hablas directo conmigo por WhatsApp — sin central de atención, sin ticket.',
+  },
+  faqKicker: { pt: 'PERGUNTAS FREQUENTES', en: 'FREQUENTLY ASKED', es: 'PREGUNTAS FRECUENTES' },
+  faqH2: {
+    pt: 'Antes de chamar no WhatsApp, as dúvidas mais comuns.',
+    en: 'Before you reach out, the questions people ask most.',
+    es: 'Antes de escribir por WhatsApp, las dudas más comunes.',
+  },
+  faqP: {
+    pt: 'Se não responder a sua, é só perguntar direto — a conversa é sempre sem compromisso.',
+    en: "If this doesn't answer yours, just ask directly — the conversation is always no-commitment.",
+    es: 'Si no responde la tuya, pregunta directo — la conversación siempre es sin compromiso.',
+  },
+  faqQ1: { pt: 'Quanto custa?', en: 'How much does it cost?', es: '¿Cuánto cuesta?' },
+  faqA1: {
+    pt: 'Varia com o tamanho do problema — de uma landing page simples a um sistema de gestão completo. Não trabalho com tabela fechada: conto o que precisa ser feito, você recebe um valor fechado antes de qualquer compromisso.',
+    en: "It depends on the size of the problem — from a simple landing page to a full management system. I don't work off a fixed price table: I scope what needs to be done, and you get a fixed quote before any commitment.",
+    es: 'Varía con el tamaño del problema — desde una landing page simple hasta un sistema de gestión completo. No trabajo con tabla cerrada: defino qué hay que hacer, recibes un valor cerrado antes de cualquier compromiso.',
+  },
+  faqQ2: { pt: 'Quanto tempo leva?', en: 'How long does it take?', es: '¿Cuánto tiempo toma?' },
+  faqA2: {
+    pt: 'Um site institucional sai em dias. Um sistema de gestão leva semanas, mas você acompanha partes funcionando desde a primeira.',
+    en: 'An institutional website ships in days. A management system takes weeks, but you see working parts from the very first one.',
+    es: 'Un sitio institucional sale en días. Un sistema de gestión toma semanas, pero ves partes funcionando desde la primera.',
+  },
+  faqQ3: { pt: 'Funciona 100% remoto?', en: 'Is it 100% remote?', es: '¿Funciona 100% remoto?' },
+  faqA3: {
+    pt: 'Sim. Todo atendimento é por WhatsApp — não importa a cidade. A maioria dos meus clientes nunca me viu pessoalmente.',
+    en: "Yes. Everything happens over WhatsApp — location doesn't matter. Most of my clients have never met me in person.",
+    es: 'Sí. Toda la atención es por WhatsApp — sin importar la ciudad. La mayoría de mis clientes nunca me ha visto en persona.',
+  },
+  faqQ4: { pt: 'E depois de entregue, quem dá manutenção?', en: 'And after delivery, who handles maintenance?', es: '¿Y después de entregado, quién da mantenimiento?' },
+  faqA4: {
+    pt: 'Eu mesma. Sem repasse pra outra equipe nem central de suporte — quem programou é quem responde quando algo precisa de ajuste.',
+    en: 'I do. No handoff to another team, no support desk — whoever wrote the code is who answers when something needs adjusting.',
+    es: 'Yo misma. Sin traspaso a otro equipo ni central de soporte — quien programó es quien responde cuando algo necesita un ajuste.',
+  },
+  faqQ5: { pt: 'Preciso já ter um projeto definido?', en: 'Do I need a defined project already?', es: '¿Necesito ya tener un proyecto definido?' },
+  faqA5: {
+    pt: 'Não. Boa parte dos clientes chega só com um problema chato do dia a dia, sem saber ainda o que dá pra automatizar. A conversa começa daí.',
+    en: "No. Most clients show up with just an annoying day-to-day problem, without knowing yet what can be automated. That's where the conversation starts.",
+    es: 'No. Buena parte de los clientes llega solo con un problema molesto del día a día, sin saber todavía qué se puede automatizar. La conversación empieza ahí.',
+  },
 }
 
 // Mini-estatísticas reais, soltas no espaço vazio da seção "prova" na home
