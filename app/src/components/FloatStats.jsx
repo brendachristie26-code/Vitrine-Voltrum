@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n/LanguageContext'
 import { FLOAT_STATS } from '../i18n/translations'
+import { countProjects } from '../data/projects'
 import './FloatStats.css'
 
 // FloatStats: ideia da Christie — "conforme for descendo a página, vai
@@ -10,7 +11,7 @@ import './FloatStats.css'
 // da tela — nunca as 4 juntas, uma de cada vez, amarrado ao scroll real.
 //
 // Cada stat tem um "gatilho" (<FloatStatTrigger>) plantado dentro da seção da
-// home que ela representa (prova→32, entregues→08, produtos→23, sobre→5 anos).
+// home que ela representa (prova→total, entregues, produtos, sobre→5 anos).
 // Um único IntersectionObserver com rootMargin que cria uma faixa fina no
 // centro do viewport decide qual gatilho está "ativo" agora. Ao trocar, o
 // número sai (fade+slide down) e o novo entra (fade+slide up) — nunca um pulo
@@ -68,9 +69,9 @@ function useCountUp(target, active, duration = 900) {
 function ActiveStat({ index }) {
   const t = useT()
   const stat = FLOAT_STATS[index]
-  const target = parseInt(stat.value, 10)
+  const target = stat.count ? countProjects(stat.count) : parseInt(stat.value, 10)
   const value = useCountUp(target, true)
-  const padded = String(value).padStart(stat.value.length, '0')
+  const padded = String(value).padStart(2, '0')
   return (
     <div className="float-stat is-active">
       <span className="float-stat-value">{padded}</span>

@@ -47,13 +47,7 @@
 }
 
 /* gatilho invisível plantado dentro de cada seção — não ocupa espaço visual */
-.fs-trigger {
-  display: block;
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
+.fs-trigger { position: absolute; inset: 0; pointer-events: none; z-index: -1; } /* cobre a seção inteira: o número acerta subindo ou descendo */
 
 @media (prefers-reduced-motion: reduce) {
   .float-stats { display: none; }

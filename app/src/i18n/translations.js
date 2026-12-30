@@ -65,15 +65,15 @@ export const UI = {
     en: 'see the full list, with a link to each one →',
     es: 'ver la lista completa, con enlace a cada uno →',
   },
-  see7Delivered: {
-    pt: 'ver os 7 entregues →',
-    en: 'see all 7 delivered →',
-    es: 'ver las 7 entregadas →',
+  seeDelivered: {
+    pt: 'ver os {n} entregues em detalhe →',
+    en: 'see all {n} delivered in detail →',
+    es: 'ver los {n} entregados en detalle →',
   },
-  see24InDetail: {
-    pt: 'ver os 24 em detalhe →',
-    en: 'see all 24 in detail →',
-    es: 'ver las 24 en detalle →',
+  seeProductsInDetail: {
+    pt: 'ver os {n} em detalhe →',
+    en: 'see all {n} in detail →',
+    es: 'ver los {n} en detalle →',
   },
   trabalhosTitle: {
     pt: 'Trabalhos — Voltrum',
@@ -227,9 +227,9 @@ export const FALLBACK = {
     es: 'Producto propio. Nadie lo pidió, yo quise construirlo.',
   },
   produtoP: {
-    pt: '24 sistemas de uso diário, nascidos de problema real — meu ou de quem eu atendo.',
-    en: '24 everyday-use systems, born out of real problems — mine or my clients\'.',
-    es: '24 sistemas de uso diario, nacidos de problemas reales — míos o de mis clientes.',
+    pt: '{n} sistemas de uso diário, nascidos de problema real — meu ou de quem eu atendo.',
+    en: '{n} everyday-use systems, born out of real problems — mine or my clients\'.',
+    es: '{n} sistemas de uso diario, nacidos de problemas reales — míos o de mis clientes.',
   },
   experimentosKicker: { pt: 'CONCEITOS & EXPERIMENTOS', en: 'CONCEPTS & EXPERIMENTS', es: 'CONCEPTOS Y EXPERIMENTOS' },
   experimentosH2: {
@@ -356,12 +356,13 @@ export const FALLBACK = {
 
 // Mini-estatísticas reais, soltas no espaço vazio da seção "prova" na home
 // (components/FloatStats.jsx) — todos números já ditos em algum lugar da copy
-// (ver FALLBACK acima), nunca inventados: 32 sistemas totais, 7 entregues pra
-// clientes, 24 produtos próprios, 5 anos vindos do monitoramento.
+// (ver FALLBACK acima), nunca inventados: sistemas totais, entregues pra
+// clientes, produtos próprios, 5 anos vindos do monitoramento. Os três primeiros
+// (`count`) são contados de data/projects.json em FloatStats.jsx — nunca fixos aqui.
 export const FLOAT_STATS = [
-  { value: '32', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
-  { value: '07', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
-  { value: '24', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
+  { count: 'total', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
+  { count: 'entregue', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
+  { count: 'produto', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
   { value: '05', label: { pt: 'anos de monitoramento', en: 'years in monitoring', es: 'años en monitoreo' } },
 ]
 

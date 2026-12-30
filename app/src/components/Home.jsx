@@ -6,7 +6,7 @@ import LanguageSwitch from '../i18n/LanguageSwitch'
 import CustomCursor from './CustomCursor'
 import AmbientField from './AmbientField'
 import FloatStats, { FloatStatTrigger } from './FloatStats'
-import projectsData from '../data/projects.json'
+import { byCategory, countProjects } from '../data/projects'
 import { initOwnerModeFromUrl, trackEvent } from '../lib/tracking'
 import './Home.css'
 
@@ -34,12 +34,17 @@ if (typeof window !== 'undefined' && !window.__voltrumSigned) {
 //    translateY proporcional ao scroll, lido direto de window.scrollY.
 // 2. Reveal por IntersectionObserver com stagger real por item (cada linha/card
 //    de uma seção entra em tempos levemente diferentes, não um fade uniforme).
-// 3. Os 3 projetos-destaque reagem a hover/touch com tilt 3D via CSS transform
+// 3. Os cards de projetos entregues reagem a hover/touch com tilt 3D via CSS transform
 //    (pointer real, não troca de classe) — é a única "interação" tátil da home,
 //    e aponta direto pra prova real (trabalhos.html).
 // 4. Lenis pra smooth-scroll leve (já era dependência do projeto).
 
-const FEATURED_NUMS = ['01', '05', '13'] // Piú Bella e Studio Belíssima (entregues), + 1 produto forte
+const DELIVERED = byCategory('entregue')
+const PRODUCTS = byCategory('produto')
+const EXPERIMENTS = byCategory('experimento')
+
+// textos com total de projetos usam {n} em translations.js
+const withCount = (text, n) => text.replace('{n}', n)
 
 function useReveal() {
   const ref = useRef(null)
@@ -168,6 +173,30 @@ function TiltCard({ project, lang }) {
   )
 }
 
+// Lista compacta com todos os sistemas de uma categoria, na mesma ordem de trabalhos.html
+function SystemList({ projects, lang }) {
+  return (
+    <ul className="sys-list">
+      {projects.map((p) => (
+        <li key={p.num}>
+          <a
+            href={p.href || './trabalhos.html'}
+            target={p.href ? '_blank' : undefined}
+            rel="noopener"
+            onClick={() => trackEvent({ eventType: 'card_click', projectName: p.name, projectCategory: p.category, page: 'home', lang })}
+          >
+            <span className="sys-num">{p.num}</span>
+            <span className="sys-text">
+              <span className="sys-name">{p.name}</span>
+              <span className="sys-tags">{p.tags}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function Home() {
   const t = useT()
   const { lang } = useLanguage()
@@ -207,8 +236,7 @@ export default function Home() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const featured = FEATURED_NUMS.map((n) => projectsData.find((p) => p.num === n)).filter(Boolean)
-  const [countRef, countValue] = useCountUp(projectsData.length)
+  const [countRef, countValue] = useCountUp(countProjects('total'))
 
   const faqItems = [
     { q: t(FALLBACK.faqQ1), a: t(FALLBACK.faqA1) },
@@ -313,27 +341,29 @@ export default function Home() {
         <Reveal as="h2" delay={60}>{t(FALLBACK.entreguesH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.entreguesP)}</Reveal>
         <div className="feat-grid">
-          {featured.map((p, i) => (
-            <Reveal as="div" key={p.num} delay={180 + i * 90} className="feat-grid-item">
+          {DELIVERED.map((p, i) => (
+            <Reveal as="div" key={p.num} delay={(i % 3) * 90} className="feat-grid-item">
               <TiltCard project={p} lang={lang} />
             </Reveal>
           ))}
         </div>
-        <Reveal as="a" delay={420} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see7Delivered)}</Reveal>
+        <Reveal as="a" delay={420} className="hm-link-arrow" href="./trabalhos.html">{withCount(t(UI.seeDelivered), DELIVERED.length)}</Reveal>
       </section>
 
       <section className="hm-block">
         <FloatStatTrigger index={2} />
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.produtoKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.produtoH2)}</Reveal>
-        <Reveal as="p" delay={120}>{t(FALLBACK.produtoP)}</Reveal>
-        <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{t(UI.see24InDetail)}</Reveal>
+        <Reveal as="p" delay={120}>{withCount(t(FALLBACK.produtoP), PRODUCTS.length)}</Reveal>
+        <SystemList projects={PRODUCTS} lang={lang} />
+        <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{withCount(t(UI.seeProductsInDetail), PRODUCTS.length)}</Reveal>
       </section>
 
       <section className="hm-block">
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.experimentosKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.experimentosH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.experimentosP)}</Reveal>
+        <SystemList projects={EXPERIMENTS} lang={lang} />
       </section>
 
       <section className="hm-block hm-center">

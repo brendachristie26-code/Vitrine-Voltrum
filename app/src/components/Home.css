@@ -193,6 +193,23 @@
   .feat-card { transition: none; }
 }
 
+/* ---------- lista compacta com todos os sistemas da categoria ---------- */
+.sys-list {
+  list-style: none; margin: 32px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px;
+}
+.sys-list li { border-bottom: 1px solid #221d15; }
+.sys-list a {
+  display: flex; gap: 14px; align-items: baseline; height: 100%;
+  padding: 13px 0; color: #EDEAE3; text-decoration: none;
+}
+.sys-num { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #9C968A; }
+.sys-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sys-name { font-weight: 700; font-size: 1rem; transition: color .2s; }
+.sys-tags { font-size: 0.82rem; color: #9C968A; }
+.sys-list a:hover .sys-name, .sys-list a:focus-visible .sys-name { color: #C9A227; }
+@media (max-width: 640px) { .sys-list { grid-template-columns: 1fr; } }
+
 /* ---------- processo: 3 passos numerados, mesma linguagem visual dos outros blocos ---------- */
 .hm-process-grid {
   display: grid;
