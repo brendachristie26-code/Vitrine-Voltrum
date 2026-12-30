@@ -320,6 +320,16 @@
     "hook": "O livro que ninguém decifrou, página por página"
   },
   {
+    "num": "26",
+    "name": "Ciclo & Lua",
+    "tags": "Saúde · Calendário lunar",
+    "status": "App pessoal",
+    "href": "./projetos/ciclo-e-lua/index.html",
+    "category": "produto",
+    "live": true,
+    "hook": "Seu ciclo e a lua no mesmo calendário"
+  },
+  {
     "num": "01",
     "name": "Lead Compass AI",
     "tags": "IA · Leads",
