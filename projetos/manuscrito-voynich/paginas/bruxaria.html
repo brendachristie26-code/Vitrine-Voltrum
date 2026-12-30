@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuscritos de bruxaria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ede0; --panel:#fbf7ef; --ink:#2b2218; --muted:#7a6a55; --line:#dccfb8;
+  --accent:#8a3b1f; --accent-soft:#f0dccd; --card:#fffdf8; --field:#fff;
+  --t1:#8a3b1f; --t2:#3d6b8a; --t3:#2f6b3a; --t4:#9a6b12; --t5:#6b4a8a; --t6:#5f6b2f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16120d; --panel:#1e1913; --ink:#efe5d4; --muted:#a8977e; --line:#3a3127;
+    --accent:#e08a5f; --accent-soft:#3a2418; --card:#231d16; --field:#15110c;
+    --t1:#e08a5f; --t2:#86b9dc; --t3:#7cc48a; --t4:#e2b45a; --t5:#b9a0dc; --t6:#b9c47c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16120d; --panel:#1e1913; --ink:#efe5d4; --muted:#a8977e; --line:#3a3127;
+  --accent:#e08a5f; --accent-soft:#3a2418; --card:#231d16; --field:#15110c;
+  --t1:#e08a5f; --t2:#86b9dc; --t3:#7cc48a; --t4:#e2b45a; --t5:#b9a0dc; --t6:#b9c47c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px}
+.sitenav{display:flex;gap:4px;flex-wrap:wrap}
+.sitenav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500}
+.sitenav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 6px}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,6vw,58px);margin:0;line-height:1.05}
+.lede{font-size:18px;color:var(--muted);max-width:820px;margin:14px 0 0}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:12px 18px;border-radius:0 10px 10px 0;margin:20px 0 0;max-width:880px;font-size:15px}
+.callout p{margin:0}.callout p+p{margin-top:8px}
+/* subseções */
+.tabs{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:28px -16px 0;padding:0 16px;display:flex;gap:2px;overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--muted);padding:13px 12px;font:600 14px Inter,sans-serif;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.view{display:none;padding-top:20px}.view.on{display:block}
+h2{font-family:"Cormorant Garamond",serif;font-size:32px;margin:8px 0 4px}
+.h2sub{color:var(--muted);margin:0 0 16px}
+/* filtros */
+.filters{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.frow .fl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);min-width:70px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 11px;border-radius:999px;font:500 13px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.frow input,.frow select{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:6px 10px;font:14px Inter,sans-serif}
+.frow input[type=search]{flex:1;min-width:180px}
+.count{font-size:13px;color:var(--muted)}
+/* cartões */
+.period{margin:26px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px}
+.period h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:26px}
+.period span{color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{display:block;height:190px;background:var(--accent-soft)}
+.card .im img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.card .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.yr{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;color:var(--accent);line-height:1}
+.card h4{margin:0;font-size:17px;line-height:1.3}
+.meta{font-size:12.5px;color:var(--muted)}
+.card p{margin:0;font-size:14px}
+.type{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600}
+.type::before{content:"";width:8px;height:8px;border-radius:2px;background:currentColor}
+.voy{font-size:13px;background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:7px 9px}
+.voy b{color:var(--accent)}
+.themes{display:flex;flex-wrap:wrap;gap:4px}
+.themes span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.links{margin-top:auto;padding-top:6px;display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.credit{font-size:11px;color:var(--muted)}
+.credit a{color:var(--muted)}
+/* linha do tempo */
+.tl{position:relative;margin-left:70px;border-left:2px solid var(--line);padding-left:22px;display:flex;flex-direction:column;gap:14px}
+.ev{position:relative}
+.ev::before{content:"";position:absolute;left:-30px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--dot,var(--accent));border:2px solid var(--bg)}
+.ev .y{position:absolute;left:-104px;top:0;width:66px;text-align:right;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:19px;color:var(--accent)}
+.ev b{font-size:15px}.ev p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.band{margin:10px 0 4px -22px;padding:4px 10px;background:var(--accent-soft);color:var(--accent);border-radius:6px;font-weight:600;font-size:13px;display:inline-block}
+.voyband{background:var(--ink);color:var(--bg)}
+/* matriz */
+.mtx-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.mtx{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+.mtx th,.mtx td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.mtx thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);vertical-align:bottom}
+.mtx td.on{color:var(--accent);font-weight:700}
+.mtx tr.voyrow td{background:var(--accent-soft);font-weight:600}
+.mtx tr.voyrow td:first-child{background:var(--accent-soft)}
+.mtx .tot{font-weight:700}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+/* números */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:18px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.st b{display:block;font-family:"Cormorant Garamond",serif;font-size:30px;line-height:1.1}
+.st p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.myths{display:flex;flex-direction:column;gap:10px}
+.myth{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.myth .m{font-weight:600}.myth .m::before{content:"Mito: ";color:var(--t1)}
+.myth .f{margin-top:4px;font-size:14.5px}.myth .f::before{content:"O que se sabe: ";font-weight:600;color:var(--t3)}
+/* falta */
+.todo{display:flex;flex-direction:column;gap:10px}
+.todo li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:32px 1fr;gap:4px 10px}
+.todo .n{grid-row:span 2;font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:700;color:var(--accent);line-height:1}
+.todo b{font-size:15.5px}.todo p{margin:0;font-size:14px;color:var(--muted)}
+.todo ul{margin:0;padding:0}
+.empty{color:var(--muted);text-align:center;padding:30px}
+/* galeria */
+.gal{columns:4 230px;column-gap:12px}
+.gi{break-inside:avoid;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gi a{display:block;background:var(--accent-soft)}
+.gi img{width:100%;display:block;min-height:80px}
+.gi figcaption{padding:8px 10px;font-size:13px;line-height:1.4}
+.gi figcaption b{display:block;font-family:"Cormorant Garamond",serif;font-size:18px;color:var(--accent)}
+.gi figcaption small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+/* magia e wicca */
+.subnav{display:flex;gap:6px;flex-wrap:wrap}
+.wsub{display:none}.wsub.on{display:block}
+.card .com{font-size:13.5px;border-left:3px solid var(--t5);padding:2px 0 2px 10px}
+.card .com b,.card .wic b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.card .wic{font-size:13.5px;border-left:3px solid var(--t3);padding:2px 0 2px 10px}
+.card .read{align-self:flex-start;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.card .reads{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.wtl{display:flex;flex-direction:column;gap:12px}
+.wev{display:grid;grid-template-columns:90px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-items:start}
+.wev .wy{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:22px;color:var(--accent);line-height:1.1}
+.wev h4{margin:0;font-size:16px}
+.wev p{margin:4px 0 0;font-size:14px}
+.wev .flex{display:flex;gap:12px;align-items:flex-start}
+.wev .flex img{width:110px;height:140px;object-fit:cover;border-radius:8px;flex:none;background:var(--accent-soft)}
+.wev .read{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.wev .cpy{display:inline-block;margin-top:8px;font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:4px 9px}
+@media (max-width:640px){.wev{grid-template-columns:1fr}.wev .flex{flex-direction:column}.wev .flex img{width:100%;height:200px}}
+/* acervo */
+.agrp{margin:22px 0 10px;font-family:"Cormorant Garamond",serif;font-size:26px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wk h4{margin:0;font-size:17px;line-height:1.3}
+.wk>p{margin:4px 0 10px;font-size:13.5px;color:var(--muted)}
+.vers{display:flex;flex-direction:column;gap:6px}
+.ver{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.ver .kd{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.kd.ms{background:var(--t5)}.kd.ed{background:var(--t1)}.kd.tr{background:var(--t2)}.kd.es{background:var(--t3)}
+.ver .vt{font-size:13px;line-height:1.35}
+.ver .vt small{display:block;color:var(--muted);font-size:11.5px}
+.ver a{background:var(--accent);color:#fff;text-decoration:none;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+@media (max-width:640px){.works{grid-template-columns:1fr}}
+/* biblioteca */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:5px;border-left:4px solid var(--accent)}
+.bk.mod{border-left-color:var(--t2)}
+.bk .yr{font-size:20px}
+.bk h4{margin:0;font-size:16px;line-height:1.3}
+.bk p{margin:0;font-size:13.5px;color:var(--muted)}
+.bk .read{margin-top:auto;align-self:flex-start;background:var(--accent);color:#fff;text-decoration:none;border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+.bk .tags{display:flex;gap:6px;flex-wrap:wrap}
+.bk .tags span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--muted)}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+@media (max-width:640px){
+  .cards{grid-template-columns:1fr}
+  .tl{margin-left:56px}
+  .ev .y{left:-90px;width:54px;font-size:16px}
+}
+</style>
+<style>
+.top .brand,.top .sitenav{display:none!important}
+.top:not(:has(.toc)){display:none!important}
+@media (max-width:640px){.top:has(.toc){display:none!important}}
+@media (min-width:901px){.wrap{height:100vh!important}}
+#voyTop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#dccfb8);
+  background:var(--card,#fffdf8);color:var(--accent,#8a3b1f);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);
+  opacity:0;pointer-events:none;transition:opacity .2s ease}
+#voyTop.on{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand">Voynich</span>
+  <nav class="sitenav">
+    <a href="voynich.html">Galeria</a>
+    <a href="laboratorio.html">Laboratório</a>
+    <a href="interpretacoes.html">Interpretações</a>
+    <a href="alfabetos.html">Alfabetos</a>
+    <a href="cruzamentos.html">Cruzamentos</a>
+    <a href="bruxaria.html" aria-current="page">Bruxaria</a>
+  </nav>
+</div>
+<main>
+  <section class="hero">
+    <h1>Manuscritos de bruxaria e magia</h1>
+    <p class="lede">Tratados, grimórios, processos, leis e imagens da época da caça às bruxas na Europa (séculos XV a XVIII), organizados por data, tipo e região, para cruzar com o Voynich.</p>
+    <div class="callout">
+      <p><b>Por que cruzar:</b> o pergaminho do Voynich é de 1404–1438. Na mesma década de 1430, e numa região próxima à que as ilustrações sugerem (Alpes e norte da Itália), surgem os primeiros textos que descrevem a “bruxa” como membro de uma seita do diabo. O Voynich também mistura ervas, mulheres em banhos, astrologia e escrita secreta, temas que aparecem nesses documentos.</p>
+      <p><b>Cuidado:</b> nenhuma fonte liga o Voynich à bruxaria. Esta página reúne o contexto da época para testar a ideia, não para afirmá-la.</p>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-v="catalogo" aria-selected="true">Catálogo por período</button>
+    <button role="tab" data-v="galeria">Galeria de imagens</button>
+    <button role="tab" data-v="biblioteca">Biblioteca digital</button>
+    <button role="tab" data-v="wicca">Magia e Wicca</button>
+    <button role="tab" data-v="linha">Linha do tempo</button>
+    <button role="tab" data-v="cruzar">Cruzar com o Voynich</button>
+    <button role="tab" data-v="numeros">Números e mitos</button>
+    <button role="tab" data-v="falta">O que falta para cruzar</button>
+  </nav>
+
+  <!-- CATÁLOGO -->
+  <section class="view on" id="v-catalogo">
+    <div class="filters">
+      <div class="frow"><span class="fl">Período</span><div id="fPer" style="display:contents"></div></div>
+      <div class="frow"><span class="fl">Tipo</span><div id="fType" style="display:contents"></div></div>
+      <div class="frow"><span class="fl">Região</span><select id="fReg"></select>
+        <span class="fl" style="min-width:auto;margin-left:8px">Tema</span><select id="fTheme"></select>
+        <input type="search" id="fQ" placeholder="Buscar por título, autor, lugar…" aria-label="Buscar">
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="catalog"></div>
+  </section>
+
+  <!-- GALERIA -->
+  <section class="view" id="v-galeria">
+    <h2>Galeria de imagens</h2>
+    <p class="h2sub">Gravuras, pinturas, folhas impressas e páginas de livros da época, todas em domínio público ou licença livre. Clique numa imagem para ampliar com zoom.</p>
+    <div class="filters">
+      <div class="frow"><span class="fl">Tema</span><div id="gCat" style="display:contents"></div></div>
+      <div class="frow"><span class="fl">Período</span><div id="gPer" style="display:contents"></div></div>
+      <span class="count" id="gCount"></span>
+    </div>
+    <div class="gal" id="gal"></div>
+  </section>
+
+  <!-- BIBLIOTECA -->
+  <section class="view" id="v-biblioteca">
+    <h2>Biblioteca digital</h2>
+    <p class="h2sub">Livros inteiros digitalizados pelo Internet Archive, a maioria em edições originais da época. O botão “Ler aqui” abre o leitor dentro desta página.</p>
+    <div class="filters">
+      <div class="frow"><span class="fl">Grupo</span><div id="bGrp" style="display:contents"></div></div>
+      <div class="frow"><span class="fl">Língua</span><div id="bLang" style="display:contents"></div><input type="search" id="bQ" placeholder="Buscar título ou autor…" aria-label="Buscar livro"></div>
+      <span class="count" id="bCount"></span>
+    </div>
+    <div class="books" id="books"></div>
+  </section>
+
+  <!-- MAGIA E WICCA -->
+  <section class="view" id="v-wicca">
+    <h2>Magia da época e a origem da Wicca</h2>
+    <div class="callout" style="margin:6px 0 18px">
+      <p><b>Não existem manuais wicca da época da caça às bruxas.</b> A Wicca é uma religião criada no século XX, na Inglaterra, por Gerald Gardner, e apresentada ao público em 1954. As pessoas executadas nos séculos XV a XVIII, em geral, não seguiam nenhuma religião de bruxas: eram acusadas por vizinhos, juízes e teólogos.</p>
+      <p>O que existia na época eram <b>livros de magia</b> (grimórios), <b>livros populares de receitas e feitiços</b> e <b>manuais de cura com ervas</b>. Séculos depois, alguns deles foram usados como fonte pelos criadores da Wicca. É isso que esta aba mostra, com comentários.</p>
+    </div>
+    <nav class="subnav" id="wSub">
+      <button class="chip" data-s="w-livros" aria-pressed="true">Livros de magia da época</button>
+      <button class="chip" data-s="w-acervo" aria-pressed="false">Acervo completo: livros, manuscritos e traduções</button>
+      <button class="chip" data-s="w-origem" aria-pressed="false">Como a Wicca nasceu</button>
+      <button class="chip" data-s="w-mitos" aria-pressed="false">Mitos</button>
+    </nav>
+    <div class="wsub on" id="w-livros">
+      <div class="filters" style="margin-top:14px"><div class="frow"><span class="fl">Tipo</span><div id="mType" style="display:contents"></div></div><span class="count" id="mCount"></span></div>
+      <div class="cards" id="magic"></div>
+    </div>
+    <div class="wsub" id="w-acervo">
+      <p class="h2sub" style="margin-top:14px">Obras completas em domínio público, cada uma com todas as versões encontradas: manuscritos, edições antigas, traduções e edições de estudo. Tudo abre no leitor dentro desta página. Traduções modernas e livros wicca do século XX em diante ainda têm direitos autorais e não podem entrar aqui.</p>
+      <div class="filters">
+        <div class="frow"><span class="fl">Assunto</span><div id="aGrp" style="display:contents"></div></div>
+        <div class="frow"><span class="fl">Versão</span><div id="aKind" style="display:contents"></div><input type="search" id="aQ" placeholder="Buscar obra, língua ou ano…" aria-label="Buscar no acervo"></div>
+        <span class="count" id="aCount"></span>
+      </div>
+      <div id="acervo"></div>
+    </div>
+    <div class="wsub" id="w-origem">
+      <p class="h2sub" style="margin-top:14px">Do século XIX à Wicca: como escritores, magos e folcloristas transformaram as antigas acusações numa religião nova. Os livros em domínio público podem ser lidos aqui; os de Gardner e posteriores ainda têm direitos autorais e só aparecem descritos.</p>
+      <div class="wtl" id="wtl"></div>
+    </div>
+    <div class="wsub" id="w-mitos">
+      <div class="myths" id="wmyths" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="view" id="v-linha">
+    <h2>Linha do tempo</h2>
+    <p class="h2sub">Todos os itens em ordem de data. A faixa escura marca a data do pergaminho do Voynich. As cores seguem o tipo de documento.</p>
+    <div class="frow" style="margin-bottom:16px"><span class="fl">De</span><input type="number" id="yFrom" value="900" min="900" max="1800" step="10" style="width:90px"><span class="fl" style="min-width:auto">até</span><input type="number" id="yTo" value="1800" min="1400" max="1800" step="10" style="width:90px"></div>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <!-- CRUZAR -->
+  <section class="view" id="v-cruzar">
+    <h2>Cruzar com o Voynich</h2>
+    <p class="h2sub">Quais temas do Voynich aparecem em cada documento. A primeira linha é o próprio Voynich. Clique no cabeçalho de um tema para ver só os documentos que o têm.</p>
+    <div class="mtx-wrap"><table class="mtx" id="mtx"></table></div>
+    <p class="note">“Mesma época” = produzido até 1460, perto da data do pergaminho. “Alpes / norte da Itália” = região sugerida pelas ilustrações do Voynich (por exemplo, as ameias rabo-de-andorinha). Um tema em comum é só uma pista: muitos livros da época falam de ervas e astrologia.</p>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section class="view" id="v-numeros">
+    <h2>Números e mitos</h2>
+    <p class="h2sub">O que os historiadores estimam hoje.</p>
+    <div class="stats">
+      <div class="st"><b>40–50 mil</b><p>execuções por bruxaria na Europa, em estimativas conservadoras. O número exato é desconhecido.</p></div>
+      <div class="st"><b>1560–1630</b><p>período de maior número de processos, bem depois da Idade Média.</p></div>
+      <div class="st"><b>Maioria mulheres</b><p>a maior parte dos executados eram mulheres, mas a proporção variou muito por região. Na Islândia, por exemplo, a maioria dos acusados eram homens.</p></div>
+      <div class="st"><b>1782</b><p>Anna Göldi, decapitada em Glarus (Suíça), costuma ser lembrada como a última executada por bruxaria na Europa. Foi reabilitada em 2008.</p></div>
+    </div>
+    <div class="myths">
+      <div class="myth"><div class="m">Milhões de mulheres foram queimadas.</div><div class="f">Números de milhões circulam desde o século XIX, mas não têm base em documentos. As pesquisas com arquivos de processos chegam a dezenas de milhares.</div></div>
+      <div class="myth"><div class="m">A caça às bruxas foi coisa da Idade Média.</div><div class="f">Ela começa no fim da Idade Média (anos 1430), mas o auge é no século XVII, na época de Galileu e Descartes.</div></div>
+      <div class="myth"><div class="m">Foi obra principalmente da Inquisição.</div><div class="f">A maioria das execuções ocorreu em tribunais civis e locais, sobretudo no Sacro Império (atual Alemanha e arredores). A Inquisição espanhola, depois de 1614, praticamente parou de executar por bruxaria.</div></div>
+      <div class="myth"><div class="m">Todas as bruxas eram queimadas.</div><div class="f">A forma de execução variou: fogueira no continente, enforcamento na Inglaterra e nas colônias inglesas (como em Salem), decapitação em alguns casos.</div></div>
+    </div>
+  </section>
+
+  <!-- O QUE FALTA -->
+  <section class="view" id="v-falta">
+    <h2>O que falta para cruzar mais</h2>
+    <p class="h2sub">O que precisaria entrar neste projeto para comparar o Voynich com outros manuscritos de forma mais séria.</p>
+    <ul class="todo" id="todo"></ul>
+  </section>
+</main>
+<footer>Resumo de divulgação baseado em obras de referência e fontes indicadas em cada item. Imagens: Wikimedia Commons, com licença em cada cartão. Antes de citar, confira a fonte original.</footer>
+
+<script>
+const C="https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const TYPES={
+  tratado:["Tratado sobre bruxas","--t1"],
+  grimorio:["Grimório / manual de magia","--t5"],
+  processo:["Processo / voz das vítimas","--t2"],
+  imagem:["Imagem","--t4"],
+  lei:["Lei / bula","--t6"],
+  cetico:["Obra crítica ou cética","--t3"],
+};
+const PERIODS=[
+  ["antes","Antecedentes",900,1399,"Magia erudita e as primeiras leis da Igreja sobre feitiçaria"],
+  ["origens","Origens",1400,1459,"Os primeiros textos sobre a “seita das bruxas”, nos Alpes"],
+  ["expansao","Expansão",1460,1519,"Imprensa, bula papal e o Malleus Maleficarum"],
+  ["meio","Entre ondas",1520,1559,"Leis imperiais e críticas iniciais"],
+  ["auge","Auge",1560,1630,"O período com mais processos e execuções"],
+  ["fim","Fim das grandes caçadas",1631,1700,"Críticas à tortura e últimos grandes processos"],
+  ["declinio","Declínio",1701,1800,"Revogação das leis e últimas execuções"],
+];
+const THEMES={
+  epoca:"Mesma época (até 1460)",
+  alpes:"Alpes / norte da Itália",
+  ervas:"Ervas e poções",
+  mulheres:"Mulheres / corpo nu",
+  astro:"Astrologia e céu",
+  sinais:"Sinais e escrita secreta",
+  circulos:"Círculos e diagramas",
+};
+const ia=q=>`https://archive.org/search?query=${encodeURIComponent(q)}`;
+
+const ITEMS=[
+  // ---- antecedentes ----
+  {y:906, yl:"c. 906", t:"Canon Episcopi", a:"Regino de Prüm (coleção de leis da Igreja)", place:"Lorena / Renânia", reg:"Suíça / Alemanha", type:"lei",
+   d:"Texto de lei da Igreja que trata como ilusão do diabo a crença de mulheres que diziam voar à noite com a deusa Diana. Por séculos, acreditar no voo era o erro, não o voo em si.",
+   th:["mulheres"], voy:"Mostra o ponto de partida: antes do século XV, a Igreja oficialmente não acreditava em bruxas voadoras.", q:"Canon Episcopi Regino"},
+  {y:1256, yl:"1256", t:"Picatrix", a:"Tradução latina de um tratado árabe (Ghāyat al-Ḥakīm)", place:"Corte de Afonso X, Castela", reg:"Espanha", type:"grimorio",
+   d:"Grande manual de magia astral: como fabricar talismãs segundo a posição dos astros, com ervas, pedras e figuras. Circulou em manuscritos por toda a Europa.",
+   th:["astro","ervas","sinais"], voy:"Une plantas, astrologia e sinais, a mesma combinação que aparece no Voynich.", q:"Picatrix"},
+  {y:1300, yl:"séc. XIII–XIV", t:"Liber Iuratus Honorii (Livro Jurado de Honório)", a:"Atribuído a “Honório de Tebas”", place:"Europa ocidental", reg:"França", type:"grimorio",
+   d:"Manual de magia ritual para obter a visão de Deus e o domínio sobre espíritos, com selos e nomes secretos. Dele vem o nome do “alfabeto tebano”.",
+   th:["sinais","circulos","astro"], voy:"Manuscrito de magia com selos e nomes secretos, anterior ao Voynich.", q:"Liber juratus Honorii"},
+  {y:1326, yl:"1326", t:"Bula Super illius specula", a:"Papa João XXII", place:"Avinhão", reg:"França", type:"lei",
+   d:"Equipara a invocação de demônios à heresia, o que permitiu que a Inquisição passasse a julgar feiticeiros.",
+   th:[], voy:"Sem ligação direta.", q:"Super illius specula"},
+  {y:1376, yl:"1376", t:"Directorium Inquisitorum", a:"Nicolau Eymerich, inquisidor", place:"Aragão / Avinhão", reg:"Espanha", type:"tratado",
+   d:"Manual para inquisidores que trata da magia que invoca demônios como heresia e explica como processá-la.",
+   th:[], voy:"Sem ligação direta.", q:"Directorium inquisitorum Eymerich"},
+  {y:1398, yl:"1398", t:"Condenação da Universidade de Paris", a:"Faculdade de Teologia de Paris", place:"Paris", reg:"França", type:"lei",
+   d:"Os teólogos condenam 28 proposições sobre magia, declarando que todo pacto com demônios, mesmo para fins bons, é idolatria.",
+   th:[], voy:"Fixa o clima intelectual da época em que o Voynich foi feito.", q:"1398 Paris condemnation magic"},
+  // ---- origens ----
+  {y:1428, yl:"1428", t:"Processos do Valais", a:"Tribunais do Valais", place:"Valais, Suíça", reg:"Suíça / Alemanha", type:"processo",
+   d:"Uma das primeiras grandes perseguições: dezenas de pessoas acusadas de formar uma seita que matava com feitiços e se reunia com o diabo. O cronista Hans Fründ, de Lucerna, deixou um relato.",
+   th:["epoca","alpes"], voy:"Contemporâneo do pergaminho e na mesma região alpina.", q:"Valais witch trials 1428 Fründ"},
+  {y:1456, yl:"1456", t:"Buch aller verbotenen Kunst (Livro de todas as artes proibidas)", a:"Johannes Hartlieb, médico da corte da Baviera", place:"Munique", reg:"Suíça / Alemanha", type:"tratado",
+   d:"Descreve as artes de adivinhação e magia que circulavam na época (necromancia, geomancia, quiromancia e outras) e menciona o unguento com que bruxas diriam voar.",
+   th:["epoca","ervas","sinais","astro"], voy:"Retrato do “saber proibido” dos anos 1450, o tipo de conhecimento que alguns associam ao Voynich.", q:"Hartlieb Buch aller verbotenen Kunst"},
+  {y:1458, yl:"1458", t:"Flagellum haereticorum fascinariorum", a:"Nicolas Jacquier, inquisidor dominicano", place:"França / Borgonha", reg:"França", type:"tratado",
+   d:"Defende que a seita das bruxas é uma heresia nova e que o sabá é real, rejeitando a velha ideia de que tudo seria ilusão.",
+   th:["epoca"], voy:"Mostra como o conceito muda logo depois da data do pergaminho.", q:"Jacquier Flagellum haereticorum fascinariorum"},
+  // ---- expansão ----
+  {y:1485, yl:"1485", t:"Processo de Innsbruck", a:"Heinrich Kramer e o bispo Georg Golser", place:"Innsbruck, Tirol", reg:"Alpes / Itália", type:"processo",
+   d:"Kramer tentou condenar várias mulheres, mas o bispo anulou o processo e o expulsou da diocese. Logo depois, Kramer escreveu o Malleus Maleficarum.",
+   th:["alpes","mulheres"], voy:"Sem ligação direta.", q:"Kramer Innsbruck 1485"},
+  {y:1499, yl:"c. 1499 / 1606", t:"Steganographia", a:"Johannes Trithemius, abade", place:"Sponheim, Alemanha", reg:"Suíça / Alemanha", type:"grimorio",
+   d:"Parece um livro de magia para enviar mensagens por meio de anjos, mas esconde um sistema de escrita secreta. Circulou em manuscrito, foi impresso em 1606 e posto no Índice. Partes foram decifradas nos anos 1990.",
+   th:["sinais","astro","circulos"], voy:"O caso mais parecido com o Voynich em espírito: um livro que aparenta ser magia e na verdade é criptografia.", q:"Trithemius Steganographia"},
+  {y:1523, yl:"1523", t:"Quaestio de strigibus", a:"Bartolomeo Spina, dominicano", place:"Norte da Itália", reg:"Alpes / Itália", type:"tratado",
+   d:"Defende que o voo das bruxas e o sabá são reais, em resposta a juristas que duvidavam. Ligado a processos no norte da Itália nos anos 1520.",
+   th:["alpes"], voy:"Mesma região que as ilustrações do Voynich sugerem, um século depois.", q:"Spina Quaestio de strigibus"},
+  {y:1533, yl:"1531–1533", t:"De occulta philosophia", a:"Heinrich Cornelius Agrippa", place:"Colônia (impresso)", reg:"Suíça / Alemanha", type:"grimorio",
+   d:"Síntese da magia erudita do Renascimento: astrologia, números, selos, quadrados mágicos e alfabetos secretos (tebano, celestial, malachim).",
+   th:["astro","sinais","circulos"], voy:"Seus alfabetos mágicos estão entre os mais comparados aos glifos do Voynich; nenhum coincide.", q:"Agrippa De occulta philosophia"},
+  {y:1542, yl:"1542", t:"Primeira lei inglesa contra bruxaria", a:"Parlamento de Henrique VIII", place:"Inglaterra", reg:"Ilhas Britânicas", type:"lei",
+   d:"Torna a bruxaria crime punível com morte na Inglaterra. Foi revogada em 1547 e substituída por novas leis em 1563 e 1604.",
+   th:[], voy:"Sem ligação direta.", q:"Witchcraft Act 1542"},
+  {y:1555, yl:"1555", t:"Fogueira de Derenburg", a:"Folha impressa anônima", place:"Derenburg, Harz (Alemanha)", reg:"Suíça / Alemanha", type:"imagem",
+   d:"Folha volante que noticia a queima de bruxas em Derenburg, com uma xilogravura do diabo fugindo das chamas. As folhas impressas espalhavam as notícias de processos pela Europa.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Derenburg 1555 witches"},
+  {y:1563, yl:"1563", t:"Leis de 1563 na Inglaterra e na Escócia", a:"Parlamentos inglês e escocês", place:"Inglaterra e Escócia", reg:"Ilhas Britânicas", type:"lei",
+   d:"No mesmo ano, os dois reinos aprovam leis contra a bruxaria. A escocesa, mais dura, embasou a maioria dos processos na Escócia até 1736.",
+   th:[], voy:"Sem ligação direta.", q:"Witchcraft Act 1563 Scotland"},
+  {y:1565, yl:"1565", t:"São Tiago e o mago Hermógenes", a:"Pieter Bruegel, o Velho (gravura de P. van der Heyden)", place:"Antuérpia", reg:"Países Baixos", type:"imagem",
+   d:"Gravura cheia de bruxas voando, caldeirões e criaturas, ilustrando a lenda de um mago derrotado por São Tiago.",
+   th:["mulheres","astro","circulos"], voy:"Mostra como a imaginação visual da magia se formava no século XVI.", q:"Bruegel Saint James magician Hermogenes"},
+  {y:1570, yl:"1560–1587", t:"Wickiana", a:"Johann Jakob Wick, pastor em Zurique", place:"Zurique", reg:"Suíça / Alemanha", type:"imagem",
+   d:"Coleção de notícias e desenhos coloridos à mão, incluindo execuções de pessoas acusadas de bruxaria. Uma das fontes visuais mais ricas da época.",
+   th:["alpes","mulheres"], voy:"Desenhos manuscritos suíços com figuras e cores, úteis para comparar estilo.", q:"Wickiana"},
+  // ---- auge ----
+  {y:1581, yl:"1581–1593", t:"Processos de Trier", a:"Arcebispado de Trier", place:"Trier e arredores", reg:"Suíça / Alemanha", type:"processo",
+   d:"Uma das maiores perseguições da Europa, com centenas de execuções, alimentadas por denúncias em cadeia obtidas sob tortura.",
+   th:[], voy:"Sem ligação direta.", q:"Trier witch trials"},
+  {y:1580, yl:"anos 1580", t:"John Dee, Edward Kelley e a língua “enoquiana”", a:"John Dee e Edward Kelley", place:"Inglaterra e Boêmia (Praga)", reg:"Ilhas Britânicas", type:"grimorio",
+   d:"Em sessões com um vidente, Dee registrou uma “língua dos anjos” com alfabeto próprio. Os dois estiveram em Praga, na corte de Rodolfo II, nos anos 1580.",
+   th:["sinais","circulos","astro"], voy:"Uma lenda, nunca provada, diz que Dee teria vendido o Voynich a Rodolfo II. O alfabeto enoquiano não se parece com o do Voynich.", q:"John Dee Enochian Liber Loagaeth"},
+  {y:1589, yl:"1589", t:"Tractatus de confessionibus maleficorum et sagarum", a:"Peter Binsfeld, bispo auxiliar de Trier", place:"Trier", reg:"Suíça / Alemanha", type:"tratado",
+   d:"Defende que as confissões das acusadas, inclusive sobre cúmplices, podiam servir de prova. Deu base às denúncias em cadeia.",
+   th:[], voy:"Sem ligação direta.", q:"Binsfeld Tractatus de confessionibus"},
+  {y:1599, yl:"1599–1600", t:"Disquisitionum magicarum libri sex", a:"Martín Del Río, jesuíta", place:"Lovaina", reg:"Países Baixos", type:"tratado",
+   d:"Enciclopédia sobre magia e bruxaria, usada por juízes e teólogos durante todo o século XVII.",
+   th:["astro","ervas"], voy:"Classifica as formas de magia da época, útil para situar os temas do Voynich.", q:"Del Rio Disquisitionum magicarum"},
+  {y:1606, yl:"c. 1606–1610", t:"A cozinha das bruxas", a:"Frans Francken II", place:"Antuérpia", reg:"Países Baixos", type:"imagem",
+   d:"Pinturas com bruxas preparando unguentos e feitiços entre livros, ossos e potes, um tema que Francken repetiu várias vezes.",
+   th:["mulheres","ervas","sinais"], voy:"Potes, ervas e livros mágicos na mesma cena, temas próximos das seções farmacêutica e herbal.", q:"Frans Francken witches kitchen"},
+  {y:1610, yl:"c. 1610", t:"Bruxas de Jacques de Gheyn II", a:"Jacques de Gheyn II", place:"Haia / Leiden", reg:"Países Baixos", type:"imagem",
+   d:"Desenhos e gravuras de bruxas preparando o sabá, com detalhes de plantas, ossos e livros.",
+   th:["mulheres","ervas"], voy:"Sem ligação direta.", q:"Jacques de Gheyn witches"},
+  {y:1612, yl:"1612–1613", t:"Bruxas de Pendle", a:"Tribunal de Lancaster; relato de Thomas Potts", place:"Lancashire, Inglaterra", reg:"Ilhas Britânicas", type:"processo",
+   d:"Dez pessoas enforcadas após o depoimento de uma menina de nove anos. O escrivão Thomas Potts publicou o relato oficial em 1613.",
+   th:[], voy:"Sem ligação direta.", q:"Pendle witches Potts"},
+  {y:1627, yl:"1626–1631", t:"Processos de Würzburg e Bamberg; a Drudenhaus", a:"Príncipes-bispos de Würzburg e Bamberg", place:"Francônia, Alemanha", reg:"Suíça / Alemanha", type:"processo",
+   d:"As perseguições mais violentas da Alemanha, com centenas de executados, entre eles crianças, padres e autoridades. Em Bamberg, construiu-se uma prisão só para acusados de bruxaria, a Drudenhaus.",
+   th:[], voy:"Sem ligação direta.", q:"Würzburg Bamberg witch trials"},
+  // ---- fim das grandes caçadas ----
+  {y:1634, yl:"1634", t:"As possessões de Loudun", a:"Tribunal especial de Loudun", place:"Loudun, França", reg:"França", type:"processo",
+   d:"Freiras ursulinas dizem-se possuídas e acusam o padre Urbain Grandier, que é queimado vivo. O caso virou espetáculo público.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Loudun possessions Grandier"},
+  {y:1645, yl:"1645–1647", t:"Matthew Hopkins, o “Caçador de Bruxas”", a:"Matthew Hopkins e John Stearne", place:"East Anglia, Inglaterra", reg:"Ilhas Britânicas", type:"processo",
+   d:"Durante a guerra civil inglesa, Hopkins percorreu vilarejos acusando pessoas; cerca de uma centena foram enforcadas. Em 1647 publicou The Discovery of Witches.",
+   th:[], voy:"Sem ligação direta.", q:"Matthew Hopkins Discovery of Witches"},
+  {y:1662, yl:"1662", t:"Processo de Bury St Edmunds", a:"Juiz Matthew Hale", place:"Suffolk, Inglaterra", reg:"Ilhas Britânicas", type:"processo",
+   d:"Duas mulheres idosas condenadas e enforcadas. O caso foi citado depois como precedente nos processos de Salem.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Bury St Edmunds witch trial 1662"},
+  {y:1669, yl:"1668–1676", t:"O “grande alvoroço” sueco e Mora", a:"Comissões reais suecas", place:"Dalarna e outras regiões da Suécia", reg:"Escandinávia / Islândia", type:"processo",
+   d:"Crianças relatam ter sido levadas pelo diabo a um lugar chamado Blåkulla. Dezenas de pessoas são executadas, muitas em Mora (1669). Gravuras alemãs difundiram o caso.",
+   th:[], voy:"Sem ligação direta.", q:"Mora witch trial Blåkulla"},
+  {y:1677, yl:"1675–1690", t:"Processos de Salzburgo (“Zauberer-Jackl”)", a:"Arcebispado de Salzburgo", place:"Salzburgo, Áustria", reg:"Alpes / Itália", type:"processo",
+   d:"Mais de cem execuções, sobretudo de jovens mendigos acusados de seguir um feiticeiro chamado Jakob, que nunca foi capturado.",
+   th:["alpes"], voy:"Sem ligação direta.", q:"Salzburg Zauberer-Jackl trials"},
+  {y:1681, yl:"1681", t:"Saducismus Triumphatus", a:"Joseph Glanvill (com Henry More)", place:"Londres", reg:"Ilhas Britânicas", type:"tratado",
+   d:"Defende a realidade das bruxas e dos espíritos contra os céticos, com relatos de casos. Teve grande influência na Inglaterra e na Nova Inglaterra.",
+   th:[], voy:"Sem ligação direta.", q:"Glanvill Saducismus triumphatus"},
+  {y:1691, yl:"1691–1693", t:"De betoverde weereld (O mundo enfeitiçado)", a:"Balthasar Bekker, pastor", place:"Amsterdã", reg:"Países Baixos", type:"cetico",
+   d:"Nega que o diabo possa agir no mundo físico e, portanto, que existam bruxas com poderes reais. Provocou enorme polêmica e custou o cargo ao autor.",
+   th:[], voy:"Sem ligação direta.", q:"Bekker Betoverde weereld"},
+  {y:1693, yl:"1693", t:"The Wonders of the Invisible World", a:"Cotton Mather, pastor", place:"Boston", reg:"Américas", type:"tratado",
+   d:"Defesa dos julgamentos de Salem escrita logo após as execuções, com relatos de alguns processos.",
+   th:[], voy:"Sem ligação direta.", q:"Cotton Mather Wonders of the Invisible World"},
+  // ---- declínio ----
+  {y:1700, yl:"1700", t:"More Wonders of the Invisible World", a:"Robert Calef, comerciante", place:"Boston / Londres", reg:"Américas", type:"cetico",
+   d:"Resposta crítica a Mather, denunciando os abusos dos julgamentos de Salem.",
+   th:[], voy:"Sem ligação direta.", q:"Calef More wonders of the invisible world"},
+  {y:1701, yl:"1701", t:"De crimine magiae", a:"Christian Thomasius, jurista", place:"Halle, Alemanha", reg:"Suíça / Alemanha", type:"cetico",
+   d:"Argumenta que o pacto com o diabo não pode ser provado e que os processos de bruxaria devem acabar. Influente na mudança das leis alemãs.",
+   th:[], voy:"Sem ligação direta.", q:"Thomasius De crimine magiae"},
+  {y:1712, yl:"1712", t:"Processo de Jane Wenham", a:"Tribunal de Hertford", place:"Hertfordshire, Inglaterra", reg:"Ilhas Britânicas", type:"processo",
+   d:"Condenada à morte, recebeu perdão real. É lembrada como a última mulher condenada por bruxaria na Inglaterra.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Jane Wenham 1712"},
+  {y:1727, yl:"1727", t:"Execução de Janet Horne", a:"Tribunal de Dornoch", place:"Dornoch, Escócia", reg:"Ilhas Britânicas", type:"processo",
+   d:"Queimada sob acusação de transformar a filha num pônei. É considerada a última execução legal por bruxaria nas Ilhas Britânicas.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Janet Horne 1727"},
+  {y:1749, yl:"1749", t:"Execução de Maria Renata Singer", a:"Tribunal de Würzburg", place:"Würzburg, Alemanha", reg:"Suíça / Alemanha", type:"processo",
+   d:"Subpriora de um convento, executada por bruxaria. O caso já causou escândalo e críticas na imprensa da época.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Maria Renata Singer 1749"},
+  {y:1775, yl:"1775", t:"Caso de Anna Maria Schwegelin", a:"Tribunal de Kempten", place:"Kempten, Baviera", reg:"Suíça / Alemanha", type:"processo",
+   d:"Condenada à morte por bruxaria. Por muito tempo foi tida como a última executada na Alemanha, mas pesquisas recentes indicam que a sentença não foi cumprida e que ela morreu na prisão.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Anna Maria Schwegelin"},
+  {y:1798, yl:"1797–1799", t:"Goya: O sabá e Os caprichos", a:"Francisco de Goya", place:"Madri", reg:"Espanha", type:"imagem",
+   d:"Pinturas e gravuras em que bruxas e demônios servem para satirizar a superstição e a ignorância, já no espírito do Iluminismo.",
+   th:["mulheres"], voy:"Sem ligação direta; marca o fim da crença como algo levado a sério pelas elites.", q:"Goya aquelarre caprichos"},
+  // ---- itens da primeira versão ----
+  {y:1431, yl:"1431", t:"Processo de Joana d’Arc", a:"Tribunal eclesiástico de Rouen", place:"Rouen, França", reg:"França", type:"processo",
+   d:"Entre as acusações havia práticas de feitiçaria. Joana foi condenada por heresia e queimada; o processo foi anulado em 1456.",
+   th:["epoca"], voy:"Mesma década do pergaminho, mas é um processo político e de heresia, não de “seita de bruxas”.", q:"Joan of Arc trial"},
+  {y:1436, yl:"c. 1436", t:"Errores Gazariorum", a:"Anônimo", place:"Vale de Aosta (Savoia)", reg:"Alpes / Itália", type:"tratado",
+   d:"Um dos primeiros textos a descrever o “sabá”: reuniões noturnas em que a seita adoraria o diabo. Ajudou a fixar o estereótipo da bruxa.",
+   th:["epoca","alpes","mulheres"], voy:"Mesma década e região alpina próxima à sugerida pelas ilustrações do Voynich.", q:"Errores Gazariorum"},
+  {y:1436, yl:"c. 1436", t:"Tratado de Claude Tholosan", a:"Claude Tholosan, juiz", place:"Delfinado (Alpes franceses)", reg:"França", type:"tratado",
+   d:"Escrito por um juiz que conduziu dezenas de processos nos Alpes. Descreve as supostas práticas das bruxas a partir das confissões.",
+   th:["epoca","alpes"], voy:"Mesmo contexto alpino dos anos 1430.", q:"Claude Tholosan"},
+  {y:1437, yl:"1436–1438", t:"Formicarius", a:"Johannes Nider, dominicano", place:"Basileia, durante o Concílio", reg:"Suíça / Alemanha", type:"tratado",
+   d:"O livro V trata de bruxaria, com histórias ouvidas de um juiz do vale do Simme (Berna). Nider duvidava do voo noturno das bruxas. Impresso em 1475, foi fonte do Malleus.",
+   th:["epoca","alpes","ervas"], voy:"Contemporâneo do pergaminho e da mesma região alpina.", q:"Formicarius Nider"},
+  {y:1451, yl:"1451", t:"Le Champion des Dames", a:"Martin Le Franc (texto de 1440–1442)", place:"Savoia; manuscrito na BnF, Paris", reg:"Alpes / Itália", type:"imagem",
+   d:"Numa cópia de 1451 está a imagem datável mais antiga de bruxas em vassoura: duas mulheres no ar, com a legenda “Des Vaudoises”. O próprio autor era cético sobre o voo.",
+   th:["epoca","alpes","mulheres"], voy:"Manuscrito ilustrado, quase da mesma época, produzido na corte de Savoia.",
+   img:"../img/w/16.jpg", cr:"BnF · domínio público", url:"https://commons.wikimedia.org/wiki/File:Champion_des_dames_Vaudoises.JPG", q:"Champion des dames Martin Le Franc"},
+  {y:1460, yl:"1459–1460", t:"Vauderie de Arras", a:"Tribunal da diocese de Arras", place:"Arras (Artois)", reg:"França", type:"processo",
+   d:"Série de processos em que acusados confessaram, sob tortura, participar de reuniões com o diabo. Várias pessoas foram queimadas; as sentenças foram anuladas em 1491.",
+   th:["epoca"], voy:"Mostra como o estereótipo alpino se espalhou para o norte em poucos anos.", q:"Vauderie Arras"},
+  {y:1450, yl:"séc. XV", t:"Manual de necromancia de Munique", a:"Anônimo (Clm 849, Biblioteca Estatal da Baviera)", place:"Provavelmente Alemanha", reg:"Suíça / Alemanha", type:"grimorio",
+   d:"Manual em latim de magia ritual: invocações de demônios, círculos mágicos, ilusões e adivinhação. Mostra que eram clérigos letrados, não “bruxas”, que usavam esses livros. Estudado por Richard Kieckhefer (Forbidden Rites, 1997).",
+   th:["epoca","astro","sinais","circulos"], voy:"É o tipo de livro de “magia erudita” com o qual o Voynich às vezes é comparado: diagramas circulares, nomes secretos, astrologia.", q:"Munich handbook necromancy Kieckhefer"},
+  {y:1484, yl:"1484", t:"Bula Summis desiderantes affectibus", a:"Papa Inocêncio VIII", place:"Roma", reg:"Itália", type:"lei",
+   d:"Autoriza os inquisidores Heinrich Kramer e Jakob Sprenger a perseguir bruxaria na Alemanha. Kramer a imprimiu depois na abertura do Malleus.",
+   th:[], voy:"Sem ligação direta.", q:"Summis desiderantes"},
+  {y:1486, yl:"1486–1487", t:"Malleus Maleficarum (O Martelo das Bruxas)", a:"Heinrich Kramer (Institoris)", place:"Espira, Alemanha (impresso)", reg:"Suíça / Alemanha", type:"tratado",
+   d:"O manual mais famoso da caça às bruxas. Associa a bruxaria sobretudo às mulheres e ensina como processar. Teve dezenas de edições, mas nunca foi adotado oficialmente pela Igreja.",
+   th:["mulheres","ervas"], voy:"Impresso, sem escrita secreta. Serve para comparar o que se dizia sobre mulheres, ervas e partos.",
+   img:"../img/w/24.jpg", cr:"Edição de Lyon, 1669 · domínio público", url:"https://commons.wikimedia.org/wiki/File:Malleus_maleficarum,_Lyon_1669,_Titelseite.jpg", q:"Malleus Maleficarum"},
+  {y:1489, yl:"1489", t:"De lamiis et phitonicis mulieribus", a:"Ulrich Molitor", place:"Constança", reg:"Suíça / Alemanha", type:"tratado",
+   d:"Diálogo sobre as bruxas, um dos primeiros livros impressos com gravuras delas. Molitor duvidava de parte dos poderes atribuídos, mas aceitava a punição.",
+   th:["mulheres"], voy:"As gravuras permitem comparar como figuras femininas eram desenhadas na época.", q:"Molitor De lamiis"},
+  {y:1500, yl:"c. 1500", t:"Bruxa montada num bode", a:"Albrecht Dürer", place:"Nuremberg", reg:"Suíça / Alemanha", type:"imagem",
+   d:"Gravura de uma mulher nua montando um bode de costas, segurando uma roca. Imagem que ajudou a fixar a figura visual da bruxa.",
+   th:["mulheres","astro"], voy:"Corpo feminino nu e símbolos; o estilo é muito mais naturalista que o do Voynich.",
+   img:"../img/w/17.jpg", cr:"National Gallery of Art · CC0", url:"https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Witch_Riding_on_a_Goat,_c._1500-1501,_NGA_6674.jpg", q:"Dürer witch goat"},
+  {y:1510, yl:"1510", t:"Sabá das bruxas", a:"Hans Baldung Grien", place:"Estrasburgo", reg:"França", type:"imagem",
+   d:"Xilogravura com mulheres nuas em volta de um pote fumegante, preparando unguentos. Uma das imagens mais copiadas sobre bruxaria.",
+   th:["mulheres","ervas"], voy:"Mulheres nuas e recipientes, temas que lembram as seções biológica e farmacêutica do Voynich; estilo e propósito bem diferentes.",
+   img:"../img/w/18.jpg", cr:"Web Gallery of Art · domínio público", url:"https://commons.wikimedia.org/wiki/File:Hans_Baldung_-_Witches_Sabbath_-_WGA01221.jpg", q:"Hans Baldung Grien witches"},
+  {y:1500, yl:"séc. XV–XVIII", t:"Clavicula Salomonis (A Chave de Salomão)", a:"Atribuída ao rei Salomão (anônima)", place:"Itália e França, muitas cópias", reg:"Alpes / Itália", type:"grimorio",
+   d:"Grimório de magia cerimonial com círculos, selos e alfabetos secretos. Circulou em muitas versões manuscritas; a imagem é de uma cópia do século XVIII.",
+   th:["astro","sinais","circulos"], voy:"Tem diagramas circulares e sinais inventados, os elementos do Voynich mais parecidos com grimórios. Nenhum alfabeto da Clavicula coincide com o do Voynich.",
+   img:"../img/w/19.jpg", cr:"Cópia do séc. XVIII · domínio público", url:"https://commons.wikimedia.org/wiki/File:Clavicula_Salomonis_swords.jpg", q:"Clavicula Salomonis"},
+  {y:1532, yl:"1532", t:"Constitutio Criminalis Carolina", a:"Imperador Carlos V", place:"Sacro Império", reg:"Suíça / Alemanha", type:"lei",
+   d:"Código penal do Império que manda punir com a fogueira a feitiçaria que causasse dano. Base legal de muitos processos alemães.",
+   th:[], voy:"Sem ligação direta.", q:"Constitutio Criminalis Carolina"},
+  {y:1563, yl:"1563", t:"De praestigiis daemonum", a:"Johann Weyer, médico", place:"Basileia (impresso)", reg:"Suíça / Alemanha", type:"cetico",
+   d:"Defende que muitas acusadas eram mulheres doentes ou iludidas, e não aliadas do diabo. Uma das primeiras críticas fortes aos processos.",
+   th:["mulheres","ervas"], voy:"Visão médica da época sobre mulheres e remédios, útil para comparar com as seções médicas do Voynich.", q:"Weyer De praestigiis daemonum"},
+  {y:1580, yl:"1580", t:"De la démonomanie des sorciers", a:"Jean Bodin, jurista", place:"Paris", reg:"França", type:"tratado",
+   d:"Resposta dura a Weyer: defende processos rigorosos e o uso da tortura. Influente entre juízes franceses.",
+   th:[], voy:"Sem ligação direta.", q:"Bodin démonomanie des sorciers"},
+  {y:1584, yl:"1584", t:"The Discoverie of Witchcraft", a:"Reginald Scot", place:"Londres", reg:"Ilhas Britânicas", type:"cetico",
+   d:"Livro cético que explica supostos poderes das bruxas como truques, ilusões e fraudes, inclusive revelando técnicas de prestidigitação.",
+   th:["sinais"], voy:"Traz alfabetos e fórmulas “mágicas” que circulavam na época, úteis para comparação.",
+   img:"../img/w/20.jpg", cr:"Edição de 1584 · domínio público", url:"https://commons.wikimedia.org/wiki/File:Reginald_Scott,_The_Discoverie_of_Witchcraft_(1584).jpg", q:"Discoverie of Witchcraft Scot"},
+  {y:1590, yl:"1590–1591", t:"Processos de North Berwick", a:"Tribunais escoceses, com participação do rei", place:"Escócia", reg:"Ilhas Britânicas", type:"processo",
+   d:"Dezenas de acusados de conspirar com o diabo para afundar o navio do rei Jaime VI. Entre eles, o mestre-escola John Fian, torturado e executado.",
+   th:[], voy:"Sem ligação direta.", q:"North Berwick witch trials"},
+  {y:1595, yl:"1595", t:"Daemonolatreiae", a:"Nicolas Rémy, juiz", place:"Lorena", reg:"França", type:"tratado",
+   d:"O autor afirma ter condenado centenas de pessoas e usa os processos como “provas” das práticas das bruxas.",
+   th:[], voy:"Sem ligação direta.", q:"Remy Daemonolatreiae"},
+  {y:1597, yl:"1597", t:"Daemonologie", a:"Jaime VI da Escócia (futuro Jaime I da Inglaterra)", place:"Edimburgo", reg:"Ilhas Britânicas", type:"tratado",
+   d:"Diálogo escrito pelo próprio rei para defender a realidade da bruxaria, depois dos processos de North Berwick.",
+   th:[], voy:"Sem ligação direta.",
+   img:"../img/w/21.jpg", cr:"Ornamentos da edição de 1597 · domínio público", url:"https://commons.wikimedia.org/wiki/File:Decorative_elements_from_Daemonologie_1597.jpg", q:"Daemonologie King James"},
+  {y:1600, yl:"c. 1600", t:"Galdrabók", a:"Vários autores anônimos", place:"Islândia", reg:"Escandinávia / Islândia", type:"grimorio",
+   d:"Pequeno grimório manuscrito com dezenas de feitiços e “staves” (sinais mágicos desenhados), misturando orações cristãs, nomes de demônios e deuses nórdicos.",
+   th:["sinais","circulos","ervas"], voy:"Manuscrito com sinais desenhados que não são letras: bom exemplo para comparar com os glifos e os desenhos do Voynich.",
+   img:"../img/w/22.png", cr:"Desenho moderno de um sinal do Galdrabók · CC0", url:"https://commons.wikimedia.org/wiki/File:Drepr%C3%BAn_source_Galdrab%C3%B3k_stencil_by_R%C3%A6ve%C3%B0is.svg", q:"Galdrabók"},
+  {y:1610, yl:"1609–1614", t:"Processos de Zugarramurdi e o inquisidor Salazar", a:"Inquisição espanhola", place:"Navarra / País Basco", reg:"Espanha", type:"processo",
+   d:"Em 1610, um auto de fé em Logroño condenou acusados de Zugarramurdi. O inquisidor Alonso de Salazar Frías investigou e concluiu que não havia provas; depois disso a Inquisição espanhola quase parou de executar por bruxaria.",
+   th:["ervas"], voy:"Sem ligação direta.", q:"Zugarramurdi Salazar Frias"},
+  {y:1612, yl:"1612", t:"Tableau de l’inconstance des mauvais anges", a:"Pierre de Lancre, juiz", place:"Labourd (País Basco francês)", reg:"França", type:"tratado",
+   d:"Relato da caçada de 1609 no Labourd, com descrições detalhadas do sabá baseadas em confissões.",
+   th:["mulheres"], voy:"Sem ligação direta.", q:"Pierre de Lancre Tableau inconstance"},
+  {y:1626, yl:"1608 / 1626", t:"Compendium Maleficarum", a:"Francesco Maria Guazzo", place:"Milão", reg:"Alpes / Itália", type:"tratado",
+   d:"Compêndio italiano com xilogravuras de pactos, sabás e malefícios. Uma das obras mais ilustradas sobre o tema.",
+   th:["alpes","mulheres","ervas"], voy:"Ilustrações do norte da Itália, a região sugerida pelo Voynich, porém dois séculos depois.",
+   img:"../img/w/23.png", cr:"Edição de 1626 · domínio público", url:"https://commons.wikimedia.org/wiki/File:Compendium_Maleficarum-1626-title.png", q:"Compendium Maleficarum Guazzo"},
+  {y:1628, yl:"1628", t:"Carta de Johannes Junius à filha", a:"Johannes Junius, prefeito de Bamberg", place:"Bamberg, Alemanha", reg:"Suíça / Alemanha", type:"processo",
+   d:"Escrita às escondidas na prisão, com as mãos feridas pela tortura. Junius conta à filha Veronica que confessou mentiras para escapar da dor. Foi queimado. A carta e o processo estão na Biblioteca de Bamberg.",
+   th:[], voy:"Sem ligação direta; é uma das raras vozes das vítimas.", q:"Johannes Junius letter"},
+  {y:1631, yl:"1631", t:"Cautio Criminalis", a:"Friedrich Spee, jesuíta", place:"Rinteln, Alemanha", reg:"Suíça / Alemanha", type:"cetico",
+   d:"Escrito por um padre que acompanhou condenados até a fogueira. Mostra que a tortura produz confissões falsas. Publicado anonimamente.",
+   th:[], voy:"Sem ligação direta.", q:"Cautio Criminalis Spee"},
+  {y:1692, yl:"1692", t:"Processos de Salem", a:"Tribunal de Massachusetts", place:"Salem, colônia de Massachusetts", reg:"Américas", type:"processo",
+   d:"Cerca de 200 acusados; 19 enforcados e um homem morto sob pedras. Os próprios jurados e juízes depois reconheceram o erro.",
+   th:[], voy:"Sem ligação direta.", q:"Salem witch trials 1692"},
+  {y:1736, yl:"1735–1736", t:"Witchcraft Act britânico", a:"Parlamento da Grã-Bretanha", place:"Londres", reg:"Ilhas Britânicas", type:"lei",
+   d:"Deixa de tratar a bruxaria como crime real; passa a punir apenas quem fingisse ter poderes mágicos, como fraude.",
+   th:[], voy:"Sem ligação direta.", q:"Witchcraft Act 1735"},
+  {y:1782, yl:"1782", t:"Processo de Anna Göldi", a:"Tribunal de Glarus", place:"Glarus, Suíça", reg:"Suíça / Alemanha", type:"processo",
+   d:"Empregada doméstica decapitada após ser acusada de envenenar uma criança por meios mágicos. Costuma ser chamada de última executada por bruxaria na Europa; reabilitada em 2008.",
+   th:["alpes"], voy:"Sem ligação direta.", q:"Anna Göldi"},
+];
+
+// ---------- abas ----------
+const tabs=document.querySelectorAll("#tabs button");
+// avisa o menu principal qual aba/subaba está aberta (para destacar e montar o endereço)
+const curSub=()=>document.getElementById("v-wicca").classList.contains("on")?(document.querySelector("#wSub .chip[aria-pressed=true]")?.dataset.s||""):"";
+const tellTab=()=>{try{if(window.parent!==window)window.parent.postMessage({voyTab:{tab:document.querySelector("#tabs button[aria-selected=true]").dataset.v,sub:curSub()}},"*")}catch(e){}};
+function selectTab(v,scroll){
+  const b=[...tabs].find(x=>x.dataset.v===v); if(!b)return;
+  tabs.forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  b.scrollIntoView({block:"nearest",inline:"center"});
+  if(scroll)window.scrollTo({top:document.getElementById("tabs").offsetTop-10});
+}
+tabs.forEach(b=>b.onclick=()=>{selectTab(b.dataset.v,true);tellTab()});
+
+// ---------- catálogo ----------
+let fPer="todos", fType="todos";
+const perOf=y=>PERIODS.find(p=>y>=p[2]&&y<=p[3]);
+function chips(el,list,get,set){
+  list.forEach(([k,l])=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.dataset.k=k;b.setAttribute("aria-pressed",k===get());
+    b.onclick=()=>{set(k);el.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k));renderCatalog()};el.appendChild(b)});
+}
+chips(document.getElementById("fPer"),[["todos","Todos"],...PERIODS.map(p=>[p[0],`${p[1]} (${p[2]}–${p[3]})`])],()=>fPer,v=>fPer=v);
+chips(document.getElementById("fType"),[["todos","Todos"],...Object.entries(TYPES).map(([k,v])=>[k,v[0]])],()=>fType,v=>fType=v);
+const fReg=document.getElementById("fReg"), fTheme=document.getElementById("fTheme"), fQ=document.getElementById("fQ");
+fReg.innerHTML=`<option value="">Todas</option>`+[...new Set(ITEMS.map(i=>i.reg))].sort().map(r=>`<option>${esc(r)}</option>`).join("");
+fTheme.innerHTML=`<option value="">Todos</option>`+Object.entries(THEMES).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+[fReg,fTheme].forEach(s=>s.onchange=renderCatalog); fQ.oninput=renderCatalog;
+
+function card(i){
+  const [tl,tc]=TYPES[i.type];
+  const im=i.img?`<a class="im" href="${i.url}" target="_blank" rel="noopener"><img loading="lazy" src="${i.img}" alt="${esc(i.t)}"></a>`:"";
+  return `<article class="card">${im}<div class="b">
+    <span class="yr">${esc(i.yl)}</span>
+    <span class="type" style="color:var(${tc})">${tl}</span>
+    <h4>${esc(i.t)}</h4>
+    <span class="meta">${esc(i.a)} · ${esc(i.place)}</span>
+    <p>${esc(i.d)}</p>
+    <div class="voy"><b>Com o Voynich:</b> ${esc(i.voy)}</div>
+    ${i.th.length?`<div class="themes">${i.th.map(t=>`<span>${esc(THEMES[t])}</span>`).join("")}</div>`:""}
+    <div class="links"><a href="${ia(i.q)}" target="_blank" rel="noopener">Procurar digitalizações ↗</a>${i.img?`<span class="credit"><a href="${i.url}" target="_blank" rel="noopener">${esc(i.cr)}</a></span>`:""}</div>
+  </div></article>`;
+}
+function renderCatalog(){
+  const q=fQ.value.trim().toLowerCase();
+  const list=ITEMS.filter(i=>(fPer==="todos"||perOf(i.y)[0]===fPer)&&(fType==="todos"||i.type===fType)&&(!fReg.value||i.reg===fReg.value)&&(!fTheme.value||i.th.includes(fTheme.value))
+    &&(!q||[i.t,i.a,i.place,i.d,i.yl].join(" ").toLowerCase().includes(q))).sort((a,b)=>a.y-b.y);
+  document.getElementById("count").textContent=`${list.length} de ${ITEMS.length} itens`;
+  const el=document.getElementById("catalog");
+  if(!list.length){el.innerHTML=`<p class="empty">Nenhum item com esses filtros.</p>`;return}
+  el.innerHTML=PERIODS.map(p=>{
+    const its=list.filter(i=>perOf(i.y)[0]===p[0]);
+    if(!its.length)return"";
+    return `<div class="period"><h3>${p[1]} · ${p[2]}–${p[3]}</h3><span>${esc(p[4])}</span></div><div class="cards">${its.map(card).join("")}</div>`;
+  }).join("");
+}
+
+// ---------- linha do tempo ----------
+function renderTL(){
+  const a=+document.getElementById("yFrom").value||900, b=+document.getElementById("yTo").value||1800;
+  const list=ITEMS.filter(i=>i.y>=a&&i.y<=b).sort((x,y)=>x.y-y.y);
+  let html="", lastP="", voyDone=false;
+  list.forEach(i=>{
+    if(!voyDone&&i.y>=1404&&a<=1438){html+=`<span class="band voyband">1404–1438 · pergaminho do Voynich</span>`;voyDone=true}
+    const p=perOf(i.y); if(p[0]!==lastP){html+=`<span class="band">${p[1]} · ${p[2]}–${p[3]}</span>`;lastP=p[0]}
+    const [tl,tc]=TYPES[i.type];
+    html+=`<div class="ev" style="--dot:var(${tc})"><span class="y">${esc(i.yl)}</span><b>${esc(i.t)}</b><p>${tl} · ${esc(i.place)}</p></div>`;
+  });
+  document.getElementById("tl").innerHTML=html||`<p class="empty">Nenhum item nesse intervalo.</p>`;
+}
+["yFrom","yTo"].forEach(id=>document.getElementById(id).oninput=renderTL);
+
+// ---------- matriz ----------
+let mtxTheme="";
+function renderMtx(){
+  const keys=Object.keys(THEMES);
+  const rows=ITEMS.filter(i=>!mtxTheme||i.th.includes(mtxTheme)).sort((a,b)=>b.th.length-a.th.length||a.y-b.y);
+  const head=`<thead><tr><th>Documento</th>${keys.map(k=>`<th><button class="chip" style="font-size:11px;padding:3px 8px" data-k="${k}" aria-pressed="${mtxTheme===k}">${esc(THEMES[k])}</button></th>`).join("")}<th>Total</th></tr></thead>`;
+  const voy=`<tr class="voyrow"><td>Manuscrito Voynich (1404–1438)</td>${keys.map(()=>`<td class="on">●</td>`).join("")}<td class="tot">${keys.length}</td></tr>`;
+  const body=rows.map(i=>`<tr><td>${esc(i.yl)} · ${esc(i.t)}</td>${keys.map(k=>i.th.includes(k)?`<td class="on">●</td>`:`<td></td>`).join("")}<td class="tot">${i.th.length}</td></tr>`).join("");
+  const t=document.getElementById("mtx");t.innerHTML=head+`<tbody>${voy}${body}</tbody>`;
+  t.querySelectorAll("thead .chip").forEach(b=>b.onclick=()=>{mtxTheme=mtxTheme===b.dataset.k?"":b.dataset.k;renderMtx()});
+}
+
+// ---------- o que falta ----------
+const TODO=[
+  ["Transcrição completa do Voynich dentro do laboratório","Hoje cada pessoa digita a sua. Importar uma transcrição EVA pública (como a de Zandbergen, em voynich.nu) permitiria buscar uma palavra em todos os fólios e comparar seções inteiras."],
+  ["Digitalizações dos manuscritos comparáveis com zoom","Herbário Carrara, Tractatus de herbis, De balneis Puteolanis, o manual de Munique (Clm 849) e cópias do Formicarius. Várias bibliotecas publicam em IIIF, o mesmo padrão de Yale, o que permitiria recortar e comparar detalhes como fazemos com o Voynich."],
+  ["Um banco de anotações compartilhado","Hoje as notas ficam em cada navegador e são trocadas por arquivo. Publicar o projeto como página online com banco de dados deixaria vários estudiosos marcarem vereditos e notas no mesmo lugar."],
+  ["Catálogo de motivos visuais","Separar recortes por tipo de desenho (raízes, flores, estrelas, banheiras, recipientes, círculos) e cruzar cada grupo com manuscritos da mesma época."],
+  ["Comparar escrita com escrita","Juntar alfabetos de grimórios e cifras do século XV (Clavicula, cifras italianas, sinais de manuais de magia) numa tabela única, glifo a glifo."],
+  ["Leitura especializada","Os textos de referência são longos e técnicos: D’Imperio (1978) para o Voynich, Kieckhefer (1997) para a magia ritual, Ostorero e colegas para os tratados alpinos dos anos 1430. Consultar essas obras evitaria repetir hipóteses já descartadas."],
+];
+document.getElementById("todo").innerHTML=TODO.map(([t,p],i)=>`<li><span class="n">${i+1}</span><b>${esc(t)}</b><p>${esc(p)}</p></li>`).join("");
+
+// ---------- galeria ----------
+const GALLERY = [{"y":1451,"yl":"1451","cat":"saba","t":"Le Champion des Dames: a mais antiga imagem datável de bruxas em vassoura.","img":"../img/w/16.jpg","url":"https://commons.wikimedia.org/wiki/File:Champion_des_dames_Vaudoises.JPG","cr":"BnF · domínio público"},{"y":1500,"yl":"c. 1500","cat":"saba","t":"Albrecht Dürer, Bruxa montada num bode.","img":"../img/w/17.jpg","url":"https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Witch_Riding_on_a_Goat,_c._1500-1501,_NGA_6674.jpg","cr":"National Gallery of Art · CC0"},{"y":1510,"yl":"1510","cat":"saba","t":"Hans Baldung Grien, Sabá das bruxas (xilogravura em claro-escuro).","img":"../img/w/18.jpg","url":"https://commons.wikimedia.org/wiki/File:Hans_Baldung_-_Witches_Sabbath_-_WGA01221.jpg","cr":"Hans Baldung Grien · Public domain"},{"y":1510,"yl":"1510","cat":"saba","t":"Hans Baldung Grien, Sabá das bruxas, exemplar do Metropolitan Museum.","img":"../img/w/25.jpg","url":"https://commons.wikimedia.org/wiki/File:The_Witches%27_Sabbath_MET_DP826750.jpg","cr":"Hans Baldung Grien · CC0"},{"y":1520,"yl":"1520","cat":"livros","t":"Malleus Maleficarum, folha de rosto da edição de Colônia.","img":"../img/w/26.jpg","url":"https://commons.wikimedia.org/wiki/File:Malleus_maleficarum,_K%C3%B6ln_1520,_Titelseite.jpg","cr":"Public domain"},{"y":1523,"yl":"1523","cat":"saba","t":"Hans Baldung Grien, Duas bruxas (pintura).","img":"../img/w/27.jpg","url":"https://commons.wikimedia.org/wiki/File:Hans_Baldung_called_Grien_-_Two_Witches_-_Google_Art_Project.jpg","cr":"Hans Baldung called Grien · Public domain"},{"y":1540,"yl":"1540","cat":"execucoes","t":"Folha volante de Lucas Cranach, o Jovem: quatro pessoas queimadas como bruxas em Wittenberg.","img":"../img/w/28.jpg","url":"https://commons.wikimedia.org/wiki/File:Hexenverbrennung_in_Wittenberg_1540.jpg","cr":"Lucas Cranach the Younger · Public domain"},{"y":1555,"yl":"1555","cat":"execucoes","t":"Folha impressa sobre a fogueira de Derenburg, com o diabo levando uma das vítimas.","img":"../img/w/29.jpg","url":"https://commons.wikimedia.org/wiki/File:Zeitung_Derenburg_1555_crop.jpg","cr":"R. Decker · Public domain"},{"y":1560,"yl":"1550–1575","cat":"saba","t":"Seguidor de Bosch: São Tiago e o mago Hermógenes, cercado de bruxas e criaturas.","img":"../img/w/30.jpg","url":"https://commons.wikimedia.org/wiki/File:St_jacob.jpg","cr":"Follower of Hieronymus Bosch · Public domain"},{"y":1565,"yl":"1565","cat":"saba","t":"Pieter van der Heyden, segundo Bruegel: São Tiago e o mago Hermógenes.","img":"../img/w/31.jpg","url":"https://commons.wikimedia.org/wiki/File:Pieter_van_der_Heyden_after_Pieter_Bruegel_the_Elder,_Saint_James_and_the_Magician_Hermogenes,_published_1565,_NGA_47607.jpg","cr":"Pieter van der Heyden after Pieter Bruegel the Elder · CC0"},{"y":1565,"yl":"1565","cat":"saba","t":"Pieter van der Heyden, segundo Bruegel: A queda do mago.","img":"../img/w/32.jpg","url":"https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_(1565)_Fall_of_the_Magician.jpg","cr":"Pieter Bruegel (I) · Public domain"},{"y":1568,"yl":"1568","cat":"execucoes","t":"Wickiana: o destino de duas acusadas no interior de Berna.","img":"../img/w/33.jpg","url":"https://commons.wikimedia.org/wiki/File:Wickiana-Erlach-1568.jpeg","cr":"Johann Jakob Wick · Public domain"},{"y":1571,"yl":"1571","cat":"execucoes","t":"Wickiana: Margreth Wuriner queimada como bruxa em Schwyz.","img":"../img/w/34.jpg","url":"https://commons.wikimedia.org/wiki/File:Verbrennung_Schwyz_1571.JPG","cr":"Johann Jakob Wick · Public domain"},{"y":1573,"yl":"1573","cat":"execucoes","t":"Wickiana: cinco mulheres queimadas em Lausanne em 14 de fevereiro de 1573.","img":"../img/w/35.jpg","url":"https://commons.wikimedia.org/wiki/File:Wickiana_Lausanne_1573.jpeg","cr":"Johann Jakob Wick · Public domain"},{"y":1575,"yl":"1560–1587","cat":"execucoes","t":"Wickiana: execução de Verena Trost, Barbara Meyer e Anna Lang em Bremgarten.","img":"../img/w/36.jpg","url":"https://commons.wikimedia.org/wiki/File:Wickiana1.jpg","cr":"Johann Jakob Wick · Public domain"},{"y":1576,"yl":"1576","cat":"livros","t":"Malleus Maleficarum, frontispício da edição de Veneza.","img":"../img/w/37.jpg","url":"https://commons.wikimedia.org/wiki/File:Malleus_Maleficarum_edi%C3%A7%C3%A3o_1576_Veneza.jpg","cr":"Heirinch Kramer e James Sprenger · Public domain"},{"y":1580,"yl":"1560–1587","cat":"execucoes","t":"Wickiana: 21 pessoas executadas numa mesma fogueira por ordem de Jacob Truchsess de Waldsee.","img":"../img/w/38.jpg","url":"https://commons.wikimedia.org/wiki/File:Wickiana3.jpg","cr":"Johann Jakob Wick · Public domain"},{"y":1580,"yl":"séc. XVI","cat":"livros","t":"Malleus Maleficarum: abertura da bula de Inocêncio VIII impressa no livro.","img":"../img/w/39.jpg","url":"https://commons.wikimedia.org/wiki/File:Malleus_Maleficarum,_The...Bull_of_Innocent_VIII._Wellcome_M0013811.jpg","cr":"CC BY 4.0"},{"y":1584,"yl":"1584","cat":"livros","t":"The Discoverie of Witchcraft, de Reginald Scot.","img":"../img/w/20.jpg","url":"https://commons.wikimedia.org/wiki/File:Reginald_Scott,_The_Discoverie_of_Witchcraft_(1584).jpg","cr":"domínio público"},{"y":1585,"yl":"1585","cat":"execucoes","t":"Wickiana: três mulheres executadas em Baden (Suíça), 4 de novembro de 1585.","img":"../img/w/40.jpg","url":"https://commons.wikimedia.org/wiki/File:Wickiana5.jpg","cr":"Johann Jakob Wick · Public domain"},{"y":1587,"yl":"1587","cat":"execucoes","t":"Wickiana: três acusadas executadas pelo conde de Sulz; ao lado, os danos que lhes eram atribuídos.","img":"../img/w/41.jpg","url":"https://commons.wikimedia.org/wiki/File:Wickiana6.jpg","cr":"Johann Jakob Wick · Public domain"},{"y":1591,"yl":"1591","cat":"processos","t":"Newes from Scotland: as bruxas de North Berwick num panfleto da época.","img":"../img/w/42.jpg","url":"https://commons.wikimedia.org/wiki/File:North_Berwick_witches.jpg","cr":"Public domain"},{"y":1591,"yl":"1591","cat":"magia","t":"Tabela da Steganographia copiada à mão por John Dee em 1591.","img":"../img/w/43.png","url":"https://commons.wikimedia.org/wiki/File:Chart_in_the_hand_of_Dr_John_Dee._Steganographiae.png","cr":"John Dee · CC0"},{"y":1606,"yl":"1606","cat":"saba","t":"Frans Francken II, A cozinha das bruxas.","img":"../img/w/44.jpg","url":"https://commons.wikimedia.org/wiki/File:Frans_Francken_(II)_-_The_Witches%27_Kitchen.jpg","cr":"Frans Francken the Younger · Public domain"},{"y":1606,"yl":"1606","cat":"magia","t":"Steganographia de Trithemius (escrita c. 1499, impressa em 1606).","img":"../img/w/45.jpg","url":"https://commons.wikimedia.org/wiki/File:Trithemius-Johannes-Steganographia-Johannes-Saurius,-1608.-Digitized-photographic-reproduction-provided-by-the-Herzog-August-Bibliothek.jpg","cr":"Trithemius, Johannes. Steganographia. Frankfurt: Johannes Saurius?, 1606. Digiti · Public domain"},{"y":1610,"yl":"1610","cat":"saba","t":"Frans Francken II, A cozinha das bruxas (versão de 1610).","img":"../img/w/46.jpg","url":"https://commons.wikimedia.org/wiki/File:Frans_II_Francken_%E2%80%93_A_Witches%27_Kitchen.jpg","cr":"Frans Francken the Younger · Public domain"},{"y":1610,"yl":"c. 1610","cat":"saba","t":"Jacques de Gheyn II, Bruxas preparando-se para o sabá.","img":"../img/w/47.jpg","url":"https://commons.wikimedia.org/wiki/File:Witches_Preparing_for_Sabbath_MET_DP838011.jpg","cr":"Jacob de Gheyn II · CC0"},{"y":1610,"yl":"c. 1600–1610","cat":"saba","t":"Jacques de Gheyn II, Duas bruxas com um gato.","img":"../img/w/48.jpg","url":"https://commons.wikimedia.org/wiki/File:Jacob_de_Gheyn_(II)_-_Two_Witches_with_a_Cat_-_WGA08698.jpg","cr":"Jacob de Gheyn II · Public domain"},{"y":1610,"yl":"c. 1610","cat":"saba","t":"Andries Jacobsz. Stock, Sabá das bruxas (gravura).","img":"../img/w/49.jpg","url":"https://commons.wikimedia.org/wiki/File:Andries_Jacobsz._Stock_-_Witches%27_Sabbath_-_WGA21799.jpg","cr":"Andries Jacobsz Stock · Public domain"},{"y":1626,"yl":"1608 / 1626","cat":"livros","t":"Compendium Maleficarum de Guazzo: crianças apresentadas no sabá (xilogravura).","img":"../img/w/50.jpg","url":"https://commons.wikimedia.org/wiki/File:Opfer-Teufel_Familie.jpg","cr":"Radbot · CC BY-SA 3.0"},{"y":1626,"yl":"1626","cat":"livros","t":"Compendium Maleficarum, folha de rosto da edição de 1626.","img":"../img/w/23.png","url":"https://commons.wikimedia.org/wiki/File:Compendium_Maleficarum-1626-title.png","cr":"domínio público"},{"y":1627,"yl":"1627","cat":"processos","t":"A Drudenhaus de Bamberg, prisão construída para acusados de bruxaria.","img":"../img/w/51.jpg","url":"https://commons.wikimedia.org/wiki/File:Hexengefaengnis_Bamberg.JPG","cr":"Public domain"},{"y":1627,"yl":"1627","cat":"processos","t":"Drudenhaus de Bamberg: fachada e plantas dos andares.","img":"../img/w/52.jpg","url":"https://commons.wikimedia.org/wiki/File:Bamberger_Malefizhaus_1627_Staatsbiblithek_Bamberg.jpg","cr":"Public domain"},{"y":1634,"yl":"1634","cat":"processos","t":"Suposto pacto de Urbain Grandier com o diabo, apresentado como prova no processo.","img":"../img/w/53.jpg","url":"https://commons.wikimedia.org/wiki/File:Urbainpact.jpg","cr":"Public domain"},{"y":1634,"yl":"1634","cat":"processos","t":"Gravura da execução de Urbain Grandier em Loudun.","img":"../img/w/54.jpg","url":"https://commons.wikimedia.org/wiki/File:Ex%C3%A9cution_d%27Urbain_Grandier.jpg","cr":"Public domain"},{"y":1635,"yl":"1635","cat":"saba","t":"David Teniers II, Cena de bruxaria.","img":"../img/w/55.jpg","url":"https://commons.wikimedia.org/wiki/File:Witch_scene,_by_David_Teniers_II,_1635_(private_collection,_Brussels).jpg","cr":"David Teniers the Younger · Public domain"},{"y":1645,"yl":"c. 1640–1650","cat":"saba","t":"David Teniers II, Preparação para o sabá.","img":"../img/w/56.jpg","url":"https://commons.wikimedia.org/wiki/File:Preparation_for_the_Witches%27_Sabbath_(David_Teniers_II).jpg","cr":"David Teniers the Younger · Public domain"},{"y":1647,"yl":"1647","cat":"livros","t":"Frontispício de The Discovery of Witches: Matthew Hopkins e os supostos espíritos familiares.","img":"../img/w/57.jpg","url":"https://commons.wikimedia.org/wiki/File:Matthew_Hopkins_Witch_Finder_Generall_(BM_1868,0808.3233).jpg","cr":"Print made by: Anonymous Published by: Richard Royston · Public domain"},{"y":1669,"yl":"1669","cat":"livros","t":"Malleus Maleficarum, folha de rosto da edição de Lyon.","img":"../img/w/24.jpg","url":"https://commons.wikimedia.org/wiki/File:Malleus_maleficarum,_Lyon_1669,_Titelseite.jpg","cr":"domínio público"},{"y":1675,"yl":"c. 1675","cat":"saba","t":"David Teniers II, Cena noturna: uma bruxa arranca mandrágora junto à forca.","img":"../img/w/58.jpg","url":"https://commons.wikimedia.org/wiki/File:David_Teniers_II,_Karlsruhe,_Staatliche_Kunsthalle.jpg","cr":"David Teniers the Younger · Public domain"},{"y":1681,"yl":"1681","cat":"livros","t":"Saducismus Triumphatus: criança levitando diante de testemunhas.","img":"../img/w/59.jpg","url":"https://commons.wikimedia.org/wiki/File:Child-levitation-witchcraft-Saducismus-Triumphatus.jpg","cr":"William Faithorne · Public domain"},{"y":1681,"yl":"1681","cat":"livros","t":"Saducismus Triumphatus: a bruxa de Endor.","img":"../img/w/60.jpg","url":"https://commons.wikimedia.org/wiki/File:Endor.jpg","cr":"William Faithorne or his sonne William Faithorne the Younger · Public domain"},{"y":1700,"yl":"1700","cat":"livros","t":"Saducismus Triumphatus, 3ª edição: o diabo e o tambor.","img":"../img/w/61.png","url":"https://commons.wikimedia.org/wiki/File:Devil_and_Drum_from_Saducismus_Triumphatus.png","cr":"Joseph Glanvill · Public domain"},{"y":1760,"yl":"séc. XVIII","cat":"magia","t":"Clavicula Salomonis: espadas e sinais mágicos numa cópia manuscrita.","img":"../img/w/19.jpg","url":"https://commons.wikimedia.org/wiki/File:Clavicula_Salomonis_swords.jpg","cr":"domínio público"},{"y":1798,"yl":"1797–1798","cat":"saba","t":"Francisco de Goya, O sabá (Museo Lázaro Galdiano).","img":"../img/w/62.jpg","url":"https://commons.wikimedia.org/wiki/File:GOYA_-_El_aquelarre_(Museo_L%C3%A1zaro_Galdiano,_Madrid,_1797-98).jpg","cr":"Francisco Goya · Public domain"},{"y":1799,"yl":"1799","cat":"saba","t":"Goya, Os caprichos nº 68: Linda maestra.","img":"../img/w/63.jpg","url":"https://commons.wikimedia.org/wiki/File:Linda_maestra.jpg","cr":"Francisco Goya · Public domain"},{"y":1799,"yl":"1797–1799","cat":"saba","t":"Goya, Os caprichos: Volaverunt.","img":"../img/w/64.jpg","url":"https://commons.wikimedia.org/wiki/File:Zij_hebben_gevlogen_Volaverunt_(titel_op_object)_Los_Caprichos_(serietitel),_RP-P-1921-2082.jpg","cr":"Rijksmuseum · CC0"},{"y":1822,"yl":"1820–1823","cat":"saba","t":"Goya, O grande bode (Pinturas negras), já fora do período dos processos.","img":"../img/w/65.jpg","url":"https://commons.wikimedia.org/wiki/File:Francisco_de_Goya_y_Lucientes_-_Witches_Sabbath_(The_Great_He-Goat)_-_WGA10108.jpg","cr":"Francisco Goya · Public domain"}];
+const GCATS={todos:"Todas",execucoes:"Execuções e processos ilustrados",saba:"Sabá e imaginário",livros:"Livros e gravuras de tratados",processos:"Documentos e lugares",magia:"Magia e escrita secreta"};
+let gCat="todos", gPer="todos";
+chips(document.getElementById("gCat"),Object.entries(GCATS),()=>gCat,v=>{gCat=v;renderGal()});
+chips(document.getElementById("gPer"),[["todos","Todos"],...PERIODS.map(p=>[p[0],`${p[1]} (${p[2]}–${p[3]})`]),["depois","Depois de 1800"]],()=>gPer,v=>{gPer=v;renderGal()});
+function renderGal(){
+  const list=GALLERY.filter(g=>(gCat==="todos"||g.cat===gCat)&&(gPer==="todos"||(gPer==="depois"?g.y>1800:(perOf(g.y)||[])[0]===gPer)));
+  document.getElementById("gCount").textContent=`${list.length} de ${GALLERY.length} imagens`;
+  document.getElementById("gal").innerHTML=list.length?list.map(g=>`<figure class="gi"><a href="${esc(g.url)}" aria-label="${esc(g.t)}"><img loading="lazy" src="${esc(g.img)}" alt="${esc(g.t)}"></a>
+    <figcaption><b>${esc(g.yl)}</b>${esc(g.t)}<small>${esc(g.cr||"Wikimedia Commons")}</small></figcaption></figure>`).join(""):`<p class="empty">Nenhuma imagem com esses filtros.</p>`;
+}
+
+// ---------- biblioteca ----------
+const BOOKS=[
+  // obras da época
+  {g:"epoca",y:1480,t:"Formicarius",a:"Johannes Nider",l:"Latim",id:"gpl_1839756",n:"Incunábulo: edição impressa poucos anos depois da primeira (1475). O livro V trata de bruxaria."},
+  {g:"epoca",y:1489,t:"De lamiis et phitonicis mulieribus",a:"Ulrich Molitor",l:"Latim",id:"delamiisetphiton00moli",n:"Edição de 1489, com as primeiras xilogravuras de bruxas."},
+  {g:"epoca",y:1494,t:"Malleus Maleficarum",a:"Heinrich Kramer (Institoris)",l:"Latim",id:"9413083.nlm.nih.gov",n:"Edição de 1494, do acervo da National Library of Medicine (EUA)."},
+  {g:"epoca",y:1533,t:"De occulta philosophia",a:"Heinrich Cornelius Agrippa",l:"Latim",id:"DeOccultaPhilosophiaLoc1533",n:"Primeira edição completa, com os alfabetos mágicos. Exemplar da Biblioteca do Congresso (EUA)."},
+  {g:"epoca",y:1563,t:"De praestigiis daemonum",a:"Johann Weyer",l:"Latim",id:"depraestigiisdae00weye",n:"Primeira edição da crítica médica aos processos."},
+  {g:"epoca",y:1576,t:"Quaestio de strigibus",a:"Bartolomeo Spina",l:"Latim",id:"bub_gb_pjJTu4749pUC",n:"Edição de 1576 do tratado escrito em 1523."},
+  {g:"epoca",y:1580,t:"De la démonomanie des sorciers",a:"Jean Bodin",l:"Francês",id:"delademonomanied00bodi",n:"Primeira edição, Paris, 1580."},
+  {g:"epoca",y:1592,t:"De sortilegiis",a:"Paolo Grillandi",l:"Latim",id:"bub_gb_RDTC-zwrGYQC",n:"Manual de um juiz italiano sobre feitiçaria, em edição de 1592 junto com o De lamiis de Ponzinibio."},
+  {g:"epoca",y:1595,t:"Daemonolatreiae libri tres",a:"Nicolas Rémy",l:"Latim",id:"bub_gb_G4MxfpUNthwC",n:"Primeira edição, Lyon, 1595."},
+  {g:"epoca",y:1597,t:"Daemonologie",a:"Jaime VI da Escócia",l:"Inglês",id:"bim_early-english-books-1475-1640_daemonologie-in-forme-o_james-i_1597",n:"Primeira edição, Edimburgo, 1597."},
+  {g:"epoca",y:1606,t:"Disquisitionum magicarum libri sex (tomo 1)",a:"Martín Del Río",l:"Latim",id:"BSG_8R516INV2406RES",n:"Edição de 1606, Biblioteca Sainte-Geneviève (Paris)."},
+  {g:"epoca",y:1608,t:"Steganographia",a:"Johannes Trithemius",l:"Latim",id:"SteganographiaBSB1608",n:"Edição de 1608 do livro de escrita secreta disfarçado de magia."},
+  {g:"epoca",y:1608,t:"Compendium maleficarum",a:"Francesco Maria Guazzo",l:"Latim",id:"compendiummalefi00guaz",n:"Primeira edição, Milão, 1608, com as xilogravuras."},
+  {g:"epoca",y:1613,t:"The Wonderfull Discoverie of Witches in the Countie of Lancaster",a:"Thomas Potts",l:"Inglês",id:"bim_early-english-books-1475-1640_the-wonderfull-discoveri_potts-thomas_1613",n:"Relato oficial do processo das bruxas de Pendle."},
+  {g:"epoca",y:1632,t:"Cautio criminalis",a:"Friedrich Spee",l:"Latim",id:"bub_gb_PcAkeEFT9ysC",n:"Edição de 1632 da crítica à tortura nos processos."},
+  {g:"epoca",y:1647,t:"The Discovery of Witches",a:"Matthew Hopkins",l:"Inglês",id:"per_witchcraft-in-europe-and-america_hopkins-matthew_1647_488",n:"O panfleto do “Caçador de Bruxas”, 1647."},
+  {g:"epoca",y:1681,t:"Saducismus triumphatus",a:"Joseph Glanvill",l:"Inglês",id:"2354009R.nlm.nih.gov",n:"Primeira edição, 1681, com as gravuras."},
+  {g:"epoca",y:1691,t:"De betoverde weereld",a:"Balthasar Bekker",l:"Holandês",id:"per_witchcraft-in-europe-and-america_de-betoverde-weereld-zy_bekker-balthasar-1_1691-1693_77",n:"A crítica de Bekker à crença em bruxas, 1691–1693."},
+  {g:"epoca",y:1700,t:"More Wonders of the Invisible World",a:"Robert Calef",l:"Inglês",id:"morewondersofinv1700cale",n:"Primeira edição, 1700: a crítica aos julgamentos de Salem."},
+  {g:"epoca",y:1693,t:"The Wonders of the Invisible World",a:"Cotton Mather",l:"Inglês",id:"wondersofinvisib00mathuoft",n:"Reimpressão de 1862 da defesa dos julgamentos de Salem (1693)."},
+  // estudos e traduções antigas
+  {g:"estudos",y:1867,t:"Salem Witchcraft",a:"Charles W. Upham",l:"Inglês",id:"cihm_34248",n:"Estudo clássico sobre Salem, com a história da aldeia e das crenças."},
+  {g:"estudos",y:1880,t:"Geschichte der Hexenprozesse",a:"Wilhelm G. Soldan e Heinrich Heppe",l:"Alemão",id:"soldansgeschicht00sold",n:"Primeira grande história dos processos de bruxaria na Alemanha."},
+  {g:"estudos",y:1897,t:"The Witch-Persecutions",a:"George L. Burr (org.)",l:"Inglês",id:"burr-the-witch-persecutions",n:"Coletânea de documentos da época traduzidos para o inglês."},
+  {g:"estudos",y:1911,t:"A History of Witchcraft in England from 1558 to 1718",a:"Wallace Notestein",l:"Inglês",id:"ahistorywitchcr00notegoog",n:"Estudo com base nos processos ingleses."},
+  {g:"estudos",y:1924,t:"Daemonologie (edição moderna)",a:"Jaime VI / ed. G. B. Harrison",l:"Inglês",id:"kingjamesfirstdm00jame",n:"Reedição de 1924 do texto de 1597, junto com o panfleto Newes from Scotland."},
+  {g:"estudos",y:1926,t:"The History of Witchcraft and Demonology",a:"Montague Summers",l:"Inglês",id:"historyofwitchcr00summ_1",n:"Muito citado, mas o autor acreditava na realidade da bruxaria: leia com espírito crítico."},
+  {g:"estudos",y:1928,t:"Malleus Maleficarum (tradução inglesa)",a:"Tradução de Montague Summers",l:"Inglês",id:"b3136245x",n:"Primeira tradução inglesa completa do Malleus."},
+];
+const BGRP={todos:"Todos",epoca:"Obras da época",estudos:"Estudos e traduções antigas"};
+let bGrp="todos", bLang="todos";
+chips(document.getElementById("bGrp"),Object.entries(BGRP),()=>bGrp,v=>{bGrp=v;renderBooks()});
+chips(document.getElementById("bLang"),[["todos","Todas"],...[...new Set(BOOKS.map(b=>b.l))].sort().map(l=>[l,l])],()=>bLang,v=>{bLang=v;renderBooks()});
+document.getElementById("bQ").oninput=renderBooks;
+function renderBooks(){
+  const q=document.getElementById("bQ").value.trim().toLowerCase();
+  const list=BOOKS.filter(b=>(bGrp==="todos"||b.g===bGrp)&&(bLang==="todos"||b.l===bLang)&&(!q||(b.t+" "+b.a).toLowerCase().includes(q))).sort((a,b)=>a.y-b.y);
+  document.getElementById("bCount").textContent=`${list.length} de ${BOOKS.length} livros`;
+  document.getElementById("books").innerHTML=list.length?list.map(b=>`<article class="bk${b.g==="estudos"?" mod":""}">
+    <span class="yr">${b.y}</span><h4>${esc(b.t)}</h4><p>${esc(b.a)}</p>
+    <div class="tags"><span>${esc(b.l)}</span><span>${esc(BGRP[b.g])}</span></div>
+    <p>${esc(b.n)}</p>
+    <a class="read" href="https://archive.org/embed/${encodeURIComponent(b.id)}" aria-label="${esc(b.t)} (${b.y})">Ler aqui</a></article>`).join(""):`<p class="empty">Nenhum livro com esses filtros.</p>`;
+}
+
+// ---------- magia e wicca ----------
+const MI = {"clav":{"img":"../img/w/66.jpg","url":"https://commons.wikimedia.org/wiki/File:Clavicula_Salomonis_BL_Oriental_14759_35a.jpg","cr":"Public domain"},"pent":{"img":"../img/w/67.png","url":"https://commons.wikimedia.org/wiki/File:Pentacle_of_Solomon_(The_True_Keys_of_Solomon,_1775-76).png","cr":"Anonymous occultist · Public domain"},"salo18":{"img":"../img/w/68.jpg","url":"https://commons.wikimedia.org/wiki/File:Salomonis_clavicula._-_Livre_IV_de_la_philosophie_occulte_attribu%C3%A9_%C3%A0_Henry_Corneille_Agrippa_(42)._-_btv1b10036528z_(07_of_49).jpg","cr":"Public domain"},"hept":{"img":"../img/w/69.jpg","url":"https://commons.wikimedia.org/wiki/File:Heptameron_magic_circle_1565.jpg","cr":"Pseudo-Peter de Abano · Public domain"},"moon":{"img":"../img/w/70.png","url":"https://commons.wikimedia.org/wiki/File:Pentacles_of_the_Moon_(Plate_XII,_The_Key_of_Solomon_the_King,_1888).png","cr":"Samuel Liddell MacGregor Mathers (translator of original work by anonymous occul · Public domain"},"buer":{"img":"../img/w/71.png","url":"https://commons.wikimedia.org/wiki/File:10-Buer_seal.png","cr":"S.L. MacGregor Mathers and Aleister Crowley · Public domain"},"verum":{"img":"../img/w/72.png","url":"https://commons.wikimedia.org/wiki/File:Grimoirium_verum_full_sigil_of_lucifer.png","cr":"Public domain"},"albert":{"img":"../img/w/73.png","url":"https://commons.wikimedia.org/wiki/File:PetitAlbertCoverPage.png","cr":"Geekyroyalaficionado · CC0"},"trotula":{"img":"../img/w/74.jpg","url":"https://commons.wikimedia.org/wiki/File:Trotula_De_Ornatu_Mulierum_15th_century.jpg","cr":"PHGCOM · Public domain"},"healer":{"img":"../img/w/75.jpg","url":"https://commons.wikimedia.org/wiki/File:Trotula_of_Salerno_Miscellanea_medica_XVIII_Early_14th_Century.jpg","cr":"Miscellanea medica XVIII · CC0"},"hild":{"img":"../img/w/76.jpg","url":"https://commons.wikimedia.org/wiki/File:Ildegarda_di_bingen,_physica,_renania,_1310_ca._(ashburnham_1323).jpg","cr":"Sailko · CC BY 3.0"},"mandr":{"img":"../img/w/77.jpg","url":"https://commons.wikimedia.org/wiki/File:Tacuinum_Sanitatis_Mandrake_Dog.jpg","cr":"Public domain"},"mandr2":{"img":"../img/w/78.png","url":"https://commons.wikimedia.org/wiki/File:Marzell(1922)Kap06-Abb03_englischen_Hs_13Jh_nach_Payne_1904.png","cr":"Anonymous medieval artists · Public domain"},"aradia":{"img":"../img/w/79.jpg","url":"https://commons.wikimedia.org/wiki/File:Aradia-title-page.jpg","cr":"Public domain"},"madd":{"img":"../img/w/80.jpg","url":"https://commons.wikimedia.org/wiki/File:Maddalena_of_Florence.jpg","cr":"Public domain"},"leland":{"img":"../img/w/81.jpg","url":"https://commons.wikimedia.org/wiki/File:Charles_Leland_face_profile_w_hat.jpg","cr":"Public domain"}};
+const IA_EMBED=id=>`https://archive.org/embed/${encodeURIComponent(id)}`;
+const MTYPES={grimorio:"Grimórios (magia erudita)",popular:"Magia popular",cura:"Cura, ervas e mulheres"};
+const MAGIC=[
+  {k:"grimorio", yl:"séc. XV–XVIII", t:"Clavicula Salomonis (A Chave de Salomão)", im:["clav","pent"],
+   d:"O grimório mais copiado da Europa. Ensina purificações, horários planetários, como traçar o círculo mágico, fabricar e consagrar ferramentas (faca, varinha) e desenhar “pentáculos”. As versões em latim e italiano aparecem no século XV; a imagem é de um manuscrito do século XVII.",
+   c:"Era magia de homens letrados (clérigos, médicos, estudantes), que muitas vezes se viam como piedosos. Possuir um exemplar podia levar a um processo, mas raramente à fogueira.",
+   w:"Fonte direta. Gardner tirou dela, pela tradução inglesa de 1889, ferramentas e gestos do ritual wicca: a faca ritual (athame), o círculo e a consagração dos instrumentos.",
+   r:[["MCRGen1","Ler manuscrito alemão (1752)"],["b24884431","Ler tradução inglesa (1889)"]]},
+  {k:"grimorio", yl:"séc. XVI (1655 em inglês)", t:"Heptameron, ou Elementos Mágicos", im:["hept"],
+   d:"Atribuído ao médico Pietro d’Abano (morto em 1316), mas provavelmente bem posterior. Explica como traçar um círculo de proteção conforme o dia, a hora e os anjos de cada planeta. Impresso no século XVI junto com obras de Agrippa.",
+   c:"Mostra como a magia ritual se apoiava na astrologia: cada dia e hora tinham seus anjos e nomes.",
+   w:"Indireta. Inspirou o círculo com os quatro pontos cardeais usado pela Golden Dawn no século XIX, e daí passou à Wicca.",
+   r:[["cu31924006718757","Ler edição inglesa (1655)"]]},
+  {k:"grimorio", yl:"séc. XVII (ed. 1904)", t:"Lemegeton / Ars Goetia (A Chave Menor de Salomão)", im:["buer"],
+   d:"Coletânea inglesa do século XVII com 72 espíritos, cada um com seu selo, posto e poderes. A edição mais conhecida é a de Mathers e Crowley (1904).",
+   c:"É magia de invocação de demônios, exatamente o que os teólogos condenavam. Não tem relação com as mulheres processadas nos vilarejos.",
+   w:"Indireta, via Golden Dawn e Aleister Crowley, com quem Gardner se encontrou em 1947.",
+   r:[["ac_goetia","Ler edição de 1904"]]},
+  {k:"grimorio", yl:"1608 (manuscritos)", t:"O Livro de Abramelin", im:[],
+   d:"Diz contar a magia que um judeu de Worms do século XV aprendeu no Egito. Os manuscritos alemães mais antigos são de 1608. Traz uma longa preparação espiritual e quadrados de letras mágicas.",
+   c:"Os quadrados de letras são um paralelo interessante para o Voynich: escrita organizada em grades com poder atribuído.",
+   w:"Indireta: muito valorizado por Crowley e pela Golden Dawn.",
+   r:[["CabalaMysticaAegyptiorumEtPatriarcharum-1750","Ler manuscrito alemão (1750)"],["sacred-magic-abramelin","Ler tradução inglesa (1900)"]]},
+  {k:"grimorio", yl:"séc. XVIII", t:"Grimorium Verum", im:["verum"],
+   d:"Grimório francês que diz ter sido impresso em 1517, mas é do século XVIII. Ensina pactos e traz selos de demônios.",
+   c:"A data falsa era um truque comum para dar ar de antiguidade a esses livros.",
+   w:"Pouca ou nenhuma.", r:[]},
+  {k:"popular", yl:"séc. XVIII", t:"Petit Albert (Segredos maravilhosos da magia natural)", im:["albert"],
+   d:"Livrinho francês barato, vendido por ambulantes, com receitas de amuletos, curas, feitiços de amor, a “mão da glória” e truques domésticos.",
+   c:"É o tipo de livro que circulava entre gente comum. Ter um em casa podia gerar suspeita, mas a maioria dos leitores nunca foi processada.",
+   w:"Nenhuma direta; é um bom retrato da magia popular que a Wicca depois romantizou.",
+   r:[["b33016306","Ler edição de 1765"]]},
+  {k:"popular", yl:"c. 1600", t:"Galdrabók", im:[],
+   d:"Pequeno livro islandês de feitiços com sinais desenhados (staves), misturando orações cristãs e nomes nórdicos. Já aparece no catálogo desta página.",
+   c:"Exemplo raro de livro de feitiços que sobreviveu; muitos foram queimados como prova nos processos.",
+   w:"Nenhuma direta; os sinais islandeses são populares hoje em correntes pagãs modernas.", r:[]},
+  {k:"cura", yl:"séc. XII (cópias até o XV)", t:"Trotula: os tratados de medicina das mulheres de Salerno", im:["trotula","healer"],
+   d:"Três textos sobre doenças das mulheres, parto e cosméticos, ligados à escola médica de Salerno e a uma médica chamada Trota. Foram copiados em centenas de manuscritos.",
+   c:"Fala de ervas, banhos e do corpo feminino: os mesmos temas das seções herbal e “balneológica” do Voynich, e um bom material para cruzar.",
+   w:"Inspirou a imagem moderna da “sábia curandeira”, que a Wicca adotou de forma idealizada.",
+   r:[["trotulademestrej00barcuoft","Ler versão catalã (ed. 1917)"]]},
+  {k:"cura", yl:"séc. XII (cópia c. 1310)", t:"Physica, de Hildegarda de Bingen", im:["hild"],
+   d:"Livro da abadessa alemã sobre as virtudes curativas de plantas, pedras e animais. A imagem é de uma cópia do início do século XIV.",
+   c:"Escrito por uma religiosa respeitada: mostra que o saber sobre ervas não era coisa de “bruxas”.",
+   w:"Hildegarda é muito citada hoje em círculos de ervas e espiritualidade, mas era uma monja católica, depois declarada santa.", r:[]},
+  {k:"cura", yl:"c. 1390", t:"Tacuinum Sanitatis: a mandrágora", im:["mandr","mandr2"],
+   d:"Manual ilustrado de saúde, de origem árabe, muito copiado no norte da Itália no fim do século XIV. A mandrágora aparece amarrada a um cão, que segundo a lenda deveria arrancá-la, porque o grito da raiz mataria quem a puxasse.",
+   c:"Mesma região e quase a mesma época sugeridas para o Voynich, com plantas desenhadas com raízes grandes e expressivas, como no herbal do Voynich.",
+   w:"A mandrágora virou símbolo da “erva das bruxas” e aparece em livros wicca modernos.", r:[]},
+];
+let mType="todos";
+chips(document.getElementById("mType"),[["todos","Todos"],...Object.entries(MTYPES)],()=>mType,v=>{mType=v;renderMagic()});
+function renderMagic(){
+  const list=MAGIC.filter(m=>mType==="todos"||m.k===mType);
+  document.getElementById("mCount").textContent=`${list.length} de ${MAGIC.length} itens`;
+  document.getElementById("magic").innerHTML=list.map(m=>{
+    const im=m.im.map(k=>MI[k]).filter(Boolean)[0];
+    return `<article class="card">${im?`<a class="im" href="${esc(im.url)}" aria-label="${esc(m.t)}"><img loading="lazy" src="${esc(im.img)}" alt="${esc(m.t)}"></a>`:""}<div class="b">
+      <span class="yr">${esc(m.yl)}</span><span class="type" style="color:var(--t5)">${esc(MTYPES[m.k])}</span>
+      <h4>${esc(m.t)}</h4><p>${esc(m.d)}</p>
+      <div class="com"><b>Comentário</b>${esc(m.c)}</div>
+      <div class="wic"><b>Relação com a Wicca</b>${esc(m.w)}</div>
+      ${m.im.length>1?`<div class="links">${m.im.slice(1).map(k=>MI[k]?`<a href="${esc(MI[k].url)}">Ver outra imagem</a>`:"").join("")}</div>`:""}
+      <div class="reads">${m.r.map(([id,l])=>`<a class="read" href="${IA_EMBED(id)}" aria-label="${esc(m.t)}: ${esc(l)}">${esc(l)}</a>`).join("")}</div>
+      ${im?`<span class="credit"><a href="${esc(im.url)}">${esc(im.cr)}</a></span>`:""}
+    </div></article>`;}).join("");
+}
+const WTL=[
+  {y:"1828",t:"Jarcke: a bruxaria como religião pagã",d:"O jurista alemão Karl Ernst Jarcke sugere que as bruxas seriam restos de uma antiga religião pagã. A ideia seria retomada muitas vezes."},
+  {y:"1862",t:"Michelet, La Sorcière",d:"O historiador francês Jules Michelet descreve a bruxa como camponesa rebelde e curandeira do povo, perseguida pela Igreja. Livro mais literário que histórico, mas muito influente.",r:["lasorcire00mich","Ler (francês, 1862)"]},
+  {y:"1888",t:"Fundação da Golden Dawn",d:"Ordem de magia cerimonial em Londres que reúne o material dos velhos grimórios num sistema de rituais. Boa parte da estrutura ritual da Wicca vem daí."},
+  {y:"1889",t:"Mathers traduz a Chave de Salomão",d:"Um dos fundadores da Golden Dawn publica a Clavicula em inglês. É por essa tradução que Gardner conhece as ferramentas do ritual.",r:["b24884431","Ler (1889)"],im:"moon"},
+  {y:"1899",t:"Leland, Aradia, ou o Evangelho das Bruxas",d:"O folclorista americano Charles Leland publica textos que diz ter recebido de uma informante toscana, Maddalena, sobre um culto a Diana e sua filha Aradia. A autenticidade é discutida até hoje.",r:["aradiaorgospelof00lela","Ler (1899)"],im:"aradia",im2:"madd"},
+  {y:"1904",t:"Ars Goetia de Mathers e Crowley",d:"Edição inglesa da Goetia. Crowley se torna a figura central da magia ocultista do início do século XX.",r:["ac_goetia","Ler (1904)"]},
+  {y:"1921",t:"Murray, The Witch-Cult in Western Europe",d:"A egiptóloga Margaret Murray defende que as acusadas pertenciam a um culto pagão de fertilidade organizado em grupos de 13. A tese fez enorme sucesso, mas os historiadores mostraram que ela selecionava trechos das fontes; hoje é rejeitada.",r:["witchcultinweste00murr","Ler (1921)"]},
+  {y:"1933",t:"Murray, The God of the Witches",d:"Murray amplia sua tese, agora para o grande público.",cp:true},
+  {y:"1939",t:"Gardner diz ter sido iniciado",d:"Gerald Gardner, funcionário aposentado, afirma ter sido iniciado num grupo de bruxas em New Forest, no sul da Inglaterra. A existência desse grupo antigo nunca foi comprovada.",cp:true},
+  {y:"1947",t:"Gardner encontra Aleister Crowley",d:"Gardner recebe de Crowley material e autorização ligados à magia ocultista; trechos de Crowley entram nos primeiros rituais wicca.",cp:true},
+  {y:"1949",t:"High Magic’s Aid",d:"Romance de Gardner, ambientado na Idade Média, que já apresenta rituais parecidos com os da futura Wicca.",cp:true},
+  {y:"1951",t:"Fim da lei de bruxaria de 1735",d:"A Inglaterra revoga a antiga lei e a substitui por uma lei contra médiuns fraudulentos. A partir daí Gardner pode falar publicamente.",cp:false},
+  {y:"1953–1957",t:"Doreen Valiente reescreve os rituais",d:"A sacerdotisa Doreen Valiente reescreve boa parte do “Livro das Sombras” de Gardner, reduzindo os trechos de Crowley. Sua “Carga da Deusa” adapta passagens de Aradia.",cp:true},
+  {y:"1954",t:"Witchcraft Today: nasce a Wicca pública",d:"Gardner publica o livro que apresenta a Wicca como sobrevivência de uma religião antiga, com introdução de Margaret Murray.",cp:true},
+  {y:"anos 1960",t:"Expansão",d:"Alex Sanders cria a tradição “alexandrina” na Inglaterra e Raymond Buckland leva a Wicca gardneriana aos Estados Unidos (1964).",cp:true},
+  {y:"1999",t:"Hutton, The Triumph of the Moon",d:"O historiador Ronald Hutton publica a história acadêmica da Wicca e mostra que ela é uma religião nova, construída a partir de fontes dos séculos XIX e XX, não uma sobrevivência da Idade Média.",cp:true},
+];
+document.getElementById("wtl").innerHTML=WTL.map(e=>{
+  const im=e.im&&MI[e.im];
+  return `<div class="wev"><span class="wy">${esc(e.y)}</span><div class="flex">${im?`<a href="${esc(im.url)}" aria-label="${esc(e.t)}"><img loading="lazy" src="${esc(im.img)}" alt="${esc(e.t)}"></a>`:""}<div>
+    <h4>${esc(e.t)}</h4><p>${esc(e.d)}</p>
+    ${e.r?`<a class="read" href="${IA_EMBED(e.r[0])}" aria-label="${esc(e.t)}">${esc(e.r[1])}</a>`:""}
+    ${e.im2&&MI[e.im2]?` <a href="${esc(MI[e.im2].url)}" style="font-size:12.5px;margin-left:8px">Ver retrato de Maddalena</a>`:""}
+    ${e.cp?`<span class="cpy">Obra ainda protegida por direitos autorais: não pode ser reproduzida aqui</span>`:""}
+  </div></div></div>`;}).join("");
+const WMYTHS=[
+  ["A Wicca é a religião das mulheres queimadas na fogueira.","A Wicca foi criada no século XX. As acusadas da Idade Moderna não formavam uma religião organizada; eram acusadas por vizinhos e autoridades, muitas vezes sob tortura."],
+  ["As vítimas eram principalmente parteiras e curandeiras.","Os estudos dos processos mostram que parteiras não eram especialmente visadas, e muitas curandeiras eram até procuradas pelos vizinhos. As acusadas eram, com frequência, mulheres pobres, idosas ou em conflito com a comunidade."],
+  ["A bruxa era guardiã de um saber antigo sobre ervas, escondido da Igreja.","O saber sobre ervas estava em livros de médicos, monges e monjas (como Hildegarda) e era amplamente conhecido. Não era segredo das acusadas."],
+  ["Os grimórios eram livros de bruxas.","Os grimórios eram escritos e usados sobretudo por homens letrados. Os processos de vilarejo quase nunca envolviam livros."],
+  ["Margaret Murray provou que existia um culto de bruxas.","A tese de Murray foi rejeitada: ela usava só os trechos das confissões que confirmavam sua ideia e ignorava a tortura que as produzia."],
+];
+document.getElementById("wmyths").innerHTML=WMYTHS.map(([m,f])=>`<div class="myth"><div class="m">${esc(m)}</div><div class="f">${esc(f)}</div></div>`).join("");
+function selectSub(s){
+  const b=document.querySelector(`#wSub .chip[data-s="${s}"]`); if(!b)return;
+  document.querySelectorAll("#wSub .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".wsub").forEach(x=>x.classList.toggle("on",x.id===s));
+}
+document.querySelectorAll("#wSub .chip").forEach(b=>b.onclick=()=>{selectSub(b.dataset.s);tellTab()});
+// o menu principal pode abrir uma aba, subaba e já preencher a busca do acervo
+window.addEventListener("message",e=>{
+  const d=e.data||{}; if(!d.openTab)return;
+  selectTab(d.openTab,false);
+  if(d.openTab==="wicca"&&d.sub)selectSub(d.sub);
+  if(d.q){const i=document.getElementById("aQ");i.value=d.q;renderAcervo()}
+  window.scrollTo({top:d.q||d.sub?document.getElementById("tabs").offsetTop-10:0});
+  tellTab();
+});
+
+// ---------- acervo completo ----------
+const ACV = {"G":{"grim":"Grimórios","pop":"Livros de feitiços e magia popular","erv":"Ervas e medicina","mul":"Medicina das mulheres e parto","wic":"Origem da Wicca"},"W":[{"g":"grim","t":"Clavicula Salomonis (A Chave de Salomão)","d":"O grimório mais copiado da Europa: purificações, círculo, ferramentas consagradas e pentáculos.","v":[{"k":"ms","y":1752,"t":"Manuscrito alemão (Universidade de Leipzig)","l":"Alemão","id":"MCRGen1"},{"k":"ms","y":1834,"t":"Cópia manuscrita inglesa de George Graham","l":"Inglês","id":"clavicula_salomonis_graham"},{"k":"ed","y":1903,"t":"Clavicula Salomonis: um manuscrito hebraico, ed. Hermann Gollancz","l":"Hebraico / inglês","id":"claviculasalomon00goll"},{"k":"ed","y":1914,"t":"Sepher Maphteah Shelomo: fac-símile de um livro hebraico de magia, ed. Gollancz","l":"Hebraico","id":"sefermafteashelo00golluoft"},{"k":"tr","y":1889,"t":"The Key of Solomon the King, trad. S. L. MacGregor Mathers","l":"Inglês","id":"b24884431"}]},{"g":"grim","t":"Lemegeton / Ars Goetia (A Chave Menor de Salomão)","d":"Os 72 espíritos com seus selos; compilação inglesa do século XVII.","v":[{"k":"tr","y":1904,"t":"The Book of the Goetia of Solomon the King, ed. Mathers e Crowley","l":"Inglês","id":"ac_goetia"},{"k":"tr","y":1916,"t":"The Lesser Key of Solomon, ed. L. W. de Laurence (cópia da edição de 1904)","l":"Inglês","id":"lesserkeyofsolom00dela"}]},{"g":"grim","t":"Heptameron, Arbatel e o “Quarto Livro” de Agrippa","d":"Círculos mágicos por dia e hora, magia dos anjos planetários e outros tratados reunidos num só volume.","v":[{"k":"tr","y":1655,"t":"Fourth Book of Occult Philosophy, Heptameron e Arbatel, trad. Robert Turner","l":"Inglês","id":"cu31924006718757"},{"k":"tr","y":1783,"t":"Reimpressão da edição de Turner","l":"Inglês","id":"b28777724"}]},{"g":"grim","t":"De occulta philosophia (Agrippa)","d":"A grande síntese da magia erudita do Renascimento, com os alfabetos mágicos.","v":[{"k":"ed","y":1533,"t":"Primeira edição completa (Biblioteca do Congresso)","l":"Latim","id":"DeOccultaPhilosophiaLoc1533"},{"k":"tr","y":1651,"t":"Three Books of Occult Philosophy, primeira tradução inglesa","l":"Inglês","id":"bim_early-english-books-1641-1700_three-books-of-occult-ph_agrippa-henricus-cornel_1651"},{"k":"tr","y":1898,"t":"Three Books of Occult Philosophy, ed. Willis Whitehead","l":"Inglês","id":"threebooksofoccu00agri"}]},{"g":"grim","t":"O Livro de Abramelin","d":"Preparação espiritual de meses e quadrados de letras mágicas, atribuídos a Abraão de Worms.","v":[{"k":"ms","y":1750,"t":"Manuscrito Cabala Mystica Aegyptiorum et Patriarcharum","l":"Alemão / latim","id":"CabalaMysticaAegyptiorumEtPatriarcharum-1750"},{"k":"ms","y":1750,"t":"Outra cópia do mesmo manuscrito, com os quadrados mágicos","l":"Alemão / latim","id":"Abramelin-CabalaMysticaAegyptiorum-CarrMagiques-1750_232"},{"k":"tr","y":1900,"t":"The Sacred Magic of Abramelin the Mage, trad. Mathers","l":"Inglês","id":"sacred-magic-abramelin"}]},{"g":"grim","t":"Ars Notoria (A Arte Notória)","d":"Orações e figuras para obter memória e conhecimento por inspiração divina; um dos grimórios mais antigos.","v":[{"k":"ms","y":1225,"t":"Manuscrito Mellon MS 1 (Universidade Yale), c. 1225","l":"Latim","id":"MellonMS1_47"},{"k":"tr","y":1657,"t":"Ars Notoria: the Notory Art of Solomon, trad. Robert Turner","l":"Inglês","id":"bim_early-english-books-1641-1700_ars-notoria-the-notory-_turner-robert_1657"}]},{"g":"grim","t":"Picatrix","d":"Manual de magia astral traduzido do árabe na corte de Afonso X de Castela.","v":[{"k":"ms","y":"s.d.","t":"Manuscrito latino medieval conservado em Cracóvia (Polônia), sem data no registro","l":"Latim","id":"picatrix_202012"}]},{"g":"grim","t":"Grimoire du Pape Honorius","d":"Grimório francês atribuído falsamente a um papa, com conjurações e selos.","v":[{"k":"ed","y":1850,"t":"Edição francesa que se diz impressa “em Roma, 1760”","l":"Francês","id":"b33028308"}]},{"g":"grim","t":"Grand Grimoire / Dragon Rouge","d":"Grimório francês popular, com pacto e invocação de Lúcifer, vendido por ambulantes.","v":[{"k":"ed","y":1823,"t":"Le Dragon Rouge ou l’art de commander les esprits (digitalização de colecionador)","l":"Francês","id":"7LeDragonRougeLeGrandGrimoireOuLesVraisSecretsDeLaMagieNoire"}]},{"g":"grim","t":"Steganographia (Trithemius)","d":"Criptografia disfarçada de magia dos anjos.","v":[{"k":"ed","y":1608,"t":"Edição de Frankfurt (Biblioteca Estatal da Baviera)","l":"Latim","id":"SteganographiaBSB1608"}]},{"g":"grim","t":"Magia naturalis (Giambattista della Porta)","d":"“Magia natural”: segredos da natureza, ótica, perfumes, venenos e truques, sem demônios.","v":[{"k":"ed","y":1619,"t":"Edição latina","l":"Latim","id":"B-001-003-706"},{"k":"tr","y":1658,"t":"Natural Magick, primeira tradução inglesa","l":"Inglês","id":"naturalmagick00port"}]},{"g":"grim","t":"The Magus (Francis Barrett)","d":"Compilação inglesa de Agrippa e outros grimórios que inspirou os ocultistas do século XIX.","v":[{"k":"ed","y":1801,"t":"The Magus, or Celestial Intelligencer","l":"Inglês","id":"b22006795"}]},{"g":"pop","t":"Petit Albert","d":"Livrinho de receitas mágicas, amuletos e curas vendido por ambulantes na França.","v":[{"k":"ed","y":1765,"t":"Secrets merveilleux de la magie naturelle et cabalistique du Petit Albert","l":"Francês","id":"b33016306"},{"k":"ed","y":1776,"t":"Outra edição do século XVIII (Biblioteca Sainte-Geneviève)","l":"Francês","id":"BSG_8Z7754INV11238FA"}]},{"g":"pop","t":"Grand Albert (Os admiráveis segredos de Alberto, o Grande)","d":"Segredos sobre a concepção, as virtudes das ervas, pedras e animais, atribuídos a Alberto Magno.","v":[{"k":"ed","y":1729,"t":"Les admirables secrets d’Albert le Grand","l":"Francês","id":"b33011497"}]},{"g":"pop","t":"Segredos Egípcios de Alberto Magno","d":"Livro alemão de simpatias e curas para pessoas e animais, muito usado no campo.","v":[{"k":"ed","y":1857,"t":"Bewährte und approbirte sympathetische und natürliche egyptische Geheimnisse","l":"Alemão","id":"bub_gb_oZ44AAAAYAAJ"},{"k":"tr","y":1900,"t":"Albertus Magnus: Egyptian Secrets, tradução inglesa","l":"Inglês","id":"albertusmagnusbe00albe"}]},{"g":"pop","t":"Sexto e Sétimo Livros de Moisés","d":"Coleção alemã de selos e conjurações atribuídos a Moisés, muito difundida em versões populares.","v":[{"k":"ed","y":1849,"t":"Das sechste und siebente Buch Mosis, ed. Johann Scheible","l":"Alemão","id":"bub_gb_9JA5AAAAcAAJ"},{"k":"tr","y":1880,"t":"The Sixth and Seventh Books of Moses, tradução inglesa","l":"Inglês","id":"sixthandseventh00schegoog"}]},{"g":"pop","t":"Höllenzwang de Fausto","d":"Grimórios alemães atribuídos ao doutor Fausto, publicados por Scheible.","v":[{"k":"ed","y":1849,"t":"Doktor Johannes Faust’s Magia naturalis et innaturalis","l":"Alemão","id":"doktorjohannesfa00sche"}]},{"g":"pop","t":"Enchiridion do Papa Leão","d":"Livro de orações usadas como amuletos de proteção, atribuído falsamente ao papa Leão III.","v":[{"k":"ed","y":1633,"t":"Enchiridion Leonis Papae","l":"Latim","id":"hin-wel-all-00002245-001"}]},{"g":"pop","t":"The Long Lost Friend (Der lange verborgene Freund)","d":"Livro de simpatias e orações de cura do imigrante alemão John George Hohman, na Pensilvânia (1820).","v":[{"k":"tr","y":1850,"t":"Edição inglesa do século XIX","l":"Inglês","id":"0223252.nlm.nih.gov"}]},{"g":"erv","t":"Macer Floridus, De viribus herbarum","d":"Poema medieval sobre as virtudes de 77 plantas, muito copiado nos mosteiros.","v":[{"k":"ms","y":1300,"t":"Fragmento manuscrito medieval (McGill)","l":"Latim","id":"McGillLibrary-129702-5041"},{"k":"ed","y":1506,"t":"Edição impressa","l":"Latim","id":"hin-wel-all-00002301-001"},{"k":"es","y":1832,"t":"Edição crítica de Ludwig Choulant","l":"Latim / alemão","id":"deviribusherbaru00mace"}]},{"g":"erv","t":"Pseudo-Apuleio, De viribus herbarum","d":"Herbário da Antiguidade tardia, base de muitos herbários ilustrados medievais.","v":[{"k":"ed","y":1543,"t":"Edição de 1543","l":"Latim","id":"BIUSante_41488x01"}]},{"g":"erv","t":"Tacuinum sanitatis","d":"Manual de saúde de Ibn Butlan; as cópias ilustradas do norte da Itália são da época do Voynich.","v":[{"k":"ed","y":1531,"t":"Primeira edição impressa (Estrasburgo)","l":"Latim","id":"BIUSante_00188x01"}]},{"g":"erv","t":"Gart der Gesundheit","d":"Primeiro grande herbário impresso em alemão, com centenas de xilogravuras de plantas.","v":[{"k":"ed","y":1487,"t":"Edição de Augsburgo (Missouri Botanical Garden)","l":"Alemão","id":"mobot31753000814712"}]},{"g":"erv","t":"Hortus (Ortus) sanitatis","d":"Enciclopédia ilustrada de plantas, animais e pedras medicinais.","v":[{"k":"ed","y":1491,"t":"Primeira edição, Mainz (National Library of Medicine)","l":"Latim","id":"9413026.nlm.nih.gov"},{"k":"ed","y":1499,"t":"Edição de Estrasburgo","l":"Latim","id":"ortussanitatis00prss"}]},{"g":"erv","t":"De historia stirpium (Leonhart Fuchs)","d":"Herbário renascentista com desenhos de plantas feitos do natural, marco da botânica.","v":[{"k":"ed","y":1542,"t":"Primeira edição","l":"Latim","id":"Dehistoriastirp00Fuch"}]},{"g":"erv","t":"The Herball (John Gerard)","d":"O grande herbário inglês, com usos medicinais e algumas crenças populares.","v":[{"k":"ed","y":1597,"t":"Primeira edição","l":"Inglês","id":"mobot31753000817749"},{"k":"ed","y":1636,"t":"Edição ampliada por Thomas Johnson","l":"Inglês","id":"herballorgeneral00gera"}]},{"g":"erv","t":"The English Physitian / Complete Herbal (Nicholas Culpeper)","d":"Herbário popular que liga cada planta a um planeta: medicina e astrologia juntas.","v":[{"k":"ed","y":1789,"t":"Culpeper’s English Physician and Complete Herbal","l":"Inglês","id":"culpeppersenglis00culp"},{"k":"ed","y":1880,"t":"Culpeper’s Complete Herbal","l":"Inglês","id":"culpeperscomplet00culpuoft"}]},{"g":"erv","t":"Hildegarda de Bingen: Causae et curae","d":"O outro livro médico de Hildegarda, sobre causas e curas das doenças.","v":[{"k":"es","y":1903,"t":"Edição de Paul Kaiser","l":"Latim","id":"bub_gb_hExUwWa8tNoC"}]},{"g":"mul","t":"Trotula e Physica de Hildegarda (Experimentarius medicinae)","d":"Volume de 1544 que reúne os tratados femininos de Salerno (Trotula) e a Physica de Hildegarda, entre outros.","v":[{"k":"ed","y":1544,"t":"Experimentarius medicinae, Estrasburgo","l":"Latim","id":"bub_gb_rExBAAAAcAAJ"},{"k":"es","y":1917,"t":"Trotula de mestre Johan, versão catalã medieval","l":"Catalão","id":"trotulademestrej00barcuoft"}]},{"g":"mul","t":"De secretis mulierum (Os segredos das mulheres)","d":"Tratado medieval atribuído a Alberto Magno sobre concepção e corpo feminino, escrito por e para homens, cheio de preconceitos da época.","v":[{"k":"ed","y":1501,"t":"Edição com o comentário de Henrique da Saxônia","l":"Latim","id":"ita-bnc-mag-00000735-001"},{"k":"ed","y":1553,"t":"Edição com o livro das virtudes das ervas e pedras","l":"Latim","id":"hin-wel-all-00000166-001"},{"k":"ed","y":1669,"t":"Edição de Amsterdã","l":"Latim","id":"desecretismulier00albe"}]},{"g":"mul","t":"Sorano de Éfeso, Gynaecia","d":"O grande tratado de ginecologia da Antiguidade, base da medicina das mulheres por séculos.","v":[{"k":"es","y":1882,"t":"Tradução latina antiga, ed. Valentin Rose","l":"Latim / grego","id":"gynaeciorumvetus00sorauoft"}]},{"g":"mul","t":"Gynaeciorum (coletâneas de medicina das mulheres)","d":"Coletâneas renascentistas de textos gregos, árabes e latinos sobre gravidez, parto e doenças femininas.","v":[{"k":"ed","y":1566,"t":"Gynaeciorum, hoc est, De mulierum ... affectibus","l":"Latim","id":"gynaeciorumhoce00unkngoog"},{"k":"ed","y":1597,"t":"Gynaeciorum sive de mulierum ... affectibus","l":"Latim","id":"bub_gb_go76kv2t97gC"}]},{"g":"mul","t":"Rosengarten / The Byrth of Mankynde (Eucharius Rösslin)","d":"Primeiro manual impresso para parteiras (1513), traduzido para várias línguas.","v":[{"k":"ed","y":1910,"t":"Fac-símile da edição alemã de 1513","l":"Alemão","id":"b24750839"},{"k":"tr","y":1540,"t":"The Byrth of Mankynde, primeira edição inglesa","l":"Inglês","id":"b30337434"},{"k":"tr","y":1654,"t":"The Birth of Mankind, edição tardia","l":"Inglês","id":"bim_early-english-books-1641-1700_the-birth-of-mankind-_roesslin-eucharius_1654"}]},{"g":"mul","t":"Louise Bourgeois, Observations diverses","d":"Livro da parteira da rainha Maria de Médici: a primeira obra de obstetrícia escrita por uma mulher.","v":[{"k":"ed","y":1609,"t":"Primeira edição","l":"Francês","id":"observationsdiue00bour"},{"k":"ed","y":1617,"t":"Edição ampliada","l":"Francês","id":"observationsdive0102bour"}]},{"g":"mul","t":"Jane Sharp, The Midwives Book","d":"Primeiro manual de parto escrito por uma parteira inglesa.","v":[{"k":"ed","y":1671,"t":"Primeira edição","l":"Inglês","id":"bim_early-english-books-1641-1700_the-midwives-book-_sharp-mrs-jane_1671"}]},{"g":"mul","t":"Nicholas Culpeper, A Directory for Midwives","d":"Guia popular sobre concepção, gravidez e amamentação, com remédios de ervas.","v":[{"k":"ed","y":1755,"t":"Edição do século XVIII","l":"Inglês","id":"bim_eighteenth-century_a-directory-for-midwives_culpeper-nicholas_1755"}]},{"g":"mul","t":"Aristotle’s Masterpiece (falsamente atribuído a Aristóteles)","d":"O livro sobre sexo, concepção e parto mais lido pelo povo inglês por mais de um século.","v":[{"k":"ed","y":1806,"t":"The Works of Aristotle (edição do início do século XIX)","l":"Inglês","id":"2541049R.nlm.nih.gov"}]},{"g":"wic","t":"Jules Michelet, La Sorcière","d":"A bruxa como camponesa rebelde e curandeira; base da visão romântica.","v":[{"k":"ed","y":1862,"t":"Primeira edição","l":"Francês","id":"lasorcire00mich"},{"k":"tr","y":1883,"t":"La Sorcière: the Witch of the Middle Ages, tradução inglesa","l":"Inglês","id":"lasorcierewitcho00michiala"}]},{"g":"wic","t":"S. L. MacGregor Mathers, Kabbalah Unveiled","d":"Tradução de textos cabalísticos por um dos fundadores da Golden Dawn.","v":[{"k":"tr","y":1887,"t":"Primeira edição","l":"Inglês","id":"b24884443"}]},{"g":"wic","t":"Charles G. Leland, Etruscan Roman Remains","d":"Folclore mágico da Toscana recolhido por Leland antes de Aradia.","v":[{"k":"ed","y":1892,"t":"Primeira edição","l":"Inglês","id":"etruscanromanrem00lelauoft"}]},{"g":"wic","t":"Charles G. Leland, Aradia, or the Gospel of the Witches","d":"O suposto evangelho das bruxas toscanas; fonte da “Carga da Deusa”.","v":[{"k":"ed","y":1899,"t":"Primeira edição","l":"Inglês","id":"aradiaorgospelof00lela"}]},{"g":"wic","t":"James George Frazer, The Golden Bough","d":"Estudo de magia e religião que espalhou a ideia de cultos antigos de fertilidade.","v":[{"k":"ed","y":1894,"t":"Volume 1 da edição de 1894","l":"Inglês","id":"goldenboughstudy01fraz"}]},{"g":"wic","t":"Margaret Murray, The Witch-Cult in Western Europe","d":"A tese, hoje rejeitada, de um culto pagão organizado por trás dos processos.","v":[{"k":"ed","y":1921,"t":"Primeira edição","l":"Inglês","id":"witchcultinweste00murr"}]}]};
+const KINDS={ms:"Manuscrito",ed:"Edição antiga",tr:"Tradução",es:"Edição de estudo"};
+let aGrp="todos", aKind="todos";
+chips(document.getElementById("aGrp"),[["todos","Todos"],...Object.entries(ACV.G)],()=>aGrp,v=>{aGrp=v;renderAcervo()});
+chips(document.getElementById("aKind"),[["todos","Todas"],...Object.entries(KINDS).map(([k,v])=>[k,v+"s"])],()=>aKind,v=>{aKind=v;renderAcervo()});
+document.getElementById("aQ").oninput=renderAcervo;
+function renderAcervo(){
+  const q=document.getElementById("aQ").value.trim().toLowerCase();
+  let nW=0,nV=0;
+  const html=Object.entries(ACV.G).filter(([g])=>aGrp==="todos"||g===aGrp).map(([g,gl])=>{
+    const works=ACV.W.filter(w=>w.g===g).map(w=>({...w,v:w.v.filter(v=>(aKind==="todos"||v.k===aKind)&&(!q||[w.t,w.d,v.t,v.l,v.y].join(" ").toLowerCase().includes(q)))})).filter(w=>w.v.length);
+    if(!works.length)return"";
+    nW+=works.length; works.forEach(w=>nV+=w.v.length);
+    return `<h3 class="agrp">${esc(gl)}</h3><div class="works">${works.map(w=>`<article class="wk"><h4>${esc(w.t)}</h4><p>${esc(w.d)}</p><div class="vers">${
+      w.v.map(v=>`<div class="ver"><span class="kd ${v.k}">${KINDS[v.k]}</span><span class="vt">${esc(v.t)}<small>${esc(v.y)} · ${esc(v.l)}</small></span><a href="${IA_EMBED(v.id)}" aria-label="${esc(w.t)}: ${esc(v.t)} (${esc(v.y)})">Ler</a></div>`).join("")
+    }</div></article>`).join("")}</div>`;
+  }).join("");
+  document.getElementById("aCount").textContent=`${nW} obras · ${nV} versões`;
+  document.getElementById("acervo").innerHTML=html||`<p class="empty">Nada encontrado com esses filtros.</p>`;
+}
+
+renderCatalog(); renderTL(); renderMtx(); renderGal(); renderBooks(); renderMagic(); renderAcervo();
+</script>
+<button id="voyTop" aria-label="Voltar ao topo">↑</button>
+<script>
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]"); if(!a) return;
+  const h=a.getAttribute("href");
+  if(h.startsWith("#")){e.preventDefault();const el=document.getElementById(decodeURIComponent(h.slice(1)));if(el)el.scrollIntoView({behavior:"smooth"});return;}
+  const m=/^(inicio|voynich|laboratorio|interpretacoes|alfabetos|cruzamentos|bruxaria)\.html(?:#(.*))?$/.exec(h);
+  if(m&&window.parent!==window){e.preventDefault();window.parent.postMessage({voyGo:m[1],hash:m[2]?decodeURIComponent(m[2]):""},"*");return;}
+  if(/^https?:\/\//i.test(h)&&window.parent!==window){
+    e.preventDefault();
+    const card=a.closest("article,.card,.pair,.sc,.fcard,.lb");
+    const title=(a.getAttribute("aria-label")||a.querySelector("img")?.alt||a.textContent||"").replace(/[↗→]/g,"").trim()||(card?.querySelector("h2,h3,h4")?.textContent||"");
+    const desc=(a.closest("li,p")?.textContent||"").replace(/\s+/g," ").trim();
+    window.parent.postMessage({voyExt:h,title:title.slice(0,140),desc:desc.slice(0,600)},"*");
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(window.parent===window)return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();window.parent.postMessage({voyPalette:1},"*");return}
+  if(e.key==="Escape")window.parent.postMessage({voyEsc:1},"*");
+});
+(function(){
+  const b=document.getElementById("voyTop");
+  // a página pode rolar a janela ou um painel interno; o botão segue o que estiver rolando
+  let target=window;
+  const y=()=>target===window?window.scrollY:target.scrollTop;
+  const upd=()=>b.classList.toggle("on",y()>700);
+  window.addEventListener("scroll",()=>{target=window;upd()},{passive:true});
+  document.addEventListener("scroll",e=>{if(e.target!==document&&e.target.scrollHeight>e.target.clientHeight+700){target=e.target;upd()}},{capture:true,passive:true});
+  b.onclick=()=>(target===window?window:target).scrollTo({top:0,behavior:"smooth"});
+})();
+</script>
+</body>
+</html>

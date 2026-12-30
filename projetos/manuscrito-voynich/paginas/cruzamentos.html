@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruzamento de desenhos</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ede0; --panel:#fbf7ef; --ink:#2b2218; --muted:#7a6a55; --line:#dccfb8;
+  --accent:#8a3b1f; --accent-soft:#f0dccd; --card:#fffdf8; --field:#fff;
+  --ok:#2f6b3a; --mid:#9a6b12; --no:#8b2f2f; --new:#3d6b8a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16120d; --panel:#1e1913; --ink:#efe5d4; --muted:#a8977e; --line:#3a3127;
+    --accent:#e08a5f; --accent-soft:#3a2418; --card:#231d16; --field:#15110c;
+    --ok:#7cc48a; --mid:#e2b45a; --no:#e58080; --new:#86b9dc;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16120d; --panel:#1e1913; --ink:#efe5d4; --muted:#a8977e; --line:#3a3127;
+  --accent:#e08a5f; --accent-soft:#3a2418; --card:#231d16; --field:#15110c;
+  --ok:#7cc48a; --mid:#e2b45a; --no:#e58080; --new:#86b9dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+a{color:var(--accent)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.brand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:24px}
+.sitenav{display:flex;gap:4px;flex-wrap:wrap}
+.sitenav a{text-decoration:none;color:var(--muted);padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500}
+.sitenav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.hero{padding:44px 0 10px}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,6vw,58px);margin:0;line-height:1.05}
+.lede{font-size:18px;color:var(--muted);max-width:800px;margin:14px 0 0}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:12px 18px;border-radius:0 10px 10px 0;margin:20px 0 0;max-width:860px;font-size:15px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:28px 0 16px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 12px;border-radius:999px;font:500 13px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;font:500 13px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.score{font-size:13px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:18px}
+.pair{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.pair-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:14px 18px 0}
+.pair-head h2{margin:0;font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1.1}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.b-ok{color:var(--ok)}.b-mid{color:var(--mid)}.b-no{color:var(--no)}.b-new{color:var(--new)}
+.imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px}
+.side{display:flex;flex-direction:column;gap:6px;min-width:0}
+.side .tag{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600}
+.side button.img{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--accent-soft);cursor:zoom-in;aspect-ratio:4/3;display:block;width:100%}
+.side button.img img{width:100%;height:100%;object-fit:contain;display:block}
+.side .cap{font-size:13px}
+.side .cap small{display:block;color:var(--muted);font-size:11.5px}
+.side .cap small a{color:var(--muted)}
+.desc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 18px;padding:0 18px 14px}
+.desc div{font-size:14.5px}
+.desc b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:2px}
+.desc .yes b{color:var(--ok)} .desc .not b{color:var(--no)}
+.desc .full{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.judge{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-top:1px solid var(--line);background:var(--panel)}
+.judge .lbl{font-size:13px;font-weight:600;margin-right:4px}
+.vote{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:500 13px Inter,sans-serif;cursor:pointer}
+.vote[aria-pressed="true"][data-v="sim"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.vote[aria-pressed="true"][data-v="talvez"]{background:var(--mid);border-color:var(--mid);color:#fff}
+.vote[aria-pressed="true"][data-v="nao"]{background:var(--no);border-color:var(--no);color:#fff}
+.judge textarea{flex:1 1 260px;min-height:38px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:7px 10px;font:14px Inter,sans-serif;resize:vertical}
+/* formulário */
+.form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px;display:none}
+.form.open{display:block}
+.form h2{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-size:26px}
+.form p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.form input,.form select,.form textarea{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:8px 10px;font:14px Inter,sans-serif;text-transform:none;letter-spacing:0;font-weight:400}
+.form .full{grid-column:1/-1}
+.form .row{display:flex;gap:8px;margin-top:12px}
+/* comparador */
+.cmp{position:fixed;inset:0;background:rgba(12,9,6,.95);z-index:20;display:none;flex-direction:column}
+.cmp.open{display:flex}
+.cmp-top{display:flex;align-items:center;gap:10px;padding:10px 16px;color:#efe5d4}
+.cmp-top h3{margin:0;font-family:"Cormorant Garamond",serif;font-size:24px;flex:1}
+.cmp-top .btn{background:#2a221a;color:#efe5d4;border-color:#4a3d30}
+.cmp-body{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px 8px;min-height:0}
+.cmp-pane{display:flex;flex-direction:column;min-height:0;background:#0f0c09;border-radius:8px;overflow:hidden}
+.cmp-pane .t{color:#a8977e;font-size:12px;padding:6px 10px;text-transform:uppercase;letter-spacing:.5px}
+.cmp-pane .s{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
+.cmp-pane img{max-width:100%;max-height:100%;object-fit:contain}
+.empty{color:var(--muted);text-align:center;padding:30px}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+@media (max-width:720px){
+  .imgs,.desc,.grid2{grid-template-columns:1fr}
+  .cmp-body{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+}
+</style>
+<style>
+.top .brand,.top .sitenav{display:none!important}
+.top:not(:has(.toc)){display:none!important}
+@media (max-width:640px){.top:has(.toc){display:none!important}}
+@media (min-width:901px){.wrap{height:100vh!important}}
+#voyTop{position:fixed;right:18px;bottom:18px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--line,#dccfb8);
+  background:var(--card,#fffdf8);color:var(--accent,#8a3b1f);font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);
+  opacity:0;pointer-events:none;transition:opacity .2s ease}
+#voyTop.on{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="brand">Voynich</span>
+  <nav class="sitenav">
+    <a href="voynich.html">Galeria</a>
+    <a href="laboratorio.html">Laboratório</a>
+    <a href="interpretacoes.html">Interpretações</a>
+    <a href="alfabetos.html">Alfabetos</a>
+    <a href="cruzamentos.html" aria-current="page">Cruzamentos</a>
+    <a href="bruxaria.html">Bruxaria</a>
+  </nav>
+</div>
+<main>
+  <section class="hero">
+    <h1>Cruzamento de desenhos</h1>
+    <p class="lede">Cada cartão põe um desenho do Voynich ao lado de uma imagem parecida de uma fonte em que se sabe o que está desenhado. O cartão diz o que a imagem identificada é, o que bate e o que não bate. Você registra o seu veredito em cada um.</p>
+    <div class="callout">A coluna da direita sempre tem identificação garantida pela própria fonte: um título no manuscrito, o nome da obra ou a espécie fotografada. A da esquerda é o Voynich, onde nada está identificado. Um desenho parecido <b>não prova</b> que o Voynich mostra a mesma coisa; serve de pista para cruzar com o texto e com outros fólios.</div>
+  </section>
+
+  <div class="toolbar">
+    <div id="filters" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <span class="spacer"></span>
+    <span class="score" id="score"></span>
+    <button class="btn primary" id="addBtn">+ Novo cruzamento</button>
+    <button class="btn" id="expBtn">Exportar</button>
+    <label class="btn">Importar<input type="file" id="impFile" accept="application/json" hidden></label>
+  </div>
+
+  <form class="form" id="form">
+    <h2>Novo cruzamento</h2>
+    <p>Escolha um fólio e cole o endereço de uma imagem identificada (de um museu, biblioteca ou do Wikimedia Commons). O cruzamento fica salvo neste navegador e entra na exportação.</p>
+    <div class="grid2">
+      <label>Fólio do Voynich<select id="fFolio" required></select></label>
+      <label>Título do cruzamento<input id="fTitle" required placeholder="Ex.: Raiz do 2r × mandrágora"></label>
+      <label class="full">Endereço da imagem de comparação<input id="fImg" type="url" required placeholder="https://..."></label>
+      <label>O que a imagem é (identificação)<input id="fWhat" required placeholder="Ex.: Mandrágora, Tacuinum Sanitatis, c. 1390"></label>
+      <label>Fonte / crédito<input id="fSrc" placeholder="Biblioteca, manuscrito, licença"></label>
+      <label>O que bate<textarea id="fYes" rows="2"></textarea></label>
+      <label>O que não bate<textarea id="fNo" rows="2"></textarea></label>
+    </div>
+    <div class="row"><button class="btn primary" type="submit">Salvar cruzamento</button><button class="btn" type="button" id="cancelBtn">Cancelar</button></div>
+  </form>
+
+  <div class="list" id="list"></div>
+</main>
+<footer>Imagens do Voynich: Yale University Library, Beinecke MS 408. Imagens de comparação: Wikimedia Commons, com licença e link em cada cartão. As avaliações resumem pesquisadores e fóruns; confira as fontes antes de citar.</footer>
+
+<div class="cmp" id="cmp" role="dialog" aria-modal="true" aria-label="Comparação lado a lado">
+  <div class="cmp-top"><h3 id="cmpTitle"></h3><button class="btn" id="cmpLab">Abrir fólio no laboratório</button><button class="btn" id="cmpClose">Fechar ✕</button></div>
+  <div class="cmp-body">
+    <div class="cmp-pane"><span class="t" id="cmpT1"></span><div class="s"><img id="cmpA" alt=""></div></div>
+    <div class="cmp-pane"><span class="t" id="cmpT2"></span><div class="s"><img id="cmpB" alt=""></div></div>
+  </div>
+</div>
+
+<script>
+const RAW = [["[Front cover]","1006074",2931,3865],["[Inside front cover]","1006075",2812,3797],["1r","1006076",2972,3766],["1v","1006077",2804,3797],["2r","1006078",2691,3770],["2v","1006079",2771,3797],["3r","1006080",2691,3770],["3v","1006081",2762,3797],["4r","1006082",2682,3740],["4v","1006083",2768,3797],["5r","1006084",2636,3723],["5v","1006085",2759,3797],["6r","1006086",2662,3727],["6v","1006087",2753,3797],["7r","1006088",2656,3721],["7v","1006089",2806,3797],["8r","1006090",2660,3719],["8v","1006091",2791,3797],["9r","1006092",2691,3737],["9v","1006093",2812,3797],["10r","1006094",2691,3739],["10v","1006095",2839,3797],["11r","1006096",2672,3744],["11v","1006097",2825,3775],["13r","1006098",2601,3723],["13v","1006099",2812,3770],["14r","1006100",2662,3739],["14v","1006101",2812,3772],["15r","1006102",2648,3729],["15v","1006103",2835,3776],["16r","1006104",2658,3758],["16v","1006105",2840,3793],["17r","1006106",2649,3743],["17v","1006107",2843,3775],["18r","1006108",2649,3743],["18v","1006109",2846,3781],["19r","1006110",2649,3743],["19v","1006111",2849,3769],["20r","1006112",2649,3743],["20v","1006113",2849,3769],["21r","1006114",2649,3743],["21v","1006115",2849,3769],["22r","1006116",2649,3743],["22v","1006117",2849,3795],["23r","1006118",2650,3705],["23v","1006119",2849,3780],["24r","1006120",2688,3719],["24v","1006121",2864,3771],["25r","1006122",2709,3743],["25v","1006123",2863,3769],["26r","1006124",2727,3743],["26v","1006125",2849,3769],["27r","1006126",2708,3743],["27v","1006127",2849,3769],["28r","1006128",2727,3743],["28v","1006129",2885,3780],["29r","1006130",2718,3743],["29v","1006131",2876,3777],["30r","1006132",2742,3743],["30v","1006133",2849,3769],["31r","1006134",2717,3743],["31v","1006135",2849,3769],["32r","1006136",2734,3731],["32v","1006137",2849,3769],["33r","1006138",2766,3743],["33v","1006139",2871,3769],["34r","1006140",2777,3743],["34v","1006141",2881,3787],["35r","1006142",2793,3743],["35v","1006143",2853,3769],["36r","1006144",2793,3743],["36v","1006145",2849,3769],["37r","1006146",2793,3743],["37v","1006147",2882,3769],["38r","1006148",2793,3743],["38v","1006149",2882,3769],["39r","1006150",2793,3743],["39v","1006151",2882,3769],["40r","1006152",2793,3734],["40v","1006153",2882,3769],["41r","1006154",2840,3743],["41v","1006155",2882,3769],["42r","1006156",2843,3743],["42v","1006157",2882,3769],["43r","1006158",2837,3751],["43v","1006159",2882,3769],["44r","1006160",2799,3728],["44v","1006161",2882,3769],["45r","1006162",2823,3706],["45v","1006163",2900,3769],["46r","1006164",2865,3719],["46v","1006165",2938,3769],["47r","1006166",2826,3716],["47v","1006167",2932,3769],["48r","1006168",2859,3719],["48v","1006169",2950,3769],["49r","1006170",2837,3762],["49v","1006171",2935,3769],["50r","1006172",2840,3751],["50v","1006173",2942,3769],["51r","1006174",2835,3764],["51v","1006175",2927,3769],["52r","1006176",2826,3757],["52v","1006177",2935,3769],["53r","1006178",2793,3707],["53v","1006179",2940,3769],["54r","1006180",2793,3718],["54v","1006181",2999,3769],["55r","1006182",2793,3738],["55v","1006183",2979,3769],["56r","1006184",2793,3707],["56v","1006185",2979,3769],["57r","1006186",2823,3733],["57v","1006187",3028,3769],["58r","1006188",2793,3749],["58v","1006189",2986,3769],["65r","1006190",2793,3707],["65v","1006191",3010,3769],["66r","1006192",2793,3707],["66v","1006193",2997,3769],["67r","1006194",4972,3738],["67v","1006195",5059,3753],["68r","1006196",7993,3828],["68v","1006197",8135,3843],["69r","1006198",2793,3763],["69v and 70r","1006199",8886,3876],["70v (part)","1006200",3945,3772],["70v (part)","1006201",2979,3700],["71r","1006202",2793,3762],["71v and 72r","1006203",8865,3018],["72v (part)","1006204",5976,3794],["72v (part)","1006205",2979,3712],["73r","1006206",2834,3761],["73v","1006207",2979,3724],["75r","1006208",2852,3759],["75v","1006209",2868,3735],["76r","1006210",2793,3769],["76v","1006211",2823,3712],["77r","1006212",2793,3752],["77v","1006213",2861,3697],["78r","1006214",2793,3761],["78v","1006215",2841,3706],["79r","1006216",2784,3755],["79v","1006217",2811,3714],["80r","1006218",2793,3733],["80v","1006219",2837,3712],["81r","1006220",2776,3737],["81v","1006221",2835,3705],["82r","1006222",2753,3745],["82v","1006223",2821,3709],["83r","1006224",2753,3745],["83v","1006225",2858,3693],["84r","1006226",2753,3745],["84v","1006227",2838,3697],["85r (part) (part of 85-86 foldout)","1006228",2775,3745],["85r (part) 86v (part) (part of 85-86 foldout)","1006229",7754,3890],["86v (part) (part of 85-86 foldout)","1006230",4897,3788],["85v and 86r (foldout)","1006231",7925,7268],["87r","1006232",2753,3745],["87v","1043429",2893,3697],["88r","1037112",2714,3735],["88v and 89r","1006233",9078,3777],["89v (part)","1006234",4204,3809],["89v (part) and 90r","1006235",7796,3761],["90r","1006236",2737,3752],["90v (part)","1006237",2838,3697],["93r","1006238",2718,3758],["93v","1006239",2838,3697],["94r","1006240",2728,3754],["94v and 95r","1006241",7642,3801],["95v (part)","1006242",2731,3750],["95v","1006243",2838,3697],["96r","1006244",2699,3745],["96v","1006245",2858,3697],["99r","1006246",2702,3765],["99v","1006247",2802,3697],["100r","1006248",2676,3756],["100v and 101r","1006249",7486,3715],["101v (part)","1006250",2698,3779],["101v (part) and 102r","1006251",8176,3864],["102v (part)","1006252",2981,3795],["102v (part)","1006253",2838,3697],["103r","1006254",2688,3805],["103v","1006255",2762,3697],["104r","1006256",2677,3811],["104v","1006257",2744,3704],["105r","1006258",2662,3771],["105v","1006259",2663,3701],["106r","1006260",2635,3787],["106v","1006261",2670,3697],["107r","1006262",2641,3787],["107v","1006263",2689,3697],["108r","1006264",2641,3787],["108v","1006265",2649,3706],["111r","1006266",2622,3783],["111v","1006267",2666,3697],["112r","1006268",2602,3787],["112v","1006269",2664,3697],["113r","1006270",2582,3787],["113v","1006271",2666,3697],["114r","1006272",2599,3787],["114v","1006273",2671,3697],["115r","1006274",2584,3786],["115v","1006275",2676,3697],["116r","1006276",2559,3787],["116v","1006277",2686,3697],["[Back flyleaf recto]","1037113",2570,3787],["[Back flyleaf verso-inside back cover]","1006278",5342,3822],["[Head]","11868207",2829,1221],["[Tail]","11868208",2875,1237],["[Fore-edge]","11868209",1255,3838],["[Spine]","11868210",1030,3833],["[Back cover]","1006279",2889,3861]];
+const IIIF="https://collections.library.yale.edu/iiif/2/";
+const C="https://upload.wikimedia.org/wikipedia/commons/thumb/";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const labels=RAW.map(r=>r[0].replace(/^\[|\]$/g,""));
+const idOfLabel=l=>{const i=labels.indexOf(l);return i<0?null:RAW[i][1]};
+
+// v: id IIIF do Voynich; reg: recorte (full ou pct:x,y,w,h); folio: rótulo para o laboratório
+const BASE=[
+  {key:"violeta", t:"A planta do 9v e a violeta", st:"mid", stl:"Parecido",
+   folio:"9v", v:"1006093", reg:"full",
+   img:"../img/w/09.jpg",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:Violet_plant_-_Carrara_Herbal_(c.1400),_f.94_-_BL_Egerton_MS_2020.jpg",
+   what:"Violeta, no Herbário Carrara (Pádua, c. 1400), British Library Egerton 2020, f. 94. O capítulo se intitula “De la viola”.",
+   src:"British Library · domínio público (CC0)",
+   maybe:"A planta do 9v é frequentemente comparada ao amor-perfeito (Viola tricolor).",
+   yes:"Folhas que nascem juntas da base, hastes finas com uma flor cada, flores de cinco pétalas.",
+   no:"No Voynich a raiz é muito mais estilizada e as folhas têm outro recorte. Nada no texto do 9v foi lido como “viola”.",
+   ref:"Identificação proposta por vários pesquisadores; não confirmada."},
+  {key:"peixes", t:"O centro do 70v e o signo de Peixes", st:"ok", stl:"Confere",
+   folio:"70v (part)", v:"1006200", reg:"pct:36,36,32,26",
+   img:"../img/w/10.png",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:Maastricht_Book_of_Hours,_BL_Stowe_MS17_f003v_%26_f004r.png",
+   what:"Calendário de fevereiro do Livro de Horas de Maastricht (c. 1400–1425), British Library Stowe 17. No nicho da página da direita, Peixes como dois peixes.",
+   src:"British Library · domínio público",
+   maybe:"O primeiro medalhão do zodíaco do Voynich.",
+   yes:"Dois peixes no centro do círculo, o mesmo modo convencional de desenhar Peixes nos calendários e zodíacos medievais.",
+   no:"O zodíaco do Voynich começa por Peixes, o que é incomum: no século XV a sequência costumava começar por Áries.",
+   ref:"Identificação aceita pela maioria dos pesquisadores (série zodiacal 70v–73v)."},
+  {key:"banhos", t:"As banhistas do 78r e os banhos de Pozzuoli", st:"mid", stl:"Parecido",
+   folio:"78r", v:"1006214", reg:"full",
+   img:"../img/w/11.jpg",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:De_Balneis_Puteolanis_MS_1474_Biblioteca_Angelica_de_Rome.jpg",
+   what:"Banhistas numa piscina termal, do De balneis Puteolanis de Pedro de Eboli (cópia de c. 1474, Biblioteca Angelica, Roma). A obra descreve os banhos medicinais de Pozzuoli.",
+   src:"Biblioteca Angelica · domínio público",
+   maybe:"A seção “balneológica” do Voynich: figuras nuas em piscinas ligadas por canos.",
+   yes:"O tema: grupos de pessoas nuas dentro de tanques de água, num livro sobre usos medicinais. Alguns pesquisadores veem também paralelos na arquitetura e na disposição das páginas.",
+   no:"O estilo é muito diferente, e as piscinas do Voynich se ligam por tubos que não aparecem nos banhos de Pozzuoli.",
+   ref:"Comparação discutida no fórum Voynich Ninja; não há prova de cópia direta."},
+  {key:"potes", t:"Os recipientes do 88r e o albarello", st:"mid", stl:"Parecido",
+   folio:"88r", v:"1037112", reg:"full",
+   img:"../img/w/12.jpg",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:Italy,_Tuscany,_15th_century_-_Albarello_-_1954.258_-_Cleveland_Museum_of_Art.jpg",
+   what:"Albarello, pote de boticário da Toscana, c. 1445 (Cleveland Museum of Art 1954.258). Usado para guardar ervas e unguentos.",
+   src:"Cleveland Museum of Art · CC0",
+   maybe:"Os recipientes ornamentados ao lado de raízes e folhas na seção farmacêutica.",
+   yes:"Recipientes cilíndricos decorados, associados a partes de plantas, como numa botica.",
+   no:"Os recipientes do Voynich têm formas mais variadas, alguns com pés e tampas elaboradas, e às vezes parecem tubos ou instrumentos.",
+   ref:"Leitura tradicional da seção; o tipo exato de recipiente segue em aberto."},
+  {key:"castelo", t:"O castelo das rosetas e as ameias rabo-de-andorinha", st:"mid", stl:"Parecido",
+   folio:"85v and 86r (foldout)", v:"1006231", reg:"full",
+   img:"../img/w/13.jpg",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:17dic2013_Verona_night_christmas_photo_Paolo_Villa_IMGP1542_(Torre_tower_e_ponte_bridge_Castelvecchio).JPG",
+   what:"Torre e ponte do Castelvecchio, em Verona (século XIV), com ameias em “rabo-de-andorinha”, típicas do norte da Itália.",
+   src:"Foto de Paolo Villa · CC BY-SA 3.0",
+   maybe:"Uma construção murada num dos cantos do grande desdobrável de rosetas (use o laboratório para dar zoom).",
+   yes:"Muralhas com ameias em forma de V, o detalhe que leva muitos pesquisadores a pensar no norte da Itália.",
+   no:"Esse tipo de ameia também existiu fora da Itália, e o desenho do Voynich é pequeno e esquemático.",
+   ref:"Observação recorrente entre pesquisadores; indica região, não data."},
+  {key:"girassol", t:"A flor do 93r e o girassol", st:"no", stl:"Contestado",
+   folio:"93r", v:"1006238", reg:"full",
+   img:"../img/w/14.jpg",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:Sunflower_head_2015_G1.jpg",
+   what:"Girassol (Helianthus annuus), planta nativa das Américas, levada à Europa só depois de 1492.",
+   src:"Wikimedia Commons · domínio público",
+   maybe:"Hugh O’Neill (1944) identificou a flor do 93r como um girassol.",
+   yes:"Uma flor grande e redonda, com miolo marcado e pétalas em volta.",
+   no:"O pergaminho é datado de 1404–1438, antes do contato com as Américas. As folhas e o caule não batem bem com o girassol.",
+   ref:"Identificação de O’Neill (1944), hoje contestada."},
+  {key:"opicinus", t:"As rosetas e os mapas de Opicinus de Canistris", st:"new", stl:"Hipótese para testar",
+   folio:"85v and 86r (foldout)", v:"1006231", reg:"full",
+   img:"../img/w/15.png",
+   imgUrl:"https://commons.wikimedia.org/wiki/File:Opicinus_de_Canistris,_Biblioteca_Apostolica_Vatican,_Vat._Lat._6435fol_79v.png",
+   what:"Mapa alegórico de Opicinus de Canistris (c. 1335–1338), Vaticano, Vat. lat. 6435, f. 79v: o Mediterrâneo e a Europa desenhados como figuras humanas, com texto em volta.",
+   src:"Biblioteca Apostolica Vaticana · domínio público",
+   maybe:"O desdobrável de rosetas, que muitos leem como um mapa simbólico.",
+   yes:"Os dois combinam geografia, símbolos e texto espalhado pelo desenho, num diagrama de leitura difícil.",
+   no:"Opicinus desenha litorais reconhecíveis; as rosetas do Voynich não têm geografia identificável.",
+   ref:"Comparação proposta aqui para teste: não encontrei publicação que a defenda."},
+];
+
+// ---------- armazenamento ----------
+const mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]??d}},
+             set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let votes=store.get("voy-cruz-votos",{});   // {key:{v:"sim|talvez|nao", nota:""}}
+let custom=store.get("voy-cruz-meus",[]);  // cruzamentos criados pela pessoa
+
+const all=()=>[...BASE,...custom];
+// mostra na hora a cópia local e troca pela versão de alta resolução de Yale quando ela chegar
+function comAlta(el,local,alta){el.dataset.alta=alta;el.src=local;let n=0;const pede=()=>{if(el.dataset.alta!==alta)return;const h=new Image();h.onload=()=>{if(el.dataset.alta===alta)el.src=alta};h.onerror=()=>{if(++n<4)setTimeout(pede,2500*n)};h.src=alta};pede();}
+const vImg=p=>!p.v?"":p.reg&&p.reg!=="full"?"../img/c/"+p.key+".jpg":`../img/y/${p.v}.jpg`;
+const vAlta=p=>`${IIIF}${p.v}/${p.reg||"full"}/!1600,1600/0/default.jpg`;
+
+// ---------- filtros ----------
+const FILTERS=[["todos","Todos"],["ok","Confere"],["mid","Parecido"],["no","Contestado"],["new","Hipóteses"],["meus","Meus cruzamentos"],["pend","Sem meu veredito"]];
+let filt="todos";
+const fEl=document.getElementById("filters");
+FILTERS.forEach(([k,l])=>{const b=document.createElement("button");b.className="chip";b.textContent=l;b.dataset.k=k;b.setAttribute("aria-pressed",k===filt);
+  b.onclick=()=>{filt=k;fEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));render()};fEl.appendChild(b)});
+function pass(p){
+  if(filt==="todos")return true;
+  if(filt==="meus")return !!p.custom;
+  if(filt==="pend")return !(votes[p.key]&&votes[p.key].v);
+  return p.st===filt;
+}
+
+// ---------- cartões ----------
+const list=document.getElementById("list");
+function render(){
+  const items=all().filter(pass);
+  const n=all().length, done=all().filter(p=>votes[p.key]&&votes[p.key].v).length;
+  document.getElementById("score").textContent=`Você avaliou ${done} de ${n}`;
+  if(!items.length){list.innerHTML=`<p class="empty">Nenhum cruzamento neste filtro.</p>`;return}
+  list.innerHTML="";
+  items.forEach(p=>{
+    const vote=votes[p.key]||{};
+    const el=document.createElement("article");el.className="pair";
+    const cls={ok:"b-ok",mid:"b-mid",no:"b-no",new:"b-new"}[p.st]||"b-new";
+    el.innerHTML=`
+      <div class="pair-head"><h2>${esc(p.t)}</h2><span class="badge ${cls}">${esc(p.stl||"Meu cruzamento")}</span></div>
+      <div class="imgs">
+        <div class="side"><span class="tag">Voynich · fólio ${esc(p.folio)}</span>
+          <button class="img" data-open="1" aria-label="Comparar em tela cheia"><img loading="lazy" src="${vImg(p,"!700,700")}" alt="Voynich, fólio ${esc(p.folio)}"></button>
+          <span class="cap">${esc(p.maybe||"")}<small><a href="laboratorio.html#${encodeURIComponent(p.folio)}">Abrir no laboratório →</a></small></span></div>
+        <div class="side"><span class="tag">Imagem identificada</span>
+          <button class="img" data-open="1" aria-label="Comparar em tela cheia"><img loading="lazy" src="${esc(p.img)}" alt="${esc(p.what)}"></button>
+          <span class="cap">${esc(p.what)}<small>${p.imgUrl?`<a href="${esc(p.imgUrl)}" target="_blank" rel="noopener">${esc(p.src||"fonte")}</a>`:esc(p.src||"")}</small></span></div>
+      </div>
+      <div class="desc">
+        <div class="yes"><b>O que bate</b>${esc(p.yes||"—")}</div>
+        <div class="not"><b>O que não bate</b>${esc(p.no||"—")}</div>
+        ${p.ref?`<div class="full">${esc(p.ref)}</div>`:""}
+      </div>
+      <div class="judge"><span class="lbl">Seu veredito:</span>
+        <button class="vote" data-v="sim" aria-pressed="${vote.v==="sim"}">Confere</button>
+        <button class="vote" data-v="talvez" aria-pressed="${vote.v==="talvez"}">Talvez</button>
+        <button class="vote" data-v="nao" aria-pressed="${vote.v==="nao"}">Não confere</button>
+        <textarea placeholder="Por quê? Anote o que você observou">${esc(vote.nota||"")}</textarea>
+        ${p.custom?`<button class="btn" data-del="1">Excluir</button>`:""}
+      </div>`;
+    el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openCmp(p));
+    el.querySelectorAll(".vote").forEach(b=>b.onclick=()=>{
+      const cur=votes[p.key]||{};cur.v=cur.v===b.dataset.v?"":b.dataset.v;votes[p.key]=cur;store.set("voy-cruz-votos",votes);
+      el.querySelectorAll(".vote").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===cur.v));
+      const n2=all().length,d2=all().filter(q=>votes[q.key]&&votes[q.key].v).length;document.getElementById("score").textContent=`Você avaliou ${d2} de ${n2}`;
+    });
+    el.querySelector("textarea").oninput=e=>{const cur=votes[p.key]||{};cur.nota=e.target.value;votes[p.key]=cur;store.set("voy-cruz-votos",votes)};
+    const del=el.querySelector("[data-del]");
+    if(del)del.onclick=()=>{if(!confirm("Excluir este cruzamento?"))return;custom=custom.filter(c=>c.key!==p.key);delete votes[p.key];store.set("voy-cruz-meus",custom);store.set("voy-cruz-votos",votes);render()};
+    list.appendChild(el);
+  });
+}
+
+// ---------- comparador lado a lado ----------
+const cmp=document.getElementById("cmp");let cmpFolio="";
+function openCmp(p){
+  cmpFolio=p.folio;
+  document.getElementById("cmpTitle").textContent=p.t;
+  document.getElementById("cmpT1").textContent="Voynich · fólio "+p.folio;
+  document.getElementById("cmpT2").textContent=p.what;
+  comAlta(document.getElementById("cmpA"),vImg(p),vAlta(p));
+  document.getElementById("cmpB").src=p.img;
+  cmp.classList.add("open");document.body.style.overflow="hidden";
+}
+const closeCmp=()=>{cmp.classList.remove("open");document.body.style.overflow=""};
+document.getElementById("cmpClose").onclick=closeCmp;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCmp()});
+document.getElementById("cmpLab").onclick=()=>{
+  const a=document.createElement("a");a.href="laboratorio.html#"+encodeURIComponent(cmpFolio);document.body.appendChild(a);a.click();a.remove();closeCmp();
+};
+
+// ---------- novo cruzamento ----------
+const form=document.getElementById("form"), fFolio=document.getElementById("fFolio");
+labels.forEach((l,i)=>{const o=document.createElement("option");o.value=i;o.textContent=l;fFolio.appendChild(o)});
+fFolio.value=labels.indexOf("1r");
+document.getElementById("addBtn").onclick=()=>{form.classList.toggle("open");if(form.classList.contains("open"))document.getElementById("fTitle").focus()};
+document.getElementById("cancelBtn").onclick=()=>{form.reset();form.classList.remove("open")};
+form.onsubmit=e=>{
+  e.preventDefault();
+  const i=+fFolio.value, g=id=>document.getElementById(id).value.trim();
+  const url=g("fImg");
+  if(!/^https:\/\//i.test(url)){alert("Use um endereço de imagem que comece com https://");return}
+  custom.unshift({key:"meu-"+Date.now(),custom:true,t:g("fTitle"),st:"new",stl:"Meu cruzamento",folio:labels[i],v:RAW[i][1],reg:"full",
+    img:url,imgUrl:url,what:g("fWhat"),src:g("fSrc"),yes:g("fYes"),no:g("fNo"),maybe:"",ref:""});
+  store.set("voy-cruz-meus",custom);form.reset();form.classList.remove("open");filt="todos";
+  fEl.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k==="todos"));render();
+};
+
+// ---------- exportar / importar ----------
+document.getElementById("expBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify({formato:"voynich-cruzamentos-1",exportado:new Date().toISOString(),vereditos:votes,cruzamentos:custom},null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="cruzamentos-voynich.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.getElementById("impFile").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());
+    const keys=new Set(custom.map(c=>c.key));let n=0;
+    (d.cruzamentos||[]).forEach(c=>{if(c&&c.key&&!keys.has(c.key)&&/^https:\/\//i.test(c.img||"")){custom.push({...c,custom:true});n++}});
+    Object.entries(d.vereditos||{}).forEach(([k,v])=>{if(!votes[k]||!votes[k].v)votes[k]=v});
+    store.set("voy-cruz-meus",custom);store.set("voy-cruz-votos",votes);render();alert(n+" cruzamento(s) importado(s).");
+  }catch(err){alert("Arquivo inválido.")}
+  e.target.value="";
+};
+render();
+</script>
+<button id="voyTop" aria-label="Voltar ao topo">↑</button>
+<script>
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]"); if(!a) return;
+  const h=a.getAttribute("href");
+  if(h.startsWith("#")){e.preventDefault();const el=document.getElementById(decodeURIComponent(h.slice(1)));if(el)el.scrollIntoView({behavior:"smooth"});return;}
+  const m=/^(inicio|voynich|laboratorio|interpretacoes|alfabetos|cruzamentos|bruxaria)\.html(?:#(.*))?$/.exec(h);
+  if(m&&window.parent!==window){e.preventDefault();window.parent.postMessage({voyGo:m[1],hash:m[2]?decodeURIComponent(m[2]):""},"*");return;}
+  if(/^https?:\/\//i.test(h)&&window.parent!==window){
+    e.preventDefault();
+    const card=a.closest("article,.card,.pair,.sc,.fcard,.lb");
+    const title=(a.getAttribute("aria-label")||a.querySelector("img")?.alt||a.textContent||"").replace(/[↗→]/g,"").trim()||(card?.querySelector("h2,h3,h4")?.textContent||"");
+    const desc=(a.closest("li,p")?.textContent||"").replace(/\s+/g," ").trim();
+    window.parent.postMessage({voyExt:h,title:title.slice(0,140),desc:desc.slice(0,600)},"*");
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(window.parent===window)return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();window.parent.postMessage({voyPalette:1},"*");return}
+  if(e.key==="Escape")window.parent.postMessage({voyEsc:1},"*");
+});
+(function(){
+  const b=document.getElementById("voyTop");
+  // a página pode rolar a janela ou um painel interno; o botão segue o que estiver rolando
+  let target=window;
+  const y=()=>target===window?window.scrollY:target.scrollTop;
+  const upd=()=>b.classList.toggle("on",y()>700);
+  window.addEventListener("scroll",()=>{target=window;upd()},{passive:true});
+  document.addEventListener("scroll",e=>{if(e.target!==document&&e.target.scrollHeight>e.target.clientHeight+700){target=e.target;upd()}},{capture:true,passive:true});
+  b.onclick=()=>(target===window?window:target).scrollTo({top:0,behavior:"smooth"});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuscrito Voynich</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ede0; --side:#efe6d6; --ink:#2b2218; --muted:#7a6a55; --line:#dccfb8; --accent:#8a3b1f; --accent-soft:#f0dccd; --hover:#e7dcc8;
+  --sw:252px; --bar:54px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16120d; --side:#120f0b; --ink:#efe5d4; --muted:#a8977e; --line:#3a3127; --accent:#e08a5f; --accent-soft:#3a2418; --hover:#221c15;
+}}
+:root[data-theme="dark"]{--bg:#16120d; --side:#120f0b; --ink:#efe5d4; --muted:#a8977e; --line:#3a3127; --accent:#e08a5f; --accent-soft:#3a2418; --hover:#221c15}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Inter,system-ui,sans-serif}
+button{font-family:inherit}
+svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- menu lateral ---------- */
+#side{position:fixed;left:0;top:0;bottom:0;width:var(--sw);background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:30;transition:width .18s ease, transform .2s ease}
+#side .head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
+#side .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px "Cormorant Garamond",serif;flex:none}
+#side .name{line-height:1.1;min-width:0}
+#side .name b{display:block;font:700 21px "Cormorant Garamond",serif}
+#side .name span{font-size:11.5px;color:var(--muted)}
+#search{margin:4px 12px 8px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:9px;padding:8px 10px;font-size:13px;cursor:pointer;text-align:left}
+#search kbd{margin-left:auto;font:11px Inter,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+#search:hover{border-color:var(--accent)}
+nav#menu{flex:1;overflow-y:auto;padding:4px 8px 12px}
+.grp{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:14px 10px 6px;white-space:nowrap}
+.it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-align:left;white-space:nowrap}
+.it:hover{background:var(--hover)}
+.it.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.it .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.it .n{font-size:11px;color:var(--muted);font-weight:500}
+.subs{display:none;margin:2px 0 6px 18px;border-left:1px solid var(--line);padding-left:8px}
+.subs.open{display:block}
+.sub{display:block;width:100%;border:0;background:none;color:var(--muted);padding:6px 10px;border-radius:7px;font-size:13px;cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub:hover{background:var(--hover);color:var(--ink)}
+.sub.on{color:var(--accent);font-weight:600}
+.sub.deep{padding-left:22px;font-size:12.5px}
+#side .foot{border-top:1px solid var(--line);padding:8px}
+#collapse{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--muted);padding:8px 10px;border-radius:8px;font-size:13px;cursor:pointer}
+#collapse:hover{background:var(--hover)}
+/* menu recolhido (só ícones) */
+body.mini{--sw:62px}
+body.mini #side .name, body.mini #search span, body.mini #search kbd, body.mini .grp, body.mini .it .lbl, body.mini .it .n, body.mini .subs, body.mini #collapse span{display:none}
+body.mini #search{justify-content:center;margin:4px 8px 8px}
+body.mini .it{justify-content:center;padding:10px}
+body.mini #collapse svg{transform:rotate(180deg)}
+
+/* ---------- área das páginas ---------- */
+iframe.pg{position:fixed;left:var(--sw);top:0;right:0;bottom:0;width:calc(100% - var(--sw));height:100%;border:0;display:none;background:var(--bg);transition:left .18s ease,width .18s ease}
+iframe.pg.on{display:block}
+
+/* ---------- barra do celular ---------- */
+#mbar{display:none;position:fixed;left:0;right:0;top:0;height:var(--bar);background:var(--side);border-bottom:1px solid var(--line);z-index:25;align-items:center;gap:8px;padding:0 10px}
+#mbar .t{flex:1;min-width:0;font:700 20px "Cormorant Garamond",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mbar .t small{font:500 12px Inter,sans-serif;color:var(--muted);margin-left:6px}
+.ib{width:40px;height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:28}
+@media (max-width:900px){
+  #mbar{display:flex}
+  #side{width:280px;transform:translateX(-100%);box-shadow:0 0 30px rgba(0,0,0,.25)}
+  body.drawer #side{transform:none}
+  body.drawer #scrim{display:block}
+  iframe.pg{left:0;width:100%;top:var(--bar);height:calc(100% - var(--bar))}
+  #collapse{display:none}
+  body.mini{--sw:252px}
+}
+
+/* ---------- busca rápida ---------- */
+#pal{position:fixed;inset:0;z-index:60;background:rgba(10,8,5,.5);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}
+#pal.open{display:flex}
+#pal .box{width:100%;max-width:640px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;display:flex;flex-direction:column;max-height:75vh}
+#pal .in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#pal input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;outline:none}
+#pal .res{overflow-y:auto;padding:6px}
+#pal .rg{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:10px 10px 4px}
+#pal .r{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ink);padding:9px 10px;border-radius:8px;font-size:14px;cursor:pointer;text-align:left}
+#pal .r small{display:block;color:var(--muted);font-size:12px}
+#pal .r.sel{background:var(--accent-soft);color:var(--accent)}
+#pal .hint{font-size:12px;color:var(--muted);padding:8px 14px;border-top:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap}
+#pal .none{padding:20px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- visualizador interno ---------- */
+#viewer{position:fixed;inset:0;z-index:50;background:rgba(12,9,6,.96);display:none;flex-direction:column}
+#viewer.open{display:flex}
+#vbar{display:flex;align-items:center;gap:8px;padding:10px 14px;color:#efe5d4;border-bottom:1px solid #3a3127;flex-wrap:wrap}
+#vtitle{flex:1;min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vurl{display:block;font-size:12px;font-weight:400;color:#a8977e;overflow:hidden;text-overflow:ellipsis}
+.vb{background:#2a221a;color:#efe5d4;border:1px solid #4a3d30;border-radius:8px;padding:7px 12px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+.vb:hover{background:#3a2f24}
+#vbody{flex:1;position:relative;overflow:hidden}
+#vframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+#vstage{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none;display:none}
+#vstage.drag{cursor:grabbing}
+#vimg{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#vnote{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(30,25,19,.92);color:#cdbfa8;font-size:12.5px;padding:6px 12px;border-radius:8px;max-width:92%;text-align:center;pointer-events:none}
+#vcard{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px}
+#vcard .in{max-width:620px;background:#1e1913;border:1px solid #3a3127;border-radius:14px;padding:22px 24px;color:#efe5d4}
+#vcard h3{margin:0 0 4px;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px}
+#vcard .dom{color:#a8977e;font-size:13px;word-break:break-all}
+#vcard p{font-size:15px;line-height:1.55;margin:14px 0 0}
+#vcard .why{color:#a8977e;font-size:13.5px}
+#vcard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#vload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#a8977e;font-size:14px;pointer-events:none}
+</style>
+</head>
+<body>
+<!-- menu lateral -->
+<aside id="side" aria-label="Navegação principal">
+  <div class="head"><div class="logo">V</div><div class="name"><b>Voynich</b><span>Beinecke MS 408 · estudo</span></div></div>
+  <button id="search" aria-label="Buscar (Ctrl+K)"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar…</span><kbd>Ctrl K</kbd></button>
+  <nav id="menu"></nav>
+  <div class="foot"><button id="collapse" aria-label="Recolher menu"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg><span>Recolher menu</span></button></div>
+</aside>
+<div id="scrim"></div>
+<header id="mbar">
+  <button class="ib" id="mopen" aria-label="Abrir menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="t" id="mtitle">Voynich</div>
+  <button class="ib" id="msearch" aria-label="Buscar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+</header>
+
+<!-- busca rápida -->
+<div id="pal" role="dialog" aria-modal="true" aria-label="Busca rápida">
+  <div class="box">
+    <div class="in"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pq" placeholder="Página, seção, fólio (ex.: 68r) ou obra do acervo…" autocomplete="off" aria-label="Buscar"></div>
+    <div class="res" id="pres"></div>
+    <div class="hint"><span>↑ ↓ navegar</span><span>Enter abrir</span><span>Esc fechar</span></div>
+  </div>
+</div>
+
+<!-- visualizador interno -->
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Visualizador">
+  <div id="vbar">
+    <button class="vb" id="vback">← Voltar</button>
+    <div id="vtitle"><span id="vt"></span><span id="vurl"></span></div>
+    <span id="vzoom" style="display:none;gap:6px"><button class="vb" id="vzin" aria-label="Aproximar">+</button><button class="vb" id="vzout" aria-label="Afastar">−</button><button class="vb" id="vfit">Ajustar</button></span>
+  </div>
+  <div id="vbody">
+    <iframe id="vframe" title="Conteúdo externo" referrerpolicy="no-referrer"></iframe>
+    <div id="vstage"><img id="vimg" alt=""></div>
+    <div id="vcard"><div class="in">
+      <h3 id="vct"></h3><span class="dom" id="vcd"></span>
+      <p id="vcdesc"></p>
+      <p class="why">Este site não permite ser mostrado dentro de outra página, por isso a fonte aparece resumida aqui.</p>
+      <div class="row"><button class="vb" id="vcopy">Copiar endereço</button><button class="vb" id="vcback">← Voltar</button></div>
+    </div></div>
+    <div id="vload">Carregando…</div>
+    <div id="vnote"></div>
+  </div>
+</div>
+<script>
+// Cada página fica em paginas/<nome>.html e roda num iframe próprio; as imagens ficam em img/.
+// Este arquivo cuida do menu, da busca rápida, do endereço (#pagina/...) e do visualizador interno.
+const PAGES = {inicio:1,voynich:1,laboratorio:1,interpretacoes:1,alfabetos:1,cruzamentos:1,bruxaria:1};
+const FOLIOS = ["Front cover","Inside front cover","1r","1v","2r","2v","3r","3v","4r","4v","5r","5v","6r","6v","7r","7v","8r","8v","9r","9v","10r","10v","11r","11v","13r","13v","14r","14v","15r","15v","16r","16v","17r","17v","18r","18v","19r","19v","20r","20v","21r","21v","22r","22v","23r","23v","24r","24v","25r","25v","26r","26v","27r","27v","28r","28v","29r","29v","30r","30v","31r","31v","32r","32v","33r","33v","34r","34v","35r","35v","36r","36v","37r","37v","38r","38v","39r","39v","40r","40v","41r","41v","42r","42v","43r","43v","44r","44v","45r","45v","46r","46v","47r","47v","48r","48v","49r","49v","50r","50v","51r","51v","52r","52v","53r","53v","54r","54v","55r","55v","56r","56v","57r","57v","58r","58v","65r","65v","66r","66v","67r","67v","68r","68v","69r","69v and 70r","70v (part)","70v (part)","71r","71v and 72r","72v (part)","72v (part)","73r","73v","75r","75v","76r","76v","77r","77v","78r","78v","79r","79v","80r","80v","81r","81v","82r","82v","83r","83v","84r","84v","85r (part) (part of 85-86 foldout)","85r (part) 86v (part) (part of 85-86 foldout)","86v (part) (part of 85-86 foldout)","85v and 86r (foldout)","87r","87v","88r","88v and 89r","89v (part)","89v (part) and 90r","90r","90v (part)","93r","93v","94r","94v and 95r","95v (part)","95v","96r","96v","99r","99v","100r","100v and 101r","101v (part)","101v (part) and 102r","102v (part)","102v (part)","103r","103v","104r","104v","105r","105v","106r","106v","107r","107v","108r","108v","111r","111v","112r","112v","113r","113v","114r","114v","115r","115v","116r","116v","Back flyleaf recto","Back flyleaf verso-inside back cover","Head","Tail","Fore-edge","Spine","Back cover"];
+const ACV = {"G":{"grim":"Grimórios","pop":"Livros de feitiços e magia popular","erv":"Ervas e medicina","mul":"Medicina das mulheres e parto","wic":"Origem da Wicca"},"W":[{"g":"grim","t":"Clavicula Salomonis (A Chave de Salomão)","v":[0,0,0,0,0]},{"g":"grim","t":"Lemegeton / Ars Goetia (A Chave Menor de Salomão)","v":[0,0]},{"g":"grim","t":"Heptameron, Arbatel e o “Quarto Livro” de Agrippa","v":[0,0]},{"g":"grim","t":"De occulta philosophia (Agrippa)","v":[0,0,0]},{"g":"grim","t":"O Livro de Abramelin","v":[0,0,0]},{"g":"grim","t":"Ars Notoria (A Arte Notória)","v":[0,0]},{"g":"grim","t":"Picatrix","v":[0]},{"g":"grim","t":"Grimoire du Pape Honorius","v":[0]},{"g":"grim","t":"Grand Grimoire / Dragon Rouge","v":[0]},{"g":"grim","t":"Steganographia (Trithemius)","v":[0]},{"g":"grim","t":"Magia naturalis (Giambattista della Porta)","v":[0,0]},{"g":"grim","t":"The Magus (Francis Barrett)","v":[0]},{"g":"pop","t":"Petit Albert","v":[0,0]},{"g":"pop","t":"Grand Albert (Os admiráveis segredos de Alberto, o Grande)","v":[0]},{"g":"pop","t":"Segredos Egípcios de Alberto Magno","v":[0,0]},{"g":"pop","t":"Sexto e Sétimo Livros de Moisés","v":[0,0]},{"g":"pop","t":"Höllenzwang de Fausto","v":[0]},{"g":"pop","t":"Enchiridion do Papa Leão","v":[0]},{"g":"pop","t":"The Long Lost Friend (Der lange verborgene Freund)","v":[0]},{"g":"erv","t":"Macer Floridus, De viribus herbarum","v":[0,0,0]},{"g":"erv","t":"Pseudo-Apuleio, De viribus herbarum","v":[0]},{"g":"erv","t":"Tacuinum sanitatis","v":[0]},{"g":"erv","t":"Gart der Gesundheit","v":[0]},{"g":"erv","t":"Hortus (Ortus) sanitatis","v":[0,0]},{"g":"erv","t":"De historia stirpium (Leonhart Fuchs)","v":[0]},{"g":"erv","t":"The Herball (John Gerard)","v":[0,0]},{"g":"erv","t":"The English Physitian / Complete Herbal (Nicholas Culpeper)","v":[0,0]},{"g":"erv","t":"Hildegarda de Bingen: Causae et curae","v":[0]},{"g":"mul","t":"Trotula e Physica de Hildegarda (Experimentarius medicinae)","v":[0,0]},{"g":"mul","t":"De secretis mulierum (Os segredos das mulheres)","v":[0,0,0]},{"g":"mul","t":"Sorano de Éfeso, Gynaecia","v":[0]},{"g":"mul","t":"Gynaeciorum (coletâneas de medicina das mulheres)","v":[0,0]},{"g":"mul","t":"Rosengarten / The Byrth of Mankynde (Eucharius Rösslin)","v":[0,0,0]},{"g":"mul","t":"Louise Bourgeois, Observations diverses","v":[0,0]},{"g":"mul","t":"Jane Sharp, The Midwives Book","v":[0]},{"g":"mul","t":"Nicholas Culpeper, A Directory for Midwives","v":[0]},{"g":"mul","t":"Aristotle’s Masterpiece (falsamente atribuído a Aristóteles)","v":[0]},{"g":"wic","t":"Jules Michelet, La Sorcière","v":[0,0]},{"g":"wic","t":"S. L. MacGregor Mathers, Kabbalah Unveiled","v":[0]},{"g":"wic","t":"Charles G. Leland, Etruscan Roman Remains","v":[0]},{"g":"wic","t":"Charles G. Leland, Aradia, or the Gospel of the Witches","v":[0]},{"g":"wic","t":"James George Frazer, The Golden Bough","v":[0]},{"g":"wic","t":"Margaret Murray, The Witch-Cult in Western Europe","v":[0]}]};
+const IC={
+  home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+  lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7 15h10"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  abc:'<path d="M4 17 7.5 7 11 17M5.3 14h4.4"/><path d="M14 7h3a2.5 2.5 0 0 1 0 5h-3zM14 12h3.5a2.5 2.5 0 0 1 0 5H14z"/>',
+  cross:'<rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/><path d="m9 12 6 0"/>',
+  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+  team:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2.5 1.5-4.5 4-4.5s2 .3 2 .3"/>',
+};
+const NAV=[
+  {grp:null, items:[{id:"inicio",t:"Início",ic:"home"}]},
+  {grp:"O manuscrito", items:[
+    {id:"voynich",t:"Galeria",ic:"grid",n:"213"},
+    {id:"laboratorio",t:"Laboratório",ic:"lab"},
+    {id:"interpretacoes",t:"Interpretações",ic:"book"}]},
+  {grp:"Comparações", items:[
+    {id:"alfabetos",t:"Alfabetos",ic:"abc"},
+    {id:"cruzamentos",t:"Cruzamentos",ic:"cross"}]},
+  {grp:"Contexto histórico", items:[
+    {id:"bruxaria",t:"Bruxaria e magia",ic:"moon",subs:[
+      ["catalogo","Catálogo por período"],["galeria","Galeria de imagens"],["biblioteca","Biblioteca digital"],
+      ["wicca","Magia e Wicca",[["w-livros","Livros de magia"],["w-acervo","Acervo completo"],["w-origem","Como a Wicca nasceu"],["w-mitos","Mitos"]]],
+      ["linha","Linha do tempo"],["cruzar","Cruzar com o Voynich"],["numeros","Números e mitos"],["falta","O que falta"]]}]}
+];
+const TITLES={}; NAV.forEach(g=>g.items.forEach(i=>TITLES[i.id]=i.t));
+const SUBT={}; NAV[3].items[0].subs.forEach(([k,t,deep])=>{SUBT[k]=t;(deep||[]).forEach(([dk,dt])=>SUBT[dk]=dt)});
+
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- menu ----------
+const menu=document.getElementById("menu");
+menu.innerHTML=NAV.map(g=>(g.grp?`<div class="grp">${esc(g.grp)}</div>`:"")+g.items.map(i=>
+  `<button class="it" data-p="${i.id}" title="${esc(i.t)}"><svg class="ic" viewBox="0 0 24 24">${IC[i.ic]}</svg><span class="lbl">${esc(i.t)}</span>${i.n?`<span class="n">${i.n}</span>`:""}</button>`+
+  (i.subs?`<div class="subs" data-for="${i.id}">${i.subs.map(([k,t,deep])=>`<button class="sub" data-p="${i.id}" data-tab="${k}">${esc(t)}</button>`+
+    (deep?deep.map(([dk,dt])=>`<button class="sub deep" data-p="${i.id}" data-tab="${k}" data-sub="${dk}">${esc(dt)}</button>`).join(""):"")).join("")}</div>`:"")
+).join("")).join("");
+menu.addEventListener("click",e=>{
+  const b=e.target.closest("[data-p]"); if(!b)return;
+  const extItem=NAV.flatMap(g=>g.items).find(i=>i.id===b.dataset.p&&i.ext);
+  if(extItem){openViewer(extItem.ext,extItem.t,extItem.desc);document.body.classList.remove("drawer");return}
+  const arg=b.dataset.tab?(b.dataset.tab+(b.dataset.sub?"/"+b.dataset.sub:"")):"";
+  go(b.dataset.p,arg);
+  document.body.classList.remove("drawer");
+});
+document.getElementById("collapse").onclick=()=>{document.body.classList.toggle("mini");store.set("voy-mini",document.body.classList.contains("mini"))};
+if(store.get("voy-mini",false))document.body.classList.add("mini");
+document.getElementById("mopen").onclick=()=>document.body.classList.add("drawer");
+document.getElementById("scrim").onclick=()=>document.body.classList.remove("drawer");
+
+let cur={p:"",tab:"",sub:""};
+function highlight(){
+  menu.querySelectorAll(".it").forEach(b=>b.classList.toggle("on",b.dataset.p===cur.p));
+  menu.querySelectorAll(".subs").forEach(s=>s.classList.toggle("open",s.dataset.for===cur.p));
+  menu.querySelectorAll(".sub").forEach(b=>b.classList.toggle("on",b.dataset.p===cur.p&&b.dataset.tab===cur.tab&&(b.dataset.sub||"")===(b.dataset.sub?cur.sub:"")));
+  menu.querySelectorAll(".sub.deep").forEach(b=>b.style.display=(cur.tab==="wicca"?"":"none"));
+  const sub=cur.sub?SUBT[cur.sub]:(cur.tab?SUBT[cur.tab]:"");
+  document.getElementById("mtitle").innerHTML=esc(TITLES[cur.p]||"Voynich")+(sub?`<small>${esc(sub)}</small>`:"");
+  document.title=(sub?sub+" · ":"")+(TITLES[cur.p]||"")+" · Manuscrito Voynich";
+}
+function setHash(){
+  const parts=[cur.p];
+  if(cur.p==="laboratorio"&&cur.folio)parts.push(encodeURIComponent(cur.folio));
+  if(cur.p==="bruxaria"&&cur.tab){parts.push(cur.tab);if(cur.sub)parts.push(cur.sub)}
+  try{history.replaceState(null,"","#"+parts.join("/"))}catch(e){}
+  store.set("voy-last",parts.join("/"));
+}
+
+// ---------- páginas ----------
+const frames={};
+function post(f,msg){ if(f.loaded) f.contentWindow.postMessage(msg,"*"); else f.pendingMsgs.push(msg); }
+// arg: fólio (laboratório) ou "aba/subaba" (bruxaria); q: texto para a busca do acervo
+function go(name,arg,q){
+  if(!PAGES[name]) name="inicio";
+  closeViewer(); closePal();
+  Object.values(frames).forEach(f=>f.classList.remove("on"));
+  let f=frames[name];
+  if(!f){
+    f=document.createElement("iframe");
+    f.className="pg"; f.title=TITLES[name]||name; f.pendingMsgs=[];
+    f.addEventListener("load",()=>{f.loaded=true;f.pendingMsgs.forEach(m=>f.contentWindow.postMessage(m,"*"));f.pendingMsgs=[]});
+    f.src="paginas/"+name+".html";
+    document.body.insertBefore(f,document.getElementById("viewer"));
+    frames[name]=f;
+  }
+  f.classList.add("on");
+  cur={p:name,tab:"",sub:"",folio:cur.p==="laboratorio"?cur.folio:""};
+  if(name==="laboratorio"){ if(arg){cur.folio=arg;post(f,{openFolio:arg})} else cur.folio=frames.laboratorio.lastFolio||""; }
+  if(name==="bruxaria"){
+    const [tab,sub]=(arg||"").split("/");
+    if(tab){cur.tab=tab;cur.sub=sub||"";post(f,{openTab:tab,sub:sub||"",q:q||""})}
+    else{cur.tab=f.lastTab||"";cur.sub=f.lastSub||""}
+  }
+  highlight(); setHash();
+}
+
+// ---------- busca rápida ----------
+const pal=document.getElementById("pal"), pq=document.getElementById("pq"), pres=document.getElementById("pres");
+const norm=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const ENTRIES=[];
+NAV.forEach(g=>g.items.forEach(i=>{
+  ENTRIES.push({g:"Páginas",t:i.t,s:g.grp||"",run:()=>i.ext?(closePal(),openViewer(i.ext,i.t,i.desc)):go(i.id)});
+  (i.subs||[]).forEach(([k,t,deep])=>{
+    ENTRIES.push({g:"Seções",t:t,s:i.t,run:()=>go(i.id,k)});
+    (deep||[]).forEach(([dk,dt])=>ENTRIES.push({g:"Seções",t:dt,s:i.t+" › "+t,run:()=>go(i.id,k+"/"+dk)}));
+  });
+}));
+ACV.W.forEach(w=>ENTRIES.push({g:"Acervo de obras completas",t:w.t,s:`${ACV.G[w.g]} · ${w.v.length} ${w.v.length>1?"versões":"versão"}`,run:()=>go("bruxaria","wicca/w-acervo",w.t)}));
+let pItems=[], pSel=0;
+function renderPal(){
+  const q=norm(pq.value.trim());
+  let list=[];
+  if(q){
+    // fólios: "68r", "f68r", "fólio 68"
+    const fq=q.replace(/^(f|folio|fol\.?)\s*/,"");
+    if(/^\d/.test(fq)){
+      FOLIOS.filter(l=>norm(l).startsWith(fq)||norm(l).split(/\s+/).includes(fq)).slice(0,8)
+        .forEach(l=>list.push({g:"Fólios",t:"Fólio "+l,s:"Abrir no laboratório",run:()=>go("laboratorio",l)}));
+    }
+    ENTRIES.forEach(e=>{if(norm(e.t+" "+e.s).includes(q))list.push(e)});
+  }else{
+    list=ENTRIES.filter(e=>e.g!=="Acervo de obras completas");
+  }
+  pItems=list.slice(0,40); pSel=0;
+  if(!pItems.length){pres.innerHTML=`<div class="none">Nada encontrado. Tente o número de um fólio (ex.: 68r) ou o nome de uma obra.</div>`;return}
+  let html="",lastG="";
+  pItems.forEach((e,i)=>{ if(e.g!==lastG){html+=`<div class="rg">${esc(e.g)}</div>`;lastG=e.g}
+    html+=`<button class="r${i===0?" sel":""}" data-i="${i}"><span>${esc(e.t)}<small>${esc(e.s)}</small></span></button>`});
+  pres.innerHTML=html;
+}
+function openPal(){pal.classList.add("open");pq.value="";renderPal();setTimeout(()=>pq.focus(),0)}
+function closePal(){pal.classList.remove("open")}
+function movePal(d){pSel=(pSel+d+pItems.length)%pItems.length;pres.querySelectorAll(".r").forEach((b,i)=>b.classList.toggle("sel",i===pSel));pres.querySelector(".r.sel")?.scrollIntoView({block:"nearest"})}
+pq.addEventListener("input",renderPal);
+pq.addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"){e.preventDefault();movePal(1)}
+  else if(e.key==="ArrowUp"){e.preventDefault();movePal(-1)}
+  else if(e.key==="Enter"){e.preventDefault();pItems[pSel]?.run()}
+});
+pres.addEventListener("click",e=>{const b=e.target.closest(".r");if(b)pItems[+b.dataset.i]?.run()});
+pal.addEventListener("click",e=>{if(e.target===pal)closePal()});
+document.getElementById("search").onclick=openPal;
+document.getElementById("msearch").onclick=openPal;
+
+// ---------- visualizador interno ----------
+const viewer=document.getElementById("viewer"), vframe=document.getElementById("vframe"), vstage=document.getElementById("vstage"),
+      vimg=document.getElementById("vimg"), vnote=document.getElementById("vnote"), vload=document.getElementById("vload"), vzoom=document.getElementById("vzoom");
+let sc=1,tx=0,ty=0,fitSc=1;
+const apply=()=>vimg.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;
+function fit(){
+  const W=vstage.clientWidth,H=vstage.clientHeight,iw=vimg.naturalWidth,ih=vimg.naturalHeight;
+  if(!W||!H||!iw)return;
+  fitSc=sc=Math.min(W/iw,H/ih,1.5)*0.96; tx=(W-iw*sc)/2; ty=(H-ih*sc)/2; apply();
+}
+function zoomAt(f,cx,cy){const ns=Math.min(Math.max(sc*f,fitSc*0.5),fitSc*10);tx=cx-(cx-tx)*(ns/sc);ty=cy-(cy-ty)*(ns/sc);sc=ns;apply()}
+vstage.addEventListener("wheel",e=>{e.preventDefault();const dy=e.deltaMode===1?e.deltaY*33:e.deltaY;const r=vstage.getBoundingClientRect();
+  zoomAt(Math.exp(-Math.max(-100,Math.min(100,dy))*0.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let drag=null;
+vstage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,tx,ty};vstage.setPointerCapture(e.pointerId);vstage.classList.add("drag")});
+vstage.addEventListener("pointermove",e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply()});
+vstage.addEventListener("pointerup",()=>{drag=null;vstage.classList.remove("drag")});
+const mid=()=>[vstage.clientWidth/2,vstage.clientHeight/2];
+document.getElementById("vzin").onclick=()=>zoomAt(1.3,...mid());
+document.getElementById("vzout").onclick=()=>zoomAt(1/1.3,...mid());
+document.getElementById("vfit").onclick=fit;
+vimg.onload=()=>{vload.style.display="none";fit()};
+vimg.onerror=()=>{vload.textContent="Não foi possível carregar esta imagem."};
+window.addEventListener("resize",()=>{if(viewer.classList.contains("open")&&vstage.style.display!=="none")fit()});
+// Converte endereços conhecidos em algo que pode ser mostrado aqui dentro
+function asImage(url){
+  const m=/^https:\/\/commons\.wikimedia\.org\/wiki\/File:(.+)$/i.exec(url);
+  if(m) return `https://commons.wikimedia.org/wiki/Special:FilePath/${m[1]}?width=1600`;
+  if(/collections\.library\.yale\.edu\/iiif\/2\/[^/]+\/full\/full\//.test(url)) return url.replace("/full/full/","/full/!3000,3000/");
+  if(/\.(jpe?g|png|gif|webp|svg)(\?.*)?$/i.test(url)||/\/iiif\/2\/.+\/default\.jpg$/.test(url)||/upload\.wikimedia\.org\//.test(url)) return url;
+  return null;
+}
+// sites testados que recusam ser exibidos dentro de outra página
+const BLOCKED=/(voynich\.nu|voynich\.ninja|scienceblogs\.de|wikipedia\.org|collections\.library\.yale\.edu\/catalog|claude\.ai)/i;
+const vcard=document.getElementById("vcard");
+let curUrl="";
+function openViewer(url,title,desc){
+  curUrl=url;
+  const img=asImage(url);
+  document.getElementById("vt").textContent=title||"";
+  document.getElementById("vurl").textContent=url.replace(/^https?:\/\//,"");
+  vload.textContent="Carregando…";vload.style.display="flex";
+  vcard.style.display="none";vnote.style.display="";
+  if(!img&&BLOCKED.test(url)){
+    vframe.style.display="none";vframe.src="about:blank";vstage.style.display="none";vzoom.style.display="none";
+    vload.style.display="none";vnote.style.display="none";
+    document.getElementById("vct").textContent=title||"Fonte";
+    document.getElementById("vcd").textContent=url;
+    document.getElementById("vcdesc").textContent=desc||"";
+    vcard.style.display="flex";viewer.classList.add("open");return;
+  }
+  if(img){
+    vframe.style.display="none";vframe.src="about:blank";
+    vstage.style.display="block";vzoom.style.display="inline-flex";
+    vnote.textContent="Roda do mouse = zoom · arrastar = mover · Esc = voltar";
+    vimg.removeAttribute("src");vimg.src=img;
+  }else{
+    vstage.style.display="none";vzoom.style.display="none";
+    vframe.style.display="block";
+    vframe.onload=()=>{vload.style.display="none";setTimeout(()=>{if(vframe.style.display==="block")vnote.style.display="none"},4000)};
+    vframe.src=url;
+    vnote.textContent="Alguns sites não permitem ser exibidos dentro de outra página. Se ficar em branco, é uma restrição do próprio site.";
+  }
+  viewer.classList.add("open");
+}
+function closeViewer(){
+  if(!viewer.classList.contains("open"))return;
+  viewer.classList.remove("open");vframe.src="about:blank";vimg.removeAttribute("src");
+}
+document.getElementById("vback").onclick=closeViewer;
+document.getElementById("vcback").onclick=closeViewer;
+document.getElementById("vcopy").onclick=async e=>{
+  try{await navigator.clipboard.writeText(curUrl);e.target.textContent="Endereço copiado"}
+  catch(err){const t=document.createElement("textarea");t.value=curUrl;document.body.appendChild(t);t.select();try{document.execCommand("copy");e.target.textContent="Endereço copiado"}catch(x){e.target.textContent="Não foi possível copiar"}t.remove()}
+  setTimeout(()=>e.target.textContent="Copiar endereço",2000);
+};
+
+// ---------- teclado ----------
+function onKey(e){
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.classList.contains("open")?closePal():openPal();return}
+  if(e.key==="Escape"){ if(pal.classList.contains("open"))closePal(); else if(viewer.classList.contains("open"))closeViewer(); else document.body.classList.remove("drawer"); }
+}
+document.addEventListener("keydown",onKey);
+
+// ---------- mensagens das páginas ----------
+window.addEventListener("message",e=>{
+  const d=e.data||{};
+  if(d.voyGo){ const [n,...rest]=String(d.voyGo+(d.hash?"/"+d.hash:"")).split("/"); go(n,rest.join("/")); }
+  if(d.voyExt) openViewer(d.voyExt, d.title, d.desc);
+  if(d.voyEsc) onKey({key:"Escape"});
+  if(d.voyPalette) openPal();
+  if(d.voyFolio){ if(frames.laboratorio)frames.laboratorio.lastFolio=d.voyFolio; if(cur.p==="laboratorio"){cur.folio=d.voyFolio;setHash()} }
+  if(d.voyTab){ const f=frames.bruxaria; if(f){f.lastTab=d.voyTab.tab;f.lastSub=d.voyTab.sub||""} if(cur.p==="bruxaria"){cur.tab=d.voyTab.tab;cur.sub=d.voyTab.sub||"";highlight();setHash()} }
+});
+
+// ---------- início ----------
+let startHash="";
+try{startHash=decodeURIComponent(location.hash.slice(1))}catch(e){}
+if(!startHash) startHash=store.get("voy-last","inicio")||"inicio";
+const [sp,...srest]=startHash.split("/");
+go(PAGES[sp]?sp:"inicio",srest.join("/"));
+</script>
+<!-- voltrum:no-copy -->
+<script>
+// Dificulta a cópia casual do HTML das demos (botão direito, DevTools, Ctrl+U,
+// seleção de texto, arrastar imagem). Não é — e não existe — proteção 100%
+// à prova de dev: quem sabe usar "view-source:" ou o DevTools já aberto
+// contorna isso fácil. O objetivo é só afastar o visitante casual que clica
+// com o botão direito pra "ver código-fonte".
+(function () {
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    // F12, Ctrl/Cmd+Shift+I (DevTools), Ctrl/Cmd+U (ver código-fonte),
+    // Ctrl/Cmd+Shift+J (console), Ctrl/Cmd+Shift+C (inspecionar elemento)
+    if (
+      e.key === 'F12' ||
+      ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+      ((e.ctrlKey || e.metaKey) && k === 'u')
+    ) {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('dragstart', function (e) {
+    if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+})();
+</script>
+<style>
+/* seleção de texto desativada no conteúdo da página — mas nunca em campos de
+   formulário (input/textarea/[contenteditable]), senão quem preenche um form
+   de demo não consegue nem editar o que digitou. Cada demo pode liberar seleção
+   em outro elemento específico adicionando a classe .no-copy-allow-select. */
+*:not(.no-copy-allow-select):not(input):not(textarea):not([contenteditable]) {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+</style>
+<!-- /voltrum:no-copy -->
+</body>
+</html>

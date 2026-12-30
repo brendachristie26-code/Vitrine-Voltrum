@@ -121,6 +121,7 @@ STATUS_MAP = {
     "Entregue": {"en": "Delivered", "es": "Entregado"},
     "Micro-SaaS": {"en": "Micro-SaaS", "es": "Micro-SaaS"},
     "Vitrine de afiliados": {"en": "Affiliate showcase", "es": "Vitrina de afiliados"},
+    "Site de estudo": {"en": "Study site", "es": "Sitio de estudio"},
 }
 # fallback pro padrão usado quando o projeto não tem status no JSON
 DEFAULT_STATUS = {"pt": "Em planejamento", "en": "Planned", "es": "En planificación"}

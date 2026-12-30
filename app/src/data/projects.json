@@ -310,6 +310,16 @@
     "hook": "Agenda, financeiro e clientes do estúdio num só lugar"
   },
   {
+    "num": "25",
+    "name": "Manuscrito Voynich",
+    "tags": "Pesquisa · Manuscrito medieval",
+    "status": "Site de estudo",
+    "href": "./projetos/manuscrito-voynich/index.html",
+    "category": "produto",
+    "live": true,
+    "hook": "O livro que ninguém decifrou, página por página"
+  },
+  {
     "num": "01",
     "name": "Lead Compass AI",
     "tags": "IA · Leads",
