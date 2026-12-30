@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     
     <script>(function(){try{var base=location.pathname.replace(/\/[^\/]*$/,"/");if(location.pathname!==base){history.replaceState(null,"",base+location.search+location.hash);}}catch(e){}})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>Sniper de Arbitragem</title>
-    <meta name="description" content="Sniper de Arbitragem — built on Replit. Update this description to reflect the app." />
+    <meta name="description" content="Demonstração do Sniper: monitora anúncios, encontra oportunidades e divulga ofertas. Dados de exemplo." />
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content="Sniper de Arbitragem" />
-    <meta property="og:description" content="Sniper de Arbitragem — built on Replit. Update this description to reflect the app." />
+    <meta property="og:description" content="Demonstração do Sniper: monitora anúncios, encontra oportunidades e divulga ofertas. Dados de exemplo." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sniper de Arbitragem" />
-    <meta name="twitter:description" content="Sniper de Arbitragem — built on Replit. Update this description to reflect the app." />
+    <meta name="twitter:description" content="Demonstração do Sniper: monitora anúncios, encontra oportunidades e divulga ofertas. Dados de exemplo." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="./demo-dados.js"></script>
     <script type="module" crossorigin src="./assets/index-WEm7oRIZ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Bzdb7uQX.css">
+    <style>
+      /* aviso fixo no topo + telas rolando abaixo dele; no celular o menu vira uma faixa horizontal */
+      body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; overflow: hidden; }
+      #root { flex: 1; min-height: 0; }
+      #root > div:first-child { height: 100%; min-height: 0; }
+      #root main { height: 100%; min-width: 0; }
+      @media (max-width: 767px) {
+        #root > div:first-child { flex-direction: column; }
+        #root aside { width: 100%; flex: none; border-right: 0; border-bottom: 1px solid hsl(var(--border)); }
+        #root aside > div:first-child { height: 48px; padding: 0 16px; border-bottom: 0; }
+        #root aside > div:last-child { display: none; }
+        #root aside nav { display: flex; gap: 4px; padding: 0 12px 10px; overflow-x: auto; }
+        #root aside nav > * { margin: 0; flex: none; white-space: nowrap; }
+        #root main { height: auto; min-height: 0; }
+        #root main > div { padding: 16px; }
+        #root main .max-w-6xl > div > div:first-child { flex-wrap: wrap; gap: 16px; }
+        #root main .divide-y > div { flex-wrap: wrap; gap: 10px; }
+        #root main .divide-y > div > div:first-child { flex-basis: 100%; }
+        #root main .divide-y > div > div:last-child { margin-left: 0; width: 100%; justify-content: space-between; }
+      }
+    </style>
   </head>
   <body>
+    <div role="note" style="background:#f59e0b;color:#09090b;font:600 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 16px">Demonstração com dados fictícios. Nenhuma mensagem é enviada.</div>
     <div id="root"></div>
   
 
