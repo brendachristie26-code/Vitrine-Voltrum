@@ -195,19 +195,19 @@ export const FALLBACK = {
   // isoladamente (contador subindo até o total de projetos.length) sem mexer no
   // resto da frase — ver Home.jsx useCountUp.
   provaH2Before: {
-    pt: 'Isso não é um mockup. São ',
-    en: "This isn't a mockup. It's ",
-    es: 'Esto no es un mockup. Son ',
+    pt: 'São ',
+    en: "That's ",
+    es: 'Son ',
   },
   provaH2After: {
-    pt: ' sistemas de verdade, no ar.',
-    en: ' real systems, live right now.',
-    es: ' sistemas reales, en funcionamiento.',
+    pt: ' sistemas construídos por mim, do que já roda em produção ao que ainda está nascendo.',
+    en: ' systems I built myself, from the ones already in production to the ones still taking shape.',
+    es: ' sistemas construidos por mí, desde lo que ya funciona en producción hasta lo que todavía está naciendo.',
   },
   provaP: {
-    pt: 'Cada número que você vai ver daqui pra frente é um sistema real, rodando — não protótipo de slide.',
-    en: 'Every number you see from here on is a real system, running — not a slide-deck prototype.',
-    es: 'Cada número que verás de aquí en adelante es un sistema real, funcionando — no un prototipo de diapositiva.',
+    pt: 'Na página de trabalhos, cada um aparece com a etapa em que está: em produção, entregue, em desenvolvimento ou demo.',
+    en: 'On the work page, each one shows the stage it is at: in production, delivered, in development or demo.',
+    es: 'En la página de trabajos, cada uno muestra la etapa en la que está: en producción, entregado, en desarrollo o demo.',
   },
   entreguesKicker: { pt: 'PROJETOS ENTREGUES', en: 'DELIVERED PROJECTS', es: 'PROYECTOS ENTREGADOS' },
   entreguesH2: {
@@ -360,7 +360,7 @@ export const FALLBACK = {
 // clientes, produtos próprios, 5 anos vindos do monitoramento. Os três primeiros
 // (`count`) são contados de data/projects.json em FloatStats.jsx — nunca fixos aqui.
 export const FLOAT_STATS = [
-  { count: 'total', label: { pt: 'sistemas no ar', en: 'systems live', es: 'sistemas en vivo' } },
+  { count: 'total', label: { pt: 'sistemas construídos', en: 'systems built', es: 'sistemas construidos' } },
   { count: 'entregue', label: { pt: 'entregues a clientes', en: 'delivered to clients', es: 'entregados a clientes' } },
   { count: 'produto', label: { pt: 'produtos próprios', en: 'own products', es: 'productos propios' } },
   { value: '05', label: { pt: 'anos de monitoramento', en: 'years in monitoring', es: 'años en monitoreo' } },
