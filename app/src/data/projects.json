@@ -78,7 +78,7 @@
     "num": "01",
     "name": "Sniper — Arbitragem",
     "tags": "Node · PostgreSQL · Scraping",
-    "status": "Em produção",
+    "status": "Demo de interface",
     "href": "./projetos/sniper-dashboard/index.html",
     "category": "produto",
     "shot": "./assets/shots/sniper.webp",
