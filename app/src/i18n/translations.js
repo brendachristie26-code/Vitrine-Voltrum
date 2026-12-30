@@ -45,6 +45,11 @@ export const UI = {
     en: 'Send me an email',
     es: 'Enviarme un correo',
   },
+  // rótulo curto do botão do topo no celular, pra caber tudo numa linha só
+  ctaShort: { pt: 'WhatsApp', en: 'Email', es: 'Correo' },
+  heroSeeWork: { pt: 'Ver trabalhos', en: 'See my work', es: 'Ver trabajos' },
+  showMore: { pt: 'mostrar os outros {n} +', en: 'show the other {n} +', es: 'mostrar los otros {n} +' },
+  showLess: { pt: 'mostrar menos −', en: 'show less −', es: 'mostrar menos −' },
   hireOnPph: {
     pt: 'Me contrata no PeoplePerHour',
     en: 'Hire me on PeoplePerHour',

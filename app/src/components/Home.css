@@ -70,9 +70,19 @@
 .hm-btn-ghost { background: transparent; border: 1px solid rgba(212, 41, 28, 0.55); color: #EDEAE3; }
 .hm-btn-ghost:hover { background: rgba(212, 41, 28, 0.12); }
 
+.hm-cta-short { display: none; }
+
+/* celular: topo numa linha só. O link de trabalhos fica nos botões da abertura */
 @media (max-width: 640px) {
-  .hm-nav { gap: 10px; }
-  .hm-nav-link { order: 3; width: 100%; }
+  .hm-nav { gap: 8px; flex-wrap: nowrap; padding: 10px 16px; }
+  .hm-nav-links, .hm-cta-full { display: none; }
+  .hm-cta-short { display: inline; }
+  .hm-nav-right { gap: 8px; }
+  .hm-nav .hm-btn { padding: 10px 12px; }
+  .hm-nav .lang-switch-btn { padding: 8px; }
+}
+@media (max-width: 350px) {
+  .hm-brand { font-size: 0; }
 }
 
 /* ---------- hero: parallax real ligado ao scroll (não decoração CSS fixa) ---------- */
@@ -110,6 +120,7 @@
 .hm-hero h1 em { font-family: 'Fraunces', serif; font-style: italic; color: #D4291C; }
 .hm-lede { color: #9C968A; font-size: 1.05rem; max-width: 560px; line-height: 1.6; margin: 0; }
 .hm-lede strong { color: #EDEAE3; font-weight: 600; }
+.hm-hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
 
 /* ---------- blocos de conteúdo ---------- */
 .hm-block {
@@ -208,6 +219,12 @@
 .sys-name { font-weight: 700; font-size: 1rem; transition: color .2s; }
 .sys-tags { font-size: 0.82rem; color: #9C968A; }
 .sys-list a:hover .sys-name, .sys-list a:focus-visible .sys-name { color: #C9A227; }
+.sys-more {
+  display: block; margin-top: 20px; padding: 11px 18px; cursor: pointer;
+  background: transparent; color: #EDEAE3; border: 1px solid rgba(237,234,227,0.22); border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+}
+.sys-more:hover { border-color: #D4291C; }
 @media (max-width: 640px) { .sys-list { grid-template-columns: 1fr; } }
 
 /* ---------- processo: 3 passos numerados, mesma linguagem visual dos outros blocos ---------- */

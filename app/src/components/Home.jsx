@@ -6,7 +6,7 @@ import LanguageSwitch from '../i18n/LanguageSwitch'
 import CustomCursor from './CustomCursor'
 import AmbientField from './AmbientField'
 import FloatStats, { FloatStatTrigger } from './FloatStats'
-import { byCategory, countProjects } from '../data/projects'
+import { byCategory, countProjects, HIGHLIGHTED_PRODUCTS } from '../data/projects'
 import { initOwnerModeFromUrl, trackEvent } from '../lib/tracking'
 import './Home.css'
 
@@ -173,11 +173,24 @@ function TiltCard({ project, lang }) {
   )
 }
 
-// Lista compacta com todos os sistemas de uma categoria, na mesma ordem de trabalhos.html
-function SystemList({ projects, lang }) {
+// Lista compacta dos sistemas de uma categoria, na mesma ordem de trabalhos.html.
+// Com `highlight` (lista de num), abre só com esses e o botão mostra o resto.
+function SystemList({ projects, lang, highlight }) {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef(null)
+  const visible = !highlight || open ? projects : projects.filter((p) => highlight.includes(p.num))
+
+  function toggle() {
+    // ao recolher, a página encurta: mantém o botão na tela
+    if (open) requestAnimationFrame(() => btnRef.current?.scrollIntoView({ block: 'center' }))
+    setOpen(!open)
+  }
+
   return (
+    <>
     <ul className="sys-list">
-      {projects.map((p) => (
+      {visible.map((p) => (
         <li key={p.num}>
           <a
             href={p.href || './trabalhos.html'}
@@ -194,6 +207,12 @@ function SystemList({ projects, lang }) {
         </li>
       ))}
     </ul>
+    {highlight && (
+      <button ref={btnRef} type="button" className="sys-more" aria-expanded={open} onClick={toggle}>
+        {open ? t(UI.showLess) : withCount(t(UI.showMore), projects.length - highlight.length)}
+      </button>
+    )}
+    </>
   )
 }
 
@@ -261,10 +280,10 @@ export default function Home() {
         <div className="hm-nav-right">
           <LanguageSwitch />
           {isPt ? (
-            <a className="hm-btn" href={WHATSAPP_URL} target="_blank" rel="noopener" onClick={() => trackEvent({ eventType: 'whatsapp_cta', page: 'home', lang })}>{t(UI.callWhatsapp)}</a>
+            <a className="hm-btn" href={WHATSAPP_URL} target="_blank" rel="noopener" onClick={() => trackEvent({ eventType: 'whatsapp_cta', page: 'home', lang })}><span className="hm-cta-full">{t(UI.callWhatsapp)}</span><span className="hm-cta-short">{t(UI.ctaShort)}</span></a>
           ) : (
             <>
-              <a className="hm-btn" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
+              <a className="hm-btn" href={`mailto:${EMAIL}`}><span className="hm-cta-full">{t(UI.emailMe)}</span><span className="hm-cta-short">{t(UI.ctaShort)}</span></a>
               {PROFILE_URL && (
                 <a className="hm-btn hm-btn-ghost" href={PROFILE_URL} target="_blank" rel="noopener">{t(UI.hireOnPph)}</a>
               )}
@@ -279,6 +298,14 @@ export default function Home() {
           <div className="hm-eyebrow"><span className="hm-line" />{t(FALLBACK.eyebrow)}</div>
           <h1>{t(FALLBACK.heroH1Before)}<em className="hm-glow">{t(FALLBACK.heroH1Em)}</em>{t(FALLBACK.heroH1After)}</h1>
           <p className="hm-lede">{t(FALLBACK.heroLede).split('**').map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))}</p>
+          <div className="hm-hero-actions">
+            {isPt ? (
+              <a className="hm-btn hm-btn-lg" href={WHATSAPP_URL} target="_blank" rel="noopener" onClick={() => trackEvent({ eventType: 'whatsapp_cta', page: 'home', lang })}>{t(UI.callWhatsapp)}</a>
+            ) : (
+              <a className="hm-btn hm-btn-lg" href={`mailto:${EMAIL}`}>{t(UI.emailMe)}</a>
+            )}
+            <a className="hm-btn hm-btn-lg hm-btn-ghost" href="./trabalhos.html" onClick={() => trackEvent({ eventType: 'card_click', projectName: 'ver_todos_trabalhos', page: 'home', lang })}>{t(UI.heroSeeWork)}</a>
+          </div>
         </div>
       </header>
 
@@ -355,7 +382,7 @@ export default function Home() {
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.produtoKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.produtoH2)}</Reveal>
         <Reveal as="p" delay={120}>{withCount(t(FALLBACK.produtoP), PRODUCTS.length)}</Reveal>
-        <SystemList projects={PRODUCTS} lang={lang} />
+        <SystemList projects={PRODUCTS} lang={lang} highlight={HIGHLIGHTED_PRODUCTS} />
         <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{withCount(t(UI.seeProductsInDetail), PRODUCTS.length)}</Reveal>
       </section>
 
