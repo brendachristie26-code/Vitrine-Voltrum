@@ -6,6 +6,7 @@
     "status": "Demo validada",
     "href": "https://brendachristie26-code.github.io/demonstrativos/estetica/piu-bella.html",
     "category": "entregue",
+    "shot": "./assets/shots/piu-bella.webp",
     "live": true,
     "hook": "Agenda lotada sem gastar com ads"
   },
@@ -16,6 +17,7 @@
     "status": "Entregue",
     "href": "./projetos/ivanov-barbearia/index.html",
     "category": "entregue",
+    "shot": "./assets/shots/ivanov-barbearia.webp",
     "live": false,
     "hook": "Cliente marca sem trocar mensagem"
   },
@@ -26,6 +28,7 @@
     "status": "Entregue",
     "href": "./projetos/dra-ursinho/index.html",
     "category": "entregue",
+    "shot": "./assets/shots/dra-ursinho.webp",
     "live": false,
     "hook": "Pais confiam antes de ligar"
   },
@@ -36,6 +39,7 @@
     "status": "Entregue",
     "href": "./projetos/sistema-agendamento/index.html",
     "category": "entregue",
+    "shot": "./assets/shots/sistema-agendamento.webp",
     "live": false,
     "hook": "Zero horário batendo de frente"
   },
@@ -46,6 +50,7 @@
     "status": "Demo validada",
     "href": "./projetos/studio-belissima/index.html",
     "category": "entregue",
+    "shot": "./assets/shots/studio-belissima.webp",
     "live": true,
     "hook": "Portfólio que vende sozinho"
   },
@@ -76,6 +81,7 @@
     "status": "Em produção",
     "href": "./projetos/sniper-dashboard/index.html",
     "category": "produto",
+    "shot": "./assets/shots/sniper.webp",
     "live": true,
     "hook": "Acha oferta mal precificada sozinho"
   },
@@ -86,6 +92,7 @@
     "status": "Em produção",
     "href": "./projetos/pigmacore/index.html",
     "category": "produto",
+    "shot": "./assets/shots/pigmacore.webp",
     "live": true,
     "hook": "O estúdio de tattoo no automático"
   },
@@ -146,6 +153,7 @@
     "status": "Demo de interface",
     "href": "./projetos/gestao-mei/index.html",
     "category": "produto",
+    "shot": "./assets/shots/gestao-mei.webp",
     "live": true,
     "hook": "Nota fiscal sem dor de cabeça"
   },
@@ -186,6 +194,7 @@
     "status": "Demo de interface",
     "href": "./projetos/cade-o-dinheiro/index.html",
     "category": "produto",
+    "shot": "./assets/shots/cade-o-dinheiro.webp",
     "live": true,
     "hook": "Dado público que ninguém lê, eu traduzo"
   },
@@ -306,6 +315,7 @@
     "status": "Demo de interface",
     "href": "./projetos/ink-tattoo/index.html",
     "category": "produto",
+    "shot": "./assets/shots/ink-tattoo.webp",
     "live": true,
     "hook": "Agenda, financeiro e clientes do estúdio num só lugar"
   },
@@ -316,6 +326,7 @@
     "status": "Site de estudo",
     "href": "./projetos/manuscrito-voynich/index.html",
     "category": "produto",
+    "shot": "./assets/shots/manuscrito-voynich.webp",
     "live": true,
     "hook": "O livro que ninguém decifrou, página por página"
   },

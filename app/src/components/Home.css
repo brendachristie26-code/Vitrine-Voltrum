@@ -170,7 +170,7 @@
 /* ---------- cards de projeto em destaque: tilt real via pointer, não hover CSS ---------- */
 .feat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 16px;
   margin-top: 36px;
 }
@@ -189,15 +189,24 @@
   transform-style: preserve-3d;
   will-change: transform;
 }
+.feat-grid-item > .feat-card { height: 100%; box-sizing: border-box; }
+.feat-card-shot {
+  display: block; width: calc(100% + 40px); max-width: none; height: auto; aspect-ratio: 8 / 5; object-fit: cover;
+  margin: -22px -20px 12px; border-bottom: 1px solid #221d15; border-radius: 3px 3px 0 0; background: #0A0A0A;
+}
+.feat-card-mono {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-style: italic; font-size: 3.4rem; color: #5C564C;
+}
 .feat-card:hover { border-color: rgba(212, 41, 28, 0.5); }
 .feat-card-num {
   font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: #5C564C;
 }
 .feat-card-name { font-weight: 700; font-size: 1.05rem; }
 .feat-card-tags { font-size: 0.82rem; color: #9C968A; }
-.feat-card-hook { font-size: 0.86rem; color: #C9A227; margin-top: 4px; }
+.feat-card-hook { font-size: 0.86rem; color: #C9A227; margin-top: 4px; padding-right: 24px; }
 .feat-card-arrow {
-  position: absolute; top: 20px; right: 18px;
+  position: absolute; bottom: 20px; right: 18px;
   color: #D4291C; font-size: 1rem;
 }
 @media (prefers-reduced-motion: reduce) {

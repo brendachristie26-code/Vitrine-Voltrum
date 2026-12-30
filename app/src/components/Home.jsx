@@ -164,6 +164,14 @@ function TiltCard({ project, lang }) {
       onMouseLeave={handleLeave}
       onClick={handleClick}
     >
+      {project.shot ? (
+        <img className="feat-card-shot" src={project.shot} alt="" width="800" height="500" loading="lazy" decoding="async" />
+      ) : (
+        // sem demo publicada: iniciais no lugar da captura
+        <span className="feat-card-shot feat-card-mono" aria-hidden="true">
+          {project.name.split(' ').slice(0, 2).map((w) => w[0]).join('')}
+        </span>
+      )}
       <span className="feat-card-num">{project.num}</span>
       <span className="feat-card-name">{project.name}</span>
       <span className="feat-card-tags">{project.tags}</span>
@@ -173,24 +181,11 @@ function TiltCard({ project, lang }) {
   )
 }
 
-// Lista compacta dos sistemas de uma categoria, na mesma ordem de trabalhos.html.
-// Com `highlight` (lista de num), abre só com esses e o botão mostra o resto.
-function SystemList({ projects, lang, highlight }) {
-  const t = useT()
-  const [open, setOpen] = useState(false)
-  const btnRef = useRef(null)
-  const visible = !highlight || open ? projects : projects.filter((p) => highlight.includes(p.num))
-
-  function toggle() {
-    // ao recolher, a página encurta: mantém o botão na tela
-    if (open) requestAnimationFrame(() => btnRef.current?.scrollIntoView({ block: 'center' }))
-    setOpen(!open)
-  }
-
+// Lista compacta dos sistemas de uma categoria, na mesma ordem de trabalhos.html
+function SystemList({ projects, lang }) {
   return (
-    <>
     <ul className="sys-list">
-      {visible.map((p) => (
+      {projects.map((p) => (
         <li key={p.num}>
           <a
             href={p.href || './trabalhos.html'}
@@ -207,11 +202,42 @@ function SystemList({ projects, lang, highlight }) {
         </li>
       ))}
     </ul>
-    {highlight && (
+  )
+}
+
+function CardGrid({ projects, lang }) {
+  return (
+    <div className="feat-grid">
+      {projects.map((p, i) => (
+        <Reveal as="div" key={p.num} delay={(i % 2) * 90} className="feat-grid-item">
+          <TiltCard project={p} lang={lang} />
+        </Reveal>
+      ))}
+    </div>
+  )
+}
+
+// Produtos: destaques em card com imagem; o botão abre a lista com os demais
+function ProductShowcase({ projects, lang }) {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  const btnRef = useRef(null)
+  const highlighted = projects.filter((p) => HIGHLIGHTED_PRODUCTS.includes(p.num))
+  const others = projects.filter((p) => !HIGHLIGHTED_PRODUCTS.includes(p.num))
+
+  function toggle() {
+    // ao recolher, a página encurta: mantém o botão na tela
+    if (open) requestAnimationFrame(() => btnRef.current?.scrollIntoView({ block: 'center' }))
+    setOpen(!open)
+  }
+
+  return (
+    <>
+      <CardGrid projects={highlighted} lang={lang} />
+      {open && <SystemList projects={others} lang={lang} />}
       <button ref={btnRef} type="button" className="sys-more" aria-expanded={open} onClick={toggle}>
-        {open ? t(UI.showLess) : withCount(t(UI.showMore), projects.length - highlight.length)}
+        {open ? t(UI.showLess) : withCount(t(UI.showMore), others.length)}
       </button>
-    )}
     </>
   )
 }
@@ -367,13 +393,7 @@ export default function Home() {
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.entreguesKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.entreguesH2)}</Reveal>
         <Reveal as="p" delay={120}>{t(FALLBACK.entreguesP)}</Reveal>
-        <div className="feat-grid">
-          {DELIVERED.map((p, i) => (
-            <Reveal as="div" key={p.num} delay={(i % 3) * 90} className="feat-grid-item">
-              <TiltCard project={p} lang={lang} />
-            </Reveal>
-          ))}
-        </div>
+        <CardGrid projects={DELIVERED} lang={lang} />
         <Reveal as="a" delay={420} className="hm-link-arrow" href="./trabalhos.html">{withCount(t(UI.seeDelivered), DELIVERED.length)}</Reveal>
       </section>
 
@@ -382,7 +402,7 @@ export default function Home() {
         <Reveal as="div" className="hm-kicker"><span className="hm-line" />{t(FALLBACK.produtoKicker)}</Reveal>
         <Reveal as="h2" delay={60}>{t(FALLBACK.produtoH2)}</Reveal>
         <Reveal as="p" delay={120}>{withCount(t(FALLBACK.produtoP), PRODUCTS.length)}</Reveal>
-        <SystemList projects={PRODUCTS} lang={lang} highlight={HIGHLIGHTED_PRODUCTS} />
+        <ProductShowcase projects={PRODUCTS} lang={lang} />
         <Reveal as="a" delay={180} className="hm-link-arrow" href="./trabalhos.html">{withCount(t(UI.seeProductsInDetail), PRODUCTS.length)}</Reveal>
       </section>
 
